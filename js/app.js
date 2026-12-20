@@ -221,6 +221,25 @@ function pageMatieres() {
 }
 
 // L'épreuve d'une matière : règles, méthode de l'écrit, sujets récents, Grand oral
+// Fiche « Argumenter » d'une matière (page de l'épreuve)
+function argumenterBlock(A) {
+  return `<section class="card arg" id="argumenter" style="margin-top:12px"><h2>${icon('pen')} Argumenter : la clé de l'écrit</h2>
+  <p class="arg-def"><b>Définition.</b> ${esc(A.intro)}</p>
+  <h3>Les 4 types d'arguments</h3>
+  <div class="arg-types">${A.types.map((t) => `<div class="arg-type arg-${t.k}"><div class="arg-ico" aria-hidden="true">${t.ico}</div><h4>${esc(t.t)}</h4><p class="small">${esc(t.d)}</p><p class="arg-ex">${t.ex}</p></div>`).join('')}</div>
+  <p class="arg-alert"><b>Attention :</b> ${esc(A.attention)}</p>
+  <h3>Rédiger un argument : 3 éléments</h3>
+  <ol class="arg-struct">${A.structure.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+  <p class="arg-ex big">${A.structureEx}</p>
+  <h3>Les connecteurs logiques, par famille</h3>
+  <div class="arg-fam">${A.familles.map((f) => `<div class="cxb cx-${f.k}"><b>${esc(f.t)}</b><span>${esc(f.l)}</span></div>`).join('')}</div>
+  <p class="arg-retenir"><b>❗ À retenir.</b> ${esc(A.retenir)}</p>
+  <h3>Exercice 1 ou exercice 2 : ce qui change</h3>
+  <div class="tbl"><table><thead><tr><th></th>${A.consignes.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${A.consignes.rows.map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted">${esc(A.consignes.note)}</p>
+  <p class="small muted">${esc(A.credit)}</p></section>`;
+}
+
 function pageEpreuve(id) {
   const s = SUBJECTS.find((x) => x.id === id); if (!s || !(s.source || s.methodeEcrit)) return notFound();
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › <a href="#matiere-${s.id}">${esc(s.nom)}</a> › L'épreuve</nav>
@@ -228,6 +247,7 @@ function pageEpreuve(id) {
   ${s.source ? `<div class="card pg-lien" style="margin-top:12px"><p class="small" style="margin:0"><b>Le bac pour toi :</b> ${esc(s.source.epreuve)}</p><p class="small" style="margin:6px 0 0"><a href="${esc(s.source.url)}" target="_blank" rel="noopener">${esc(s.source.titre)} ↗</a></p></div>` : ''}
   ${s.sujetsBac ? `<section class="pg-sb" style="margin-top:12px"><h2>${icon('target')} Les sujets du bac ${Math.max(...s.sujetsBac.map((x) => x.annee))}</h2>${s.sujetsBac.map((x) => sujetBacCard(s, x, true)).join('')}</section>` : ''}
   ${s.methodeEcrit ? `<section class="card pg-ecrit" style="margin-top:12px"><h2>${icon('target')} Réussir l'écrit de 3 h 30</h2><div class="pg-ecrit-g">${s.methodeEcrit.map((b) => `<div><h3>${esc(b.t)}</h3><ol>${b.etapes.map((e) => `<li>${esc(e)}</li>`).join('')}</ol></div>`).join('')}</div></section>` : ''}
+  ${s.argumenter ? argumenterBlock(s.argumenter) : ''}
   ${s.grandOral ? `<section class="card pg-ecrit" style="margin-top:12px"><h2>${icon('target')} Préparer le Grand oral</h2><div class="pg-ecrit-g">${s.grandOral.methode.map((b) => `<div><h3>${esc(b.t)}</h3><ol>${b.etapes.map((e) => `<li>${esc(e)}</li>`).join('')}</ol></div>`).join('')}</div><p class="small" style="margin:8px 0 0"><a href="#grand-oral">Tout sur le Grand oral : déroulé, critères, auto-évaluation →</a></p></section>` : ''}
   <a class="btn ghost" href="#matiere-${s.id}" style="margin-top:16px">← Retour aux chapitres</a>`;
 }
@@ -995,6 +1015,7 @@ function rVideos(c, el) {
   el.innerHTML = `<div class="card"><h2>${icon('video')} Vidéos</h2>
   <div class="lumni"><b>Commence par Lumni</b><p class="small">Lumni est l'offre éducative gratuite de l'audiovisuel public : des vidéos de cours faites par des professeurs, conformes aux programmes, sans publicité.</p>
     <div class="row-btns">${(LUMNI[s.id] || LUMNI._).map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>
+  ${c.videos?.length ? `<div class="vids-prof"><b>⭐ Les vidéos choisies par ton professeur</b><ul>${c.videos.map(([t, u, l, d]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>${l === 'en' ? ' <span class="pill small">🇬🇧 en anglais</span>' : ''}${d ? `<br><span class="small muted">${esc(d)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
   <p class="small muted">Pas trouvé sur Lumni ?</p>
   <a class="btn ghost" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Chercher une vidéo sur ce chapitre ↗</a>
   <h3>Des chaînes fiables pour aller plus loin</h3>
@@ -1020,6 +1041,7 @@ function rBac(c, el) {
 
 function rMethode(c, el) {
   el.innerHTML = `<h2>${esc(c.methode.titre)}</h2><ol class="method">${c.methode.etapes.map((e, i) => `<li class="card"><span class="num">${i + 1}</span><div><b>${esc(e[0])}</b><p>${esc(e[1])}</p></div></li>`).join('')}</ol>
+  ${subjectOf(c.id)?.argumenter ? `<a class="card cta" href="#epreuve-${subjectOf(c.id).id}">${icon('pen')}<div><b>Argumenter en ${esc(subjectOf(c.id).nom)}</b><span>Les 4 types d'arguments, les connecteurs logiques, exercice 1 et exercice 2.</span></div></a>` : ''}
   <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Toutes les méthodes pour réviser</b><span>Plan de révision, minuteur, conseils pour faire une fiche.</span></div></a>`;
   markDone(c.id, 'methode');
 }

@@ -951,6 +951,10 @@ const plantes = {
     "Comment montre-t-on que les chlorophylles sont les pigments photosynthétiques ?",
     "Que devient la matière organique produite par la photosynthèse ? Donne des exemples.",
   ],
+  videos: [
+    ['Why Are There No Holes Around Trees?', 'https://www.youtube.com/watch?v=pHJIhxZEoxg', 'en', "Une question surprenante sur les arbres, à regarder après les parties « croissance » et « photosynthèse » du cours."],
+    ['Trees Are So Weird', 'https://www.youtube.com/watch?v=ZSch_NgZpQs', 'en', "Kurzgesagt : comment un arbre transporte l'eau très haut, fabrique son bois et coordonne ses fonctions grâce à une fine couche de cellules vivantes sous l'écorce."],
+  ],
   ressources: [
     ['Banque de sujets de bac SVT spécialité classés par thème (académie de Besançon)', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
     ['Planète SVT Terminale spécialité (Hachette, 2020), chapitre 6 (p. 127-154)', ''],

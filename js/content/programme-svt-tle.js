@@ -296,3 +296,40 @@ export const SUJETS_BAC_SVT = [
       "Bilan : par voie orale, deux signaux agissent sur les cellules β (la glycémie et le GLP-1) ; par injection, un seul. Ouverture : des médicaments imitant le GLP-1 sont utilisés contre le diabète de type 2.",
     ] },
 ];
+
+// Argumenter en SVT : d'après les fiches méthode de Y. Bellagha (licence CC BY-NC-SA)
+// et les documents de méthode de l'enseignant de SVT de l'établissement (2025-2026), reformulés.
+// Exemples choisis dans le programme de Terminale.
+export const ARGUMENTER_SVT = {
+  intro: "Un argument scientifique est une information ou un raisonnement qui justifie une affirmation ou répond à un problème scientifique. Il s'appuie sur des faits vérifiables, pas sur une opinion. Tes arguments viennent de trois sources : les documents du sujet, ton cours et tes TP.",
+  types: [
+    { k: 'obs', ico: '🔎', t: 'Par observation', d: "Ce que l'on voit directement : sur le terrain, au microscope, sur une photo.", ex: "Dans les métagabbros du Queyras, on observe de la glaucophane, <u class=\"cx-cons\">donc</u> ces roches ont été enfouies à haute pression : elles témoignent d'une subduction." },
+    { k: 'exp', ico: '🧪', t: 'Par expérience', d: "Un protocole qui fait varier un seul facteur, comparé à un témoin : il établit une relation de cause à effet.", ex: "Le dioxygène rejeté a la même teneur en ¹⁸O que l'eau et non que le CO₂ (Ruben et Kamen) ; <u class=\"cx-cons\">c'est pourquoi</u> on sait que l'O₂ de la photosynthèse vient de l'eau." },
+    { k: 'mod', ico: '🖥️', t: 'Par modélisation', d: "Une représentation construite à partir de données : maquette, simulation, modèle moléculaire.", ex: "Le modèle moléculaire montre le récepteur à l'acétylcholine maintenu fermé par le curare ; <u class=\"cx-cons\">ainsi</u>, le curare empêche la transmission à la plaque motrice." },
+    { k: 'num', ico: '📊', t: 'Par valeurs numériques', d: "Des mesures, des calculs, des comparaisons chiffrées, toujours avec l'unité.", ex: "La glycémie à jeun de ce patient est de 1,40 g/L à deux reprises, <u class=\"cx-nuan\">or</u> le seuil du diabète est de 1,26 g/L : <u class=\"cx-cons\">donc</u> ce patient est diabétique." },
+  ],
+  attention: "Un schéma qui décrit (un cœur dessiné avec ses cavités) n'est pas un argument : il ne prouve rien. Un schéma devient un argument quand il explique un mécanisme ou présente des résultats.",
+  structure: ["L'information scientifique (observation, expérience, modèle ou valeur)", 'Le connecteur logique', 'La conclusion : ce que cela montre'],
+  structureEx: "Au microscope, on observe un noyau dans chaque cellule, <u class=\"cx-cons\">donc</u> ce sont des cellules eucaryotes.",
+  familles: [
+    { k: 'cause', t: 'Cause : justifier', l: 'car, parce que, puisque, en raison de, grâce à, à cause de, sous l\'effet de, étant donné que, du fait que' },
+    { k: 'cons', t: 'Conséquence : conclure', l: 'donc, ainsi, c\'est pourquoi, par conséquent, de ce fait, d\'où, si bien que, en conséquence' },
+    { k: 'nuan', t: 'Opposition, nuance : comparer, limiter', l: 'or, mais, cependant, en revanche, pourtant, toutefois, néanmoins, alors que, tandis que' },
+    { k: 'illu', t: 'Illustration, ajout : appuyer', l: 'en effet, par exemple, de plus, notamment, en particulier, c\'est-à-dire, de même, ainsi que' },
+    { k: 'hyp', t: 'Hypothèse, condition', l: 'si, à condition que, dans l\'hypothèse où, en supposant que, probablement, sans doute' },
+    { k: 'ordre', t: 'Ordonner, conclure', l: 'd\'abord, ensuite, enfin, d\'une part… d\'autre part ; en conclusion, finalement, en définitive' },
+  ],
+  retenir: "Chaque argument relie une donnée à une conclusion par un connecteur. Varie les connecteurs : ton raisonnement devient fluide et facile à suivre pour le correcteur. Le trio du bac : « je vois que… », « or je sais que… », « donc j'en déduis que… ».",
+  consignes: {
+    cols: ['Exercice 1 · 6 points · connaissances et argumentation', 'Exercice 2 · 7 points · raisonnement à partir de documents'],
+    rows: [
+      ['Ce qu\'on attend', "Mobiliser et organiser ses connaissances avec le vocabulaire exact ; argumenter avec des expériences, observations, exemples (parfois tirés d'un document fourni, sans l'analyser).", "Choisir une démarche pour résoudre un problème, analyser un ensemble de documents et intégrer leur analyse, en mobilisant ses connaissances."],
+      ['Au brouillon', "Lire le sujet, lister les mots-clés et leurs définitions ; lister les arguments (au moins un par partie) et les schémas possibles ; trier pour éviter le hors-sujet ; faire le plan.", "Dans chaque document, souligner le témoin et les valeurs à comparer ; tableau « ce que je vois / ce que j'en déduis » (une déduction = un argument) ; regrouper les documents par idée."],
+      ['Introduction', "Définir les mots-clés, poser le problème sous forme de question, annoncer le plan.", "Poser le problème, annoncer la démarche (les grands axes du raisonnement)."],
+      ['Développement', "Paragraphes avec titres, un argument par paragraphe, mini-conclusion à la fin de chacun ; schémas titrés et légendés.", "En général deux parties ; partir des documents ET des connaissances ; valeurs chiffrées, comparaison au témoin ; liens de cause, de chronologie, de lieu entre documents ; démarche visible du début à la fin."],
+      ['Conclusion', "Bilan (une phrase par partie), réponse au problème, ouverture.", "Bilan, réponse claire au problème, éventuellement un schéma-bilan, ouverture."],
+    ],
+    note: "Bac 2027 (note de service du 11 septembre 2026, BO spécial n° 4 du 17 septembre 2026) : écrit de 3 h 30 noté sur 15, dont exercice 1 sur 6 points, exercice 2 sur 7 points et 2 points pour l'orthographe et la syntaxe. Candidats individuels : pas d'ECE, la note d'écrit est ramenée sur 20.",
+  },
+  credit: "D'après les fiches méthode « Argumenter en SVT » de Y. Bellagha (licence CC BY-NC-SA) et les documents de méthode de ton enseignant de SVT. Cette section est partagée sous la même licence.",
+};

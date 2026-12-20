@@ -8,7 +8,7 @@
 // à faire valider par les enseignants avant ajout du contenu.
 // =====================================================================
 import { META } from './catalogue.js';
-import { PROGRAMME_SVT_TLE, SOURCE_SVT, ANNABAC_SVT, METHODE_ECRIT_SVT, GO_SVT, SUJETS_BAC_SVT } from './programme-svt-tle.js';
+import { PROGRAMME_SVT_TLE, SOURCE_SVT, ANNABAC_SVT, METHODE_ECRIT_SVT, GO_SVT, SUJETS_BAC_SVT, ARGUMENTER_SVT } from './programme-svt-tle.js';
 
 export { META };
 // Contenu complet des chapitres, téléchargé à la demande (un fichier par groupe de chapitres).
@@ -72,6 +72,7 @@ export const SUBJECTS = [
     source: SOURCE_SVT,
     annabac: ANNABAC_SVT,
     methodeEcrit: METHODE_ECRIT_SVT,
+    argumenter: ARGUMENTER_SVT,
     grandOral: GO_SVT,
     sujetsBac: SUJETS_BAC_SVT,
     chapitres: PROGRAMME_SVT_TLE.map((c) => ({ t: c.t, id: c.id, prog: c })) },

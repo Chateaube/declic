@@ -610,3 +610,18 @@ tr.rec td{background:color-mix(in srgb,var(--peche) 40%,var(--card))}
 .ix-somm .sm-row{margin-bottom:10px}
 .ix-somm .sm-row .row-btns{margin-top:4px;gap:6px}
 .ix-fibre input[type=range]{width:100%}
+/* Argumenter en SVT (page de l'épreuve) */
+.arg h3{margin:18px 0 8px}
+.arg-def{background:color-mix(in srgb,var(--lavande) 14%,var(--card));padding:12px 14px;border-radius:12px}
+.arg-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.arg-type{border:2px dashed var(--c);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.arg-type h4{margin:4px 0;color:var(--c)}.arg-ico{font-size:26px}
+.arg-obs{--c:#2e86ab}.arg-exp{--c:#2c9a52}.arg-mod{--c:#6c4ce0}.arg-num{--c:#c98a00}
+.arg-ex{font-size:14px;font-style:italic;margin:6px 0 0}.arg-ex.big{font-size:15px;padding:10px 14px;border-left:4px solid var(--accent);background:var(--card)}
+.arg-alert,.arg-retenir{border-radius:12px;padding:10px 14px;background:color-mix(in srgb,#d64545 10%,var(--card));border-left:4px solid #d64545}
+.arg-struct{display:grid;gap:4px;padding-left:22px}
+.arg-fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.cxb{border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--c) 12%,var(--card));border-top:4px solid var(--c);display:grid;gap:4px}.cxb b{color:var(--c)}.cxb span{font-size:14px}
+.cx-cause{--c:#d64545}.cx-cons{--c:#2c9a52}.cx-nuan{--c:#7a4cc9}.cx-illu{--c:#e07b00}.cx-hyp{--c:#2e86ab}.cx-ordre{--c:#666}
+u.cx-cause,u.cx-cons,u.cx-nuan,u.cx-illu{color:var(--c);text-decoration-thickness:2px;font-style:normal;font-weight:600}
+.vids-prof{margin:12px 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--menthe) 18%,var(--card))}.vids-prof ul{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}

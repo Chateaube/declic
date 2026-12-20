@@ -11,12 +11,17 @@ export const LOGICIELS = {
     etapes: ['Ouvre le lien et choisis une image dans la banque (IRM anatomique du cerveau).', 'Déplace les trois coupes (de face, de profil, de dessus) pour te repérer.', 'Ajoute un calque d\'IRM fonctionnelle pour voir les zones actives pendant une tâche.'] },
   mesurim: { nom: 'Mesurim 2', url: 'https://cosphilog.fr/mesurim2/', role: 'Mesurer, compter et annoter sur des images',
     etapes: ['Ouvre le lien et charge une image (banque intégrée ou ta propre photo).', 'Étalonne l\'échelle avec la barre d\'échelle de l\'image.', 'Utilise l\'outil de comptage ou de mesure (longueur, surface), puis note tes résultats.'] },
+  numworks: { nom: 'Simulateur NumWorks', url: 'https://www.numworks.com/emulator/graphing/', role: 'La calculatrice graphique NumWorks, en ligne',
+    etapes: ['Ouvre le lien : la calculatrice apparaît dans le navigateur, sans installation.', 'Touche Accueil, puis choisis l\'application (Suites, Fonctions, Calculs, Python).', 'Utilise-la exactement comme ta calculatrice : c\'est le meilleur entraînement pour le jour du bac.'] },
+  geogebra: { nom: 'GeoGebra Classique', url: 'https://www.geogebra.org/classic?lang=fr', role: 'Tracer des courbes et des suites, faire de la géométrie en 2D et 3D',
+    etapes: ['Ouvre le lien : GeoGebra s\'ouvre en français dans le navigateur.', 'Tape une expression dans la zone de saisie à gauche, puis Entrée.', 'Remplace un nombre par un curseur pour le faire varier et observer ce qui change.'] },
   phylo: { nom: 'Phylogène / Anagene', url: 'https://www.anagene.app/modules/phylogene', role: 'Construire des matrices et des arbres de parenté',
     etapes: ['Ouvre le lien et choisis une collection d\'êtres vivants.', 'Remplis la matrice : présence ou absence de chaque caractère.', 'Construis l\'arbre et place les innovations évolutives entre les nœuds.'] },
 };
 
 // Par chapitre : [logiciel, activité proposée, inspirée des sujets d'ECE]
 export const OUTILS_CHAPITRE = {
+  'maths-suites': [['numworks', 'Dans l\'application Suites, définis u(n+1) = 0,8 u(n) + 3 avec u(0) = 1, affiche le tableau de valeurs puis le graphique : la suite semble-t-elle converger, et vers quelle valeur ?'], ['geogebra', 'Avec la commande Suite(0.5^n, n, 0, 20), affiche les premiers termes d\'une suite géométrique, puis remplace 0.5 par un curseur a : pour quelles valeurs de a la suite tend-elle vers 0 ?']],
   'svt-genetique': [['geniegen', 'Compare l\'allèle normal et l\'allèle muté de l\'hémoglobine (drépanocytose) ou du gène CFTR (mucoviscidose) et repère la mutation.'], ['libmol', 'Observe une vraie molécule d\'ADN en 3D.']],
   'svt-diversification': [['geniegen', 'Compare des séquences de mitochondries, de bactéries et de cyanobactéries pour argumenter l\'endosymbiose.'], ['phylo', 'Construis un arbre de parenté entre bactéries et eucaryotes.']],
   'svt-populations': [['geniegen', 'Compare les allèles d\'un gène dans plusieurs populations.']],
@@ -64,14 +69,14 @@ export const BOITE = [
   ] },
   { m: 'Enseignement scientifique, Terminale', rows: [
     ['PhET (simulations)', 'https://phet.colorado.edu/fr/', 'Simulations de physique', 'Énergie, électricité, climat', 'Faire varier les gaz à effet de serre et observer la température ; construire un circuit.'],
-    ['GeoGebra', 'https://www.geogebra.org/', 'Graphiques et modèles', 'Modèles démographiques', 'Comparer un modèle linéaire et un modèle exponentiel sur des données de population.'],
+    ['GeoGebra Classique', 'https://www.geogebra.org/classic?lang=fr', 'Graphiques et modèles', 'Modèles démographiques', 'Comparer un modèle linéaire et un modèle exponentiel sur des données de population.'],
     ['Basthon (Python en ligne)', 'https://basthon.fr/', 'Programmer sans installation', 'De Turing à l\'intelligence artificielle', 'Écrire un petit programme, tester un algorithme de tri ou de classement.'],
     ['Phylogène / Anagene', 'https://www.anagene.app/modules/phylogene', 'Arbres de parenté', 'L\'évolution humaine', 'Construire l\'arbre des primates.'],
   ] },
   { m: 'Mathématiques, Terminale', rows: [
-    ['GeoGebra', 'https://www.geogebra.org/', 'Courbes, géométrie 3D, probabilités', 'Fonctions, suites, géométrie dans l\'espace', 'Tracer une fonction et sa tangente, visualiser un plan et une droite dans l\'espace.'],
+    ['GeoGebra Classique', 'https://www.geogebra.org/classic?lang=fr', 'Courbes, géométrie 3D, probabilités', 'Fonctions, suites, géométrie dans l\'espace', 'Tracer une fonction et sa tangente, visualiser un plan et une droite dans l\'espace.'],
     ['Basthon (Python en ligne)', 'https://basthon.fr/', 'Programmer en Python', 'Suites, algorithmes', 'Calculer les termes d\'une suite, chercher un seuil.'],
-    ['Simulateur NumWorks', 'https://www.numworks.com/fr/simulateur/', 'Calculatrice en ligne', 'Toute l\'année', 'S\'entraîner au mode examen et aux menus de la calculatrice.'],
+    ['Simulateur NumWorks', 'https://www.numworks.com/emulator/graphing/', 'Calculatrice en ligne', 'Toute l\'année', 'S\'entraîner au mode examen et aux menus de la calculatrice.'],
   ] },
   { m: 'Physique-chimie, Terminale', rows: [
     ['PhET (simulations)', 'https://phet.colorado.edu/fr/', 'Simulations', 'Mouvement, ondes, électricité, transformations', 'Étudier un mouvement, une onde, un circuit RC sans matériel de laboratoire.'],

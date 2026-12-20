@@ -310,6 +310,10 @@ const nerveux = {
     "Qu'est-ce que la plasticité cérébrale ? Donne deux situations où elle intervient.",
     "Comment une drogue comme le cannabis peut-elle conduire à une addiction ?",
   ],
+  videos: [
+    ['Corpus : Au cœur des organes. Le système nerveux', 'https://www.youtube.com/watch?v=oK3esXMQxaI', 'fr', 'Inserm : les neurones (corps cellulaire, dendrites, axone) et la transmission du message nerveux.'],
+    ['How Are Memories Stored Inside Your Brain?', 'https://www.youtube.com/watch?v=PqtggjVAi8M&t=91s', 'en', 'Kurzgesagt : comment le cerveau stocke un souvenir, et pourquoi chaque rappel peut le modifier. Pour aller plus loin que la partie « plasticité cérébrale ».'],
+  ],
   ressources: [
     ['Banque de sujets de bac SVT spécialité classés par thème (académie de Besançon)', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
     ['Logiciel en ligne Somspat : simuler la sommation spatiale', 'http://philippe.cosentino.free.fr/productions/somspat/'],
