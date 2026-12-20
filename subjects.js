@@ -1,0 +1,100 @@
+// =====================================================================
+// DÉCLIC — catalogue des filières, matières et chapitres
+// Pour ajouter un chapitre complet : créer un fichier dans js/content/
+// sur le modèle de droit-contrat.js, l'importer ici et indiquer son id
+// dans la liste de la matière (champ "id").
+// Les chapitres sans "id" sont affichés « bientôt ».
+// Intitulés repris des programmes officiels et des manuels de référence ;
+// à faire valider par les enseignants avant ajout du contenu.
+// =====================================================================
+import { META } from './catalogue.js';
+import { PROGRAMME_SVT_TLE, SOURCE_SVT, ANNABAC_SVT, METHODE_ECRIT_SVT, GO_SVT, SUJETS_BAC_SVT } from './programme-svt-tle.js';
+
+export { META };
+// Contenu complet des chapitres, téléchargé à la demande (un fichier par groupe de chapitres).
+export const CHAPTERS = {};
+const LOADING = {};
+export function loadChapters(ids) {
+  const files = [...new Set(ids.filter((id) => META[id] && !CHAPTERS[id]).map((id) => META[id].file))];
+  return Promise.all(files.map((f) => (LOADING[f] ||= import('./' + f).then((m) => { [].concat(m.default).forEach((c) => { CHAPTERS[c.id] = c; }); }).catch((e) => { delete LOADING[f]; throw e; }))));
+}
+
+// Clés de filière : 'stmg1' = 1re STMG ; 'stmg' et 'generale' = Terminale (clés d'origine conservées
+// pour ne pas casser les comptes déjà créés).
+export const FILIERES = {
+  stmg1: { nom: '1re STMG', court: '1re STMG', desc: 'Management, sciences de gestion et numérique, droit, économie' },
+  stmg: { nom: 'Terminale STMG', court: 'Tle STMG', desc: 'Sciences et technologies du management et de la gestion' },
+  generale: { nom: 'Terminale générale', court: 'Tle générale', desc: 'Enseignements de spécialité' },
+};
+
+const L = (arr) => arr.map((x) => (Array.isArray(x) ? { t: x[0], id: x[1] } : { t: x }));
+
+export const SUBJECTS = [
+  // ---------------- 1re STMG (manuels Hachette « Objectif Bac », éd. 2025)
+  { id: 'management1', filiere: 'stmg1', nom: 'Management', couleur: 'menthe', icon: 'compass', manuel: 'Objectif Bac Management 1re STMG, Hachette, éd. 2025',
+    chapitres: L(Object.entries(META).filter(([, m]) => m.file === 'management-1re.js').map(([id, m]) => [m.title, id])) },
+  { id: 'sgn1', filiere: 'stmg1', nom: 'Sciences de gestion et numérique', couleur: 'bleu', icon: 'chart', manuel: 'Objectif Bac SDGN 1re STMG, Hachette, éd. 2025',
+    chapitres: L(["Les différents types d'organisation", "L'identité et le comportement de l'individu dans l'organisation", "La communication interpersonnelle et les phénomènes relationnels", "Les interactions de l'individu au sein d'un groupe", "La gestion efficace de l'activité de travail", "L'évaluation et la rétribution des Hommes au travail", "Transformer l'information en ressource stratégique grâce au numérique", "Le numérique, facilitateur de l'intelligence collective", "Le système numérique pour améliorer les processus", "Les valeurs ajoutée et partenariale", "Les valeurs financière, actionnariale et boursière", "La valeur perçue", "Relation coût, marge, prix et qualité", "La performance globale de l'organisation", "Le temps, paramètre des décisions de gestion", "Les outils d'aide à la décision et à la gestion du temps", "La gestion des risques"]) },
+  { id: 'droit1', filiere: 'stmg1', nom: 'Droit', couleur: 'lavande', icon: 'scale', manuel: 'Objectif Bac Droit 1re STMG, Hachette, éd. 2025',
+    chapitres: L(["Le droit, ses fonctions et la règle de droit", "Les sources du droit", "Le litige", "La preuve", "Le recours au juge", "La personne juridique", "La capacité et l'incapacité", "Le patrimoine", "Les droits extrapatrimoniaux", "Le droit de propriété"]) },
+  { id: 'economie1', filiere: 'stmg1', nom: 'Économie', couleur: 'peche', icon: 'chart', manuel: 'Objectif Bac Économie 1re STMG, Hachette, éd. 2025',
+    chapitres: L(["L'économie, c'est pas sorcier !", "Les décisions du consommateur", "Les décisions du producteur", "Les échanges économiques à la loupe", "La combinaison des facteurs de production", "La mesure de la production", "Les revenus", "L'arbitrage entre consommation et épargne", "Le pouvoir d'achat et la consommation des ménages", "Le financement de l'activité économique", "Le rôle des banques et des marchés financiers", "Le degré de concurrence selon les marchés", "Les stratégies pour dépasser l'intensité concurrentielle"]) },
+
+  // ---------------- Terminale STMG (pochettes Nathan « Réflexe », éd. 2026)
+  { id: 'msgn', filiere: 'stmg', nom: 'Management, sciences de gestion et numérique', couleur: 'menthe', icon: 'compass', manuel: 'Réflexe MSGN Tle STMG, Nathan, pochette éd. 2026 (liste des chapitres de l\'éd. 2024, à vérifier)',
+    chapitres: L(["Quels produits ou quels services pour quels besoins ?", "Comment créer de la valeur et la mesurer ?", "Quelles ressources financières pour produire ?", "Quelles ressources humaines pour produire ?", "Quels choix d'organisation de la production ?", "Pourquoi contrôler les coûts ?", "Quel est le rôle des technologies numériques dans la production ?", "Comment organiser et coordonner le travail ?", "Comment le management prend-il en compte les attentes des acteurs ?", "Comment fédérer les acteurs de l'organisation ?", "Le numérique améliore-t-il la relation avec les clients et les usagers ?", "Comment une organisation communique-t-elle avec ses acteurs ?", "Quels enjeux éthiques dans l'activité des organisations ?", "Comment les organisations prennent-elles en compte les changements de modes de vie ?", "Quelles responsabilités le numérique crée-t-il ?", "Quelles relations des organisations avec leur écosystème ?"]) },
+  { id: 'droit', filiere: 'stmg', nom: 'Droit', couleur: 'lavande', icon: 'scale', manuel: 'Réflexe Droit Tle STMG, Nathan, pochette éd. 2026 (plan du programme officiel en attendant le sommaire)',
+    chapitres: L([["Le contrat : formation et exécution", 'droit-contrat'], "La responsabilité : dommage réparable, régimes, exonération", "Le contrat de travail", "La rupture du contrat de travail", "Les libertés individuelles et collectives du salarié", "Le droit de la concurrence", "L'entreprise individuelle et la société", "Les partenariats contractuels"]) },
+  { id: 'economie', filiere: 'stmg', nom: 'Économie', couleur: 'bleu', icon: 'chart', manuel: 'Réflexe Économie Tle STMG, Nathan, pochette éd. 2026 (plan du programme officiel en attendant le sommaire)',
+    chapitres: L(["L'intervention de l'État dans l'économie", "Défaillances du marché et de l'État", "Les politiques économiques et sociales", "Activité, emploi et chômage", "Les politiques de l'emploi", "Le commerce international", "Croissance soutenable et développement"]) },
+  { id: 'mercatique', filiere: 'stmg', nom: 'Mercatique', couleur: 'corail', icon: 'target', manuel: 'manuel à préciser',
+    chapitres: L([["La segmentation, le ciblage et le positionnement", 'mercatique-segmentation'], "Autres chapitres : à compléter avec l'enseignant d'après le programme"]) },
+  { id: 'maths', filiere: 'generale', nom: 'Mathématiques', couleur: 'bleu', icon: 'sigma',
+    chapitres: [
+      { t: 'Les suites : récurrence et limites', id: 'maths-suites' },
+      { t: 'Limites de fonctions et continuité' },
+      { t: 'Dérivation et convexité' },
+      { t: 'La fonction logarithme népérien' },
+      { t: 'Primitives et équations différentielles' },
+      { t: 'Calcul intégral' },
+      { t: 'Combinatoire et dénombrement' },
+      { t: 'Probabilités : loi binomiale, sommes de variables aléatoires, loi des grands nombres' },
+      { t: 'Géométrie dans l\'espace' },
+    ] },
+  { id: 'pc', filiere: 'generale', nom: 'Physique-chimie', couleur: 'peche', icon: 'flask',
+    chapitres: [
+      { t: 'Constitution et transformations de la matière' },
+      { t: 'Mouvement et interactions' },
+      { t: 'L\'énergie : conversions et transferts' },
+      { t: 'Ondes et signaux' },
+    ] },
+  { id: 'svt', filiere: 'generale', nom: 'SVT', couleur: 'menthe', icon: 'dna', manuelUrl: 'https://www.calameo.com/read/004822953b4f06feb3fa3', manuel: 'Planète SVT Terminale spécialité, Hachette, éd. 2020',
+    source: SOURCE_SVT,
+    annabac: ANNABAC_SVT,
+    methodeEcrit: METHODE_ECRIT_SVT,
+    grandOral: GO_SVT,
+    sujetsBac: SUJETS_BAC_SVT,
+    chapitres: PROGRAMME_SVT_TLE.map((c) => ({ t: c.t, id: c.id, prog: c })) },
+  { id: 'es', filiere: 'generale', nom: 'Enseignement scientifique', couleur: 'lavande', icon: 'flask',
+    source: {
+      titre: 'Évaluations ponctuelles d\'enseignement scientifique, candidats individuels (BO n° 3 du 15 janvier 2026)',
+      url: 'https://www.education.gouv.fr/bo/2026/Hebdo3/MENE2534911N',
+      epreuve: 'Candidats individuels : évaluation écrite de 2 h en fin de Terminale, deux exercices de 10 points sur deux des trois thèmes du programme de Terminale, sans exercice de mathématiques ; coefficient 3 (ou une évaluation unique sur les deux années, coefficient 6, selon le choix fait à l\'inscription).',
+      livres: 'Source utilisée pour rédiger les chapitres : Prépabac Enseignement scientifique Tle générale (Hatier, Bac 2025).',
+    },
+    chapitres: [
+      { t: 'L\'atmosphère terrestre et la vie', id: 'es-atmosphere' },
+      { t: 'La complexité du système climatique', id: 'es-climat' },
+      { t: 'Le climat du futur' },
+      { t: 'Deux siècles d\'énergie électrique' },
+      { t: 'Conversion et transport de l\'énergie électrique' },
+      { t: 'Énergie, choix de développement et futur climatique' },
+      { t: 'La biodiversité et son évolution', id: 'es-biodiversite' },
+      { t: 'L\'évolution comme grille de lecture du monde' },
+      { t: 'L\'évolution humaine', id: 'es-evolution-humaine' },
+      { t: 'Les modèles démographiques' },
+      { t: 'De la machine de Turing à l\'intelligence artificielle' },
+    ] },
+];
+
+export const subjectOf = (chapterId) => SUBJECTS.find((s) => s.chapitres.some((c) => c.id === chapterId));

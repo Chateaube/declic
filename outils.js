@@ -1,0 +1,101 @@
+// =====================================================================
+// Logiciels et sites gratuits : BONUS proposé à l'élève, après l'activité du site.
+// L'élève peut ne pas savoir les utiliser seul : chaque logiciel a un mode d'emploi court.
+// =====================================================================
+export const LOGICIELS = {
+  geniegen: { nom: 'GenieGen 2', url: 'https://cosphilog.fr/geniegen2/', role: 'Comparer des séquences d\'ADN, d\'ARN et de protéines',
+    etapes: ['Ouvre le lien : le logiciel s\'ouvre dans le navigateur, sans installation.', 'Charge des séquences depuis la banque intégrée (bouton d\'ouverture de fichiers ou de banque de séquences).', 'Sélectionne-les, puis lance la comparaison (alignement) : les différences apparaissent en couleur.'] },
+  libmol: { nom: 'Libmol', url: 'https://libmol.org/', role: 'Faire tourner des molécules en 3D (successeur de RasTop)',
+    etapes: ['Ouvre le lien et charge une molécule (recherche par nom ou dans la liste proposée).', 'Fais-la tourner à la souris ou au doigt ; zoome avec la molette.', 'Change l\'affichage (rubans, sphères) et colore une partie pour la repérer.'] },
+  eduanat: { nom: 'EduAnat2 Online', url: 'https://acces.ens-lyon.fr/logiciels/EduAnat2Online/', role: 'Explorer des IRM et scanners en 2D et 3D',
+    etapes: ['Ouvre le lien et choisis une image dans la banque (IRM anatomique du cerveau).', 'Déplace les trois coupes (de face, de profil, de dessus) pour te repérer.', 'Ajoute un calque d\'IRM fonctionnelle pour voir les zones actives pendant une tâche.'] },
+  mesurim: { nom: 'Mesurim 2', url: 'https://cosphilog.fr/mesurim2/', role: 'Mesurer, compter et annoter sur des images',
+    etapes: ['Ouvre le lien et charge une image (banque intégrée ou ta propre photo).', 'Étalonne l\'échelle avec la barre d\'échelle de l\'image.', 'Utilise l\'outil de comptage ou de mesure (longueur, surface), puis note tes résultats.'] },
+  phylo: { nom: 'Phylogène / Anagene', url: 'https://www.anagene.app/modules/phylogene', role: 'Construire des matrices et des arbres de parenté',
+    etapes: ['Ouvre le lien et choisis une collection d\'êtres vivants.', 'Remplis la matrice : présence ou absence de chaque caractère.', 'Construis l\'arbre et place les innovations évolutives entre les nœuds.'] },
+};
+
+// Par chapitre : [logiciel, activité proposée, inspirée des sujets d'ECE]
+export const OUTILS_CHAPITRE = {
+  'svt-genetique': [['geniegen', 'Compare l\'allèle normal et l\'allèle muté de l\'hémoglobine (drépanocytose) ou du gène CFTR (mucoviscidose) et repère la mutation.'], ['libmol', 'Observe une vraie molécule d\'ADN en 3D.']],
+  'svt-diversification': [['geniegen', 'Compare des séquences de mitochondries, de bactéries et de cyanobactéries pour argumenter l\'endosymbiose.'], ['phylo', 'Construis un arbre de parenté entre bactéries et eucaryotes.']],
+  'svt-populations': [['geniegen', 'Compare les allèles d\'un gène dans plusieurs populations.']],
+  'svt-temps-roches': [['mesurim', 'Mesure la taille des cristaux d\'un granite et d\'un basalte sur des lames minces (vitesse de refroidissement).']],
+  'svt-plantes': [['mesurim', 'Compte et mesure les stomates sur une vraie photo d\'épiderme, comme dans un sujet d\'ECE.'], ['libmol', 'Visualise le complexe enzyme-substrat (amylase et amidon) et repère les acides aminés du site actif.']],
+  'svt-climats-passes': [['mesurim', 'Compte des grains de pollen fossiles sur une image pour reconstituer un paléoclimat.']],
+  'svt-systeme-nerveux': [['eduanat', 'Superpose une IRM fonctionnelle à une IRM anatomique pour localiser les aires motrices activées par un mouvement, ou repère la zone d\'un AVC qui explique une paralysie.'], ['libmol', 'Observe le récepteur de l\'acétylcholine en 3D.']],
+  'svt-muscle-energie': [['libmol', 'Observe l\'actine, la myosine ou l\'insuline en 3D.']],
+  'svt-stress': [['eduanat', 'Repère l\'amygdale, l\'hippocampe et l\'hypothalamus sur une IRM du cerveau.']],
+  'es-evolution-humaine': [['phylo', 'Remplis une matrice de caractères sur des crânes fossiles (Toumaï, australopithèque, Homo erectus) et place l\'ancêtre commun.'], ['geniegen', 'Compare le gène FOXP2 ou des hémoglobines chez Homo sapiens, Néandertal et le chimpanzé.']],
+};
+
+// Boîte à outils par matière (page « Logiciels et sites utiles »)
+// [outil, url, à quoi il sert, chapitre ou thème, exemple d'activité]
+export const BOITE = [
+  { m: 'Toutes les matières : vidéos de cours', rows: [
+    ['Inserm (YouTube)', 'https://www.youtube.com/@inserm', 'Institut public de recherche en santé', 'SVT, Enseignement scientifique', 'Comprendre une maladie, le corps humain ou un médicament, avec des chercheurs.'],
+    ['Kurzgesagt (YouTube, en anglais)', 'https://www.youtube.com/@kurzgesagt', 'Animations scientifiques, sous-titres anglais', 'Sciences, anglais', 'Découvrir un sujet de science et s\'entraîner à l\'anglais.'],
+    ['TED et TEDx (YouTube, en anglais)', 'https://www.youtube.com/@TED', 'Conférences de 18 minutes maximum', 'Toutes matières, anglais, Grand oral', "S'inspirer pour le Grand oral : comment captiver un public en quelques minutes."],
+    ['ARTE (YouTube)', 'https://www.youtube.com/@arte', 'Documentaires et reportages', 'Toutes matières', 'Prendre le temps de comprendre un sujet de société ou de science.'],
+    ['Lumni (audiovisuel public)', 'https://www.lumni.fr/', 'Vidéos, audios et jeux éducatifs gratuits', 'Toutes les spécialités', 'Revoir une notion en vidéo avant de faire le quiz du chapitre.'],
+    ['Révisez vos spécialités avec Lumni (ministère)', 'https://www.education.gouv.fr/reussir-au-lycee/revisez-vos-specialites-avec-lumni-325415', 'Accès aux cours Lumni par spécialité', 'Maths, physique-chimie, SVT, SES…', 'Trouver la page de cours Lumni de ta spécialité.'],
+    ['C\'est ton droit (Lumni)', 'https://www.lumni.fr/programme/c-est-ton-droit', 'Vidéos courtes de droit', 'Droit STMG', 'Revoir une notion de droit (contrat, responsabilité) en quelques minutes.'],
+    ['Les petits tutos du Grand oral (Lumni)', 'https://www.lumni.fr/programme/les-petits-tutos-du-grand-oral', 'Vidéos sur le Grand oral', 'Grand oral', 'Voir des conseils pour la voix, la posture, la question.'],
+  ] },
+  { m: 'SVT, Terminale (spécialité)', rows: [
+    ['GenieGen 2', 'https://cosphilog.fr/geniegen2/', 'Comparer des séquences', 'Génétique et évolution', 'Comparer FOXP2 ou des hémoglobines entre Homo sapiens, Néandertal et le chimpanzé.'],
+    ['Libmol', 'https://libmol.org/', 'Molécules en 3D', 'Plantes, métabolisme', 'Visualiser le complexe amylase-amidon et repérer le site actif.'],
+    ['EduAnat2 Online', 'https://acces.ens-lyon.fr/logiciels/EduAnat2Online/', 'IRM en 2D et 3D', 'Comportement, mouvement et système nerveux', 'Localiser les aires motrices sur une IRM fonctionnelle, ou la zone d\'un AVC.'],
+    ['Mesurim 2', 'https://cosphilog.fr/mesurim2/', 'Mesurer et compter sur une image', 'Climats, géologie, plantes', 'Compter des stomates, des pollens fossiles, mesurer des cristaux.'],
+    ['Phylogène / Anagene', 'https://www.anagene.app/modules/phylogene', 'Arbres de parenté', 'Génétique et évolution', 'Construire une matrice de caractères et un arbre.'],
+  ] },
+  { m: 'SVT : sites de référence pour approfondir (et préparer le Grand oral)', rows: [
+    ['Planet-Vie (ENS)', 'https://planet-vie.ens.fr/', 'Articles de biologie', 'Tous les thèmes de biologie', 'Approfondir un chapitre ou trouver une source fiable pour une question de Grand oral.'],
+    ['Planet-Terre (ENS de Lyon)', 'https://planet-terre.ens-lyon.fr/', 'Articles de géologie', 'Temps et roches, passé de la Terre, climats', 'Trouver des photos et explications d\'affleurements, d\'ophiolites, de chaînes de montagnes.'],
+    ['Éduscol SVT', 'https://eduscol.education.fr/', 'Site officiel du ministère', 'Programmes et épreuves', 'Lire le programme officiel et les textes de l\'épreuve.'],
+    ['Muséum national d\'histoire naturelle', 'https://www.mnhn.fr/', 'Dossiers, vidéos, podcasts', 'Évolution, biodiversité', 'Trouver des exemples et des ressources pour le Grand oral.'],
+    ['Le cerveau à tous les niveaux (Université McGill)', 'https://lecerveau.mcgill.ca/', 'Le cerveau expliqué', 'Système nerveux, stress', 'Approfondir le fonctionnement du cerveau et des synapses.'],
+  ] },
+  { m: 'SVT, Première (spécialité)', rows: [
+    ['GenieGen 2', 'https://cosphilog.fr/geniegen2/', 'Séquences, transcription, traduction', 'Expression du patrimoine génétique, mutations', 'Simuler transcription et traduction ; comparer allèles sains et mutés (drépanocytose, mucoviscidose, p53).'],
+    ['Libmol', 'https://libmol.org/', 'Molécules en 3D', 'Enzymes, immunologie, ADN', 'Observer la double hélice, un complexe enzyme-substrat ou un anticorps fixé à un antigène.'],
+    ['Mesurim 2', 'https://cosphilog.fr/mesurim2/', 'Mesures sur image', 'Dynamique interne de la Terre, écosystèmes', 'Comparer la taille des cristaux d\'un granite et d\'un basalte.'],
+    ['Phylogène / Anagene', 'https://www.anagene.app/modules/phylogene', 'Parenté', 'Histoire évolutive, biodiversité', 'Étudier la parenté des vertébrés, comparer des globines.'],
+  ] },
+  { m: 'Enseignement scientifique, Terminale', rows: [
+    ['PhET (simulations)', 'https://phet.colorado.edu/fr/', 'Simulations de physique', 'Énergie, électricité, climat', 'Faire varier les gaz à effet de serre et observer la température ; construire un circuit.'],
+    ['GeoGebra', 'https://www.geogebra.org/', 'Graphiques et modèles', 'Modèles démographiques', 'Comparer un modèle linéaire et un modèle exponentiel sur des données de population.'],
+    ['Basthon (Python en ligne)', 'https://basthon.fr/', 'Programmer sans installation', 'De Turing à l\'intelligence artificielle', 'Écrire un petit programme, tester un algorithme de tri ou de classement.'],
+    ['Phylogène / Anagene', 'https://www.anagene.app/modules/phylogene', 'Arbres de parenté', 'L\'évolution humaine', 'Construire l\'arbre des primates.'],
+  ] },
+  { m: 'Mathématiques, Terminale', rows: [
+    ['GeoGebra', 'https://www.geogebra.org/', 'Courbes, géométrie 3D, probabilités', 'Fonctions, suites, géométrie dans l\'espace', 'Tracer une fonction et sa tangente, visualiser un plan et une droite dans l\'espace.'],
+    ['Basthon (Python en ligne)', 'https://basthon.fr/', 'Programmer en Python', 'Suites, algorithmes', 'Calculer les termes d\'une suite, chercher un seuil.'],
+    ['Simulateur NumWorks', 'https://www.numworks.com/fr/simulateur/', 'Calculatrice en ligne', 'Toute l\'année', 'S\'entraîner au mode examen et aux menus de la calculatrice.'],
+  ] },
+  { m: 'Physique-chimie, Terminale', rows: [
+    ['PhET (simulations)', 'https://phet.colorado.edu/fr/', 'Simulations', 'Mouvement, ondes, électricité, transformations', 'Étudier un mouvement, une onde, un circuit RC sans matériel de laboratoire.'],
+    ['Basthon (Python en ligne)', 'https://basthon.fr/', 'Programmer, tracer des graphiques', 'Mouvement, cinétique', 'Tracer une évolution temporelle à partir de mesures.'],
+  ] },
+  { m: 'STMG : Sciences de gestion et numérique (1re), Management, sciences de gestion et numérique (Tle)', rows: [
+    ['LibreOffice Calc', 'https://fr.libreoffice.org/', 'Tableur', 'Coûts, performance, tableaux de bord', 'Calculer un seuil de rentabilité, construire un tableau de bord avec graphiques.'],
+    ['SQLite Online', 'https://sqliteonline.com/', 'Bases de données et requêtes SQL', 'Système d\'information', 'Écrire des requêtes SELECT sur une base de clients ou de commandes.'],
+    ['diagrams.net', 'https://app.diagrams.net/', 'Schémas', 'Organisation, processus, système d\'information', 'Dessiner un organigramme, un schéma de processus ou un modèle de données.'],
+    ['GanttProject', 'https://www.ganttproject.biz/', 'Planification de projet', 'Projet, étude SGN', 'Planifier les étapes de ton étude avec un diagramme de Gantt.'],
+  ] },
+  { m: 'STMG : Droit', rows: [
+    ['Légifrance', 'https://www.legifrance.gouv.fr/', 'Textes de loi officiels', 'Contrat, travail, responsabilité', 'Retrouver un article du Code civil ou du Code du travail cité dans un cas pratique.'],
+    ['Service-Public.fr', 'https://www.service-public.fr/', 'Fiches pratiques', 'Droit du quotidien', 'Vérifier une règle (rupture d\'un contrat de travail, garantie légale).'],
+    ['Judilibre (Cour de cassation)', 'https://www.courdecassation.fr/acces-rapide-judilibre', 'Décisions de justice', 'Jurisprudence', 'Lire une décision citée en cours et repérer le problème juridique.'],
+  ] },
+  { m: 'STMG : Économie', rows: [
+    ['Insee', 'https://www.insee.fr/', 'Statistiques françaises', 'Croissance, emploi, inégalités', 'Trouver le taux de chômage ou l\'évolution du PIB.'],
+    ['Données de la Banque mondiale', 'https://donnees.banquemondiale.org/', 'Statistiques mondiales', 'Mondialisation, développement', 'Comparer le PIB par habitant de plusieurs pays, dont Madagascar.'],
+    ['Gapminder', 'https://www.gapminder.org/tools/', 'Graphiques animés', 'Développement, croissance', 'Voir l\'évolution de l\'espérance de vie et du revenu depuis 1800.'],
+  ] },
+  { m: 'STMG : Mercatique (Tle)', rows: [
+    ['Framaforms', 'https://framaforms.org/', 'Questionnaires en ligne', 'Étude de marché', 'Créer une petite enquête de satisfaction et analyser les réponses.'],
+    ['Google Trends', 'https://trends.google.fr/', 'Tendances de recherche', 'Comportement du consommateur', 'Comparer l\'intérêt pour deux marques ou deux produits.'],
+    ['LibreOffice Calc', 'https://fr.libreoffice.org/', 'Tableur', 'Prix, marges, ventes', 'Calculer une marge, un prix de vente, un taux de marque.'],
+  ] },
+];

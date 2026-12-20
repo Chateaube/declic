@@ -1,0 +1,196 @@
+// Fichier généré par tools/catalogue.mjs : ne pas modifier à la main.
+// Le contenu complet d'un chapitre n'est téléchargé que lorsqu'on l'ouvre.
+export const META = {
+ "mgt1-action-collective": {
+  "title": "Organiser l'action collective",
+  "duree": "Environ 1 h 30",
+  "nq": 5,
+  "file": "management-1re.js"
+ },
+ "mgt1-diversite": {
+  "title": "Appréhender la diversité des organisations",
+  "duree": "Environ 1 h 30",
+  "nq": 5,
+  "file": "management-1re.js"
+ },
+ "mgt1-management": {
+  "title": "Le management des organisations",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "management-1re.js"
+ },
+ "mgt1-environnement": {
+  "title": "Répondre aux changements de l'environnement par le management",
+  "duree": "Environ 2 h",
+  "nq": 5,
+  "file": "management-1re.js"
+ },
+ "mgt1-strategie": {
+  "title": "La stratégie",
+  "duree": "Environ 1 h 30",
+  "nq": 4,
+  "file": "management-1re.js"
+ },
+ "mgt1-diagnostic": {
+  "title": "Le diagnostic stratégique",
+  "duree": "Environ 2 h",
+  "nq": 5,
+  "file": "management-1re.js"
+ },
+ "mgt1-objectifs": {
+  "title": "Interpréter le diagnostic et le traduire en objectifs",
+  "duree": "Environ 1 h 30",
+  "nq": 4,
+  "file": "management-1re.js"
+ },
+ "mgt1-evaluer": {
+  "title": "Évaluer les objectifs et les pratiques",
+  "duree": "Environ 1 h 30",
+  "nq": 4,
+  "file": "management-1re.js"
+ },
+ "mgt1-options": {
+  "title": "Les options stratégiques de l'entreprise",
+  "duree": "Environ 2 h",
+  "nq": 4,
+  "file": "management-1re.js"
+ },
+ "mgt1-developpement": {
+  "title": "Les facteurs d'influence de l'entreprise dans ses choix de développement",
+  "duree": "Environ 1 h 30",
+  "nq": 4,
+  "file": "management-1re.js"
+ },
+ "mgt1-public": {
+  "title": "Comprendre les stratégies des organisations publiques",
+  "duree": "Environ 1 h 30",
+  "nq": 4,
+  "file": "management-1re.js"
+ },
+ "mgt1-societe-civile": {
+  "title": "Les stratégies des organisations de la société civile",
+  "duree": "Environ 1 h 30",
+  "nq": 4,
+  "file": "management-1re.js"
+ },
+ "droit-contrat": {
+  "title": "Le contrat : formation et exécution",
+  "duree": "Environ 2 h",
+  "nq": 8,
+  "file": "droit-contrat.js"
+ },
+ "mercatique-segmentation": {
+  "title": "La segmentation, le ciblage et le positionnement",
+  "duree": "Environ 1 h 30",
+  "nq": 8,
+  "file": "mercatique-segmentation.js"
+ },
+ "maths-suites": {
+  "title": "Les suites : récurrence et limites",
+  "duree": "Environ 3 h",
+  "nq": 8,
+  "file": "maths-suites.js"
+ },
+ "svt-genetique": {
+  "title": "Génétique : méiose, fécondation et brassage",
+  "duree": "Environ 3 h",
+  "nq": 18,
+  "file": "svt-genetique.js"
+ },
+ "svt-climats-passes": {
+  "title": "Reconstituer et comprendre les variations climatiques passées",
+  "duree": "Environ 2 h",
+  "nq": 8,
+  "file": "svt-climat.js"
+ },
+ "svt-rechauffement": {
+  "title": "Comprendre les conséquences du réchauffement climatique et les possibilités d'action",
+  "duree": "Environ 2 h",
+  "nq": 7,
+  "file": "svt-climat.js"
+ },
+ "svt-systeme-nerveux": {
+  "title": "Comportements, mouvement et système nerveux",
+  "duree": "Environ 2 h 30",
+  "nq": 7,
+  "file": "svt-corps.js"
+ },
+ "svt-muscle-energie": {
+  "title": "Produire le mouvement : contraction musculaire et apport d'énergie",
+  "duree": "Environ 2 h 30",
+  "nq": 8,
+  "file": "svt-corps.js"
+ },
+ "svt-stress": {
+  "title": "Les réponses de l'organisme face au stress",
+  "duree": "Environ 2 h",
+  "nq": 9,
+  "file": "svt-corps.js"
+ },
+ "svt-diversification": {
+  "title": "La diversification du vivant sans reproduction sexuée",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "svt-vivant.js"
+ },
+ "svt-populations": {
+  "title": "L'inéluctable évolution des génomes au sein des populations",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "svt-vivant.js"
+ },
+ "svt-temps-roches": {
+  "title": "Le temps et les roches",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "svt-vivant.js"
+ },
+ "svt-plantes": {
+  "title": "Les plantes à fleurs : organisation fonctionnelle et production de matière organique",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "svt-vivant.js"
+ },
+ "svt-passe-mouvemente": {
+  "title": "Les traces du passé mouvementé de la Terre",
+  "duree": "Environ 2 h",
+  "nq": 5,
+  "file": "svt-fin.js"
+ },
+ "svt-reproduction-plantes": {
+  "title": "Reproduction des plantes, entre vie fixée et mobilité",
+  "duree": "Environ 1 h 30",
+  "nq": 5,
+  "file": "svt-fin.js"
+ },
+ "svt-domestication": {
+  "title": "La domestication des plantes",
+  "duree": "Environ 1 h 30",
+  "nq": 5,
+  "file": "svt-fin.js"
+ },
+ "es-evolution-humaine": {
+  "title": "L'évolution humaine",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "es-evolution-humaine.js"
+ },
+ "es-biodiversite": {
+  "title": "La biodiversité et son évolution",
+  "duree": "Environ 2 h",
+  "nq": 8,
+  "file": "es-biodiversite.js"
+ },
+ "es-atmosphere": {
+  "title": "L'atmosphère terrestre et la vie",
+  "duree": "Environ 2 h",
+  "nq": 8,
+  "file": "es-atmosphere.js"
+ },
+ "es-climat": {
+  "title": "La complexité du système climatique",
+  "duree": "Environ 2 h 30",
+  "nq": 8,
+  "file": "es-climat.js"
+ }
+};

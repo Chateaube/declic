@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" data-mode="colore" data-accent="lavande">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DÉCLIC · Comprendre, apprendre, réussir à sa manière</title>
+<meta name="claude:search" content="DÉCLIC est une plateforme de révision du bac réservée aux élèves inscrits, de la 1re STMG à la Terminale STMG et générale : tableau de bord avec niveaux, quêtes et badges, choix de filière, matières et chapitres avec cours expliqués, fiches et flashcards, cartes mentales, schémas interactifs, quiz corrigés, mini-jeux et exercices type bac. Espace élève avec comptes, favoris, suivi de progression et générateur de fiches. Univers coloré lavande, corail et menthe, avec un mode sobre.">
+<meta name="description" content="DÉCLIC : réviser la 1re STMG, la Terminale STMG et générale avec des cours expliqués, des fiches, des quiz, des mini-jeux et un suivi de progression.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Caveat:wght@600;700&family=Kalam:wght@700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<p id="demo" class="demo" hidden><b>Mode démo.</b> Les comptes et résultats restent dans ce navigateur. Pour de vrais comptes, renseignez Supabase dans <code>js/config.js</code>.</p>
+<header class="top">
+  <a class="logo" href="#accueil" aria-label="DÉCLIC, accueil"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-6 0-10 4.4-10 9.7 0 3.6 2 6 3.7 7.7 1 1 1.3 2 1.3 3V25h10v-1.6c0-1 .3-2 1.3-3 1.7-1.7 3.7-4.1 3.7-7.7C26 7.4 22 3 16 3z" fill="currentColor"/><rect x="11" y="26.5" width="10" height="3" rx="1.5" fill="currentColor"/><path d="M12 13l3 3 5-6" stroke="var(--mark-ink)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="logo-txt">DÉCLIC</span></a>
+  <form id="topSearch" class="top-search" role="search"><label class="sr" for="topQ">Rechercher</label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="topQ" type="search" placeholder="Rechercher une notion…"></form>
+  <button id="modeBtn" class="mode-btn" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-2 0-3h2a5 5 0 0 0 5-5c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg><span class="lbl">Apparence</span></button>
+  <a id="accountBtn" class="account" href="#connexion">Connexion</a>
+</header>
+<div class="shell">
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#accueil" data-nav="accueil"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Accueil</span></a>
+    <a href="#matieres" data-nav="matieres"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg><span>Matières</span></a>
+    <a href="#methode" data-nav="methode"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Méthode</span></a>
+    <a href="#fiches" data-nav="fiches"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Fiches</span></a>
+    <a href="#favoris" data-nav="favoris" class="nav-fav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg><span>Favoris</span></a>
+    <a href="#dossiers" data-nav="dossiers" class="nav-extra"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a1 1 0 0 1 1 1v1H8V4a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M9 12l2 2 4-4"/></svg><span>Fiches d'examen</span></a>
+    <a href="#espace" data-nav="espace"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Mon espace</span></a>
+  </nav>
+  <main id="main" tabindex="-1"><p id="boot" class="boot">Chargement de DÉCLIC…</p></main>
+</div>
+<footer class="foot"><p>DÉCLIC · Contenus rédigés d'après les programmes officiels de 1re et de Terminale. <a href="#qualite">Comment nos contenus sont faits</a> · <a href="#sources">Sources officielles</a> · <a href="#grand-oral">Grand oral</a> · <a href="#outils">Logiciels et sites utiles</a> · <a href="#methode">Apprendre à réviser</a></p><p><a href="https://wa.me/?text=Mon%20avis%20sur%20D%C3%89CLIC%20(version%20b%C3%AAta)%20%3A%20" target="_blank" rel="noopener">💬 Version bêta : donne ton avis par WhatsApp</a></p></footer>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

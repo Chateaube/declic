@@ -1,0 +1,20 @@
+# DÉCLIC — note de reprise (à lire en premier)
+
+Site de révision du bac (Terminale) pour un lycée français à Tamatave (candidats individuels, académie de La Réunion). Répondre en français.
+
+## Technique
+- Site statique : `index.html`, `css/styles.css`, `js/` (modules ES, routage par `#`). Mode démo sans compte (localStorage) ; Supabase optionnel (`js/config.js`, vide).
+- Test local : `python3 -m http.server` dans ce dossier (ne s'ouvre pas en double-cliquant sur index.html).
+- Chapitres : un fichier par thème dans `js/content/` ; après ajout, lancer `node tools/catalogue.mjs` (ajouter le fichier à sa liste FILES).
+- Champs d'un chapitre : sections, defs, fiche, mind, interactifs, schema, quiz, game, bac, methode, ressources, revExtra, kholle, chezNous. Questions supplémentaires : `js/content/banque.js`. Expériences : `js/content/experiences.js`.
+
+## Règles éditoriales
+- Spécialités de l'école seulement : générale = maths, physique-chimie, SVT (+ enseignement scientifique) ; STMG = droit-éco, MSGN mercatique.
+- Pas de PDF ni de capture de manuel : reformuler, redessiner les schémas, citer la source avec l'année (ex. « Hatier 2025 »). Les élèves n'ont que le manuel SVT.
+- Pas de nom d'auteur sur le site. Nom : DÉCLIC (logo à décider par la directrice).
+- Corriger les erreurs évidentes sans le signaler sur le site, mais les signaler à la directrice.
+- Cours longs OK ; fiche imprimable ≤ 2 pages.
+
+## État (déc. 2026)
+- Fait : SVT Tle (13 chapitres, stress et muscle très enrichis), ES Tle (biodiversité, atmosphère, climat, évolution humaine), maths/PC/STMG de base, examen blanc, khôlle, flashcards, thèmes, voix.
+- À faire : autres chapitres ES (climat futur, énergie, démographie, IA), arbre de parenté, lire BO n°44 du 19/11/2026 (épreuves STMG), puis les 1re, puis le DNB (3e).

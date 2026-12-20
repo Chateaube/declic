@@ -1,0 +1,12 @@
+// Régénère js/content/catalogue.js (titres, durées, nombre de questions) à partir des fichiers de chapitres.
+// À lancer après chaque ajout ou modification de chapitre : node tools/catalogue.mjs
+import { writeFileSync } from 'node:fs';
+const DIR = new URL('../js/content/', import.meta.url);
+const FILES = ['management-1re.js', 'droit-contrat.js', 'mercatique-segmentation.js', 'maths-suites.js', 'svt-genetique.js', 'svt-climat.js', 'svt-corps.js', 'svt-vivant.js', 'svt-fin.js', 'es-evolution-humaine.js', 'es-biodiversite.js', 'es-atmosphere.js', 'es-climat.js'];
+const META = {};
+for (const f of FILES) {
+  const m = await import(new URL(f, DIR));
+  for (const c of [].concat(m.default)) META[c.id] = { title: c.title, duree: c.duree, nq: c.quiz.length, file: f };
+}
+writeFileSync(new URL('catalogue.js', DIR), `// Fichier généré par tools/catalogue.mjs : ne pas modifier à la main.\n// Le contenu complet d'un chapitre n'est téléchargé que lorsqu'on l'ouvre.\nexport const META = ${JSON.stringify(META, null, 1)};\n`);
+console.log(Object.keys(META).length, 'chapitres');
