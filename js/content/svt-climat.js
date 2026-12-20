@@ -8,79 +8,133 @@ const climatPasse = {
   subject: 'svt',
   title: 'Reconstituer et comprendre les variations climatiques passées',
   programme: 'Programme de spécialité SVT de Terminale générale, thème « Enjeux planétaires contemporains », partie « Les climats de la Terre : comprendre le passé pour agir aujourd\'hui et demain ».',
-  duree: 'Environ 2 h',
-  intro: `<p>Il y a 20 000 ans, une calotte de glace recouvrait le nord de l'Europe et le niveau de la mer était 120 m plus bas qu'aujourd'hui. Comment le sait-on, alors que personne n'était là pour mesurer la température ?</p>
-<p>Les scientifiques lisent le climat passé dans des <b>archives naturelles</b> : glaces, sédiments, pollens, fossiles, roches. En croisant plusieurs indices, ils reconstituent les variations du climat et cherchent leurs causes. Ce chapitre prépare le suivant : comprendre le passé aide à prévoir le réchauffement actuel.</p>`,
+  duree: 'Environ 3 h',
+  intro: `<p>Depuis 150 ans, la température moyenne à la surface de la Terre a augmenté d'environ <b>1,1 à 1,2 °C</b>, en lien avec les gaz à effet de serre rejetés par les activités humaines (CO₂ surtout), qui perturbent le cycle du carbone. Pour comprendre ce réchauffement et prévoir la suite, on étudie les climats du passé.</p>
+<p>Ce chapitre remonte le temps : les <b>glaciations</b> du Quaternaire, puis le refroidissement du <b>Cénozoïque</b>, la chaleur du <b>Crétacé</b> et la grande glaciation de la fin du <b>Paléozoïque</b>. À chaque fois : quels indices, et quelles causes ?</p>
+<p class="small muted">Toutes les reconstitutions reposent sur le <b>principe d'actualisme</b> : les processus actuels fonctionnaient de la même façon dans le passé. Suite logique : le chapitre sur le réchauffement actuel et les possibilités d'action.</p>`,
   sections: [
     {
-      t: 'Les glaces, archives du climat récent',
-      html: `<p>Les calottes de l'Antarctique et du Groenland accumulent de la neige depuis des centaines de milliers d'années. Une carotte de glace de 3 km de long remonte jusqu'à environ <b>800 000 ans</b>.</p>
-<p>L'oxygène existe sous deux formes stables : <sup>16</sup>O, léger, et <sup>18</sup>O, lourd. On compare le rapport <sup>18</sup>O/<sup>16</sup>O de la glace à celui de l'eau de mer : c'est le <b>δ<sup>18</sup>O</b> (delta O 18), exprimé en ‰.</p>
-<p class="def">Dans la glace, le δ<sup>18</sup>O est toujours négatif, et <b>d'autant plus négatif que la température était basse</b> au moment où la neige est tombée. C'est un <b>thermomètre isotopique</b>.</p>
-<p>Les <b>bulles d'air</b> piégées dans la glace donnent en plus la composition de l'atmosphère passée : teneurs en CO<sub>2</sub> et en méthane (CH<sub>4</sub>).</p>`,
-      autrement: 'Plus il fait froid, moins la neige contient d\'oxygène « lourd ». En mesurant cet oxygène couche par couche, on lit la température d\'il y a des milliers d\'années, comme on lirait un vieux carnet météo.',
+      t: 'Les glaces et les sédiments, archives du climat',
+      html: `<p>Les calottes de l'Antarctique et du Groenland accumulent de la neige depuis des centaines de milliers d'années. Une carotte de glace de 3 km de long (station de Vostok, puis EPICA) remonte jusqu'à environ 800 000 ans.</p>
+<p>L'oxygène existe sous deux formes stables : <sup>16</sup>O, léger, et <sup>18</sup>O, lourd. On compare le rapport <sup>18</sup>O/<sup>16</sup>O d'un échantillon à celui d'un étalon (eau de mer) : c'est le <b>δ<sup>18</sup>O</b>, exprimé en ‰.</p>
+<div class="tbl"><table><thead><tr><th>Archive</th><th>Quand il fait plus chaud…</th><th>Pourquoi</th></tr></thead><tbody>
+<tr><td><b>Glace</b> des calottes</td><td>Le δ<sup>18</sup>O <b>augmente</b> (moins négatif)</td><td>Pendant le trajet de l'air humide vers les pôles, l'eau lourde se condense en premier ; plus il fait froid, plus la neige qui arrive aux pôles est appauvrie en <sup>18</sup>O</td></tr>
+<tr><td><b>Coquilles de foraminifères</b> (carbonates des sédiments marins)</td><td>Le δ<sup>18</sup>O <b>diminue</b></td><td>En période froide, l'<sup>16</sup>O léger est stocké dans les glaces ; l'océan s'enrichit en <sup>18</sup>O, que les coquilles enregistrent</td></tr></tbody></table></div>
+<p class="def">Le δ<sup>18</sup>O est un <b>thermomètre isotopique</b> : il varie dans le même sens que la température dans les glaces, en sens inverse dans les carbonates marins.</p>
+<p>Les bulles d'air piégées dans la glace donnent en plus la composition de l'atmosphère passée : teneurs en <b>CO₂</b> et en <b>méthane</b> (CH₄).</p>`,
+      autrement: "La glace et les coquilles marines sont des « disques durs » du climat. Le δ¹⁸O, c'est la petite différence entre deux formes d'oxygène, qui change avec la température… dans un sens pour la glace, dans l'autre pour les coquilles.",
     },
     {
       t: 'Glaciations et interglaciaires au Quaternaire',
-      html: `<p>Les carottes de glace montrent une <b>alternance</b> de périodes froides, les <b>glaciations</b>, et de périodes plus chaudes, les <b>interglaciaires</b>, environ tous les <b>100 000 ans</b> au cours des derniers 800 000 ans. En Antarctique, la température a varié d'environ −10 °C à +2 °C par rapport à aujourd'hui.</p>
-<p>Le <b>dernier maximum glaciaire</b> date d'environ <b>20 000 ans</b>. Nous vivons dans un interglaciaire.</p>
-<p>D'autres indices confirment ces variations : les <b>pollens</b> conservés dans les sédiments des lacs (une flore de toundra indique un climat froid), les <b>moraines</b> et blocs erratiques laissés par les glaciers, le δ<sup>18</sup>O des coquilles de foraminifères marins. C'est la <b>convergence des indices</b> qui rend la reconstitution solide.</p>`,
-      autrement: 'Le climat de la Terre a fait du « yo-yo » : de longues périodes glaciaires, puis des périodes chaudes plus courtes. Plusieurs témoins indépendants racontent la même histoire, c\'est pour cela qu\'on y croit.',
+      html: `<p class="def">Une <b>glaciation</b> est une période où la baisse de la température à l'échelle de la planète fait s'étendre les calottes de glace : les étés sont trop froids pour faire fondre toute la neige de l'hiver. Un <b>interglaciaire</b> est une période plus chaude, entre deux glaciations.</p>
+<p>Les carottes de glace montrent l'alternance de glaciations et d'interglaciaires, environ <b>tous les 100 000 ans</b> au cours des derniers 800 000 ans. En Antarctique, la température a varié d'environ −10 °C à +2 °C par rapport à aujourd'hui. La dernière glaciation s'étend d'environ −120 000 à −11 000 ans, avec un maximum vers −20 000 ans. Nous vivons dans un interglaciaire, l'Holocène.</p>
+<p>D'autres indices, indépendants, confirment ces variations :</p>
+<ul><li><b>Sur les continents</b> : les <b>pollens</b> conservés dans les tourbières et les sédiments de lacs (un <b>diagramme pollinique</b> montre, couche par couche, les plantes présentes : une flore de toundra indique un climat froid) ; les <b>moraines</b> et blocs erratiques laissés par les glaciers ; les peintures rupestres (animaux de climat froid).</li>
+<li><b>Dans les océans</b> : le δ<sup>18</sup>O des coquilles de foraminifères.</li></ul>
+<p>C'est la <b>convergence des indices</b> qui rend la reconstitution solide.</p>`,
+      autrement: "Depuis 800 000 ans, la Terre alterne de longs « hivers » glaciaires et de courts « étés » interglaciaires, environ tous les 100 000 ans. Glaces, pollens, moraines et coquilles racontent tous la même histoire.",
     },
     {
-      t: 'Pourquoi ces cycles ? L\'orbite de la Terre et les amplificateurs',
-      html: `<p>Le déclencheur est astronomique. La forme de l'orbite terrestre, l'inclinaison de l'axe de rotation et la direction de cet axe varient lentement selon des cycles : ce sont les <b>cycles de Milankovitch</b>. Ils modifient l'<b>insolation</b> reçue, surtout aux hautes latitudes de l'hémisphère nord.</p>
-<p>Ces variations d'insolation sont faibles. Elles sont <b>amplifiées</b> par deux rétroactions positives :</p>
-<ul><li><b>L'albédo</b> : si la température baisse, les glaces s'étendent ; la glace blanche renvoie plus de lumière vers l'espace ; la Terre se refroidit davantage.</li>
-<li><b>Le CO<sub>2</sub></b> : un océan froid dissout plus de CO<sub>2</sub> ; l'effet de serre diminue ; la Terre se refroidit davantage.</li></ul>
-<p class="def">Températures, CO<sub>2</sub> et CH<sub>4</sub> varient ensemble : c'est une <b>corrélation</b>. Elle ne dit pas à elle seule qui est la cause de quoi, car les gaz à effet de serre réchauffent, mais la température modifie aussi leur teneur.</p>`,
-      autrement: 'L\'orbite donne une petite pichenette au climat. Ensuite la glace et le CO₂ font « boule de neige » : un peu plus froid, donc plus de glace, donc encore plus froid.',
+      t: 'Pourquoi ces cycles ? L\'orbite et les amplificateurs',
+      html: `<p>Le déclencheur est <b>astronomique</b> : trois paramètres de l'orbite et de l'axe de la Terre varient lentement, selon des cycles. Ce sont les <b>paramètres de Milankovitch</b>.</p>
+<div class="tbl"><table><thead><tr><th>Paramètre</th><th>Ce qui change</th><th>Période</th></tr></thead><tbody>
+<tr><td><b>Excentricité</b></td><td>Forme de l'orbite, plus ou moins allongée</td><td>Environ 100 000 et 400 000 ans</td></tr>
+<tr><td><b>Obliquité</b></td><td>Inclinaison de l'axe (entre 22,1° et 24,5° ; 23,44° aujourd'hui) : plus elle est forte, plus les saisons sont marquées</td><td>Environ 41 000 ans</td></tr>
+<tr><td><b>Précession</b></td><td>Direction de l'axe dans l'espace, donc saison à laquelle la Terre est la plus proche du Soleil</td><td>Environ 20 000 ans</td></tr></tbody></table></div>
+<p>Ils modifient l'<b>insolation</b> d'été aux hautes latitudes de l'hémisphère nord : des étés frais laissent la neige s'accumuler. Le volume des glaces varie au même rythme que cette insolation.</p>
+<p class="def">Ces variations d'insolation sont faibles. Elles sont <b>amplifiées</b> par des <b>rétroactions positives</b> (une variation qui entraîne une variation dans le même sens) :</p>
+<ul><li><b>L'albédo</b> (part de la lumière réfléchie ; 0,3 en moyenne pour la Terre) : si la température baisse, les glaces blanches s'étendent, renvoient plus de lumière vers l'espace, et la Terre se refroidit davantage. À la sortie d'une glaciation, la fonte diminue l'albédo et accélère le réchauffement.</li>
+<li><b>L'océan et le CO₂</b> : un océan froid dissout plus de CO₂ ; l'effet de serre diminue ; la Terre se refroidit davantage. À l'inverse, un océan qui se réchauffe libère du CO₂ et renforce l'effet de serre.</li></ul>
+<p>Températures, CO₂ et CH₄ varient ensemble : c'est une corrélation. Elle ne dit pas à elle seule qui est la cause de quoi, car les gaz à effet de serre réchauffent, mais la température modifie aussi leur teneur.</p>`,
+      autrement: "L'orbite de la Terre donne une petite « pichenette » : un peu moins de soleil l'été dans le Nord. Ensuite, deux amplificateurs s'emballent : plus de glace blanche qui renvoie la lumière, et un océan qui garde plus de CO₂.",
     },
     {
-      t: 'Les climats plus anciens (Cénozoïque, Mésozoïque, Paléozoïque)',
-      html: `<p>Sur des millions d'années, d'autres facteurs pèsent sur le climat, en particulier la <b>tectonique des plaques</b> :</p>
-<ul><li>la position des continents (une calotte ne peut se former que sur un continent proche d'un pôle) ;</li>
-<li>la formation des chaînes de montagnes, dont l'<b>altération des roches</b> consomme du CO<sub>2</sub> atmosphérique ;</li>
-<li>le volcanisme, qui en libère.</li></ul>
-<p>Exemples : au <b>Crétacé</b>, climat chaud et CO<sub>2</sub> élevé, sans calottes polaires ; à la fin du <b>Carbonifère-Permien</b>, une grande glaciation, quand d'immenses forêts ont stocké du carbone (futur charbon) et que la Pangée était proche du pôle Sud.</p>
-<p>Depuis la fin du Crétacé (−66 Ma), le climat s'est <b>refroidi</b> au cours du Cénozoïque : la calotte de l'Antarctique s'est installée il y a environ 34 millions d'années, puis les glaciations du Quaternaire ont commencé.</p>
-<p>Indices utilisés : roches sédimentaires typiques d'un climat (évaporites pour un climat chaud et sec, tillites pour d'anciens glaciers, charbons), fossiles, δ<sup>18</sup>O des carbonates.</p>`,
-      autrement: 'Sur des millions d\'années, ce sont les continents qui bougent et les montagnes qui s\'usent qui « règlent le thermostat » en changeant la quantité de CO₂ dans l\'air.',
+      t: 'Le Cénozoïque : un refroidissement sur 50 millions d\'années',
+      html: `<p>Le δ<sup>18</sup>O des carbonates marins et les estimations de CO₂ atmosphérique montrent qu'après un maximum chaud vers −50 Ma, le climat s'est <b>refroidi progressivement</b> jusqu'aux glaciations du Quaternaire. La calotte de l'Antarctique s'installe vers −34 Ma, celle du Groenland bien plus tard (vers −3 Ma).</p>
+<p>On estime le CO₂ ancien grâce aux isotopes du carbone des sédiments, et grâce à l'<b>indice stomatique</b> des feuilles fossiles (pourcentage de stomates parmi les cellules de l'épiderme) : il est d'autant plus faible que le CO₂ était abondant.</p>
+<p><b>Deux explications</b>, liées à la tectonique des plaques :</p>
+<ul><li><b>L'altération des chaînes de montagnes</b> formées par la collision de l'Inde avec l'Asie (Himalaya) et par l'orogenèse alpine. L'altération des roches silicatées consomme du CO₂ : CaSiO₃ + 2 CO₂ + H₂O → SiO₂ + Ca²⁺ + 2 HCO₃⁻. Les ions sont emportés vers l'océan, où une partie précipite en carbonates. Résultat : <b>moins de CO₂</b>, moins d'effet de serre, refroidissement.</li>
+<li><b>La circulation océanique</b> : en se séparant de l'Australie et de l'Amérique du Sud, l'Antarctique s'est entouré d'un <b>courant froid circumpolaire</b> qui l'isole des eaux chaudes, ce qui favorise la calotte ; la glace augmente l'albédo et accentue le refroidissement.</li></ul>`,
+      autrement: "Depuis 50 millions d'années, la Terre se refroidit. En se cognant, l'Inde et l'Asie ont dressé l'Himalaya, dont l'usure « pompe » le CO₂ de l'air ; et l'Antarctique, isolé par un courant froid, s'est couvert de glace.",
+    },
+    {
+      t: 'Le Crétacé : un climat chaud',
+      html: `<p>Au Crétacé (−145 à −66 Ma), le climat était <b>plus chaud qu'aujourd'hui</b>, sans calottes polaires. Les indices :</p>
+<ul><li><b>aucun dépôt glaciaire</b> ;</li>
+<li>des gisements de <b>charbon</b> et de pétrole jusqu'à de hautes latitudes, signes d'une forte production de matière végétale sous un climat chaud et humide ;</li>
+<li>des fossiles de plantes et d'animaux de climat chaud loin des tropiques actuels ;</li>
+<li>d'immenses dépôts marins (<b>craie</b>, sables verts à glauconie) à l'intérieur des continents : la mer avait envahi les terres. C'est une <b>transgression marine</b> (la craie des falaises d'Étretat s'est déposée au Crétacé supérieur, dans une mer qui recouvrait le nord de la France).</li></ul>
+<p class="def">Explication : l'<b>activité des dorsales</b> était très intense. Leur volcanisme rejetait beaucoup de <b>CO₂</b> : effet de serre renforcé, climat chaud. En outre, des dorsales plus actives et plus larges occupent plus de volume au fond des océans : l'eau, « poussée », envahit les continents (s'y ajoute la dilatation de l'eau chaude).</p>`,
+      autrement: "Au temps des derniers dinosaures, la Terre était une serre : pas de glace aux pôles, la mer sur une partie des continents. Les dorsales, très actives, crachaient du CO₂ et « soulevaient » le fond des océans.",
+    },
+    {
+      t: 'La fin du Paléozoïque : charbon et grande glaciation',
+      html: `<p><b>Au Carbonifère</b> (−359 à −299 Ma), d'immenses forêts poussent sous un climat chaud et humide dans les régions tropicales. Leurs débris s'accumulent dans des marécages et deviennent du <b>charbon</b> (d'où le nom de la période). La lignine du bois était alors mal décomposée. Ce carbone, retiré de l'atmosphère, est resté piégé jusqu'à ce que l'humanité le brûle depuis 150 ans.</p>
+<p><b>À la fin du Carbonifère et au Permien</b>, une grande glaciation s'installe sur le <b>Gondwana</b>, alors proche du pôle Sud. On en retrouve les traces aujourd'hui en Afrique du Sud, en Inde, en Australie ou en Amérique du Sud : <b>tillites</b> (anciennes moraines consolidées) et roches striées par les glaciers. Au même moment, des <b>évaporites</b> se déposent dans les régions tropicales sèches.</p>
+<p class="def">Causes : le <b>piégeage du carbone</b> dans le charbon, et l'<b>altération</b> intense de la chaîne hercynienne, formée près de l'équateur lors de la naissance de la <b>Pangée</b>, ont fait baisser le CO₂ atmosphérique ; la position d'un grand continent au pôle Sud a permis la formation de calottes.</p>
+<p><b>Bilan.</b> À l'échelle des temps géologiques, les variations du climat s'expliquent surtout par des variations de l'<b>effet de serre</b> : le volcanisme libère du CO₂ ; l'altération des chaînes de montagnes et le stockage de matière organique en retirent. La position des continents et la circulation océanique jouent aussi. Les indices sédimentaires (tillites, évaporites, charbons, bauxites) permettent de reconstituer des <b>paléoceintures climatiques</b>.</p>`,
+      autrement: "Il y a 300 millions d'années, la Terre a enterré une énorme quantité de carbone sous forme de charbon et usé une grande chaîne de montagnes : le CO₂ a baissé, et la glace a recouvert le sud du supercontinent. En brûlant ce charbon, nous rendons ce carbone à l'air.",
     },
   ],
   chezNous: "Les lacs des Hautes Terres malgaches accumulent depuis des dizaines de milliers d'années des sédiments riches en <b>pollens</b>. En les étudiant couche par couche, des chercheurs ont montré que la végétation des Hautes Terres a changé pendant la dernière glaciation, signe d'un climat plus froid et plus sec : la même méthode que les pollens des lacs européens.",
   defs: [
-    ['Paléoclimat', 'Climat d\'une période passée de l\'histoire de la Terre.'],
-    ['Carotte de glace', 'Cylindre de glace prélevé dans une calotte, dont chaque couche correspond à une époque.'],
-    ['δ¹⁸O', 'Écart du rapport ¹⁸O/¹⁶O d\'un échantillon par rapport à l\'eau de mer ; dans la glace, plus il est négatif, plus il faisait froid.'],
-    ['Glaciation', 'Période froide pendant laquelle les calottes de glace s\'étendent.'],
-    ['Interglaciaire', 'Période plus chaude entre deux glaciations ; nous vivons dans l\'une d\'elles.'],
-    ['Cycles de Milankovitch', 'Variations régulières de l\'orbite et de l\'axe de la Terre qui modifient l\'insolation.'],
-    ['Albédo', 'Part de l\'énergie solaire renvoyée vers l\'espace ; forte pour la glace, faible pour l\'océan.'],
-    ['Rétroaction positive', 'Mécanisme qui amplifie la variation qui l\'a déclenché.'],
-    ['Convergence d\'indices', 'Accord entre plusieurs méthodes indépendantes, qui rend une conclusion solide.'],
+    ['Actualisme', 'Principe selon lequel les processus actuels fonctionnaient de la même façon dans le passé.'],
+    ['δ¹⁸O', 'Écart, en ‰, entre le rapport ¹⁸O/¹⁶O d\'un échantillon et celui d\'un étalon ; thermomètre isotopique.'],
+    ['Glaciation', 'Période où la baisse de la température planétaire fait s\'étendre les calottes de glace.'],
+    ['Interglaciaire', 'Période plus chaude entre deux glaciations ; nous vivons dans l\'interglaciaire de l\'Holocène.'],
+    ['Diagramme pollinique', 'Composition en pollens des couches successives d\'un sédiment, qui renseigne sur la végétation et le climat passés.'],
+    ['Foraminifères', 'Organismes marins microscopiques à coquille calcaire, dont le δ¹⁸O enregistre le volume des glaces et la température.'],
+    ['Paramètres de Milankovitch', 'Variations cycliques de l\'excentricité (100 000 ans), de l\'obliquité (41 000 ans) et de la précession (20 000 ans).'],
+    ['Insolation', 'Énergie solaire reçue en un lieu de la surface de la Terre.'],
+    ['Albédo', 'Part du rayonnement solaire réfléchi par une surface (0 pour le noir, 1 pour un miroir) ; environ 0,3 pour la Terre.'],
+    ['Rétroaction positive', 'Mécanisme par lequel une variation en entraîne une autre qui l\'amplifie.'],
+    ['Altération des silicates', 'Dégradation chimique des roches silicatées, qui consomme du CO₂ atmosphérique.'],
+    ['Indice stomatique', 'Pourcentage de stomates parmi les cellules de l\'épiderme d\'une feuille ; il diminue quand le CO₂ augmente.'],
+    ['Transgression marine', 'Avancée de la mer sur les continents.'],
+    ['Tillite', 'Roche formée par la consolidation d\'anciens dépôts glaciaires (moraines) : témoin d\'un climat glaciaire.'],
+    ['Évaporite', 'Roche (sel, gypse) formée par évaporation de l\'eau : témoin d\'un climat chaud et sec.'],
+    ['Paléoceinture climatique', 'Zone climatique d\'une époque passée, reconstituée à partir d\'indices géologiques et paléontologiques.'],
   ],
   fiche: {
     essentiel: [
-      'Archives : glaces (δ¹⁸O et bulles d\'air), sédiments (pollens, foraminifères), roches et fossiles.',
-      'δ¹⁸O de la glace : plus il est négatif, plus il faisait froid (thermomètre isotopique).',
-      'Quaternaire : alternance glaciations / interglaciaires, environ tous les 100 000 ans ; dernier maximum glaciaire il y a 20 000 ans.',
-      'Déclencheur : cycles de Milankovitch (variations de l\'orbite → insolation).',
-      'Amplificateurs : albédo des glaces et CO₂ (rétroactions positives).',
-      'Temps longs : tectonique (position des continents, altération des montagnes, volcanisme).',
+      'Réchauffement actuel : environ +1,1 à 1,2 °C en 150 ans, lié au CO₂ d\'origine humaine. Méthode : actualisme et convergence des indices.',
+      'δ¹⁸O : dans la glace, varie comme la température ; dans les carbonates marins (foraminifères), en sens inverse. Bulles d\'air : CO₂, CH₄.',
+      'Quaternaire : glaciations et interglaciaires tous les 100 000 ans (800 000 ans d\'archives) ; dernière glaciation −120 000 à −11 000 ans. Indices : glaces, pollens, moraines, foraminifères.',
+      'Causes : paramètres de Milankovitch (excentricité 100 ka, obliquité 41 ka, précession 20 ka) → insolation ; amplifiés par l\'albédo et par la solubilité du CO₂ dans l\'océan (rétroactions positives).',
+      'Cénozoïque : refroidissement depuis −50 Ma ; altération de l\'Himalaya (consomme du CO₂) ; courant circumpolaire et calotte antarctique (−34 Ma). Indice stomatique.',
+      'Crétacé : chaud ; pas de glaces, charbons en hautes latitudes, transgression (craie) ; dorsales très actives → CO₂.',
+      'Fin du Paléozoïque : charbon du Carbonifère (carbone piégé), altération de la chaîne hercynienne → glaciation permo-carbonifère du Gondwana (tillites).',
     ],
-    retenir: 'Le climat passé se reconstitue par la convergence de plusieurs indices ; ses variations ont une cause astronomique, amplifiée par la glace et les gaz à effet de serre.',
+    retenir: 'Aux échelles courtes, l\'orbite de la Terre déclenche les cycles glaciaires, amplifiés par l\'albédo et le CO₂ ; aux échelles géologiques, la tectonique (volcanisme, altération des montagnes, position des continents) fait varier l\'effet de serre.',
     pieges: [
-      'Le δ¹⁸O de la glace et celui des carbonates marins varient en sens inverse : lis bien de quel archive parle le document.',
-      'Corrélation n\'est pas causalité : CO₂ et température varient ensemble et s\'influencent mutuellement.',
-      'L\'insolation seule ne suffit pas à expliquer l\'ampleur des glaciations : cite toujours les rétroactions.',
+      'Le δ¹⁸O de la glace et celui des foraminifères varient en sens inverse : lis bien de quelle archive il s\'agit.',
+      'Une corrélation CO₂-température ne dit pas, seule, qui est la cause.',
+      'L\'altération des silicates retire du CO₂ ; le volcanisme en ajoute.',
+      'Un indice stomatique faible indique beaucoup de CO₂, pas peu.',
     ],
   },
   mind: [
-    { t: 'Archives', items: ['Glaces : δ¹⁸O, bulles d\'air', 'Pollens', 'Foraminifères', 'Roches : tillites, évaporites, charbon'] },
-    { t: 'Quaternaire', items: ['Glaciations / interglaciaires', 'Cycle ≈ 100 000 ans', 'Dernier maximum : 20 000 ans'] },
-    { t: 'Causes', items: ['Milankovitch → insolation', 'Albédo', 'CO₂ et CH₄', 'Rétroactions positives'] },
-    { t: 'Temps longs', items: ['Position des continents', 'Altération des montagnes', 'Volcanisme', 'Crétacé chaud, Permo-Carbonifère froid'] },
+    { t: 'Archives', items: ['Glaces, bulles d\'air', 'δ¹⁸O', 'Pollens, moraines', 'Foraminifères'] },
+    { t: 'Quaternaire', items: ['Cycles de 100 000 ans', 'Milankovitch', 'Albédo', 'CO₂ et océan'] },
+    { t: 'Cénozoïque', items: ['Refroidissement', 'Altération de l\'Himalaya', 'Courant circumpolaire'] },
+    { t: 'Crétacé', items: ['Climat chaud', 'Dorsales actives', 'Transgression, craie'] },
+    { t: 'Paléozoïque', items: ['Charbon du Carbonifère', 'Glaciation du Gondwana', 'Tillites, évaporites'] },
+  ],
+  interactifs: [
+    { kind: 'legende', titre: 'Complète le scénario de sortie de glaciation', consigne: 'Place chaque étiquette dans la bonne case : du déclencheur astronomique aux deux boucles qui amplifient le réchauffement.', w: 560, h: 380, titreSchema: 'Entrée dans un interglaciaire',
+      zones: [{ x: 8, y: 120, w: 266, h: 250, c: '#2e86ab', t: 'Boucle de l\'albédo' }, { x: 286, y: 120, w: 266, h: 250, c: '#d64545', t: 'Boucle du CO₂ océanique' }],
+      nodes: [
+        { id: 'm', x: 280, y: 28, w: 340, label: 'Paramètres de Milankovitch', fixe: true },
+        { id: 'i', x: 280, y: 86, w: 340, label: 'Insolation d\'été plus forte au nord' },
+        { id: 'f', x: 140, y: 170, w: 220, label: 'Fonte des glaces' },
+        { id: 'a', x: 140, y: 250, w: 220, label: 'Albédo diminue' },
+        { id: 'r1', x: 140, y: 330, w: 220, label: 'Réchauffement amplifié' },
+        { id: 'o', x: 420, y: 170, w: 220, label: 'Océan plus chaud' },
+        { id: 'c', x: 420, y: 250, w: 220, label: 'CO₂ libéré dans l\'air' },
+        { id: 'r2', x: 420, y: 330, w: 220, label: 'Effet de serre renforcé' },
+      ],
+      edges: [['m', 'i', 'etape'], ['i', 'f', 'etape'], ['i', 'o', 'etape'], ['f', 'a', 'etape'], ['a', 'r1', 'etape'], ['o', 'c', 'etape'], ['c', 'r2', 'etape']],
+      conclusion: "Le déclencheur est astronomique ; deux rétroactions positives amplifient le réchauffement : la fonte diminue l'albédo, et l'océan réchauffé dissout moins de CO₂, ce qui renforce l'effet de serre." },
   ],
   schema: {
     kind: 'flow',
@@ -96,14 +150,17 @@ const climatPasse = {
     ],
   },
   quiz: [
-    { q: 'Dans une carotte de glace, le δ¹⁸O devient plus négatif. On en déduit que…', o: ['la température était plus basse', 'la température était plus haute', 'le CO₂ était plus abondant'], a: 0, e: 'Dans la glace, plus le δ¹⁸O est négatif, plus il faisait froid quand la neige est tombée.', n: 'Thermomètre isotopique' },
-    { q: 'Comment connaît-on la teneur en CO₂ de l\'atmosphère il y a 400 000 ans ?', o: ['Par les bulles d\'air piégées dans la glace', 'Par le δ¹⁸O de la glace', 'Par les pollens'], a: 0, e: 'L\'air emprisonné dans la glace a gardé la composition de l\'atmosphère de l\'époque.', n: 'Archives' },
-    { q: 'Le dernier maximum glaciaire date d\'environ…', o: ['2 000 ans', '20 000 ans', '2 millions d\'années'], a: 1, e: 'Il y a environ 20 000 ans ; depuis, nous sommes passés dans un interglaciaire.', n: 'Quaternaire' },
-    { q: 'Quel est le déclencheur des cycles glaciaires du Quaternaire ?', o: ['Les éruptions volcaniques', 'Les variations de l\'orbite terrestre', 'Les activités humaines'], a: 1, e: 'Les cycles de Milankovitch modifient l\'insolation ; albédo et CO₂ amplifient ensuite la variation.', n: 'Causes' },
-    { q: 'Pourquoi l\'extension des glaces accentue-t-elle le refroidissement ?', o: ['La glace produit du froid', 'La glace augmente l\'albédo', 'La glace libère du CO₂'], a: 1, e: 'Blanche, la glace renvoie davantage d\'énergie solaire vers l\'espace : c\'est une rétroaction positive.', n: 'Albédo' },
-    { q: 'Sur les données des glaces, CO₂ et température varient ensemble. On peut dire que…', o: ['le CO₂ est la seule cause des variations', 'il y a une corrélation, et les deux s\'influencent', 'la température n\'a aucun effet sur le CO₂'], a: 1, e: 'C\'est une corrélation : le CO₂ réchauffe par effet de serre, mais un océan plus froid dissout aussi plus de CO₂.', n: 'Corrélation' },
-    { q: 'Une tillite trouvée dans une roche ancienne indique…', o: ['un ancien glacier', 'un ancien désert chaud', 'une ancienne forêt'], a: 0, e: 'La tillite est une moraine fossile : elle témoigne d\'une glaciation.', n: 'Temps longs' },
-    { q: 'Sur des millions d\'années, la formation d\'une grande chaîne de montagnes tend à…', o: ['augmenter le CO₂ atmosphérique', 'diminuer le CO₂ atmosphérique par altération des roches', 'ne rien changer au climat'], a: 1, e: 'L\'altération des roches des reliefs consomme du CO₂ : l\'effet de serre baisse, le climat se refroidit.', n: 'Temps longs' },
+    { q: 'Dans une carotte de glace, une hausse du δ¹⁸O indique…', o: ['un réchauffement', 'un refroidissement', 'une éruption volcanique'], a: 0, e: 'Dans la glace, le δ¹⁸O varie dans le même sens que la température.', n: 'Archives' },
+    { q: 'Dans les coquilles de foraminifères, une hausse du δ¹⁸O indique…', o: ['un refroidissement (plus de glaces)', 'un réchauffement', 'aucun changement'], a: 0, e: 'Dans les carbonates marins, le δ¹⁸O varie en sens inverse de la température.', n: 'Archives' },
+    { q: 'Au cours des 800 000 dernières années, glaciations et interglaciaires alternent environ tous les…', o: ['100 000 ans', '10 000 ans', '1 million d\'années'], a: 0, e: 'Un rythme proche de celui de l\'excentricité de l\'orbite.', n: 'Quaternaire' },
+    { q: 'Un diagramme pollinique montrant surtout des pollens de toundra indique…', o: ['un climat froid', 'un climat tropical', 'un désert chaud'], a: 0, e: 'Chaque espèce a ses exigences climatiques : principe d\'actualisme.', n: 'Quaternaire' },
+    { q: 'Quel paramètre orbital varie avec une période d\'environ 41 000 ans ?', o: ['L\'obliquité', 'L\'excentricité', 'La précession'], a: 0, e: 'Excentricité : 100 000 ans ; précession : environ 20 000 ans.', n: 'Milankovitch' },
+    { q: 'Pourquoi l\'albédo est-il une rétroaction positive ?', o: ['Plus de glace renvoie plus de lumière, ce qui refroidit encore', 'La glace absorbe la chaleur', 'L\'albédo ne change jamais'], a: 0, e: 'La variation de température entraîne une variation qui l\'amplifie.', n: 'Rétroactions' },
+    { q: 'Un océan qui se réchauffe…', o: ['libère du CO₂ et renforce l\'effet de serre', 'absorbe plus de CO₂', 'n\'échange pas de CO₂'], a: 0, e: 'Le CO₂ est moins soluble dans l\'eau chaude.', n: 'Rétroactions' },
+    { q: 'L\'altération des roches silicatées de l\'Himalaya a contribué au refroidissement du Cénozoïque car elle…', o: ['consomme du CO₂ atmosphérique', 'libère du CO₂', 'augmente l\'insolation'], a: 0, e: 'Moins de CO₂, moins d\'effet de serre.', n: 'Cénozoïque' },
+    { q: 'Un indice stomatique élevé sur une feuille fossile indique un CO₂ atmosphérique…', o: ['faible', 'élevé', 'nul'], a: 0, e: 'Quand le CO₂ est abondant, les feuilles ont moins de stomates.', n: 'Cénozoïque' },
+    { q: 'Au Crétacé, le climat chaud s\'explique surtout par…', o: ['une forte activité des dorsales, qui libèrent du CO₂', 'une glaciation', 'l\'altération de la chaîne hercynienne'], a: 0, e: 'Les dorsales actives renforcent l\'effet de serre et font monter le niveau de la mer.', n: 'Crétacé' },
+    { q: 'Des tillites du Permien en Afrique du Sud et en Inde indiquent…', o: ['d\'anciens glaciers', 'un climat désertique chaud', 'une transgression marine'], a: 0, e: 'Ce sont d\'anciennes moraines consolidées : glaciation du Gondwana.', n: 'Paléozoïque' },
   ],
   game: {
     kind: 'classify',
@@ -142,20 +199,47 @@ const climatPasse = {
       'Le déclencheur est la variation de l\'insolation due aux cycles de Milankovitch (orbite et axe de la Terre). Une baisse d\'insolation refroidit un peu la Terre ; les glaces s\'étendent et augmentent l\'albédo ; l\'océan froid dissout plus de CO₂, ce qui réduit l\'effet de serre. Ces rétroactions positives amplifient le refroidissement jusqu\'à une glaciation. La hausse d\'insolation déclenche l\'inverse.',
     ],
   },
-  methode: {
-    titre: 'Réussir les exercices sur les paléoclimats',
+  pasapas: {
+    titre: 'Exercice pas à pas : pourquoi le climat s\'est-il refroidi au Cénozoïque ?',
+    duree: '45 minutes',
+    sujet: `<p><b>Document 1.</b> Le δ<sup>18</sup>O des carbonates marins augmente globalement depuis −50 Ma, avec un saut vers −34 Ma.</p>
+<p><b>Document 2.</b> Les estimations de CO₂ atmosphérique (isotopes du carbone, indices stomatiques de feuilles fossiles) passent d'environ 1 000 ppm vers −50 Ma à moins de 300 ppm au début du Quaternaire.</p>
+<p><b>Document 3.</b> La collision de l'Inde avec l'Asie commence vers −50 Ma ; le plateau du Tibet et l'Himalaya s'élèvent ensuite. Équation de l'altération d'un silicate : CaSiO₃ + 2 CO₂ + H₂O → SiO₂ + Ca²⁺ + 2 HCO₃⁻.</p>
+<p><b>Document 4.</b> Vers −34 Ma, l'Antarctique se sépare de l'Amérique du Sud ; un courant circumpolaire froid s'installe autour de lui. Les premiers dépôts glaciaires antarctiques datent de cette époque.</p>
+<p><b>Expliquer l'évolution du climat au Cénozoïque.</b></p>
+<p class="note">Valeurs arrondies, rédigées pour l'entraînement d'après le TD de la classe.</p>`,
     etapes: [
-      ['Vérifie l\'archive', 'Glace ou carbonate marin ? Le δ¹⁸O ne se lit pas dans le même sens. Lis la légende avant de conclure.'],
-      ['Cite des valeurs', 'Écris « δ¹⁸O = −62 ‰ à 20 000 ans » plutôt que « il baisse » : le correcteur attend des données chiffrées.'],
-      ['Corrélation ≠ causalité', 'Quand deux courbes varient ensemble, dis-le, puis explique le mécanisme avec tes connaissances.'],
-      ['Déclencheur puis amplificateurs', 'Milankovitch d\'abord, puis albédo et CO₂ : c\'est l\'ordre attendu dans une synthèse.'],
+      ['1. Décrire l\'évolution du climat', '7 min', 'Je sais que, dans les carbonates marins, le δ¹⁸O varie en sens inverse de la température. Son augmentation depuis −50 Ma indique un refroidissement global, avec une accélération vers −34 Ma.'],
+      ['2. Relier au CO₂', '8 min', 'Le CO₂ chute en même temps : moins de gaz à effet de serre, donc moins d\'effet de serre. La baisse du CO₂ est une cause probable du refroidissement (corrélation appuyée par un mécanisme connu).'],
+      ['3. Expliquer la baisse du CO₂', '12 min', 'La surrection de l\'Himalaya expose de grandes surfaces de roches silicatées à l\'altération. L\'équation montre que l\'altération consomme 2 CO₂ par CaSiO₃ : elle retire du CO₂ de l\'atmosphère sur des millions d\'années.'],
+      ['4. Expliquer le saut de −34 Ma', '10 min', 'L\'isolement de l\'Antarctique par le courant circumpolaire froid empêche l\'arrivée d\'eaux chaudes : une calotte se forme. Elle augmente l\'albédo, ce qui amplifie le refroidissement (rétroaction positive).'],
+      ['5. Conclure avec un schéma', '8 min', 'Collision Inde-Asie → altération des silicates → baisse du CO₂ → effet de serre diminué → refroidissement ; séparation de l\'Antarctique → courant circumpolaire → calotte → albédo → refroidissement amplifié. Deux causes tectoniques, une même tendance qui conduit aux glaciations du Quaternaire.'],
     ],
   },
+  methode: {
+    titre: 'Reconstituer un climat passé',
+    etapes: [
+      ['Identifier l\'archive', 'Glace, carbonate marin, pollens, roche : le sens de lecture du δ¹⁸O dépend de l\'archive.'],
+      ['Appliquer l\'actualisme', 'Une tillite = des glaciers ; une évaporite = un climat chaud et sec ; un charbon = une végétation abondante.'],
+      ['Croiser les indices', 'Une reconstitution solide repose sur des indices indépendants qui concordent.'],
+      ['Chercher la cause', 'Échelle de 100 000 ans : orbite + rétroactions. Échelle de millions d\'années : tectonique (volcanisme, altération, position des continents, courants).'],
+    ],
+  },
+  kholle: [
+    "Comment le δ¹⁸O permet-il de reconstituer les températures passées ? Pourquoi varie-t-il en sens inverse dans la glace et dans les foraminifères ?",
+    "Quels indices montrent l'alternance glaciaire-interglaciaire au Quaternaire ?",
+    "Explique le rôle des paramètres de Milankovitch et des rétroactions positives.",
+    "Comment explique-t-on le refroidissement du Cénozoïque ?",
+    "Quels indices montrent un climat chaud au Crétacé ? Quelle en est la cause ?",
+    "Comment explique-t-on la glaciation de la fin du Paléozoïque ?",
+    "Quels mécanismes géologiques ajoutent ou retirent du CO₂ de l'atmosphère ?",
+  ],
   ressources: [
     ['Banque de sujets de bac SVT spécialité classés par thème (académie de Besançon)', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
+    ['Planète SVT Terminale spécialité (Hachette, 2020), chapitre 9 (p. 205-230)', ''],
+    ['Cours, TD origine des glaciations et climat du Cénozoïque, TP indices stomatiques et fiche de mémorisation de l\'enseignant de SVT de l\'établissement (2025-2026)', ''],
     ['Mes années BAC, Les fiches SVT Tle (Bordas, 2021) : fiches 31 à 33, schéma de synthèse des variations climatiques (p. 71-75)', ''],
     ['Annabac 2024 SVT (Hatier) : fiche 7 (p. 252-254), sujets 14, 15 (p. 137-155), 26 et 29 (p. 263-295)', ''],
-    ['Planète SVT Terminale spécialité (Hachette, 2020), chapitre 9 (p. 205-230)', ''],
   ],
 };
 

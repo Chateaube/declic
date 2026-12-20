@@ -99,8 +99,8 @@ export const META = {
  },
  "svt-climats-passes": {
   "title": "Reconstituer et comprendre les variations climatiques passées",
-  "duree": "Environ 2 h",
-  "nq": 8,
+  "duree": "Environ 3 h",
+  "nq": 11,
   "file": "svt-climat.js"
  },
  "svt-rechauffement": {
@@ -147,8 +147,8 @@ export const META = {
  },
  "svt-plantes": {
   "title": "Les plantes à fleurs : organisation fonctionnelle et production de matière organique",
-  "duree": "Environ 2 h",
-  "nq": 6,
+  "duree": "Environ 3 h 30",
+  "nq": 11,
   "file": "svt-vivant.js"
  },
  "svt-passe-mouvemente": {
@@ -159,14 +159,14 @@ export const META = {
  },
  "svt-reproduction-plantes": {
   "title": "Reproduction des plantes, entre vie fixée et mobilité",
-  "duree": "Environ 1 h 30",
-  "nq": 5,
+  "duree": "Environ 3 h",
+  "nq": 9,
   "file": "svt-fin.js"
  },
  "svt-domestication": {
   "title": "La domestication des plantes",
-  "duree": "Environ 1 h 30",
-  "nq": 5,
+  "duree": "Environ 3 h",
+  "nq": 9,
   "file": "svt-fin.js"
  },
  "es-evolution-humaine": {

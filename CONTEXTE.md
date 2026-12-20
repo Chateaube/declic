@@ -17,5 +17,5 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Cours longs OK ; fiche imprimable ≤ 2 pages.
 
 ## État (déc. 2026)
-- Fait : SVT Tle (13 chapitres ; stress, muscle et système nerveux très enrichis — système nerveux et glycémie/diabètes repris le 20/12/2026 des cours, TP et fiche de mémorisation de l'enseignant, dossier « SVT T3 » ; interactifs `fibre` et `sommation` ajoutés), ES Tle (biodiversité, atmosphère, climat, évolution humaine), maths/PC/STMG de base, examen blanc, khôlle, flashcards, thèmes, voix.
+- Fait : SVT Tle (13 chapitres ; le 20/12/2026, les 11 chapitres des thèmes 1, 2A, 2B (climats passés) et 3 (nerveux, muscle) ont été repris ou enrichis d'après les cours, TP, TD et fiches de mémorisation de l'enseignant — dossiers « SVT T1 », « SVT T2 », « SVT T3 » — avec khôlles et exercices pas à pas ; interactifs `fibre` et `sommation` ajoutés ; seul « réchauffement » n'a pas eu de documents), ES Tle (biodiversité, atmosphère, climat, évolution humaine), maths/PC/STMG de base, examen blanc, khôlle, flashcards, thèmes, voix.
 - À faire : autres chapitres ES (climat futur, énergie, démographie, IA), arbre de parenté, lire BO n°44 du 19/11/2026 (épreuves STMG), puis les 1re, puis le DNB (3e).

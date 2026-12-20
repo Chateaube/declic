@@ -1,4 +1,4 @@
-// Terminale générale — Spécialité SVT — chapitres 2, 3, 4 et 6 de Planète SVT.
+// Terminale générale — Spécialité SVT — chapitres 2, 3, 4 et 6 de Planète SVT. Enrichi le 20/12/2026 avec les cours, TP et fiches de l'enseignant de SVT.
 // Rédigé d'après le programme officiel, reformulé à partir de l'Annabac 2024 SVT (Hatier) (fiches 4, 5, 6 ;
 // sujet d'ECE 30) et des Fiches bac SVT Tle (Hatier, Bac 2024), fiches 6 à 12.
 // Données des exercices simplifiées pour l'entraînement. À relire par l'enseignant de SVT.
@@ -255,6 +255,7 @@ const diversification = {
     ['Bhattacharya et al., analyse du génome des œufs d\'Elysia chlorotica, Molecular Biology and Evolution (2013)', ''],
     ['Annabac 2024 SVT (Hatier) : fiche 4 (p. 245-246), sujets 2, 5, 6 (p. 32-75)', ''],
     ['Mes années BAC, Les fiches SVT Tle (Bordas, 2021) : fiches 7 à 9 et schéma de synthèse (p. 17-22)', ''],
+    ['Fiches bac SVT Tle (Hatier, Bac 2024) : fiches 6 et 9 (p. 17-18, 23-24)', ''],
   ],
 };
 
@@ -691,6 +692,8 @@ const datation = {
     ['Défi Lyell : s\'entraîner à la chronologie relative (académie de Nice)', 'https://www.pedagogie.ac-nice.fr/svt/productions/defi-lyell/'],
     ['Planète SVT Terminale spécialité (Hachette, 2020), chapitre 4 (p. 85-104)', ''],
     ['Cours, TD chronologie relative, TP1 fossiles stratigraphiques et fiche de mémorisation de l\'enseignant de SVT de l\'établissement (2025-2026)', ''],
+    ['Annabac 2024 SVT (Hatier) : fiche 5 « Chronologies relative et absolue » (p. 247-249), sujets 7 et 8 (p. 79-95)', ''],
+    ['Fiches bac SVT Tle (Hatier, Bac 2024) : fiches 11 et 12 (p. 27-30)', ''],
   ],
 };
 
@@ -699,78 +702,160 @@ const plantes = {
   subject: 'svt',
   title: 'Les plantes à fleurs : organisation fonctionnelle et production de matière organique',
   programme: 'Programme de spécialité SVT de Terminale générale, thème « Enjeux planétaires contemporains », partie « De la plante sauvage à la plante domestiquée » : l\'organisation fonctionnelle des plantes à fleurs et la plante, productrice de matière organique.',
-  duree: 'Environ 2 h',
-  intro: `<p>Une plante ne peut pas se déplacer pour chercher sa nourriture, fuir le soleil ou la sécheresse. Pourtant, elle fabrique elle-même toute sa matière organique à partir de lumière, d'eau, de CO<sub>2</sub> et de sels minéraux.</p>
-<p>Ce chapitre montre comment son organisation est adaptée à la <b>vie fixée</b> et comment elle produit, transporte et stocke la matière organique, celle que nous mangeons (blé, riz, pommes de terre, fruits).</p>`,
+  duree: 'Environ 3 h 30',
+  intro: `<p>Une plante ne peut ni fuir la sécheresse, ni chercher sa nourriture : elle est <b>fixée</b>. Elle doit pourtant se nourrir, grandir, se défendre et se reproduire sur place. Comment fait-elle ?</p>
+<p>Ce chapitre réunit deux chapitres du cours : l'<b>organisation et le développement</b> des plantes à fleurs adaptés à la vie fixée, puis la plante <b>productrice de matière organique</b> par photosynthèse, et l'usage qu'elle fait de cette matière.</p>
+<p class="small muted">Suite : le chapitre « Reproduction des plantes » montre comment une plante fixée se reproduit grâce à des partenaires mobiles.</p>`,
   sections: [
     {
+      t: 'Vivre fixé dans des milieux variables',
+      html: `<p>Une plante à fleurs comprend un <b>appareil végétatif</b> (racines dans le sol, tiges feuillées dans l'air) et un <b>appareil reproducteur</b> (fleurs, puis fruits). Elle vit donc dans <b>deux milieux à la fois</b> : l'air et le sol.</p>
+<p class="def">Les organismes fixés doivent assurer toutes leurs fonctions (nutrition, défense, reproduction) <b>sans se déplacer</b>. Leurs organes présentent des caractéristiques qui leur permettent de supporter les variations du milieu.</p>
+<ul><li>L'<b>oyat</b>, plante des dunes, a des racines très longues qui vont chercher l'eau en profondeur, et des feuilles qui s'enroulent par temps sec, ce qui limite la perte d'eau.</li>
+<li>La <b>renoncule des glaciers</b>, en haute montagne, est petite, pousse et fleurit très vite pendant le court été, et résiste au gel.</li>
+<li>En cas de <b>stress hydrique</b> (manque d'eau), beaucoup de plantes ferment leurs stomates et perdent moins d'eau.</li></ul>`,
+      autrement: "Une plante ne peut pas aller à l'ombre ou chercher à boire : tout son corps est organisé pour faire face sur place, au soleil, au vent, au froid ou à la sécheresse.",
+    },
+    {
       t: 'De grandes surfaces d\'échange',
-      html: `<p>Fixée, la plante doit tout prélever là où elle est. Elle développe de très grandes <b>surfaces d'échange</b> :</p>
-<ul><li>avec le sol : les <b>racines</b> ramifiées et leurs <b>poils absorbants</b> prélèvent l'eau et les ions minéraux ;</li>
-<li>avec l'air : les <b>feuilles</b>, larges et fines, captent la lumière et échangent des gaz par les <b>stomates</b>, de petits orifices dont l'ouverture est réglable.</li></ul>
-<p>Par les stomates entre le CO<sub>2</sub> nécessaire à la photosynthèse, et sort de la vapeur d'eau. Cette évaporation (<b>transpiration</b>) entraîne la montée de l'eau depuis les racines.</p>`,
-      autrement: 'Les racines sont comme des milliers de pailles dans le sol, les feuilles comme des panneaux solaires percés de petites fenêtres qui s\'ouvrent et se ferment.',
+      html: `<p class="def">Une surface d'échange efficace est <b>très grande</b> et <b>très fine</b>. C'est le cas des racines et des feuilles.</p>
+<ul><li><b>Les racines</b> : dans la zone pilifère, près de l'extrémité, des milliers de <b>poils absorbants</b> prélèvent l'eau et les ions minéraux du sol. Avec les ramifications, la surface des racines d'une plante peut atteindre des centaines de m². Elle augmente encore en cas de carence minérale.</li>
+<li><b>Les mycorhizes</b> : environ 9 plantes sur 10 vivent en symbiose avec des <b>champignons</b> du sol. Leurs filaments très fins prolongent les racines et augmentent énormément la surface d'absorption ; en échange, la plante leur fournit des sucres.</li>
+<li><b>Les feuilles</b> : nombreuses, fines et aplaties, elles forment une très grande surface qui capte la <b>lumière</b> ; c'est là que se fait l'essentiel de la photosynthèse.</li>
+<li><b>Les stomates</b> : petits orifices de l'épiderme, le plus souvent sur la face inférieure de la feuille, entourés de deux cellules qui règlent leur ouverture. Ouverts, ils laissent entrer le <b>CO₂</b> ; ils laissent aussi sortir la vapeur d'eau, et se ferment quand l'eau manque.</li></ul>`,
+      autrement: "Racines et feuilles sont comme des draps qu'on déplie : plus la surface est grande et fine, plus les échanges sont efficaces. Les champignons des mycorhizes sont des « rallonges » de racines.",
     },
     {
       t: 'Deux sèves, deux circulations',
       html: `<div class="tbl"><table><thead><tr><th></th><th>Sève brute</th><th>Sève élaborée</th></tr></thead><tbody>
-<tr><td>Contenu</td><td>Eau et ions minéraux</td><td>Eau, matières organiques (saccharose, acides aminés) et ions</td></tr>
-<tr><td>Vaisseaux</td><td><b>Xylème</b></td><td><b>Phloème</b></td></tr>
-<tr><td>Trajet</td><td>Des racines vers les feuilles</td><td>Des feuilles (organes producteurs) vers tous les organes, en particulier ceux de croissance et de réserve</td></tr></tbody></table></div>
-<p>La plante se protège aussi et s'adapte aux variations du milieu : cuticule cireuse contre la perte d'eau, fermeture des stomates en cas de sécheresse, molécules toxiques ou épines contre les herbivores, chute des feuilles en saison sèche chez certains arbres.</p>`,
-      autrement: 'La sève brute monte « l\'eau du robinet » des racines aux feuilles ; la sève élaborée distribue les « repas » fabriqués dans les feuilles à toute la plante.',
+<tr><td>Contenu</td><td>Eau et ions minéraux du sol</td><td>Eau et matière organique (surtout du <b>saccharose</b>, des acides aminés)</td></tr>
+<tr><td>Vaisseaux</td><td><b>Xylème</b> : cellules mortes, en tubes, aux parois renforcées de <b>lignine</b></td><td><b>Phloème</b> : cellules vivantes, séparées par des cloisons percées (cribles), parois de cellulose</td></tr>
+<tr><td>Trajet</td><td>Des racines vers les feuilles (ascendante)</td><td>Des organes producteurs (feuilles) vers tous les organes qui consomment ou stockent : bourgeons, racines, fruits, tubercules</td></tr>
+<tr><td>Moteur</td><td>La <b>transpiration</b> par les stomates « tire » l'eau vers le haut</td><td>Différences de concentration entre organes producteurs et consommateurs</td></tr></tbody></table></div>
+<p><b>Comment le sait-on ?</b> Un rameau de céleri feuillé plongé dans de l'eau colorée se colore beaucoup plus vite qu'un rameau sans feuilles, ou qu'un rameau dont les feuilles sont enfermées dans un sac plastique (air saturé d'eau, plus de transpiration). En coupe, le colorant est dans le xylème. Au microscope, la coloration au <b>carmin vert d'iode</b> colore en vert la lignine du xylème et en rose la cellulose du phloème.</p>
+<p>Les quantités sont énormes : un hectare de forêt fait circuler et rejette dans l'air des dizaines de tonnes d'eau par jour.</p>`,
+      autrement: "Deux tuyauteries : l'une monte l'eau du sol, aspirée par l'évaporation des feuilles comme avec une paille ; l'autre distribue le sucre fabriqué par les feuilles partout où la plante en a besoin.",
     },
     {
-      t: 'La photosynthèse',
-      html: `<p>Dans les <b>chloroplastes</b> des cellules des feuilles, la <b>chlorophylle</b> capte l'énergie lumineuse. Elle sert à fabriquer du glucose à partir de CO<sub>2</sub> et d'eau :</p>
-<p class="def">6 CO<sub>2</sub> + 6 H<sub>2</sub>O + énergie lumineuse → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub></p>
-<p>L'énergie lumineuse est convertie en <b>énergie chimique</b>. À partir du glucose et des ions minéraux, la plante fabrique toutes ses molécules : saccharose (transporté dans le phloème), amidon (réserve), cellulose et lignine (parois, bois), lipides, protéines.</p>`,
-      autrement: 'La feuille est une usine solaire : elle prend de l\'air et de l\'eau, utilise la lumière comme énergie, et fabrique du sucre en rejetant de l\'oxygène.',
+      t: 'La croissance : méristèmes et phytomères',
+      html: `<p>Le développement d'une plante associe <b>croissance</b> et <b>formation d'organes</b>, tout au long de sa vie.</p>
+<ul><li>Les <b>méristèmes</b> sont des zones de cellules qui se divisent beaucoup par <b>mitose</b> : à l'extrémité des racines (méristème racinaire) et dans les bourgeons (méristème caulinaire, à l'extrémité des tiges et à l'aisselle des feuilles).</li>
+<li>Juste derrière, les cellules s'allongent : c'est l'<b>élongation</b>. Elle se fait par entrée d'eau dans la vacuole, qui pousse sur la paroi ; les fibres de cellulose glissent et la cellule s'allonge.</li>
+<li>Puis les cellules se <b>différencient</b> selon leur position (poils absorbants, vaisseaux…).</li></ul>
+<p><b>Comment le sait-on ? Les marques de Sachs.</b> Des repères à l'encre placés à intervalles réguliers sur une jeune racine ne s'écartent, quelques jours plus tard, que près de l'extrémité : la croissance est localisée.</p>
+<p class="def">Le méristème caulinaire produit des unités répétées, les <b>phytomères</b> : un nœud (avec une feuille et un bourgeon) et un entre-nœud. La plante se construit en empilant des phytomères ; elle a une <b>croissance indéfinie</b>.</p>`,
+      autrement: "Une plante grandit par ses bouts : des « usines à cellules » (méristèmes) aux extrémités fabriquent sans cesse de nouveaux modules, comme on ajoute des étages à une tour.",
     },
     {
-      t: 'Stocker la matière organique',
-      html: `<p>Une partie de la matière organique est mise en <b>réserve</b>, sous forme d'amidon, de lipides ou de protéines, dans des organes spécialisés :</p>
-<ul><li>tubercules (pomme de terre), racines tubérisées (manioc, patate douce) ;</li><li>graines (riz, maïs, haricot, arachide) ;</li><li>fruits.</li></ul>
-<p>Ces réserves permettent à la plante de passer la mauvaise saison ou de redémarrer sa croissance, et à la graine de <b>germer</b> avant de pouvoir faire elle-même la photosynthèse. Ce sont aussi elles qui nourrissent l'humanité.</p>
-<p>Le test à l'<b>eau iodée</b> révèle l'amidon (coloration bleu-noir).</p>`,
-      autrement: 'La plante met de côté une partie de son sucre, transformé en amidon, dans des « garde-manger » : graines, tubercules, racines. C\'est ce que nous récoltons.',
+      t: 'Le contrôle du développement : lumière et hormones',
+      html: `<p>Le développement dépend de facteurs du milieu : <b>lumière</b>, <b>gravité</b>, eau, vent, température.</p>
+<ul><li><b>Phototropisme</b> : une plantule éclairée d'un seul côté se courbe vers la lumière. La courbure se fait dans la zone de croissance.</li>
+<li><b>Gravitropisme</b> : la racine pousse vers le bas, la tige vers le haut.</li></ul>
+<p class="def">Ces réponses sont contrôlées par des <b>hormones végétales</b>, molécules produites par certaines cellules et agissant à distance sur d'autres. La plus connue est l'<b>auxine</b>, produite par les bourgeons au sommet de la tige.</p>
+<p><b>Comment le sait-on ? Les expériences de Went (1928).</b> L'extrémité d'une plantule d'avoine (coléoptile) est posée sur un bloc de gélose, qui recueille une substance. Posé sur le côté d'une plantule décapitée, ce bloc provoque une courbure du côté opposé, même à l'obscurité : la substance (l'auxine) stimule l'allongement des cellules.</p>
+<ul><li>Éclairée d'un côté, l'auxine migre vers la face <b>à l'ombre</b> : ses cellules s'allongent plus, la tige se courbe vers la lumière.</li>
+<li>L'auxine du bourgeon terminal freine le développement des bourgeons latéraux (<b>dominance apicale</b>) : quand on taille le sommet, les branches latérales poussent.</li></ul>`,
+      autrement: "L'auxine est un messager qui dit aux cellules « allonge-toi ». Quand la lumière vient d'un côté, elle file à l'ombre : ce côté grandit plus vite, et la tige se tourne vers la lumière.",
+    },
+    {
+      t: 'Les pigments, capteurs de lumière',
+      html: `<p class="def">La <b>photosynthèse</b> produit de la matière organique à partir de matière minérale et d'énergie lumineuse : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂. Elle a lieu dans les <b>chloroplastes</b> des cellules chlorophylliennes.</p>
+<ul><li>Une <b>chromatographie</b> d'extrait de feuille d'épinard sépare plusieurs pigments : <b>chlorophylles a et b</b> (vertes), <b>carotènes</b> (orange) et <b>xanthophylles</b> (jaunes).</li>
+<li>Le <b>spectre d'absorption</b> de l'extrait montre que les pigments absorbent surtout le <b>bleu</b> et le <b>rouge</b> ; le vert est peu absorbé (il est renvoyé, d'où la couleur des feuilles).</li>
+<li>Le <b>spectre d'action</b> (efficacité de chaque couleur pour la photosynthèse) a été mesuré par <b>Engelmann</b> (1882) : il éclaire une algue filamenteuse avec la lumière décomposée par un prisme ; des bactéries attirées par le dioxygène se rassemblent surtout sous les zones éclairées en bleu et en rouge.</li></ul>
+<p>Les deux spectres se correspondent : la lumière absorbée par les pigments est celle qui sert à la photosynthèse. Les <b>chlorophylles</b> sont les principaux pigments photosynthétiques ; les caroténoïdes captent aussi un peu de lumière bleue et la leur transmettent.</p>
+<p>En automne, la chlorophylle est détruite et laisse voir les carotènes et xanthophylles ; certaines feuilles fabriquent aussi des <b>anthocyanes</b> rouges : d'où les couleurs d'automne.</p>`,
+      autrement: "Les pigments sont des antennes : ils captent le bleu et le rouge et laissent repartir le vert. Engelmann l'a vu grâce à des bactéries qui se pressaient là où l'algue fabriquait le plus d'oxygène.",
+    },
+    {
+      t: 'Les deux étapes de la photosynthèse',
+      html: `<div class="steps four"><div>1. Phase photochimique<span>dans les thylakoïdes ; a besoin de lumière</span></div><div>Oxydation de l'eau<span>H₂O → O₂ + électrons ; production d'ATP et de composés réduits</span></div><div>2. Phase chimique<span>dans le stroma ; utilise l'ATP et les composés réduits</span></div><div>Réduction du CO₂<span>CO₂ → glucides, puis autres molécules organiques</span></div></div>
+<p><b>D'où vient le dioxygène ? Ruben et Kamen (1941).</b> On fournit à des algues de l'eau ou du CO₂ contenant de l'oxygène lourd (<sup>18</sup>O). Le pourcentage de <sup>18</sup>O du dioxygène rejeté est égal à celui de l'<b>eau</b>, pas à celui du CO₂ : l'O₂ vient de l'oxydation de l'eau (<b>photolyse</b>).</p>
+<p><b>Une réaction d'oxydoréduction. Hill (1937)</b> : des chloroplastes isolés, éclairés, sans CO₂, dégagent du dioxygène s'ils disposent d'une molécule capable d'accepter des électrons. La lumière arrache des électrons à l'eau.</p>
+<p><b>Où va le carbone ? Calvin et Benson (années 1950).</b> Des algues (chlorelles) reçoivent du CO₂ marqué au <sup>14</sup>C pendant un temps très court, puis sont tuées dans l'éthanol bouillant ; une chromatographie montre où est passé le <sup>14</sup>C. Au bout de quelques secondes, il est dans une petite molécule à 3 carbones ; au bout de quelques minutes, dans des sucres, des acides aminés, des acides organiques : le carbone de toute la matière organique vient du <b>CO₂</b>, qui est <b>réduit</b>.</p>
+<p>La fabrication des acides aminés et des autres molécules exige aussi des <b>ions minéraux</b> (nitrates, phosphates…) : sans l'un d'eux, la production de matière organique diminue fortement.</p>`,
+      autrement: "Étape 1 : la lumière casse l'eau, ce qui libère l'oxygène et recharge des « batteries » (ATP et composés réduits). Étape 2 : avec ces batteries, la plante fixe le carbone du CO₂ pour fabriquer des sucres.",
+    },
+    {
+      t: 'Que fait la plante de ses produits de photosynthèse ?',
+      html: `<p>Les sucres produits (transportés surtout sous forme de <b>saccharose</b>) servent à la <b>respiration</b> (énergie) et sont transformés, selon les <b>enzymes</b> présentes dans chaque organe, en molécules très variées.</p>
+<div class="tbl"><table><thead><tr><th>Fonction</th><th>Molécules</th><th>Exemples</th></tr></thead><tbody>
+<tr><td><b>Croissance et port</b></td><td><b>Cellulose</b> (polymère de glucose) dans toutes les parois ; <b>lignine</b> qui rigidifie certaines parois</td><td>La paroi et la pression de la vacuole forment un squelette ; le bois (xylème lignifié) permet aux arbres de dépasser 100 m (séquoias)</td></tr>
+<tr><td><b>Réserves</b></td><td><b>Amidon</b>, saccharose, lipides, protéines</td><td>Saccharose dans la vacuole des cellules de la racine de <b>betterave</b> ; amidon du tubercule de pomme de terre ; lipides de la noix ; protéines du haricot. Les réserves permettent de passer l'hiver, de repousser, et nourrissent l'embryon de la graine</td></tr>
+<tr><td><b>Dissémination</b></td><td>Sucres et réserves des fruits et graines</td><td>Les cerises sucrées attirent les oiseaux, qui rejettent les graines plus loin ; les écureuils cachent des noisettes et en oublient certaines</td></tr>
+<tr><td><b>Défense</b> (interaction de compétition)</td><td><b>Tanins</b> (polyphénols)</td><td>Ils rendent les feuilles indigestes ou toxiques pour les herbivores. Les acacias broutés produisent plus de tanins : au Transvaal, des koudous enfermés dans des ranches en ont été intoxiqués</td></tr>
+<tr><td><b>Attraction</b> (interaction mutualiste)</td><td><b>Anthocyanes</b> (pigments rouges, violets, bleus)</td><td>La couleur des fleurs attire les pollinisateurs</td></tr></tbody></table></div>
+<p><b>Mettre en évidence les molécules :</b> eau iodée (amidon : bleu-noir), liqueur de Fehling à chaud (sucres réducteurs comme le glucose : rouge brique ; le saccharose ne réagit pas), rouge Soudan (lipides), réaction du biuret (protéines : violet).</p>`,
+      autrement: "Avec le sucre de la photosynthèse, la plante fabrique de tout : des murs (cellulose, bois), des garde-manger (amidon, saccharose), des appâts (fruits sucrés, fleurs colorées) et des poisons pour ses mangeurs (tanins).",
     },
   ],
   chezNous: "Dans le <b>ravitoto</b>, on mange les feuilles du manioc, organes de la photosynthèse ; dans le manioc bouilli, on mange sa racine tubérisée, organe de réserve riche en amidon. Le <b>riz</b>, base de l'alimentation, stocke lui aussi de l'amidon dans ses graines. Tu peux faire le test à l'eau iodée sur une tranche de manioc : elle devient bleu-noir.",
   defs: [
-    ['Poil absorbant', 'Cellule de la racine, très allongée, qui absorbe l\'eau et les ions du sol.'],
-    ['Stomate', 'Orifice de l\'épiderme des feuilles, entouré de deux cellules, par où passent les gaz.'],
-    ['Transpiration', 'Évaporation de l\'eau par les stomates, moteur de la montée de la sève brute.'],
-    ['Xylème', 'Vaisseaux qui transportent la sève brute.'],
-    ['Phloème', 'Vaisseaux qui transportent la sève élaborée.'],
-    ['Photosynthèse', 'Production de matière organique à partir de CO₂ et d\'eau grâce à l\'énergie lumineuse.'],
-    ['Chloroplaste', 'Organite contenant la chlorophylle, siège de la photosynthèse.'],
-    ['Amidon', 'Molécule de réserve des plantes, formée de nombreux glucoses.'],
+    ['Vie fixée', 'Mode de vie d\'un organisme qui ne se déplace pas et doit assurer toutes ses fonctions sur place.'],
+    ['Surface d\'échange', 'Zone d\'échange avec le milieu ; efficace si elle est grande et fine (racines, feuilles).'],
+    ['Poil absorbant', 'Cellule de la racine allongée en poil, qui absorbe l\'eau et les ions du sol.'],
+    ['Mycorhize', 'Symbiose entre les racines d\'une plante et un champignon du sol, qui augmente l\'absorption.'],
+    ['Stomate', 'Orifice de l\'épiderme de la feuille, à ouverture réglable, par lequel entre le CO₂ et sort la vapeur d\'eau.'],
+    ['Sève brute', 'Eau et ions minéraux absorbés par les racines, transportés dans le xylème.'],
+    ['Sève élaborée', 'Eau et matière organique (saccharose, acides aminés) transportées dans le phloème.'],
+    ['Xylème', 'Vaisseaux de cellules mortes à parois lignifiées, qui conduisent la sève brute.'],
+    ['Phloème', 'Vaisseaux de cellules vivantes, qui conduisent la sève élaborée.'],
+    ['Transpiration', 'Sortie de vapeur d\'eau par les stomates, qui entraîne la montée de la sève brute.'],
+    ['Méristème', 'Zone de cellules qui se divisent par mitose, à l\'extrémité des racines et dans les bourgeons.'],
+    ['Phytomère', 'Unité répétée de la plante : un nœud (feuille et bourgeon) et un entre-nœud.'],
+    ['Hormone végétale', 'Molécule produite par des cellules d\'une plante et agissant à distance sur d\'autres cellules (ex. : auxine).'],
+    ['Phototropisme', 'Croissance orientée par la lumière.'],
+    ['Auxine', 'Hormone végétale qui stimule l\'allongement des cellules ; responsable du phototropisme et de la dominance apicale.'],
+    ['Photosynthèse', 'Production de matière organique à partir de CO₂, d\'eau, d\'ions minéraux et d\'énergie lumineuse.'],
+    ['Spectre d\'action', 'Efficacité de chaque longueur d\'onde de la lumière pour la photosynthèse.'],
+    ['Photolyse de l\'eau', 'Oxydation de l\'eau sous l\'effet de la lumière, qui libère le dioxygène.'],
+    ['Cellulose', 'Polymère de glucose, constituant principal des parois des cellules végétales.'],
+    ['Lignine', 'Molécule qui rigidifie les parois de certaines cellules (bois, xylème).'],
+    ['Tanins', 'Molécules de défense de la plante, qui la rendent indigeste ou toxique pour les herbivores.'],
   ],
   fiche: {
     essentiel: [
-      'Vie fixée : grandes surfaces d\'échange (racines et poils absorbants, feuilles).',
-      'Stomates : entrée du CO₂, sortie de vapeur d\'eau (transpiration).',
-      'Sève brute (eau + ions) dans le xylème, des racines aux feuilles.',
-      'Sève élaborée (saccharose, acides aminés) dans le phloème, des feuilles vers tous les organes.',
-      'Photosynthèse : 6 CO₂ + 6 H₂O + lumière → C₆H₁₂O₆ + 6 O₂, dans les chloroplastes.',
-      'Réserves : amidon, lipides, protéines dans graines, tubercules, fruits.',
+      'Vie fixée : deux milieux (air, sol) ; adaptations aux variations (oyat, renoncule des glaciers, stomates fermés en cas de stress hydrique).',
+      'Surfaces d\'échange grandes et fines : poils absorbants, mycorhizes, feuilles, stomates.',
+      'Sève brute (eau, ions ; xylème lignifié ; montée par la transpiration) ; sève élaborée (saccharose ; phloème vivant ; vers les organes consommateurs).',
+      'Croissance : mitoses des méristèmes, élongation, différenciation ; phytomères ; croissance indéfinie.',
+      'Contrôle : lumière, gravité ; auxine (Went) : allongement côté ombre, dominance apicale.',
+      'Pigments : chlorophylles a et b, carotènes, xanthophylles ; absorption bleu et rouge = spectre d\'action (Engelmann).',
+      'Photosynthèse : phase photochimique (photolyse de l\'eau, O₂ : Ruben et Kamen ¹⁸O ; ATP) puis phase chimique (réduction du CO₂ : Calvin et Benson ¹⁴C) ; ions minéraux nécessaires.',
+      'Produits : respiration ; cellulose et lignine (port) ; réserves (amidon, saccharose, lipides, protéines) ; dissémination ; tanins (défense) ; anthocyanes (pollinisation).',
     ],
-    retenir: 'Fixée, la plante compense par de grandes surfaces d\'échange ; elle fabrique sa matière organique par photosynthèse et la distribue par la sève élaborée.',
+    retenir: 'Fixée, la plante compense par d\'immenses surfaces d\'échange, deux circulations de sèves, une croissance continue contrôlée par la lumière et les hormones, et une photosynthèse qui produit toute sa matière organique.',
     pieges: [
-      'Sève brute = xylème (monte) ; sève élaborée = phloème (va partout). Ne les inverse pas.',
-      'Évite le finalisme : ne dis pas « pour éviter de perdre de l\'eau », dis « ce qui limite la perte d\'eau ».',
-      'La respiration existe aussi chez les plantes, jour et nuit.',
+      'Le dioxygène de la photosynthèse vient de l\'eau, pas du CO₂.',
+      'La sève élaborée ne fait pas que descendre : elle va des feuilles vers tous les organes qui consomment ou stockent.',
+      'Phototropisme : l\'auxine va du côté à l\'ombre, qui s\'allonge plus ; la tige se courbe donc vers la lumière.',
+      'Les feuilles sont vertes car le vert est peu absorbé : il est renvoyé.',
     ],
   },
   mind: [
-    { t: 'Échanges', items: ['Racines, poils absorbants', 'Feuilles', 'Stomates'] },
-    { t: 'Circulations', items: ['Sève brute : xylème', 'Sève élaborée : phloème', 'Transpiration'] },
-    { t: 'Photosynthèse', items: ['Chloroplastes', 'Énergie lumineuse → chimique', 'Glucose, O₂'] },
-    { t: 'Réserves', items: ['Amidon', 'Graines, tubercules', 'Germination'] },
-    { t: 'Vie fixée', items: ['Cuticule', 'Fermeture des stomates', 'Défenses chimiques'] },
+    { t: 'Vie fixée', items: ['Air et sol', 'Oyat, renoncule', 'Stress hydrique'] },
+    { t: 'Échanges', items: ['Poils absorbants', 'Mycorhizes', 'Feuilles, stomates'] },
+    { t: 'Sèves', items: ['Brute : xylème', 'Élaborée : phloème', 'Transpiration'] },
+    { t: 'Croissance', items: ['Méristèmes', 'Élongation', 'Phytomères', 'Auxine, phototropisme'] },
+    { t: 'Photosynthèse', items: ['Pigments, Engelmann', 'Photolyse de l\'eau (¹⁸O)', 'Réduction du CO₂ (¹⁴C)'] },
+    { t: 'Produits', items: ['Cellulose, lignine', 'Réserves', 'Tanins, anthocyanes'] },
   ],
-  interactifs: [{ kind: 'stomates', titre: 'Compte les stomates', consigne: 'Comme au microscope : compte les stomates sur chaque face d\'une feuille horizontale, puis compare les densités.' }],
+  interactifs: [
+    { kind: 'stomates', titre: 'Compte les stomates', consigne: 'Comme au microscope : compte les stomates sur chaque face d\'une feuille horizontale, puis compare les densités.' },
+    { kind: 'legende', titre: 'Complète le schéma de la photosynthèse', consigne: 'Place chaque étiquette dans la bonne case.', w: 560, h: 360, titreSchema: 'Les deux étapes de la photosynthèse dans le chloroplaste',
+      zones: [{ x: 8, y: 50, w: 266, h: 300, c: '#2c9a52', t: 'Thylakoïdes : phase photochimique' }, { x: 286, y: 50, w: 266, h: 300, c: '#c98a00', t: 'Stroma : phase chimique' }],
+      nodes: [
+        { id: 'lu', x: 140, y: 100, w: 220, label: 'Lumière', fixe: true },
+        { id: 'ea', x: 140, y: 170, w: 220, label: 'H₂O oxydée' },
+        { id: 'o2', x: 140, y: 240, w: 220, label: 'O₂ rejeté' },
+        { id: 'at', x: 140, y: 310, w: 220, label: 'ATP et composés réduits' },
+        { id: 'co', x: 420, y: 100, w: 220, label: 'CO₂ de l\'air', fixe: true },
+        { id: 're', x: 420, y: 205, w: 220, label: 'Réduction du CO₂' },
+        { id: 'gl', x: 420, y: 310, w: 220, label: 'Glucides' },
+      ],
+      edges: [['lu', 'ea', 'etape'], ['ea', 'o2', 'etape'], ['o2', 'at', 'etape'], ['at', 're', 'etape'], ['co', 're', 'etape'], ['re', 'gl', 'etape']],
+      conclusion: "Dans les thylakoïdes, l'énergie lumineuse oxyde l'eau (le dioxygène est rejeté) et produit ATP et composés réduits. Dans le stroma, ceux-ci servent à réduire le CO₂ en glucides." },
+  ],
   schema: {
     kind: 'flow',
     titre: 'Le trajet de la matière dans une plante',
@@ -785,12 +870,17 @@ const plantes = {
     ],
   },
   quiz: [
-    { q: 'Par où le CO₂ entre-t-il dans la feuille ?', o: ['Par les poils absorbants', 'Par les stomates', 'Par le phloème'], a: 1, e: 'Les stomates sont les portes d\'entrée et de sortie des gaz.', n: 'Échanges' },
-    { q: 'La sève brute contient…', o: ['de l\'eau et des ions minéraux', 'du saccharose', 'de l\'amidon'], a: 0, e: 'Absorbée par les racines, elle monte dans le xylème vers les feuilles.', n: 'Sèves' },
-    { q: 'Quels vaisseaux transportent la sève élaborée ?', o: ['Le xylème', 'Le phloème', 'Les stomates'], a: 1, e: 'Le phloème distribue la matière organique des feuilles à tous les organes.', n: 'Sèves' },
-    { q: 'Quel est le moteur principal de la montée de la sève brute ?', o: ['La photosynthèse', 'La transpiration par les stomates', 'Le cœur de la plante'], a: 1, e: 'L\'évaporation de l\'eau par les stomates « tire » l\'eau depuis les racines.', n: 'Sèves' },
-    { q: 'Où a lieu la photosynthèse ?', o: ['Dans les mitochondries', 'Dans les chloroplastes', 'Dans le noyau'], a: 1, e: 'La chlorophylle des chloroplastes capte l\'énergie lumineuse.', n: 'Photosynthèse' },
-    { q: 'L\'eau iodée devient bleu-noir sur une tranche de pomme de terre. Cela montre la présence…', o: ['de glucose', 'd\'amidon', 'de protéines'], a: 1, e: 'L\'eau iodée révèle l\'amidon, la principale réserve des racines tubérisées.', n: 'Réserves' },
+    { q: 'Une surface d\'échange efficace est…', o: ['grande et fine', 'petite et épaisse', 'grande et épaisse'], a: 0, e: 'C\'est le cas des poils absorbants, des mycorhizes et des feuilles.', n: 'Échanges' },
+    { q: 'Les mycorhizes sont…', o: ['une symbiose entre racines et champignons', 'des poils absorbants', 'des parasites des feuilles'], a: 0, e: 'Les filaments du champignon augmentent la surface d\'absorption ; la plante lui fournit des sucres.', n: 'Échanges' },
+    { q: 'Un rameau de céleri aux feuilles enfermées dans un sac plastique se colore lentement car…', o: ['il ne peut plus transpirer', 'il manque de lumière', 'le colorant est trop lourd'], a: 0, e: 'L\'air du sac est saturé d\'eau : la transpiration, moteur de la montée de la sève brute, s\'arrête.', n: 'Sèves' },
+    { q: 'Le xylème est formé de…', o: ['cellules mortes à parois lignifiées', 'cellules vivantes', 'cellules de champignon'], a: 0, e: 'Le phloème, lui, est formé de cellules vivantes.', n: 'Sèves' },
+    { q: 'Les marques de Sachs sur une racine ne s\'écartent que près de l\'extrémité. On en déduit que…', o: ['la croissance est localisée près de l\'extrémité', 'la racine pousse sur toute sa longueur', 'la racine ne grandit pas'], a: 0, e: 'Méristème et zone d\'élongation sont près de l\'extrémité.', n: 'Croissance' },
+    { q: 'Une tige éclairée d\'un seul côté se courbe vers la lumière car l\'auxine…', o: ['s\'accumule du côté à l\'ombre, qui s\'allonge plus', 'est détruite du côté à l\'ombre', 'freine la croissance du côté à l\'ombre'], a: 0, e: 'Le côté à l\'ombre grandit plus vite : la tige se courbe vers la lumière.', n: 'Hormones' },
+    { q: 'L\'expérience d\'Engelmann montre que la photosynthèse est la plus forte…', o: ['dans le bleu et le rouge', 'dans le vert', 'dans le jaune'], a: 0, e: 'Les bactéries attirées par l\'O₂ se regroupent sous le bleu et le rouge, couleurs absorbées par les chlorophylles.', n: 'Pigments' },
+    { q: 'D\'où vient le dioxygène rejeté par la photosynthèse ?', o: ['De l\'eau', 'Du CO₂', 'Du glucose'], a: 0, e: 'Ruben et Kamen : le ¹⁸O du O₂ correspond à celui de l\'eau.', n: 'Photosynthèse' },
+    { q: 'L\'expérience de Calvin et Benson au ¹⁴C montre que…', o: ['le carbone de la matière organique vient du CO₂', 'le carbone vient du sol', 'l\'O₂ vient du CO₂'], a: 0, e: 'Le ¹⁴C du CO₂ se retrouve rapidement dans les sucres, puis dans les acides aminés.', n: 'Photosynthèse' },
+    { q: 'La betterave à sucre stocke ses réserves surtout sous forme de…', o: ['saccharose dans les vacuoles de sa racine', 'amidon dans ses feuilles', 'lipides dans ses graines'], a: 0, e: 'D\'où l\'extraction du sucre de table à partir de la racine.', n: 'Produits' },
+    { q: 'Les tanins des feuilles d\'acacia ont un rôle de…', o: ['défense contre les herbivores', 'réserve d\'énergie', 'attraction des pollinisateurs'], a: 0, e: 'Ils rendent les feuilles indigestes, voire toxiques : interaction de compétition.', n: 'Produits' },
   ],
   game: {
     kind: 'classify',
@@ -827,18 +917,45 @@ const plantes = {
       'Il existe une corrélation entre la position des feuilles et la répartition des stomates. Chez les feuilles horizontales, cette répartition limite la perte d\'eau tout en permettant les échanges gazeux : c\'est une adaptation. On évite de dire « la plante place ses stomates en dessous pour ne pas perdre d\'eau », qui prête une intention à la plante.',
     ],
   },
-  methode: {
-    titre: 'Réussir les exercices sur la plante',
+  pasapas: {
+    titre: 'Exercice pas à pas : d\'où viennent le dioxygène et le carbone de la photosynthèse ?',
+    duree: '40 minutes',
+    sujet: `<p><b>Document 1 (Ruben et Kamen, 1941).</b> Des algues sont placées dans deux milieux. Milieu A : l'<b>eau</b> contient 0,85 % de <sup>18</sup>O, les hydrogénocarbonates (CO₂ dissous) 0,20 %. Milieu B : l'eau contient 0,20 % de <sup>18</sup>O, les hydrogénocarbonates 0,68 %. Le dioxygène rejeté contient 0,85 % de <sup>18</sup>O dans A et 0,20 % dans B.</p>
+<p><b>Document 2 (Calvin et Benson).</b> Des algues éclairées reçoivent du CO₂ marqué au <sup>14</sup>C. Après 5 secondes, la radioactivité est presque entièrement dans une molécule à 3 carbones ; après 30 secondes, dans des sucres phosphatés ; après quelques minutes, aussi dans des acides aminés et des acides organiques.</p>
+<p><b>Document 3.</b> Des plantes cultivées sur un milieu complet poussent normalement ; privées de nitrates, elles produisent beaucoup moins de matière organique.</p>
+<p><b>Montrer que la photosynthèse est une oxydation de l'eau couplée à une réduction du CO₂, et qu'elle a besoin d'ions minéraux.</b></p>
+<p class="note">Valeurs arrondies, d'après les expériences historiques étudiées en classe.</p>`,
     etapes: [
-      ['Un schéma fonctionnel', 'Plante entière avec racines, tige, feuilles ; sève brute et sève élaborée en deux couleurs ; entrée du CO₂, sortie de O₂ et d\'H₂O.'],
-      ['Pas de finalisme', 'Constate une corrélation, puis dis ce qu\'elle permet : « cela limite… », « c\'est une adaptation ».'],
-      ['Relie aux autres chapitres', 'Les chloroplastes viennent d\'une cyanobactérie (ch. 2) ; la photosynthèse ancienne a formé le charbon (ch. 10).'],
+      ['1. Document 1', '10 min', 'Je vois que le pourcentage de ¹⁸O du dioxygène est toujours égal à celui de l\'eau (0,85 % dans A, 0,20 % dans B), jamais à celui du CO₂. J\'en déduis que l\'O₂ rejeté provient de l\'eau : l\'eau est oxydée (photolyse), ce qui libère des électrons.'],
+      ['2. Document 2', '10 min', 'Je vois que le carbone du CO₂ passe en quelques secondes dans une petite molécule organique, puis dans des sucres, puis dans des acides aminés. J\'en déduis que le CO₂ est la source du carbone de toute la matière organique : il est réduit, grâce aux électrons venus de l\'eau.'],
+      ['3. Document 3', '7 min', 'Sans nitrates, la production de matière organique chute : l\'azote est indispensable pour fabriquer les acides aminés et les protéines. Les ions minéraux puisés dans le sol sont nécessaires.'],
+      ['4. Schéma bilan', '8 min', 'Phase photochimique (thylakoïdes) : lumière → oxydation de l\'eau → O₂ rejeté + ATP et composés réduits. Phase chimique (stroma) : ATP et composés réduits → réduction du CO₂ → glucides → (avec les ions minéraux) autres molécules organiques.'],
+      ['5. Conclure', '5 min', 'La photosynthèse est une réaction d\'oxydoréduction en deux étapes : l\'énergie lumineuse sert à oxyder l\'eau, et l\'énergie chimique ainsi produite sert à réduire le CO₂ en matière organique, avec l\'aide des ions minéraux.'],
     ],
   },
+  methode: {
+    titre: 'Exploiter une expérience de marquage et comparer deux spectres',
+    etapes: [
+      ['Marquage isotopique', 'Suis l\'atome marqué : où était-il au départ, où le retrouve-t-on ? Compare les pourcentages, pas seulement la présence.'],
+      ['Ordre d\'apparition', 'Dans une cinétique (Calvin), la molécule marquée en premier est la plus proche de l\'entrée du CO₂.'],
+      ['Deux spectres', 'Superpose spectre d\'absorption et spectre d\'action : là où ils coïncident, les pigments absorbent la lumière utile.'],
+      ['Éviter le finalisme', 'Écris « cette répartition des stomates limite la perte d\'eau », pas « la plante place ses stomates pour ne pas perdre d\'eau ».'],
+    ],
+  },
+  kholle: [
+    "Montre que racines et feuilles sont de bonnes surfaces d'échange. Quel rôle jouent les mycorhizes ?",
+    "Compare sève brute et sève élaborée. Comment montrer le rôle de la transpiration ?",
+    "Comment une plante grandit-elle ? Où et comment ?",
+    "Explique le phototropisme à l'aide des expériences de Went.",
+    "Montre, avec des expériences historiques, que la photosynthèse comporte deux étapes.",
+    "Comment montre-t-on que les chlorophylles sont les pigments photosynthétiques ?",
+    "Que devient la matière organique produite par la photosynthèse ? Donne des exemples.",
+  ],
   ressources: [
     ['Banque de sujets de bac SVT spécialité classés par thème (académie de Besançon)', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
-    ['Annabac 2024 SVT (Hatier) : fiche 6 (p. 250-251), sujets 9, 10, 28 et sujet d\'ECE 30 (p. 96-115, 280, 298-304)', ''],
     ['Planète SVT Terminale spécialité (Hachette, 2020), chapitre 6 (p. 127-154)', ''],
+    ['Cours des chapitres 1 et 2, TP15 à TP17 et fiche de mémorisation de l\'enseignant de SVT de l\'établissement (2025-2026)', ''],
+    ['Annabac 2024 SVT (Hatier) : fiche 6 (p. 250-251), sujets 9, 10, 28 et sujet d\'ECE 30 (p. 96-115, 280, 298-304)', ''],
   ],
 };
 
