@@ -105,7 +105,7 @@ export const META = {
  },
  "svt-rechauffement": {
   "title": "Comprendre les conséquences du réchauffement climatique et les possibilités d'action",
-  "duree": "Environ 2 h",
+  "duree": "Environ 3 h",
   "nq": 7,
   "file": "svt-climat.js"
  },

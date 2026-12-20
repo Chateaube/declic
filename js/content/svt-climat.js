@@ -59,7 +59,7 @@ const climatPasse = {
     },
     {
       t: 'Le Crétacé : un climat chaud',
-      html: `<p>Au Crétacé (−145 à −66 Ma), le climat était <b>plus chaud qu'aujourd'hui</b>, sans calottes polaires. Les indices :</p>
+      html: `<p>Au Crétacé (−145 à −66 Ma), le climat était <b>plus chaud qu'aujourd'hui</b>, sans calottes polaires : la température moyenne aurait atteint environ 20 °C (15 °C aujourd'hui), avec un CO₂ atmosphérique plusieurs fois plus élevé qu'actuellement. Les indices :</p>
 <ul><li><b>aucun dépôt glaciaire</b> ;</li>
 <li>des gisements de <b>charbon</b> et de pétrole jusqu'à de hautes latitudes, signes d'une forte production de matière végétale sous un climat chaud et humide ;</li>
 <li>des fossiles de plantes et d'animaux de climat chaud loin des tropiques actuels ;</li>
@@ -72,6 +72,7 @@ const climatPasse = {
       html: `<p><b>Au Carbonifère</b> (−359 à −299 Ma), d'immenses forêts poussent sous un climat chaud et humide dans les régions tropicales. Leurs débris s'accumulent dans des marécages et deviennent du <b>charbon</b> (d'où le nom de la période). La lignine du bois était alors mal décomposée. Ce carbone, retiré de l'atmosphère, est resté piégé jusqu'à ce que l'humanité le brûle depuis 150 ans.</p>
 <p><b>À la fin du Carbonifère et au Permien</b>, une grande glaciation s'installe sur le <b>Gondwana</b>, alors proche du pôle Sud. On en retrouve les traces aujourd'hui en Afrique du Sud, en Inde, en Australie ou en Amérique du Sud : <b>tillites</b> (anciennes moraines consolidées) et roches striées par les glaciers. Au même moment, des <b>évaporites</b> se déposent dans les régions tropicales sèches.</p>
 <p class="def">Causes : le <b>piégeage du carbone</b> dans le charbon, et l'<b>altération</b> intense de la chaîne hercynienne, formée près de l'équateur lors de la naissance de la <b>Pangée</b>, ont fait baisser le CO₂ atmosphérique ; la position d'un grand continent au pôle Sud a permis la formation de calottes.</p>
+<p>Bien plus tôt, au Précambrien, la Terre a même connu des glaciations qui l'auraient presque entièrement recouverte de glace (hypothèse de la « Terre boule de neige », vers −700 Ma).</p>
 <p><b>Bilan.</b> À l'échelle des temps géologiques, les variations du climat s'expliquent surtout par des variations de l'<b>effet de serre</b> : le volcanisme libère du CO₂ ; l'altération des chaînes de montagnes et le stockage de matière organique en retirent. La position des continents et la circulation océanique jouent aussi. Les indices sédimentaires (tillites, évaporites, charbons, bauxites) permettent de reconstituer des <b>paléoceintures climatiques</b>.</p>`,
       autrement: "Il y a 300 millions d'années, la Terre a enterré une énorme quantité de carbone sous forme de charbon et usé une grande chaîne de montagnes : le CO₂ a baissé, et la glace a recouvert le sud du supercontinent. En brûlant ce charbon, nous rendons ce carbone à l'air.",
     },
@@ -248,90 +249,123 @@ const rechauffement = {
   subject: 'svt',
   title: 'Comprendre les conséquences du réchauffement climatique et les possibilités d\'action',
   programme: 'Programme de spécialité SVT de Terminale générale, thème « Enjeux planétaires contemporains », partie « Les climats de la Terre : comprendre le passé pour agir aujourd\'hui et demain ».',
-  duree: 'Environ 2 h',
-  intro: `<p>Depuis 150 ans, la température moyenne de la Terre a augmenté d'environ 1,2 °C. C'est très rapide comparé aux variations naturelles du chapitre précédent, qui s'étalaient sur des milliers d'années.</p>
-<p>Ce chapitre explique d'où vient le CO<sub>2</sub> en trop, pourquoi il réchauffe la planète, quelles en sont les conséquences et comment agir. Le fil conducteur est un sujet tombé au bac : <b>en brûlant charbon et pétrole, nous utilisons l'énergie solaire du passé</b>.</p>`,
+  duree: 'Environ 3 h',
+  intro: `<p>Sur la décennie 2011-2020, la température moyenne à la surface de la Terre a dépassé d'environ 1,1 °C celle de la période 1850-1900 (GIEC, 2021) ; l'année 2025 l'a dépassée d'environ 1,4 °C (Organisation météorologique mondiale). C'est très rapide comparé aux variations naturelles du chapitre précédent, qui s'étalaient sur des milliers d'années.</p>
+<p>Ce chapitre explique d'où vient le CO₂ en trop, pourquoi il réchauffe la planète, comment les <b>modèles</b> permettent de prévoir la suite, quelles conséquences sont déjà visibles, et comment agir. Le fil conducteur est un sujet tombé au bac : en brûlant charbon et pétrole, nous utilisons l'énergie solaire du passé.</p>`,
   sections: [
     {
       t: 'L\'énergie solaire piégée dans les combustibles fossiles',
-      html: `<p>Charbon, pétrole et gaz naturel viennent de <b>matière organique fabriquée par photosynthèse</b>, il y a des millions d'années :</p>
-<p class="def">6 CO<sub>2</sub> + 6 H<sub>2</sub>O + énergie lumineuse → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub></p>
-<p>L'énergie solaire est ainsi convertie en <b>énergie chimique</b>, stockée dans le bois et les tissus des êtres vivants.</p>
-<p><b>Exemple du charbon.</b> Au Carbonifère (−360 à −300 millions d'années), d'immenses forêts tropicales humides couvraient les continents. Dans des bassins qui s'affaissaient, le bois mort était rapidement <b>enfoui</b> sous des sédiments, à l'abri du dioxygène : les décomposeurs ne pouvaient pas le dégrader. En s'enfonçant, à température et pression croissantes, il est devenu tourbe, puis lignite, houille et anthracite, de plus en plus riches en carbone.</p>
+      html: `<p>Charbon, pétrole et gaz naturel viennent de matière organique fabriquée par <b>photosynthèse</b>, il y a des millions d'années :</p>
+<p class="def">6 CO₂ + 6 H₂O + énergie lumineuse → C₆H₁₂O₆ + 6 O₂. L'énergie solaire est ainsi convertie en énergie chimique, stockée dans le bois et les tissus des êtres vivants.</p>
+<p><b>Exemple du charbon.</b> Au Carbonifère (−360 à −300 millions d'années), d'immenses forêts tropicales humides couvraient les continents. Dans des bassins qui s'affaissaient, le bois mort était rapidement enfoui sous des sédiments, à l'abri du dioxygène : les décomposeurs ne pouvaient pas le dégrader. En s'enfonçant, à température et pression croissantes, il est devenu tourbe, puis lignite, houille et anthracite, de plus en plus riches en carbone.</p>
 <p>Pétrole et gaz se forment de la même façon, à partir du plancton accumulé au fond des mers.</p>`,
-      autrement: 'Il y a 300 millions d\'années, des forêts ont capté la lumière du Soleil pour fabriquer leur bois. Ce bois a été enterré avant de pourrir. Quand on brûle du charbon, on libère cette vieille énergie solaire… et le CO₂ que les arbres avaient retiré de l\'air.',
+      autrement: "Le charbon, c'est du soleil en conserve : des forêts d'il y a 300 millions d'années, enterrées avant d'avoir pourri. En le brûlant, on récupère cette énergie… et on relâche leur carbone.",
     },
     {
       t: 'Un cycle du carbone déséquilibré',
-      html: `<p>Avant l'ère industrielle, la teneur en CO<sub>2</sub> de l'atmosphère était stable, autour de <b>280 ppm</b>, depuis 10 000 ans : ce qui entrait dans l'atmosphère (respiration, fermentation, volcans) équilibrait ce qui en sortait (photosynthèse, dissolution dans l'océan).</p>
-<p>La <b>combustion</b> des combustibles fossiles libère en quelques décennies le carbone stocké pendant des millions d'années :</p>
-<p class="def">C + O<sub>2</sub> → CO<sub>2</sub> + énergie</p>
-<p>Les émissions humaines ont été multipliées par plus de 30 en 150 ans. Les <b>puits de carbone</b> (forêts, océans) n'en absorbent qu'une partie : la teneur en CO<sub>2</sub> dépasse aujourd'hui <b>420 ppm</b> et continue d'augmenter. La <b>déforestation</b> y contribue aussi.</p>`,
-      autrement: 'Imagine une baignoire où le robinet et l\'évacuation s\'équilibrent. En brûlant du charbon et du pétrole, on ouvre un deuxième robinet bien plus gros : l\'évacuation ne suit plus, le niveau monte.',
+      html: `<p>Le <b>cycle du carbone</b> est l'ensemble des échanges de carbone entre quatre réservoirs : atmosphère, océans (hydrosphère), êtres vivants (biosphère) et roches (lithosphère).</p>
+<p>Avant l'ère industrielle, la teneur en CO₂ de l'atmosphère était stable, autour de 280 ppm, depuis 10 000 ans : ce qui entrait dans l'atmosphère (respiration, fermentation, volcans) équilibrait ce qui en sortait (photosynthèse, dissolution dans l'océan).</p>
+<p class="def">La combustion des combustibles fossiles libère en quelques décennies le carbone stocké pendant des millions d'années : C + O₂ → CO₂ + énergie.</p>
+<p>Les émissions humaines ont été multipliées par plus de 30 en 150 ans. Les <b>puits de carbone</b> (forêts, océans) n'en absorbent qu'une partie : la teneur en CO₂ dépasse aujourd'hui 420 ppm et continue d'augmenter. La <b>déforestation</b> y contribue, ainsi que d'autres gaz à effet de serre : le <b>méthane</b> (élevage, rizières, fuites de gaz) et le <b>protoxyde d'azote</b> (engrais azotés des sols cultivés).</p>`,
+      autrement: "Pendant 10 000 ans, l'atmosphère avait un compte en carbone équilibré. Depuis 150 ans, on y verse des millions d'années d'économies en quelques décennies : les puits ne suivent plus.",
     },
     {
       t: 'Effet de serre et mécanismes amplificateurs',
-      html: `<p>La Terre réémet vers l'espace de l'énergie sous forme de rayonnement infrarouge. Les <b>gaz à effet de serre</b> (vapeur d'eau, CO<sub>2</sub>, CH<sub>4</sub>…) absorbent une partie de ce rayonnement et en renvoient une partie vers le sol. Sans effet de serre naturel, la température moyenne serait d'environ <b>−18 °C</b>.</p>
-<p>Le CO<sub>2</sub> ajouté par les humains <b>renforce</b> cet effet : la température de surface augmente. Des <b>rétroactions positives</b> amplifient le réchauffement :</p>
+      html: `<p>Le <b>bilan radiatif</b> de la Terre compare l'énergie reçue du Soleil à l'énergie renvoyée vers l'espace. Environ 30 % du rayonnement solaire est directement réfléchi (l'<b>albédo</b> moyen de la Terre est d'environ 0,3). Le reste est absorbé, puis la Terre réémet de l'énergie sous forme de rayonnement <b>infrarouge</b>.</p>
+<p>Les <b>gaz à effet de serre</b> (vapeur d'eau, CO₂, CH₄, N₂O…) absorbent une partie de ce rayonnement infrarouge et en renvoient une partie vers le sol. Sans effet de serre naturel, la température moyenne serait d'environ −18 °C au lieu de +15 °C.</p>
+<p class="def">Le CO₂ ajouté par les humains renforce cet effet : la Terre reçoit plus d'énergie qu'elle n'en perd (<b>forçage radiatif</b>), et sa température augmente. Plus de 90 % de cette chaleur en trop est stockée dans l'<b>océan</b>.</p>
+<p>Des <b>rétroactions positives</b> amplifient le réchauffement :</p>
 <ul><li>fonte de la banquise et des glaciers → albédo plus faible → plus d'énergie absorbée (l'Arctique se réchauffe plus vite que le reste du globe) ;</li>
-<li>océan plus chaud → il dissout moins de CO<sub>2</sub> ;</li>
-<li>air plus chaud → plus de vapeur d'eau, elle-même gaz à effet de serre.</li></ul>`,
-      autrement: 'Les gaz à effet de serre sont comme une couverture autour de la Terre. On épaissit la couverture, et en plus la fonte des glaces assombrit la planète, qui absorbe encore plus de chaleur.',
+<li>océan plus chaud → il dissout moins de CO₂ ;</li>
+<li>air plus chaud → plus de vapeur d'eau, elle-même gaz à effet de serre ;</li>
+<li>dégel du pergélisol (sols gelés de l'Arctique) → libération de CO₂ et de méthane.</li></ul>`,
+      autrement: "L'effet de serre est une couverture : naturelle, elle nous garde au chaud ; épaissie par nos émissions, elle nous fait transpirer. Et plusieurs mécanismes l'épaississent encore, une fois le réchauffement lancé.",
     },
     {
-      t: 'Les conséquences et les modèles',
-      html: `<p>Les <b>modèles climatiques</b> simulent le climat futur selon différents scénarios d'émissions. Ils sont validés en vérifiant qu'ils reproduisent bien les climats passés et l'évolution déjà mesurée.</p>
-<p>Conséquences observées ou attendues :</p>
-<ul><li>hausse du niveau des mers (dilatation de l'eau qui se réchauffe, fonte des glaces continentales) ;</li>
-<li>événements extrêmes plus fréquents : vagues de chaleur, sécheresses, pluies intenses, cyclones plus violents ;</li>
-<li>acidification des océans, qui menace coraux et organismes à coquille ;</li>
-<li>déplacement ou disparition d'espèces, baisse de certains rendements agricoles, migrations humaines.</li></ul>
-<p>Les régions tropicales, insulaires et côtières, ainsi que les pays aux faibles ressources, sont parmi les plus exposés.</p>`,
-      autrement: 'Les modèles sont des « simulateurs de climat ». On les teste sur le passé ; s\'ils le reproduisent, on leur fait confiance pour prévoir les grandes tendances du futur.',
+      t: 'Des modèles climatiques robustes',
+      html: `<p class="def">Un <b>modèle climatique</b> est un programme informatique qui simule le fonctionnement du climat : il découpe l'atmosphère, l'océan, les surfaces continentales et la glace en millions de cases, et calcule leurs échanges d'énergie, d'eau et de carbone au cours du temps.</p>
+<ul><li>Un modèle est jugé <b>robuste</b> s'il reproduit bien les climats passés et l'évolution déjà mesurée depuis 1850. Les modèles ne reproduisent le réchauffement observé <b>que si l'on y inclut les gaz à effet de serre d'origine humaine</b> : c'est une preuve de la cause humaine.</li>
+<li>Les modèles de nombreuses équipes du monde, comparés entre eux, aboutissent à la même conclusion : c'est un <b>consensus scientifique</b>, évalué par le <b>GIEC</b> (Groupe d'experts intergouvernemental sur l'évolution du climat), dont le 6<sup>e</sup> rapport date de 2021-2023.</li>
+<li>Ils prévoient le climat selon des <b>scénarios</b> d'émissions. Dans le 6<sup>e</sup> rapport du GIEC, le réchauffement en 2100 va d'environ 1,5 °C (émissions très vite réduites) à plus de 4 °C (émissions très fortes) ; un scénario intermédiaire mène à environ 2,7 °C.</li></ul>
+<p><b>Éviter les confusions.</b></p>
+<ul><li><b>Météorologie et climatologie</b> : la météo décrit le temps d'un jour en un lieu ; le climat est une moyenne sur au moins 30 ans. Un hiver froid à un endroit ne contredit pas le réchauffement global.</li>
+<li><b>Corrélation et causalité</b> : deux courbes qui montent ensemble ne prouvent pas, seules, que l'une cause l'autre. Pour le CO₂, la causalité est établie par la physique de l'effet de serre et par les modèles.</li></ul>`,
+      autrement: "Un modèle climatique, c'est une Terre virtuelle. S'il sait refaire le passé, on peut lui faire confiance pour l'avenir. Et il ne refait le XXe siècle qu'en ajoutant nos émissions : c'est bien nous.",
+    },
+    {
+      t: 'Des conséquences déjà visibles',
+      html: `<p><b>Sur le milieu physique :</b></p>
+<ul><li><b>Montée du niveau de la mer</b>, par dilatation de l'eau qui se réchauffe et fonte des glaciers et calottes : selon les scénarios, de l'ordre de 30 cm à 1 m d'ici 2100, et elle continuera pendant des siècles. Les côtes basses et les îles sont menacées.</li>
+<li><b>Acidification des océans</b> : l'océan absorbe une partie du CO₂ ; dissous, il forme un acide qui gêne les organismes à squelette ou coquille calcaire (coraux, plancton, coquillages).</li>
+<li><b>Événements extrêmes</b> plus fréquents ou plus intenses : vagues de chaleur, sécheresses, pluies diluviennes, incendies. Pour certains phénomènes, comme le nombre de cyclones, il faut rester prudent : leur intensité augmente, mais pas forcément leur nombre.</li></ul>
+<p><b>Sur les êtres vivants :</b></p>
+<ul><li><b>Populations humaines</b> : migrations forcées (montée des eaux, chaleur), risques pour la santé (canicules, extension des moustiques vecteurs du paludisme ou de la dengue), menaces sur l'eau et l'alimentation.</li>
+<li><b>Biodiversité</b> : déplacement d'espèces vers les pôles ou en altitude, décalage des saisons de reproduction, espèces invasives, extinctions (surtout pour celles qui ne peuvent pas migrer), blanchissement des coraux.</li>
+<li><b>Agrosystèmes</b> : plus de CO₂ peut favoriser la photosynthèse, mais sécheresses, chaleur, inondations et ravageurs font baisser certains rendements : risques de crises alimentaires.</li></ul>
+<p class="def">Ces perturbations menacent les <b>services écosystémiques</b> dont dépendent les sociétés (eau, nourriture, protection des côtes). Les régions tropicales, insulaires, côtières, et les pays aux faibles ressources sont parmi les plus exposés.</p>`,
+      autrement: "Le réchauffement n'est pas qu'une question de degrés : la mer monte, l'océan s'acidifie, les extrêmes s'aggravent, les espèces se déplacent. Et ce sont souvent les pays qui ont le moins émis qui sont les plus touchés.",
     },
     {
       t: 'Agir : atténuer et s\'adapter',
-      html: `<div class="tbl"><table><thead><tr><th>Atténuation</th><th>Adaptation</th></tr></thead><tbody>
-<tr><td>Réduire les émissions pour limiter le réchauffement.</td><td>Se préparer aux changements qui arriveront de toute façon.</td></tr>
-<tr><td>Énergies renouvelables, sobriété et efficacité énergétique, transports moins émetteurs, lutte contre la déforestation, reboisement, protection des sols et des mangroves (puits de carbone).</td><td>Digues et recul des constructions sur les côtes, cultures résistantes à la sécheresse, gestion de l'eau, bâtiments adaptés à la chaleur, alerte cyclonique.</td></tr></tbody></table></div>
-<p>Ces actions se décident à toutes les échelles : accords internationaux, États, collectivités, entreprises, citoyens.</p>`,
-      autrement: 'Atténuer, c\'est fermer le robinet de CO₂. S\'adapter, c\'est éponger ce qui déborde déjà. Il faut faire les deux.',
+      html: `<p class="def">À cause de l'<b>inertie climatique</b> (l'océan met des décennies à se réchauffer, le CO₂ reste des siècles dans l'air), une partie du réchauffement d'ici la fin du siècle est déjà inévitable. Il faut donc à la fois <b>atténuer</b> et <b>s'adapter</b>.</p>
+<div class="tbl"><table><thead><tr><th>Atténuation</th><th>Adaptation</th></tr></thead><tbody>
+<tr><td>Réduire les émissions de gaz à effet de serre pour limiter le réchauffement.</td><td>Réduire notre vulnérabilité aux changements qui arriveront de toute façon.</td></tr>
+<tr><td><b>Énergie</b> : énergies renouvelables, <b>sobriété</b> (consommer moins) et efficacité énergétique. <b>Transports</b> moins émetteurs. <b>Bâtiments</b> mieux isolés. <b>Industrie</b> plus sobre. <b>Agriculture</b> : moins d'engrais azotés, méthanisation. <b>Forêts</b> : lutte contre la déforestation, reboisement. Captage et stockage du carbone, avec leurs limites.</td><td>Digues, recul des constructions sur les côtes, cultures résistantes à la sécheresse, gestion de l'eau, villes et bâtiments adaptés à la chaleur, systèmes d'alerte (cyclones, canicules), protection des écosystèmes qui protègent (mangroves, récifs).</td></tr></tbody></table></div>
+<p><b>À toutes les échelles.</b></p>
+<ul><li><b>Monde</b> : l'<b>Accord de Paris</b> (COP21, 2015) vise à contenir le réchauffement « nettement en dessous de 2 °C » et à poursuivre les efforts pour le limiter à 1,5 °C. Il prévoit d'atteindre, dans la seconde moitié du siècle, la <b>neutralité carbone</b> : un équilibre entre les émissions humaines et ce que les puits (forêts, sols, océans) absorbent.</li>
+<li><b>États</b> : la France vise la neutralité carbone en 2050. Son 3<sup>e</sup> plan national d'adaptation (PNACC-3), publié en mars 2025, prépare le pays à un réchauffement de +4 °C en France d'ici 2100, trajectoire jugée réaliste.</li>
+<li><b>Collectivités, entreprises, citoyens</b> : l'<b>empreinte carbone</b> d'une personne (les gaz à effet de serre émis directement ou indirectement par ce qu'elle consomme) varie énormément d'un pays et d'un mode de vie à l'autre. Les choix individuels comptent, mais les choix collectifs (énergie, transports, urbanisme) pèsent le plus.</li></ul>`,
+      autrement: "Atténuer, c'est fermer le robinet (moins d'émissions). S'adapter, c'est éponger ce qui a déjà coulé (digues, cultures, alertes). Il faut faire les deux, partout : du pays entier jusqu'à chacun.",
     },
   ],
   chezNous: "Madagascar fait partie des pays très exposés au changement climatique : <b>cyclones</b> intenses, érosion des côtes, sécheresses répétées dans le Sud. Les <b>mangroves</b> de la côte Ouest sont un bon exemple d'action : elles stockent beaucoup de carbone (atténuation) et protègent la côte des vagues et de l'érosion (adaptation).",
   defs: [
-    ['Combustible fossile', 'Charbon, pétrole ou gaz naturel, formé à partir de matière organique enfouie pendant des millions d\'années.'],
-    ['Photosynthèse', 'Fabrication de matière organique à partir de CO₂ et d\'eau grâce à l\'énergie lumineuse.'],
+    ['Combustible fossile', "Charbon, pétrole ou gaz naturel, formé à partir de matière organique enfouie pendant des millions d'années."],
     ['Combustion', 'Réaction avec le dioxygène qui libère de l\'énergie et du CO₂.'],
-    ['Effet de serre', 'Absorption par certains gaz d\'une partie du rayonnement infrarouge émis par la Terre, qui réchauffe la surface.'],
+    ['Cycle du carbone', 'Ensemble des échanges de carbone entre atmosphère, océans, êtres vivants et roches.'],
     ['Puits de carbone', 'Réservoir qui absorbe du CO₂ atmosphérique : océans, forêts, sols.'],
     ['ppm', 'Partie par million : 420 ppm = 420 molécules de CO₂ pour un million de molécules d\'air.'],
-    ['Modèle climatique', 'Simulation informatique du climat, testée sur le passé, qui prévoit son évolution selon des scénarios.'],
+    ['Bilan radiatif', 'Différence entre l\'énergie reçue du Soleil et l\'énergie renvoyée vers l\'espace par la Terre.'],
+    ['Albédo', 'Part du rayonnement solaire réfléchi ; environ 0,3 pour la Terre.'],
+    ['Effet de serre', 'Absorption par certains gaz d\'une partie du rayonnement infrarouge émis par la Terre, qui réchauffe la surface.'],
+    ['Forçage radiatif', 'Perturbation du bilan radiatif (ex. : plus de CO₂), qui fait varier la température.'],
+    ['Modèle climatique', 'Programme qui simule le climat (atmosphère, océan, surfaces, glaces), testé sur le passé, qui prévoit son évolution selon des scénarios.'],
+    ['Modèle robuste', 'Modèle qui reproduit bien les observations passées et dont les conclusions sont confirmées par d\'autres modèles.'],
+    ['GIEC', 'Groupe d\'experts intergouvernemental sur l\'évolution du climat : il évalue l\'état des connaissances scientifiques.'],
+    ['Météorologie / climatologie', 'Le temps qu\'il fait à court terme en un lieu / les moyennes sur au moins 30 ans.'],
+    ['Acidification des océans', 'Baisse du pH de l\'océan due à la dissolution du CO₂ ; elle menace les organismes calcaires.'],
+    ['Services écosystémiques', 'Bénéfices que les sociétés tirent des écosystèmes (eau, nourriture, protection des côtes…).'],
+    ['Inertie climatique', 'Délai de réaction du climat : une partie du réchauffement futur est déjà inévitable.'],
     ['Atténuation', 'Actions qui réduisent les émissions de gaz à effet de serre.'],
     ['Adaptation', 'Actions qui limitent les dégâts d\'un climat qui change.'],
+    ['Sobriété énergétique', 'Réduction de la consommation d\'énergie par des changements d\'usages.'],
+    ['Neutralité carbone', 'Équilibre entre les émissions humaines de gaz à effet de serre et leur absorption par les puits.'],
+    ['Empreinte carbone', 'Gaz à effet de serre émis directement ou indirectement par la consommation d\'une personne ou d\'un pays.'],
   ],
   fiche: {
     essentiel: [
-      'Combustibles fossiles = énergie solaire du passé, captée par photosynthèse et enfouie à l\'abri du dioxygène.',
-      'Charbon : forêts du Carbonifère → tourbe → lignite → houille → anthracite (de plus en plus de carbone).',
-      'CO₂ : 280 ppm avant l\'ère industrielle, plus de 420 ppm aujourd\'hui ; les puits n\'absorbent qu\'une partie des émissions.',
-      'Le CO₂ renforce l\'effet de serre ; albédo, océan et vapeur d\'eau amplifient le réchauffement.',
-      'Conséquences : mers qui montent, extrêmes climatiques, acidification, biodiversité menacée.',
-      'Agir : atténuer (réduire les émissions) et s\'adapter.',
+      'Réchauffement : environ +1,1 °C en 2011-2020, environ +1,4 °C en 2025, par rapport à 1850-1900.',
+      'Combustibles fossiles = énergie solaire stockée par photosynthèse il y a des millions d\'années ; leur combustion relâche ce carbone en quelques décennies.',
+      'Cycle du carbone déséquilibré : 280 → plus de 420 ppm de CO₂ ; puits insuffisants ; aussi CH₄ et N₂O.',
+      'Effet de serre renforcé → forçage radiatif ; plus de 90 % de la chaleur en trop dans l\'océan. Rétroactions : albédo, océan, vapeur d\'eau, pergélisol.',
+      'Modèles robustes : reproduisent le passé seulement avec les émissions humaines ; GIEC ; scénarios de +1,5 à plus de +4 °C en 2100. Météo ≠ climat ; corrélation ≠ causalité.',
+      'Conséquences : niveau de la mer, acidification, extrêmes ; santé, migrations, biodiversité, agrosystèmes, services écosystémiques.',
+      'Agir : inertie → atténuer (sobriété, renouvelables, forêts…) et s\'adapter (digues, cultures, alertes). Accord de Paris (< 2 °C, 1,5 °C), neutralité carbone ; France : 2050, PNACC-3 (2025).',
     ],
-    retenir: 'En brûlant en quelques décennies le carbone stocké pendant des millions d\'années, l\'humanité renforce l\'effet de serre et réchauffe le climat.',
+    retenir: 'En brûlant en quelques décennies le carbone stocké pendant des millions d\'années, l\'humanité renforce l\'effet de serre : les modèles, robustes et convergents, le montrent et prévoient la suite selon nos choix ; il faut atténuer et s\'adapter, à toutes les échelles.',
     pieges: [
-      'Ne détaille pas tous les combustibles fossiles : un exemple précis (le charbon) vaut mieux qu\'une liste.',
-      'L\'effet de serre naturel est indispensable à la vie : c\'est son renforcement qui pose problème.',
-      'Le trou dans la couche d\'ozone n\'est pas la cause du réchauffement : ne mélange pas les deux.',
+      'Ne confonds pas météo (un jour, un lieu) et climat (moyenne sur 30 ans).',
+      'Atténuation = agir sur les causes ; adaptation = agir sur les conséquences.',
+      'La couche d\'ozone n\'a rien à voir avec l\'effet de serre.',
+      'Une corrélation ne suffit pas : cite le mécanisme (effet de serre) ou les modèles.',
     ],
   },
   mind: [
-    { t: 'Origine', items: ['Photosynthèse du passé', 'Enfouissement sans O₂', 'Tourbe → anthracite', 'Pétrole : plancton'] },
-    { t: 'Cycle du carbone', items: ['280 → 420 ppm', 'Combustion', 'Déforestation', 'Puits saturés'] },
-    { t: 'Mécanismes', items: ['Effet de serre renforcé', 'Albédo ↓', 'Océan chaud : CO₂ moins dissous', 'Vapeur d\'eau'] },
-    { t: 'Conséquences', items: ['Niveau des mers', 'Extrêmes', 'Acidification', 'Biodiversité'] },
-    { t: 'Agir', items: ['Atténuer', 'S\'adapter', 'Toutes les échelles'] },
+    { t: 'Causes', items: ['Combustibles fossiles', 'Déforestation', 'CH₄, N₂O', 'Cycle du carbone déséquilibré'] },
+    { t: 'Mécanisme', items: ['Bilan radiatif', 'Effet de serre', 'Rétroactions'] },
+    { t: 'Modèles', items: ['Robustes', 'GIEC, scénarios', 'Météo ≠ climat'] },
+    { t: 'Conséquences', items: ['Océans', 'Extrêmes', 'Santé, migrations', 'Biodiversité, agrosystèmes'] },
+    { t: 'Agir', items: ['Atténuation, sobriété', 'Adaptation, PNACC-3', 'Accord de Paris', 'Neutralité carbone'] },
   ],
   schema: {
     kind: 'flow',
@@ -399,10 +433,23 @@ const rechauffement = {
       ['Relie au chapitre 9', 'Les rétroactions (albédo, CO₂ de l\'océan) sont les mêmes que pour les glaciations : montre-le, c\'est de la valeur ajoutée.'],
     ],
   },
+  kholle: [
+    "Montre que les combustibles fossiles sont de l'énergie solaire du passé.",
+    "Pourquoi le cycle du carbone est-il déséquilibré depuis 150 ans ?",
+    "Explique le bilan radiatif, l'effet de serre et les rétroactions qui amplifient le réchauffement.",
+    "Qu'est-ce qu'un modèle climatique robuste ? Comment montre-t-il la cause humaine du réchauffement ?",
+    "Pourquoi ne faut-il pas confondre météo et climat, corrélation et causalité ?",
+    "Quelles conséquences du réchauffement sont déjà visibles ? Donne des exemples pour le milieu physique et pour les êtres vivants.",
+    "Distingue atténuation et adaptation, avec des exemples à différentes échelles.",
+    "Que prévoit l'Accord de Paris ? Qu'est-ce que la neutralité carbone ?",
+  ],
   ressources: [
     ['Banque de sujets de bac SVT spécialité classés par thème (académie de Besançon)', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
-    ['Annabac 2024 SVT (Hatier) : sujet 26 « Climat et utilisation des combustibles fossiles », corrigé guidé (p. 263-269)', ''],
     ['Planète SVT Terminale spécialité (Hachette, 2020), chapitre 10 (p. 231-258)', ''],
+    ['GIEC, 6e rapport d\'évaluation, groupe de travail 1 (2021) : résumé pour les décideurs en français', 'https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume_French.pdf'],
+    ['Organisation météorologique mondiale : état du climat mondial en 2025', 'https://wmo.int/fr/media/press-release/le-climat-de-la-terre-est-de-plus-en-plus-desequilibre'],
+    ['Ministère de la Transition écologique : 3e plan national d\'adaptation au changement climatique (PNACC-3, 2025)', 'https://www.ecologie.gouv.fr/dossiers/france-sadapte/3e-plan-national-dadaptation-changement-climatique'],
+    ['Annabac 2024 SVT (Hatier) : sujet 26 « Climat et utilisation des combustibles fossiles », corrigé guidé (p. 263-269)', ''],
   ],
 };
 
