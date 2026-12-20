@@ -120,6 +120,7 @@ export default {
 <tr><td>Syndrome de <b>Turner</b></td><td>45 chromosomes, un seul X (X0)</td><td>Femmes, le plus souvent stériles</td></tr>
 <tr><td>Syndrome de <b>Klinefelter</b></td><td>47 chromosomes, XXY</td><td>Hommes, souvent stériles</td></tr></tbody></table></div>
 <p>Beaucoup d'autres anomalies du nombre de chromosomes ne sont pas viables : l'embryon est éliminé en tout début de grossesse.</p>
+<p>Si, lors d'une méiose, <b>tous</b> les chromosomes migrent au même pôle, le gamète reste diploïde (2n) ; fécondé par un gamète normal, il donne un individu à trois lots de chromosomes : c'est la <b>polyploïdie</b>. Rare et le plus souvent non viable chez l'animal, elle est fréquente chez les plantes (blé, fraisier, banane) et a joué un grand rôle dans leur évolution.</p>
 <p>Un <b>crossing-over inégal</b> (les chromatides ne s'échangent pas des fragments de même longueur) donne un chromosome avec deux copies d'un gène et un autre sans ce gène. La copie en trop peut muter et devenir un nouveau gène : c'est l'origine des <b>familles multigéniques</b> (par exemple les gènes des globines). Ces accidents sont souvent néfastes, mais ils sont aussi une source de nouveauté pour l'évolution.</p>
 <ul><li>Les gènes d'une famille multigénique ont des séquences semblables (plus de 20 % d'identité), signe d'une <b>origine commune</b>.</li>
 <li>Plus deux gènes de la famille se ressemblent, plus la duplication qui les sépare est <b>récente</b> (exemple : les gènes des globines α1 et α2, presque identiques). On peut ainsi reconstituer la chronologie des duplications.</li>
@@ -148,6 +149,10 @@ export default {
     ['Fécondation', 'Fusion de deux gamètes haploïdes qui rétablit la diploïdie.'],
     ['Test-cross', 'Croisement d\'un hétérozygote avec un homozygote récessif.'],
     ['Gènes liés', 'Gènes situés sur le même chromosome.'],
+    ['Gènes indépendants (non liés)', 'Gènes situés sur des paires de chromosomes différentes.'],
+    ['Autosome / gonosome', 'Autosome : chromosome qui ne détermine pas le sexe (22 paires chez l\'humain). Gonosome : chromosome sexuel (X ou Y).'],
+    ['Population clonale', 'Ensemble de cellules issues par mitoses d\'une même cellule ; une cellule mutée y fonde une nouvelle population clonale (ex. : une tumeur).'],
+    ['Polyploïdie', 'Présence de plus de deux lots de chromosomes, par exemple après une méiose où tous les chromosomes migrent au même pôle.'],
     ['Échiquier de croisement', 'Tableau qui croise les gamètes possibles des deux parents pour prévoir les génotypes des enfants.'],
     ['Chiasma', 'Point où deux chromatides de chromosomes homologues se croisent en prophase I : trace visible d\'un crossing-over.'],
     ['Famille multigénique', 'Ensemble de gènes apparentés issus de duplications d\'un gène ancestral puis de mutations.'],
