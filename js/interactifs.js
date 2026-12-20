@@ -762,4 +762,106 @@ function graphe(el, o) {
     else li.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { const good = +b.dataset.k === q.a; b.classList.add(good ? 'good' : 'bad'); res(good, q.e); }); });
 }
 
-export const INTERACTIFS = { adn3d, isochrone, positionnement, sarcomere, derive, alignement, stomates, cerveau, cmr, intervalle, phases, spectre, bilan, legende, retro, gaba, contraction, graphe };
+// ---------------------------------------------------------------------
+// Fibre nerveuse : seuil, loi du tout ou rien, codage en fréquence, recrutement dans un nerf
+// ---------------------------------------------------------------------
+function fibre(el) {
+  let I = 2, mode = 'fibre';
+  const SEUIL = 3;
+  el.innerHTML = `<div class="ix ix-fibre"><svg viewBox="0 0 520 280" role="img" aria-label="Enregistrement de l'activité électrique d'une fibre nerveuse"></svg>
+    <div class="ix-side">
+      <div class="row-btns"><button class="btn ghost small" data-m="fibre">Une fibre isolée</button><button class="btn ghost small" data-m="nerf">Un nerf entier</button></div>
+      <label class="field"><span>Intensité de la stimulation : <b id="fbI"></b></span><input type="range" min="0" max="10" step="0.5" value="2" id="fbR"></label>
+      <div class="ix-info" aria-live="polite"></div>
+      <p class="small muted">Tracés modélisés, comme dans le logiciel « Nerf ».</p></div></div>`;
+  const svg = el.querySelector('svg'), info = el.querySelector('.ix-info');
+  const X = (t) => 60 + t * 8.6, Y = (v) => 150 - (v + 20) * 1.15;
+  const axes = (lab, ticks, bref) => `<rect x="60" y="20" width="440" height="220" fill="none" stroke="#999"/>` + ticks.map((v) => `<text x="54" y="${Y(v) + 4}" text-anchor="end" font-size="11">${v} ${lab}</text><line x1="60" y1="${Y(v)}" x2="500" y2="${Y(v)}" stroke="#eee"/>`).join('') +
+    `<text x="280" y="262" text-anchor="middle" font-size="11">Temps (ms)</text>${[0, 10, 20, 30, 40, 50].map((t) => `<text x="${X(t)}" y="252" text-anchor="middle" font-size="10">${t}</text>`).join('')}${bref ? `<line x1="${X(3)}" y1="226" x2="${X(3)}" y2="240" stroke="#2c9a52" stroke-width="3"/><text x="${X(3) + 6}" y="234" font-size="10" fill="#2c9a52">choc électrique bref</text>` : `<rect x="${X(0)}" y="236" width="${X(50) - X(0)}" height="4" fill="#2c9a52"/>`}`;
+  const draw = () => {
+    el.querySelector('#fbI').textContent = I;
+    el.querySelectorAll('[data-m]').forEach((b) => b.classList.toggle('on', b.dataset.m === mode));
+    if (mode === 'fibre') {
+      const pts = []; let n = 0;
+      const f = I >= SEUIL ? 40 + (I - SEUIL) * 30 : 0; // fréquence en Hz
+      const T = f ? 1000 / f : 1e9, starts = [];
+      for (let s = 1; s < 50; s += T) starts.push(s);
+      n = f ? starts.length : 0;
+      for (let t = 0; t <= 50; t += 0.1) {
+        let v = -70;
+        if (!f && I > 0 && t > 0.5) v += I * 4 * Math.exp(-(t - 0.5) / 1.5) * (t < 2 ? (t - 0.5) / 1.5 : 1);
+        if (f) starts.forEach((s) => { const u = t - s; if (u >= 0 && u < 0.5) v = -70 + 100 * (u / 0.5); else if (u >= 0.5 && u < 1.2) v = 30 - 110 * ((u - 0.5) / 0.7); else if (u >= 1.2 && u < 3) v = -80 + 10 * ((u - 1.2) / 1.8); });
+        pts.push(`${X(t)},${Y(v)}`);
+      }
+      svg.innerHTML = axes('mV', [30, 0, -70]) + `<line x1="60" y1="${Y(-55)}" x2="500" y2="${Y(-55)}" stroke="#d64545" stroke-dasharray="4 4"/><text x="496" y="${Y(-55) - 4}" text-anchor="end" font-size="10" fill="#d64545">seuil</text><polyline fill="none" stroke="#6c4ce0" stroke-width="2" points="${pts.join(' ')}"/>`;
+      info.innerHTML = I === 0 ? 'Aucune stimulation : la fibre reste au <b>potentiel de repos</b>, −70 mV.'
+        : I < SEUIL ? `Stimulation <b>sous le seuil</b> : une petite dépolarisation locale qui s'efface, <b>aucun potentiel d'action</b>. C'est le « rien » de la loi du tout ou rien.`
+        : `<b>${n} potentiels d'action</b> en 50 ms (≈ ${Math.round(f)} par seconde). Chacun monte à <b>+30 mV</b>, quelle que soit l'intensité : c'est le « tout ». ${I > SEUIL ? 'Augmenter l\'intensité ne grandit pas les PA : elle les <b>rapproche</b>. Codage en fréquence.' : 'Tu es juste au seuil. Augmente encore l\'intensité et compte les PA.'}`;
+    } else {
+      const seuils = [1, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8], rec = seuils.filter((s) => I >= s).length, A = rec * 3;
+      const pts = [];
+      for (let t = 0; t <= 50; t += 0.2) { const u = t - 3; const v = u < 0 ? 0 : A * (u / 1.5) * Math.exp(1 - u / 1.5); pts.push(`${X(t)},${Y(v * 3.3 - 20)}`); }
+      svg.innerHTML = axes('', [], true) + `<text x="54" y="${Y(-20) + 4}" text-anchor="end" font-size="11">0</text><text x="66" y="34" font-size="11">Potentiel global du nerf (unités arbitraires)</text><polyline fill="none" stroke="#2e86ab" stroke-width="2.5" points="${pts.join(' ')}"/>`;
+      info.innerHTML = rec === 0 ? 'Aucune fibre du nerf n\'atteint son seuil : pas de réponse.'
+        : `<b>${rec} fibre${rec > 1 ? 's' : ''} sur 10</b> activée${rec > 1 ? 's' : ''}. Les fibres d'un nerf n'ont pas toutes le même seuil : plus la stimulation est forte, plus on en <b>recrute</b>, et plus la réponse globale est grande. ${rec === 10 ? 'Toutes les fibres répondent : la réponse est maximale.' : ''} Ce n'est pas contradictoire avec le tout ou rien : chaque fibre, elle, répond toujours pareil.`;
+    }
+  };
+  el.querySelector('#fbR').oninput = (e) => { I = +e.target.value; draw(); };
+  el.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { mode = b.dataset.m; draw(); });
+  draw();
+}
+
+// ---------------------------------------------------------------------
+// Intégration par le motoneurone : sommations spatiale et temporelle
+// ---------------------------------------------------------------------
+function sommation(el) {
+  const N = [
+    { id: 'e1', nom: 'Neurone sensoriel', type: 'excitateur', a: 9, c: '#2c9a52' },
+    { id: 'e2', nom: 'Neurone pyramidal (cortex)', type: 'excitateur', a: 12, c: '#2e86ab' },
+    { id: 'i1', nom: 'Interneurone à GABA', type: 'inhibiteur', a: -10, c: '#d64545' },
+  ];
+  const st = { e1: 1, e2: 0, i1: 0 };
+  const SEUIL = 20, tau = 5, d = 3;
+  el.innerHTML = `<div class="ix ix-somm"><svg viewBox="0 0 520 330" role="img" aria-label="Potentiel du corps cellulaire et de l'axone du motoneurone"></svg>
+    <div class="ix-side">
+      ${N.map((n) => `<div class="sm-row"><b style="color:${n.c}">${esc(n.nom)}</b> <span class="small muted">(${n.type})</span><div class="row-btns">${[0, 1, 2, 3].map((k) => `<button class="btn ghost small" data-n="${n.id}" data-k="${k}">${k ? k + ' PA' : 'inactif'}</button>`).join('')}</div></div>`).join('')}
+      <div class="row-btns"><button class="btn small" id="smGo">Stimuler</button></div>
+      <div class="ix-info" aria-live="polite">Choisis l'activité de chaque neurone, puis stimule.</div>
+      <p class="small muted">Les PA d'un même neurone arrivent à 3 ms d'intervalle. Tracés modélisés.</p></div></div>`;
+  const svg = el.querySelector('svg'), info = el.querySelector('.ix-info');
+  const alpha = (t) => (t < 0 ? 0 : (t / tau) * Math.exp(1 - t / tau));
+  const X = (t) => 60 + t * 7.3, Y1 = (v) => 160 - (v + 70) * 3, Y2 = (v) => 300 - (v + 70) * 0.75;
+  const sim = () => {
+    const ev = []; N.forEach((n) => { for (let k = 0; k < st[n.id]; k++) ev.push([n.a, 8 + k * d]); });
+    const raw = []; for (let t = 0; t <= 60; t += 0.2) raw.push([t, ev.reduce((s, [a, t0]) => s + a * alpha(t - t0), 0)]);
+    const peak = Math.max(0, ...raw.map((r) => r[1]));
+    let pa = []; if (peak >= SEUIL) { const tc = raw.find((r) => r[1] >= SEUIL)[0]; const n = 1 + Math.floor((peak - SEUIL) / 7); for (let k = 0; k < n; k++) pa.push(tc + k * 5); }
+    return { ev, raw, peak, pa };
+  };
+  const draw = (go) => {
+    el.querySelectorAll('[data-n]').forEach((b) => b.classList.toggle('on', st[b.dataset.n] === +b.dataset.k));
+    const { raw, peak, pa } = go ? sim() : { raw: [], peak: 0, pa: [] };
+    let g = `<text x="66" y="22" font-size="12" font-weight="700">Corps cellulaire du motoneurone</text><rect x="60" y="28" width="440" height="150" fill="none" stroke="#999"/>`;
+    [-50, -60, -70].forEach((v) => { g += `<text x="54" y="${Y1(v) + 4}" text-anchor="end" font-size="10">${v}</text><line x1="60" y1="${Y1(v)}" x2="500" y2="${Y1(v)}" stroke="#eee"/>`; });
+    g += `<line x1="60" y1="${Y1(-50)}" x2="500" y2="${Y1(-50)}" stroke="#d64545" stroke-dasharray="4 4"/><text x="496" y="${Y1(-50) - 4}" text-anchor="end" font-size="10" fill="#d64545">seuil</text>`;
+    if (go) g += `<polyline fill="none" stroke="#6c4ce0" stroke-width="2.5" points="${raw.map(([t, v]) => `${X(t)},${Y1(Math.max(-76, Math.min(-35, -70 + v)))}`).join(' ')}"/>`;
+    g += `<text x="66" y="208" font-size="12" font-weight="700">Axone du motoneurone</text><rect x="60" y="214" width="440" height="100" fill="none" stroke="#999"/>`;
+    const p2 = []; for (let t = 0; t <= 60; t += 0.1) { let v = -70; pa.forEach((s) => { const u = t - s - 1; if (u >= 0 && u < 0.5) v = -70 + 100 * u / 0.5; else if (u >= 0.5 && u < 1.2) v = 30 - 110 * (u - 0.5) / 0.7; else if (u >= 1.2 && u < 3) v = -80 + 10 * (u - 1.2) / 1.8; }); p2.push(`${X(t)},${Y2(v)}`); }
+    g += `<polyline fill="none" stroke="#c98a00" stroke-width="2" points="${p2.join(' ')}"/><text x="280" y="326" text-anchor="middle" font-size="10">Temps (60 ms)</text>`;
+    svg.innerHTML = g;
+    if (!go) return;
+    const on = N.filter((n) => st[n.id]), exc = on.filter((n) => n.a > 0), inh = on.filter((n) => n.a < 0);
+    let txt = !on.length ? 'Aucun neurone actif : le motoneurone reste au repos.'
+      : `Le corps cellulaire monte au plus à <b>${Math.round(-70 + peak)} mV</b>. ` + (pa.length ? `Le seuil (−50 mV) est atteint : <b>${pa.length} PA</b> ${pa.length > 1 ? 'partent' : 'part'} dans l'axone, le muscle <b>se contracte</b> 💪.` : 'Le seuil (−50 mV) n\'est pas atteint : <b>aucun PA</b> dans l\'axone, le muscle reste relâché.');
+    if (exc.length === 1 && !inh.length && st[exc[0].id] > 1 && pa.length) txt += ' Un seul neurone, mais des PA rapprochés qui s\'additionnent : <b>sommation temporelle</b>.';
+    if (exc.length >= 2 && pa.length) txt += ' Deux synapses actives en même temps additionnent leurs effets : <b>sommation spatiale</b>.';
+    if (inh.length && exc.length) txt += ' La synapse inhibitrice (GABA) <b>hyperpolarise</b> le motoneurone et retire de la somme.';
+    if (inh.length && !exc.length) txt += ' Seule la synapse inhibitrice agit : le motoneurone est hyperpolarisé, encore plus loin du seuil.';
+    info.innerHTML = txt + ' <br><span class="small">Défis : déclenche une contraction avec le seul neurone sensoriel ; puis avec deux neurones à 1 PA ; puis empêche-la avec le GABA.</span>';
+  };
+  el.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { st[b.dataset.n] = +b.dataset.k; draw(false); info.textContent = 'Stimule pour voir la réponse.'; });
+  el.querySelector('#smGo').onclick = () => draw(true);
+  draw(false);
+}
+
+export const INTERACTIFS = { adn3d, isochrone, positionnement, sarcomere, derive, alignement, stomates, cerveau, cmr, intervalle, phases, spectre, bilan, legende, retro, gaba, contraction, graphe, fibre, sommation };

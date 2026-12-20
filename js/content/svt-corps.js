@@ -1,6 +1,6 @@
 // Terminale générale — Spécialité SVT — Thème 3 : Corps humain et santé
 // Chapitres 11, 12 et 13 de Planète SVT. Rédigé d'après le programme officiel,
-// reformulé à partir de l'Annabac 2024 SVT (Hatier) (fiches 8 à 11, p. 255-262).
+// le cours, les TP et la fiche de mémorisation de l'enseignant de SVT (2025-2026) et l'Annabac 2024 SVT (Hatier).
 // Données des exercices simplifiées pour l'entraînement. À relire par l'enseignant de SVT.
 
 const nerveux = {
@@ -8,102 +8,210 @@ const nerveux = {
   subject: 'svt',
   title: 'Comportements, mouvement et système nerveux',
   programme: 'Programme de spécialité SVT de Terminale générale, thème « Corps humain et santé », partie « Comportements, mouvement et système nerveux ».',
-  duree: 'Environ 2 h 30',
-  intro: `<p>Le médecin frappe sous ton genou avec un petit marteau : ta jambe se lève toute seule. Tu décides de lever le bras : il se lève. Dans les deux cas, un muscle se contracte sur ordre du système nerveux, mais le trajet du message n'est pas le même.</p>
-<p>Ce chapitre suit le message nerveux du capteur au muscle : le <b>réflexe</b>, la <b>synapse</b>, le <b>mouvement volontaire</b> commandé par le cerveau, et ce qui peut abîmer ce cerveau.</p>`,
+  duree: 'Environ 4 h',
+  intro: `<p>Le médecin frappe ton tendon d'Achille avec un petit marteau : ton pied s'étend tout seul. Tu décides de lever le bras : il se lève. Dans les deux cas, un muscle se contracte sur ordre du système nerveux, mais le trajet du message n'est pas le même.</p>
+<p>Ce chapitre suit le message nerveux du capteur au muscle : le <b>réflexe</b> et ses structures, la nature <b>électrique</b> du message, la <b>synapse</b> chimique, puis le <b>mouvement volontaire</b> commandé par le cerveau, l'<b>intégration</b> par le motoneurone, la <b>plasticité</b> du cerveau et ce qui peut l'abîmer.</p>
+<p class="small muted">Suite logique : le chapitre « Produire le mouvement » reprend là où celui-ci s'arrête, quand le calcium déclenche la contraction de la fibre musculaire.</p>`,
   sections: [
     {
-      t: 'Le réflexe myotatique',
-      html: `<p class="def">Le <b>réflexe myotatique</b> est la contraction involontaire d'un muscle en réponse à son propre étirement. Il sert au maintien de la posture.</p>
-<p>Il fait intervenir <b>cinq éléments</b>, qui forment l'<b>arc réflexe</b> :</p>
-<div class="steps four"><div>Récepteur<span>fuseau neuromusculaire, dans le muscle</span></div><div>Neurone sensoriel<span>fibre afférente ; corps cellulaire dans le ganglion rachidien</span></div><div>Centre nerveux<span>moelle épinière</span></div><div>Motoneurone<span>fibre efférente ; corps cellulaire dans la corne ventrale</span></div></div>
-<p>Le cinquième élément est l'<b>effecteur</b> : le muscle lui-même, qui se raccourcit. Le muscle est donc à la fois <b>capteur et effecteur</b>.</p>
-<p>Entre le neurone sensoriel et le motoneurone, il n'y a qu'<b>une seule synapse</b> : le réflexe myotatique est <b>monosynaptique</b>, donc très rapide. Pendant ce temps, le muscle antagoniste est relâché grâce à un interneurone inhibiteur.</p>`,
-      autrement: 'Le muscle s\'étire, son capteur prévient la moelle épinière, qui renvoie aussitôt l\'ordre de se contracter. Le cerveau n\'est même pas consulté : c\'est un circuit court, automatique.',
+      t: 'Le réflexe myotatique, une réponse automatique',
+      html: `<p class="def">Un <b>réflexe</b> est une réponse motrice <b>rapide</b>, <b>involontaire</b> et <b>stéréotypée</b> (toujours la même) à une stimulation. Le <b>réflexe myotatique</b> est la contraction d'un muscle en réponse à son <b>propre étirement</b>.</p>
+<p>Le plus étudié est le <b>réflexe achilléen</b> : un coup sur le tendon d'Achille étire le muscle extenseur du pied (le mollet), qui se contracte en retour : le pied s'étend. Le réflexe rotulien (sous le genou) fonctionne de la même façon. Plus le coup est fort, plus la réponse est intense.</p>
+<p><b>Comment sait-on que le centre nerveux est la moelle épinière ?</b> Des électrodes posées sur la peau enregistrent l'activité électrique du muscle : c'est l'<b>électromyogramme</b> (EMG). Le muscle répond environ <b>30 ms</b> après le coup de marteau. Connaissant la vitesse du message nerveux (environ 60 à 100 m/s pour ces fibres), on calcule la distance aller-retour parcourue : elle correspond au trajet jambe → <b>moelle épinière</b> → jambe. Le cerveau est trop loin pour intervenir.</p>
+<p>À quoi sert ce réflexe ? Debout, la pesanteur étire sans cesse certains muscles ; leur contraction réflexe maintient le <b>tonus musculaire</b> (légère tension permanente) et donc la <b>posture</b> et l'équilibre. Pendant ce temps, le muscle <b>antagoniste</b> (celui qui a l'effet inverse sur l'articulation, comme biceps et triceps) est relâché.</p>`,
+      autrement: "Le muscle s'étire, son capteur prévient la moelle épinière, qui renvoie aussitôt l'ordre de se contracter. Le cerveau n'est même pas consulté : c'est un circuit court, automatique, qui te tient debout sans que tu y penses.",
     },
     {
-      t: 'Le message nerveux et la synapse',
-      html: `<p>Le long d'un neurone, le message est électrique : une suite de <b>potentiels d'action</b>, tous de même amplitude. L'information est codée par leur <b>fréquence</b> : un étirement plus fort donne des potentiels d'action plus rapprochés.</p>
-<p>D'un neurone à l'autre, ou du motoneurone au muscle, le message traverse une <b>synapse chimique</b> :</p>
-<ol><li>les potentiels d'action arrivent au bouton synaptique ;</li><li>des vésicules libèrent un <b>neurotransmetteur</b> dans la fente synaptique (plus il y a de potentiels d'action, plus il y en a) ;</li><li>il se fixe sur des <b>récepteurs</b> de la cellule suivante, ce qui déclenche une réponse électrique.</li></ol>
-<p>À la <b>jonction neuromusculaire</b>, le neurotransmetteur est l'<b>acétylcholine</b>. Le message est donc codé en fréquence de potentiels d'action dans le neurone, puis en <b>concentration</b> de neurotransmetteur dans la synapse.</p>
-<p>Un motoneurone reçoit des milliers de synapses, excitatrices ou inhibitrices. Il fait la « somme » de ces messages : c'est l'<b>intégration</b>. Il n'émet des potentiels d'action que si cette somme dépasse un seuil.</p>`,
-      autrement: 'Dans le neurone, l\'information voyage comme une rafale de bips : plus il y a de bips par seconde, plus le message est fort. À la synapse, les bips deviennent une quantité de « messagers chimiques ».',
+      t: "Les structures de l'arc réflexe",
+      html: `<p>Le message part du muscle, va à la moelle épinière et revient au muscle : c'est un <b>arc réflexe</b>. Il comporte cinq éléments :</p>
+<div class="steps four"><div>Récepteur<span>fuseau neuromusculaire, dans le muscle</span></div><div>Neurone sensoriel<span>afférent ; corps cellulaire dans le ganglion rachidien</span></div><div>Centre nerveux<span>moelle épinière : une synapse</span></div><div>Motoneurone<span>efférent ; corps cellulaire dans la substance grise</span></div></div>
+<p>Le cinquième élément est l'<b>effecteur</b> : le muscle lui-même. Le muscle est donc à la fois <b>capteur et effecteur</b>.</p>
+<ul><li>Le <b>fuseau neuromusculaire</b> est un <b>mécanorécepteur</b> : quelques cellules musculaires entourées par les terminaisons d'un neurone sensoriel. Il transforme l'étirement en message nerveux.</li>
+<li>La <b>moelle épinière</b>, dans le canal des vertèbres, montre en coupe une <b>substance grise</b> centrale (en forme de papillon, avec les corps cellulaires des neurones) entourée de <b>substance blanche</b> (les fibres nerveuses, entourées de myéline, qui montent et descendent).</li>
+<li>Le <b>neurone sensoriel</b> a son corps cellulaire dans le <b>ganglion rachidien</b>, sur la <b>racine dorsale</b> du nerf rachidien (neurone « en T »). Il entre dans la moelle par cette racine.</li>
+<li>Le <b>motoneurone</b> a son corps cellulaire dans la <b>corne ventrale</b> de la substance grise ; son axone sort par la <b>racine ventrale</b>.</li>
+<li>Entre les deux, une <b>seule synapse</b>, dans la substance grise : le réflexe myotatique est <b>monosynaptique</b>, d'où sa rapidité.</li>
+<li>Le motoneurone se termine sur les fibres musculaires par une synapse neuromusculaire, la <b>plaque motrice</b>. Chaque fibre musculaire est commandée par <b>un seul</b> motoneurone.</li></ul>
+<p><b>Comment le sait-on ? Les expériences de Magendie (1822).</b> Chez l'animal, on sectionne une racine du nerf rachidien : section de la <b>racine dorsale</b> → la région innervée perd sa <b>sensibilité</b> mais reste mobile ; section de la <b>racine ventrale</b> → elle perd sa <b>motricité</b> mais reste sensible. Le message sensoriel entre donc par la racine dorsale et le message moteur sort par la racine ventrale. Les expériences de <b>Waller</b> (1850) complètent : la partie d'une fibre séparée de son corps cellulaire dégénère, ce qui permet de localiser les corps cellulaires.</p>`,
+      autrement: "Retiens « dorsal = entrée sensorielle, ventral = sortie motrice ». Le neurone sensoriel range son corps cellulaire dehors, dans le ganglion ; le motoneurone garde le sien dedans, dans la substance grise.",
     },
     {
-      t: 'Le mouvement volontaire',
-      html: `<p>Un mouvement volontaire est commandé par le <b>cortex moteur</b>, une bande du cortex cérébral. Chaque région de ce cortex commande une partie du corps : c'est la <b>somatotopie</b>, représentée par un « homoncule » où la main et la bouche occupent une grande place.</p>
-<p>Les neurones du cortex moteur envoient leurs messages par la moelle épinière jusqu'aux motoneurones, qui commandent les muscles. Le <b>motoneurone</b> est la voie finale commune du réflexe et du mouvement volontaire.</p>
-<p class="def">La <b>plasticité cérébrale</b> : les connexions entre neurones se modifient avec l'apprentissage et l'entraînement. Le cortex d'un pianiste consacre plus de neurones aux doigts. Après un accident, d'autres régions peuvent en partie prendre le relais.</p>`,
-      autrement: 'Le cerveau a une « carte » du corps. Plus tu t\'entraînes à un geste, plus la zone de la carte qui le commande grandit et se connecte mieux.',
+      t: 'Le message nerveux : un signal électrique',
+      html: `<p>Au repos, l'intérieur d'un neurone est négatif par rapport à l'extérieur : c'est le <b>potentiel de repos</b>, environ <b>−70 mV</b>, dû à une répartition inégale des ions de part et d'autre de la membrane.</p>
+<p class="def">Si une stimulation atteint une valeur <b>seuil</b>, la membrane répond par un <b>potentiel d'action</b> (PA) : une inversion brève et locale de la polarité, qui se propage le long de l'axone <b>sans s'affaiblir</b>. C'est l'unité du message nerveux.</p>
+<p>Un PA dure environ 1 à 2 ms et comprend trois phases : <b>dépolarisation</b> (de −70 mV jusqu'à environ +30 mV), <b>repolarisation</b>, puis <b>hyperpolarisation</b> brève avant le retour au repos.</p>
+<ul><li><b>Loi du tout ou rien</b> : sous le seuil, aucun PA ; au-dessus, un PA d'amplitude maximale. L'amplitude ne dépend pas de l'intensité de la stimulation.</li>
+<li><b>Codage en fréquence</b> : une stimulation plus intense déclenche des PA plus <b>rapprochés</b>. Le message nerveux est donc codé par la <b>fréquence</b> des PA, pas par leur taille.</li>
+<li>Un <b>nerf</b> est un faisceau de centaines de fibres. Plus la stimulation est forte, plus il y a de fibres activées (<b>recrutement</b>) : la réponse globale du nerf grandit, contrairement à celle d'une fibre isolée.</li></ul>`,
+      autrement: "Le PA, c'est un « bip » toujours de la même taille. Pour dire « fort », le neurone ne crie pas plus fort : il bipe plus souvent. Dans un nerf, c'est différent : un coup plus fort fait biper plus de fils à la fois.",
     },
     {
-      t: 'Le cerveau, un organe fragile',
-      html: `<p>Le cerveau peut être abîmé de plusieurs façons :</p>
-<ul><li><b>Accidents vasculaires cérébraux</b> (AVC) ou traumatismes : des neurones meurent et ne se renouvellent presque pas ; un mouvement peut être perdu, puis en partie récupéré grâce à la plasticité et à la rééducation.</li>
-<li><b>Substances</b> : alcool, cannabis, cocaïne, certains médicaments agissent sur les synapses (ils imitent, bloquent ou prolongent l'action d'un neurotransmetteur). Ils peuvent provoquer une dépendance et des troubles du mouvement ou de la mémoire.</li></ul>
-<p>Protéger son cerveau : casque, sommeil suffisant, pas d'alcool ni de drogue, surtout à l'adolescence, quand le cerveau est encore en maturation.</p>`,
-      autrement: 'Beaucoup de drogues trompent les synapses : elles se font passer pour un neurotransmetteur ou l\'empêchent d\'être éliminé. Le cerveau finit par s\'y habituer, c\'est la dépendance.',
+      t: 'La synapse : un relais chimique',
+      html: `<p>Une <b>synapse</b> relie un neurone <b>présynaptique</b> à une cellule <b>postsynaptique</b> (un autre neurone ou une fibre musculaire), séparés par la <b>fente synaptique</b>. Le signal électrique ne peut pas la franchir : il est relayé par une molécule, le <b>neurotransmetteur</b>, toujours dans le même sens.</p>
+<ol><li>Les PA arrivent au bouton synaptique.</li><li>Des <b>vésicules</b> fusionnent avec la membrane et libèrent le neurotransmetteur dans la fente : c'est l'<b>exocytose</b>.</li><li>Le neurotransmetteur se fixe sur des <b>récepteurs spécifiques</b> de la membrane postsynaptique, ce qui modifie sa polarisation : si le seuil est atteint, de nouveaux PA naissent.</li><li>Le neurotransmetteur est ensuite dégradé ou recapté : la transmission s'arrête.</li></ol>
+<p class="def">Le message est codé en <b>fréquence de PA</b> dans le neurone, puis en <b>concentration de neurotransmetteur</b> dans la synapse : plus les PA sont fréquents, plus de vésicules libèrent leur contenu.</p>
+<p><b>À la plaque motrice</b>, le neurotransmetteur est l'<b>acétylcholine</b>. Sa fixation déclenche un <b>PA musculaire</b> qui se propage dans la fibre, provoque la sortie des ions <b>calcium</b> du <b>réticulum sarcoplasmique</b> et donc la <b>contraction</b> (voir le chapitre « Produire le mouvement »).</p>
+<p><b>Agonistes et antagonistes.</b> Une molécule qui se fixe sur un récepteur et l'active comme le neurotransmetteur est un <b>agoniste</b> ; une molécule qui le bloque est un <b>antagoniste</b>. Le <b>curare</b>, utilisé en chirurgie pour relâcher les muscles, est un antagoniste du récepteur à l'acétylcholine : le modèle moléculaire montre qu'il maintient le récepteur fermé. Le motoneurone émet toujours des PA, mais le muscle ne se contracte plus.</p>`,
+      autrement: "La synapse est un fossé : l'électricité ne passe pas, alors le neurone y jette des messagers chimiques. Plus il reçoit de bips, plus il en jette. De l'autre côté, des serrures (récepteurs) reconnaissent ces messagers. Le curare bouche les serrures.",
+    },
+    {
+      t: 'Le cerveau commande le mouvement volontaire',
+      html: `<p>Un mouvement volontaire est commandé par le <b>cortex moteur</b>, une région de la surface du cerveau (substance grise) située dans le <b>lobe frontal</b> de chaque hémisphère. L'<b>aire motrice primaire</b> commande directement les mouvements ; l'aire prémotrice les prépare.</p>
+<p><b>Comment le sait-on ?</b> L'<b>IRM fonctionnelle</b> (IRMf) montre les zones du cerveau actives pendant une tâche. Quand une personne bouge la main gauche, une zone du cortex moteur de l'hémisphère <b>droit</b> s'active. (L'IRM simple, elle, montre seulement la structure du cerveau.)</p>
+<p class="def">Chaque région de l'aire motrice primaire commande une partie précise du corps : c'est la <b>somatotopie</b>. On la représente par une <b>carte motrice</b> ou un <b>homoncule moteur</b>, où les mains, le visage et la langue sont énormes : ce sont les parties aux mouvements les plus fins, qui mobilisent le plus de neurones.</p>
+<ul><li>Les <b>neurones pyramidaux</b> du cortex moteur envoient le message par de longs axones qui descendent vers la moelle épinière.</li>
+<li>Ces fibres <b>changent de côté</b> dans le <b>bulbe rachidien</b> (tronc cérébral) : l'hémisphère gauche commande la moitié droite du corps. La commande est <b>controlatérale</b>.</li>
+<li>Dans la moelle, elles font synapse avec les <b>motoneurones</b>, qui commandent les muscles. Le motoneurone est la <b>voie finale commune</b> du réflexe et du mouvement volontaire.</li></ul>
+<p>Le cerveau ne contient pas que des neurones : les <b>cellules gliales</b> assurent leur bon fonctionnement. Parmi elles, les <b>oligodendrocytes</b> forment la <b>gaine de myéline</b> autour des axones, qui accélère la conduction des messages. Dans la <b>sclérose en plaques</b>, cette myéline est détruite : les messages passent mal.</p>`,
+      autrement: "Le cerveau a une « carte » du corps, et chaque côté du cerveau pilote le côté opposé du corps, car les câbles se croisent dans le tronc cérébral. Plus une partie du corps fait des gestes fins, plus sa place sur la carte est grande.",
+    },
+    {
+      t: "Le motoneurone, un intégrateur",
+      html: `<p>Un motoneurone reçoit des milliers de synapses : des neurones sensoriels (réflexe), des neurones pyramidaux (mouvement volontaire), des interneurones…</p>
+<ul><li>Une <b>synapse excitatrice</b> (par exemple à acétylcholine) <b>dépolarise</b> la membrane du motoneurone : elle le rapproche du seuil.</li>
+<li>Une <b>synapse inhibitrice</b> (par exemple à <b>GABA</b>) l'<b>hyperpolarise</b> : elle l'éloigne du seuil.</li></ul>
+<p>Ces petites variations, les <b>potentiels postsynaptiques</b>, s'additionnent sur le corps cellulaire :</p>
+<ul><li><b>Sommation spatiale</b> : des messages venus de <b>plusieurs synapses différentes</b> au même moment s'additionnent.</li>
+<li><b>Sommation temporelle</b> : des PA <b>rapprochés</b> arrivant par une <b>même synapse</b> s'additionnent avant que l'effet du précédent ne s'efface.</li></ul>
+<p class="def">C'est l'<b>intégration</b> : à chaque instant, le motoneurone fait la somme de tous ces messages et élabore <b>un seul message moteur</b>, codé en fréquence de PA, qui part vers le muscle. Si la somme n'atteint pas le seuil, aucun PA ne part.</p>`,
+      autrement: "Le motoneurone est un chef d'équipe qui écoute tout le monde : certains lui disent « vas-y », d'autres « stop ». Il fait le compte (qui parle, et combien de fois de suite) et ne donne qu'un seul ordre au muscle.",
+    },
+    {
+      t: 'La plasticité cérébrale',
+      html: `<p>Les cartes motrices de deux personnes ne sont pas identiques : elles dépendent de leur histoire, et surtout de leurs <b>apprentissages</b>. Chez un pianiste ou un violoniste, la zone qui commande les doigts est plus étendue. Même chez l'adulte, quelques semaines d'entraînement à un geste améliorent la performance et étendent la zone motrice correspondante.</p>
+<p class="def">La <b>plasticité cérébrale</b> est la capacité du cerveau à se remanier tout au long de la vie, en créant, renforçant ou supprimant des connexions entre neurones. Elle est à la base de l'<b>apprentissage</b>.</p>
+<p>Elle explique aussi la <b>récupération</b> après un accident vasculaire cérébral (AVC) touchant le cortex moteur : avec la <b>rééducation</b>, des régions voisines de la zone détruite sont recrutées pour commander à nouveau les mouvements perdus. Quelques <b>nouveaux neurones</b> peuvent aussi se former et s'intégrer aux réseaux, mais en faible nombre : c'est une piste de recherche contre les maladies neurodégénératives.</p>`,
+      autrement: "Ton cerveau n'est pas câblé une fois pour toutes : chaque fois que tu répètes un geste, tu renforces et tu élargis le circuit qui le commande. C'est pour ça que l'entraînement paie, et que la rééducation marche.",
+    },
+    {
+      t: 'Un système nerveux fragile',
+      html: `<p>Les centres nerveux sont des tissus fragiles, protégés par le crâne et la colonne vertébrale. Les neurones détruits ne se renouvellent presque pas. Plusieurs atteintes entraînent une perte de motricité, et chacune nous renseigne sur le fonctionnement normal :</p>
+<div class="tbl"><table><thead><tr><th>Atteinte</th><th>Ce qui se passe</th><th>Conséquence</th><th>Ce qu'on en déduit</th></tr></thead><tbody>
+<tr><td><b>AVC</b></td><td>Un vaisseau du cerveau est bouché ou rompu : les neurones d'une zone meurent</td><td>Si l'aire motrice est touchée : paralysie d'un côté du corps (<b>hémiplégie</b>), du côté opposé à la lésion</td><td>Le cortex moteur commande le mouvement volontaire ; la commande est controlatérale</td></tr>
+<tr><td><b>Lésion de la moelle épinière</b></td><td>Section accidentelle des voies motrices</td><td>Paralysie sous la lésion : <b>paraplégie</b> (membres inférieurs) ou <b>tétraplégie</b> (quatre membres et tronc)</td><td>Les messages moteurs volontaires descendent par la moelle</td></tr>
+<tr><td><b>Maladie de Parkinson</b></td><td>Disparition progressive de neurones à <b>dopamine</b> situés en profondeur dans l'encéphale (substance noire)</td><td>Tremblements au repos, lenteur et raideur des mouvements</td><td>D'autres régions du cerveau participent au contrôle du mouvement</td></tr>
+<tr><td><b>Sclérose en plaques</b></td><td>Destruction de la gaine de myéline</td><td>Messages ralentis : troubles moteurs et sensitifs</td><td>La myéline est indispensable à une conduction rapide</td></tr>
+<tr><td><b>Myasthénie</b></td><td>Maladie auto-immune : des anticorps bloquent les récepteurs à acétylcholine de la plaque motrice</td><td>Fatigue et faiblesse musculaire croissantes</td><td>Le message moteur passe au muscle par la plaque motrice</td></tr></tbody></table></div>
+<p>Le système nerveux peut aussi être la cible d'<b>infections</b> virales ou bactériennes (méningite, poliomyélite…).</p>`,
+      autrement: "Chaque maladie « coupe » le circuit à un endroit différent : le cortex (AVC), le câble de la moelle (accident), la gaine du câble (sclérose en plaques), la prise entre nerf et muscle (myasthénie). Savoir où ça coupe, c'est comprendre où passe le message.",
+    },
+    {
+      t: 'Substances, récompense et addiction',
+      html: `<p>Les neurotransmetteurs sont fabriqués par l'organisme : ce sont des molécules <b>endogènes</b>. D'autres molécules, <b>exogènes</b> (apportées de l'extérieur), agissent aussi sur les synapses du cerveau : alcool, nicotine, cannabis, cocaïne, caféine, certains médicaments. Elles peuvent <b>imiter</b> un neurotransmetteur, le <b>bloquer</b> ou <b>prolonger</b> son action.</p>
+<p class="def">Beaucoup agissent sur le <b>circuit de la récompense</b>, un ensemble de neurones dont l'activité, par la libération de <b>dopamine</b>, procure du plaisir. En augmentant cette libération, ces substances donnent envie de recommencer : c'est le mécanisme de l'<b>addiction</b>.</p>
+<p><b>Exemple : le THC du cannabis.</b> Normalement, des neurones à <b>GABA</b> freinent les neurones à dopamine du circuit de la récompense. Le THC se fixe sur des récepteurs (récepteurs aux cannabinoïdes) des neurones à GABA et diminue leur activité : le frein est levé, plus de dopamine est libérée, d'où la sensation de plaisir.</p>
+<p>Ces substances modifient le comportement et diminuent les capacités cognitives (attention, mémoire), d'autant plus que le cerveau est encore en maturation à l'adolescence. La santé du cerveau dépend aussi de nos <b>comportements</b> : port du casque, sommeil suffisant, pas d'alcool ni de drogue.</p>`,
+      autrement: "Le circuit de la récompense dit « c'était bien, recommence ». Les drogues piratent ce circuit : elles font couler la dopamine sans raison. Le cerveau en redemande, puis s'y habitue : c'est l'addiction.",
     },
   ],
-  chezNous: "Le <b>khat</b> (mirà), mâché dans le Nord de Madagascar, contient une substance proche des amphétamines. Elle agit sur les synapses en augmentant l'effet de la dopamine : excitation, perte d'appétit, puis fatigue et risque de dépendance. C'est un exemple concret de la fragilité du cerveau face aux substances.",
+  chezNous: "Le <b>khat</b> (mirà), mâché dans le Nord de Madagascar, contient une substance proche des amphétamines. Elle agit sur les synapses du circuit de la récompense en augmentant l'effet de la dopamine : excitation, perte d'appétit, puis fatigue et risque de dépendance. C'est un exemple concret de la fragilité du cerveau face aux substances. Autre exemple proche de nous : les <b>accidents de deux-roues sans casque</b>, une cause fréquente de lésions du cerveau et de la moelle épinière.",
   defs: [
-    ['Réflexe myotatique', 'Contraction involontaire d\'un muscle en réponse à son propre étirement.'],
-    ['Fuseau neuromusculaire', 'Récepteur sensible à l\'étirement, situé dans le muscle.'],
-    ['Neurone afférent', 'Neurone sensoriel qui conduit le message du récepteur vers la moelle épinière.'],
-    ['Motoneurone', 'Neurone qui conduit le message de la moelle épinière vers le muscle.'],
-    ['Potentiel d\'action', 'Brève inversion de la tension électrique de la membrane d\'un neurone ; unité du message nerveux.'],
-    ['Synapse', 'Zone de communication entre un neurone et une autre cellule, par un neurotransmetteur.'],
-    ['Acétylcholine', 'Neurotransmetteur libéré à la jonction neuromusculaire.'],
-    ['Intégration', 'Sommation par un neurone des messages excitateurs et inhibiteurs qu\'il reçoit.'],
-    ['Somatotopie', 'Correspondance entre une zone du cortex moteur et une partie du corps.'],
-    ['Plasticité cérébrale', 'Capacité du cerveau à modifier ses connexions avec l\'expérience.'],
+    ['Réflexe', 'Réponse motrice rapide, involontaire et stéréotypée à une stimulation.'],
+    ['Réflexe myotatique', 'Contraction involontaire d\'un muscle en réponse à son propre étirement (ex. : réflexe achilléen).'],
+    ['Tonus musculaire', 'Légère contraction permanente des muscles, entretenue par le réflexe myotatique, qui maintient la posture.'],
+    ['Muscles antagonistes', 'Paire de muscles de part et d\'autre d\'une articulation, aux effets opposés (ex. : biceps et triceps).'],
+    ['Fuseau neuromusculaire', 'Récepteur sensible à l\'étirement (mécanorécepteur), situé dans le muscle.'],
+    ['Ganglion rachidien', 'Renflement de la racine dorsale du nerf rachidien, qui contient les corps cellulaires des neurones sensoriels.'],
+    ['Neurone afférent', 'Neurone sensoriel qui conduit le message du récepteur vers la moelle épinière, par la racine dorsale.'],
+    ['Motoneurone', 'Neurone efférent qui conduit le message de la moelle épinière vers le muscle, par la racine ventrale.'],
+    ['Réflexe monosynaptique', 'Réflexe dont l\'arc ne comporte qu\'une synapse, entre le neurone sensoriel et le motoneurone.'],
+    ['Potentiel de repos', 'Différence de potentiel de part et d\'autre de la membrane d\'un neurone au repos, environ −70 mV.'],
+    ['Potentiel d\'action', 'Brève inversion locale de la polarité de la membrane, d\'amplitude constante, qui se propage le long de l\'axone ; unité du message nerveux.'],
+    ['Loi du tout ou rien', 'Sous le seuil, pas de potentiel d\'action ; au-dessus, un potentiel d\'action d\'amplitude maximale.'],
+    ['Synapse', 'Zone de transmission du message entre un neurone et une autre cellule, par un neurotransmetteur.'],
+    ['Neurotransmetteur', 'Molécule libérée par le neurone présynaptique, qui se fixe sur les récepteurs de la cellule postsynaptique.'],
+    ['Plaque motrice', 'Synapse entre un motoneurone et une fibre musculaire ; neurotransmetteur : l\'acétylcholine.'],
+    ['Antagoniste', 'Molécule qui se fixe sur un récepteur sans l\'activer et l\'empêche de fonctionner (ex. : le curare).'],
+    ['Cortex moteur', 'Région de la surface du cerveau, dans le lobe frontal, qui commande les mouvements volontaires.'],
+    ['Somatotopie', 'Correspondance entre une zone du cortex moteur et une partie du corps (homoncule moteur).'],
+    ['Commande controlatérale', 'Chaque hémisphère commande la moitié opposée du corps, car les voies motrices se croisent dans le bulbe rachidien.'],
+    ['Cellules gliales', 'Cellules du tissu nerveux, autres que les neurones, qui assurent leur fonctionnement (ex. : oligodendrocytes, qui forment la myéline).'],
+    ['Intégration', 'Élaboration par un neurone d\'un message unique à partir de tous les messages excitateurs et inhibiteurs qu\'il reçoit.'],
+    ['Sommation spatiale', 'Addition des effets de messages arrivant au même moment par plusieurs synapses différentes.'],
+    ['Sommation temporelle', 'Addition des effets de potentiels d\'action rapprochés arrivant par une même synapse.'],
+    ['Plasticité cérébrale', 'Capacité du cerveau à remanier ses connexions tout au long de la vie, avec l\'apprentissage ou après une lésion.'],
+    ['Circuit de la récompense', 'Réseau de neurones dont l\'activité, par la libération de dopamine, procure du plaisir.'],
+    ['Molécule exogène', 'Molécule apportée de l\'extérieur (drogue, médicament) qui peut agir sur les synapses.'],
   ],
   fiche: {
     essentiel: [
-      'Arc réflexe : fuseau neuromusculaire → neurone afférent → moelle épinière → motoneurone → muscle.',
-      'Réflexe myotatique : monosynaptique, le muscle est capteur et effecteur.',
-      'Message nerveux : codé en fréquence de potentiels d\'action ; à la synapse, en concentration de neurotransmetteur.',
-      'Jonction neuromusculaire : acétylcholine.',
-      'Le motoneurone intègre les messages excitateurs et inhibiteurs.',
-      'Mouvement volontaire : cortex moteur (somatotopie) → moelle → motoneurone → muscle ; plasticité cérébrale.',
+      'Réflexe myotatique : réponse rapide, involontaire, stéréotypée d\'un muscle à son propre étirement (ex. : achilléen). Délai ≈ 30 ms → centre = moelle épinière. Rôle : tonus et posture.',
+      'Arc réflexe : fuseau neuromusculaire → neurone afférent (ganglion rachidien, racine dorsale) → moelle (1 synapse) → motoneurone (corne ventrale, racine ventrale) → muscle. Magendie : dorsale = sensibilité, ventrale = motricité.',
+      'Message nerveux : potentiel de repos −70 mV ; PA au-delà d\'un seuil, tout ou rien, amplitude constante ; intensité codée en fréquence de PA. Nerf : recrutement de fibres.',
+      'Synapse : PA → exocytose du neurotransmetteur → fixation sur des récepteurs spécifiques → réponse postsynaptique. Codage en concentration de neurotransmetteur.',
+      'Plaque motrice : acétylcholine → PA musculaire → Ca²⁺ du réticulum sarcoplasmique → contraction. Curare = antagoniste du récepteur.',
+      'Mouvement volontaire : aire motrice primaire (lobe frontal, somatotopie, homoncule ; IRMf) → neurones pyramidaux → croisement dans le bulbe (controlatéral) → motoneurone, voie finale commune.',
+      'Intégration : synapses excitatrices (dépolarisation) et inhibitrices (GABA, hyperpolarisation) ; sommations spatiale et temporelle → un seul message moteur.',
+      'Plasticité cérébrale : cartes motrices remaniées par l\'apprentissage ; récupération après AVC avec la rééducation.',
+      'Fragilité : AVC (hémiplégie), lésion de moelle (paraplégie, tétraplégie), Parkinson, sclérose en plaques, myasthénie. Drogues : circuit de la récompense, dopamine, addiction.',
     ],
-    retenir: 'Réflexe ou volontaire, tout mouvement passe par le motoneurone : le réflexe part de la moelle épinière, le mouvement volontaire du cortex moteur.',
+    retenir: 'Réflexe ou volontaire, tout mouvement passe par le motoneurone : le réflexe part de la moelle épinière, le mouvement volontaire du cortex moteur. Le message est électrique dans les neurones (fréquence de PA) et chimique dans les synapses (concentration de neurotransmetteur).',
     pieges: [
       'Le corps cellulaire du neurone sensoriel est dans le ganglion rachidien, pas dans la moelle épinière.',
-      'L\'amplitude d\'un potentiel d\'action ne change pas : c\'est la fréquence qui code l\'intensité.',
-      'Schéma de l\'arc réflexe : n\'oublie aucun des cinq éléments et mets des flèches dans le sens du message.',
+      'L\'amplitude d\'un potentiel d\'action ne change pas : c\'est la fréquence qui code l\'intensité (ne pas confondre avec la réponse d\'un nerf entier, qui grandit par recrutement).',
+      'Racine dorsale = sensorielle ; racine ventrale = motrice.',
+      'Le cortex moteur droit commande la moitié gauche du corps.',
+      'Sommation spatiale = plusieurs synapses en même temps ; temporelle = une même synapse, plusieurs PA rapprochés.',
+      'Avec du curare, le motoneurone émet toujours des PA : c\'est la plaque motrice qui est bloquée.',
     ],
   },
   mind: [
-    { t: 'Arc réflexe', items: ['Fuseau neuromusculaire', 'Neurone afférent', 'Moelle épinière', 'Motoneurone', 'Muscle'] },
-    { t: 'Message nerveux', items: ['Potentiels d\'action', 'Codage en fréquence', 'Synapse chimique', 'Acétylcholine'] },
-    { t: 'Intégration', items: ['Synapses excitatrices', 'Synapses inhibitrices', 'Seuil'] },
-    { t: 'Mouvement volontaire', items: ['Cortex moteur', 'Somatotopie', 'Plasticité'] },
-    { t: 'Cerveau fragile', items: ['AVC', 'Drogues et synapses', 'Dépendance'] },
+    { t: 'Réflexe myotatique', items: ['Rapide, involontaire, stéréotypé', 'EMG : 30 ms → moelle', 'Tonus, posture'] },
+    { t: 'Arc réflexe', items: ['Fuseau neuromusculaire', 'Neurone afférent, ganglion, racine dorsale', 'Moelle : 1 synapse', 'Motoneurone, racine ventrale', 'Muscle'] },
+    { t: 'Message nerveux', items: ['Repos −70 mV', 'PA, seuil, tout ou rien', 'Codage en fréquence'] },
+    { t: 'Synapse', items: ['Exocytose', 'Récepteurs', 'Codage en concentration', 'Acétylcholine, curare'] },
+    { t: 'Mouvement volontaire', items: ['Cortex moteur, somatotopie', 'Croisement dans le bulbe', 'Myéline, cellules gliales'] },
+    { t: 'Intégration', items: ['Excitatrice / inhibitrice (GABA)', 'Sommation spatiale', 'Sommation temporelle'] },
+    { t: 'Plasticité', items: ['Apprentissage', 'Récupération après AVC'] },
+    { t: 'Cerveau fragile', items: ['AVC, moelle, Parkinson', 'SEP, myasthénie', 'Récompense, dopamine, addiction'] },
   ],
-  interactifs: [{ kind: 'cerveau', titre: 'Explore le cerveau', consigne: 'Touche chaque zone pour découvrir son rôle, puis relève le défi : retrouve les zones demandées.' }],
+  interactifs: [
+    { kind: 'fibre', titre: 'Stimule une fibre nerveuse', consigne: 'Règle l\'intensité de la stimulation et observe les potentiels d\'action : trouve le seuil, puis regarde ce qui change (et ce qui ne change pas) quand tu augmentes l\'intensité.' },
+    { kind: 'sommation', titre: 'Le motoneurone fait ses comptes', consigne: 'Active un ou plusieurs neurones qui font synapse avec le motoneurone, choisis le nombre de PA qu\'ils envoient, puis stimule. Le muscle se contracte-t-il ?' },
+    { kind: 'legende', titre: 'Complète le schéma de l\'arc réflexe achilléen', consigne: 'Place chaque étiquette dans la bonne case. Ce schéma bilan est à savoir refaire par cœur.', w: 560, h: 440, titreSchema: 'Arc réflexe du réflexe achilléen',
+      zones: [{ x: 8, y: 8, w: 250, h: 424, c: '#2e86ab', t: 'Jambe' }, { x: 300, y: 8, w: 252, h: 424, c: '#6c4ce0', t: 'Nerf rachidien et moelle épinière' }],
+      nodes: [
+        { id: 'st', x: 133, y: 60, w: 220, label: 'Étirement du muscle', fixe: true },
+        { id: 'fu', x: 133, y: 140, w: 220, label: 'Fuseau neuromusculaire' },
+        { id: 'na', x: 426, y: 140, w: 230, label: 'Neurone afférent' },
+        { id: 'ga', x: 426, y: 210, w: 230, label: 'Ganglion rachidien' },
+        { id: 'sy', x: 426, y: 280, w: 230, label: 'Synapse (substance grise)' },
+        { id: 'mn', x: 426, y: 350, w: 230, label: 'Motoneurone' },
+        { id: 'pm', x: 133, y: 350, w: 220, label: 'Plaque motrice' },
+        { id: 'mu', x: 133, y: 410, w: 220, label: 'Contraction du muscle extenseur' },
+      ],
+      edges: [['st', 'fu', 'nerf'], ['fu', 'na', 'nerf'], ['na', 'ga', 'nerf'], ['ga', 'sy', 'nerf'], ['sy', 'mn', 'nerf'], ['mn', 'pm', 'nerf'], ['pm', 'mu', 'nerf']],
+      conclusion: "Le message sensoriel entre dans la moelle par la racine dorsale (corps cellulaire dans le ganglion rachidien), passe une seule synapse dans la substance grise, et ressort par la racine ventrale jusqu'à la plaque motrice : le muscle étiré se contracte." },
+    { kind: 'cerveau', titre: 'Explore le cerveau', consigne: 'Touche chaque zone pour découvrir son rôle, puis relève le défi : retrouve les zones demandées.' },
+  ],
   schema: {
     kind: 'flow',
-    titre: 'Le trajet du message dans le réflexe myotatique',
+    titre: 'Le trajet du message dans le réflexe achilléen',
     consigne: 'Clique sur chaque étape pour suivre le message, de l\'étirement à la contraction.',
     steps: [
-      { t: 'Étirement', sub: 'stimulus', d: 'Le coup de marteau sous le genou étire le muscle de la cuisse (quadriceps).' },
+      { t: 'Étirement', sub: 'stimulus', d: 'Le coup de marteau sur le tendon d\'Achille étire le muscle extenseur du pied (mollet).' },
       { t: 'Fuseau neuromusculaire', sub: 'récepteur', d: 'Le fuseau, sensible à l\'étirement, déclenche des potentiels d\'action d\'autant plus fréquents que l\'étirement est fort.' },
-      { t: 'Neurone afférent', sub: 'nerf rachidien', d: 'Le message monte vers la moelle épinière. Le corps cellulaire de ce neurone est dans le ganglion rachidien.' },
-      { t: 'Moelle épinière', sub: 'centre nerveux', d: 'Une seule synapse relie directement le neurone afférent au motoneurone : réflexe monosynaptique.' },
-      { t: 'Motoneurone', sub: 'fibre efférente', d: 'Corps cellulaire dans la corne ventrale. Il conduit le message jusqu\'au muscle et libère de l\'acétylcholine à la jonction neuromusculaire.' },
-      { t: 'Contraction', sub: 'réponse', d: 'Le muscle étiré se raccourcit : la jambe se lève. Le muscle antagoniste, lui, est relâché.' },
+      { t: 'Neurone afférent', sub: 'racine dorsale', d: 'Le message monte vers la moelle épinière par la racine dorsale. Le corps cellulaire de ce neurone est dans le ganglion rachidien.' },
+      { t: 'Moelle épinière', sub: 'centre nerveux', d: 'Dans la substance grise, une seule synapse relie le neurone afférent au motoneurone : réflexe monosynaptique. Le message y devient chimique.' },
+      { t: 'Motoneurone', sub: 'racine ventrale', d: 'Corps cellulaire dans la corne ventrale. Le message ressort par la racine ventrale jusqu\'au muscle.' },
+      { t: 'Plaque motrice', sub: 'synapse neuromusculaire', d: 'L\'acétylcholine libérée se fixe sur ses récepteurs : un potentiel d\'action musculaire naît et libère le calcium du réticulum sarcoplasmique.' },
+      { t: 'Contraction', sub: 'réponse', d: 'Le muscle étiré se raccourcit : le pied s\'étend, environ 30 ms après le coup. Le muscle antagoniste, lui, est relâché.' },
     ],
   },
   quiz: [
     { q: 'Dans le réflexe myotatique, le récepteur est…', o: ['la peau', 'le fuseau neuromusculaire', 'la moelle épinière'], a: 1, e: 'Le fuseau neuromusculaire, dans le muscle, est sensible à l\'étirement.', n: 'Arc réflexe' },
     { q: 'Où se trouve le corps cellulaire du neurone sensoriel ?', o: ['Dans le ganglion rachidien', 'Dans la corne ventrale de la moelle', 'Dans le cortex moteur'], a: 0, e: 'Le corps cellulaire du neurone afférent est dans le ganglion rachidien ; celui du motoneurone est dans la corne ventrale.', n: 'Arc réflexe' },
     { q: 'Le réflexe myotatique est dit monosynaptique parce que…', o: ['il ne fait intervenir qu\'un muscle', 'une seule synapse relie le neurone sensoriel au motoneurone', 'il n\'y a qu\'un neurone'], a: 1, e: 'Une seule synapse dans la moelle épinière : c\'est ce qui le rend très rapide.', n: 'Arc réflexe' },
-    { q: 'Comment l\'intensité d\'un message nerveux est-elle codée dans un neurone ?', o: ['Par l\'amplitude des potentiels d\'action', 'Par leur fréquence', 'Par leur durée'], a: 1, e: 'Les potentiels d\'action ont tous la même amplitude ; c\'est leur fréquence qui varie.', n: 'Message nerveux' },
-    { q: 'Le neurotransmetteur de la jonction neuromusculaire est…', o: ['l\'adrénaline', 'l\'acétylcholine', 'l\'insuline'], a: 1, e: 'L\'acétylcholine, libérée par le motoneurone, se fixe sur les récepteurs de la fibre musculaire.', n: 'Synapse' },
+    { q: 'Après section de la racine ventrale d\'un nerf rachidien, la région innervée…', o: ['perd sa motricité mais reste sensible', 'perd sa sensibilité mais reste mobile', 'perd les deux'], a: 0, e: 'Expérience de Magendie : la racine ventrale contient les fibres motrices ; la racine dorsale, les fibres sensorielles.', n: 'Arc réflexe' },
+    { q: 'Comment l\'intensité d\'un message nerveux est-elle codée dans un neurone ?', o: ['Par l\'amplitude des potentiels d\'action', 'Par leur fréquence', 'Par leur durée'], a: 1, e: 'Les potentiels d\'action ont tous la même amplitude (tout ou rien) ; c\'est leur fréquence qui varie.', n: 'Message nerveux' },
+    { q: 'Une stimulation d\'intensité inférieure au seuil…', o: ['déclenche un petit potentiel d\'action', 'ne déclenche aucun potentiel d\'action', 'déclenche un potentiel d\'action retardé'], a: 1, e: 'Loi du tout ou rien : sous le seuil, rien ; au-dessus, un PA complet.', n: 'Message nerveux' },
+    { q: 'Le neurotransmetteur de la plaque motrice est…', o: ['l\'adrénaline', 'l\'acétylcholine', 'le GABA'], a: 1, e: 'L\'acétylcholine, libérée par le motoneurone, se fixe sur les récepteurs de la fibre musculaire.', n: 'Synapse' },
+    { q: 'Sous curare, on enregistre des potentiels d\'action dans le motoneurone, mais le muscle ne se contracte pas. Le curare…', o: ['bloque les récepteurs à acétylcholine', 'empêche la naissance des PA', 'détruit le muscle'], a: 0, e: 'Le curare est un antagoniste : il se fixe sur le récepteur et le maintient fermé.', n: 'Synapse' },
+    { q: 'Un AVC dans le cortex moteur de l\'hémisphère gauche provoque une paralysie…', o: ['du côté gauche du corps', 'du côté droit du corps', 'des deux jambes'], a: 1, e: 'Les voies motrices se croisent dans le bulbe rachidien : commande controlatérale.', n: 'Mouvement volontaire' },
     { q: 'Un motoneurone reçoit à la fois des messages excitateurs et inhibiteurs. Il émet des potentiels d\'action si…', o: ['il reçoit au moins un message excitateur', 'la somme des messages dépasse un seuil', 'il ne reçoit aucun message inhibiteur'], a: 1, e: 'C\'est l\'intégration : le motoneurone fait la somme et ne répond qu\'au-dessus du seuil.', n: 'Intégration' },
-    { q: 'Le cortex d\'un violoniste consacre plus de neurones aux doigts de la main gauche. C\'est un exemple de…', o: ['réflexe', 'plasticité cérébrale', 'somatotopie fixe dès la naissance'], a: 1, e: 'L\'entraînement modifie les connexions et la taille des zones du cortex : plasticité cérébrale.', n: 'Mouvement volontaire' },
+    { q: 'Plusieurs PA très rapprochés arrivent par la même synapse et finissent par déclencher une réponse. C\'est une sommation…', o: ['spatiale', 'temporelle', 'controlatérale'], a: 1, e: 'Temporelle : une même synapse, des messages rapprochés dans le temps.', n: 'Intégration' },
+    { q: 'Le cortex d\'un violoniste consacre plus de neurones aux doigts de la main gauche. C\'est un exemple de…', o: ['réflexe', 'plasticité cérébrale', 'somatotopie fixe dès la naissance'], a: 1, e: 'L\'entraînement modifie les connexions et la taille des zones du cortex : plasticité cérébrale.', n: 'Plasticité' },
+    { q: 'Le THC du cannabis procure du plaisir car il…', o: ['lève le frein exercé par les neurones à GABA sur les neurones à dopamine', 'détruit les neurones à dopamine', 'bloque l\'acétylcholine'], a: 0, e: 'En diminuant l\'activité des neurones à GABA, il augmente la libération de dopamine dans le circuit de la récompense.', n: 'Addiction' },
   ],
   game: {
     kind: 'classify',
@@ -115,47 +223,100 @@ const nerveux = {
       ['Son corps cellulaire est dans le ganglion rachidien.', 1, 'C\'est le neurone sensoriel (afférent).'],
       ['C\'est là que se trouve l\'unique synapse du réflexe.', 2, 'La moelle épinière, centre nerveux du réflexe.'],
       ['Son corps cellulaire est dans la corne ventrale de la moelle.', 3, 'Le motoneurone (fibre efférente).'],
-      ['Il libère de l\'acétylcholine au contact des fibres musculaires.', 3, 'La terminaison du motoneurone forme la jonction neuromusculaire.'],
+      ['Il libère de l\'acétylcholine au contact des fibres musculaires.', 3, 'La terminaison du motoneurone forme la plaque motrice.'],
       ['Il se raccourcit en réponse.', 4, 'Le muscle est l\'effecteur.'],
-      ['Il conduit le message vers la moelle épinière.', 1, 'Fibre afférente : du récepteur vers le centre.'],
+      ['Il passe par la racine dorsale du nerf rachidien.', 1, 'Racine dorsale = entrée du message sensoriel.'],
+      ['Il passe par la racine ventrale du nerf rachidien.', 3, 'Racine ventrale = sortie du message moteur.'],
       ['Il reçoit aussi les ordres venus du cortex moteur.', 3, 'Le motoneurone est la voie finale commune du réflexe et du mouvement volontaire.'],
+      ['Il est constitué de cellules musculaires entourées de terminaisons nerveuses.', 0, 'C\'est la structure du fuseau neuromusculaire.'],
     ],
   },
   bac: {
     titre: 'Exercice type bac : un réflexe qui disparaît',
     duree: '40 minutes',
-    contexte: `<p>Monsieur R. consulte car sa jambe droite ne réagit plus au coup de marteau sous le genou. Sa jambe gauche réagit normalement. Il peut pourtant lever volontairement sa jambe droite.</p>
-<p>On enregistre l'activité de deux fibres nerveuses de la jambe droite lors de l'étirement du quadriceps :</p>
+    contexte: `<p>Monsieur R. consulte car son pied droit ne réagit plus au coup de marteau sur le tendon d'Achille. Son pied gauche réagit normalement. Il peut pourtant étendre volontairement son pied droit.</p>
+<p>On enregistre l'activité de deux fibres nerveuses de la jambe droite lors de l'étirement du muscle extenseur du pied :</p>
 <div class="tbl"><table><thead><tr><th>Fibre</th><th>Activité lors de l'étirement</th></tr></thead><tbody>
 <tr><td>Fibre afférente (neurone sensoriel)</td><td>Aucun potentiel d'action</td></tr>
-<tr><td>Motoneurone</td><td>Aucun potentiel d'action pendant l'étirement ; potentiels d'action quand le patient lève volontairement la jambe</td></tr></tbody></table></div>
+<tr><td>Motoneurone</td><td>Aucun potentiel d'action pendant l'étirement ; potentiels d'action quand le patient étend volontairement le pied</td></tr></tbody></table></div>
+<p>Chez un sujet sain, le muscle répond 30 ms après le coup de marteau ; on admet une vitesse de conduction de 70 m/s dans ces fibres.</p>
 <p class="note">Cas rédigé pour l'entraînement.</p>`,
     questions: [
       'Nommez les cinq éléments de l\'arc réflexe myotatique et réalisez un schéma légendé.',
-      'Pourquoi le motoneurone n\'émet-il pas de potentiels d\'action lors de l\'étirement ?',
+      'Chez le sujet sain, calculez la distance parcourue par le message pendant les 30 ms. Montrez que le centre nerveux ne peut pas être le cerveau.',
+      'Pourquoi le motoneurone n\'émet-il pas de potentiels d\'action lors de l\'étirement chez Monsieur R. ?',
       'Localisez l\'élément atteint chez Monsieur R. Justifiez avec toutes les données.',
       'Expliquez pourquoi le mouvement volontaire est conservé.',
     ],
     corrige: [
-      'Fuseau neuromusculaire (récepteur) → neurone afférent (corps cellulaire dans le ganglion rachidien) → moelle épinière (centre nerveux, une synapse) → motoneurone (corps cellulaire dans la corne ventrale) → muscle (effecteur). Le schéma montre le muscle, la moelle en coupe, les deux neurones et des flèches dans le sens du message.',
+      'Fuseau neuromusculaire (récepteur) → neurone afférent (corps cellulaire dans le ganglion rachidien, racine dorsale) → moelle épinière (centre nerveux, une synapse dans la substance grise) → motoneurone (corps cellulaire dans la corne ventrale, racine ventrale) → muscle (effecteur, par la plaque motrice). Le schéma montre le muscle, la moelle en coupe, les deux neurones et des flèches dans le sens du message.',
+      'd = v × t = 70 m/s × 0,030 s = 2,1 m pour l\'aller-retour, soit environ 1 m dans chaque sens (on néglige le délai de la synapse et de la contraction, ce qui surestime un peu la distance). C\'est la distance entre le mollet et la moelle épinière lombaire. Un aller-retour jusqu\'au cerveau serait nettement plus long : le centre nerveux est la moelle épinière.',
       'Le motoneurone n\'est activé, dans le réflexe, que par le neurone afférent. Celui-ci n\'émet aucun potentiel d\'action : aucun neurotransmetteur n\'est libéré sur le motoneurone, qui reste silencieux.',
-      'Le neurone afférent ne transmet rien, alors que le muscle est étiré : l\'atteinte touche le fuseau neuromusculaire ou la fibre afférente. Le motoneurone et le muscle fonctionnent (ils répondent lors du mouvement volontaire) : ils ne sont pas en cause.',
+      'Le neurone afférent ne transmet rien, alors que le muscle est étiré : l\'atteinte touche le fuseau neuromusculaire ou la fibre afférente (ou la racine dorsale). Le motoneurone et le muscle fonctionnent (ils répondent lors du mouvement volontaire) : ils ne sont pas en cause.',
       'Le mouvement volontaire part du cortex moteur ; le message descend par la moelle épinière jusqu\'au même motoneurone, sans passer par le neurone afférent. Comme le motoneurone et le muscle sont intacts, le mouvement volontaire est possible.',
     ],
   },
+  pasapas: {
+    titre: 'Exercice pas à pas : l\'origine des symptômes de la maladie de Parkinson',
+    duree: '45 minutes',
+    sujet: `<p>La maladie de Parkinson touche surtout des personnes de plus de 50 ans. On la reconnaît à trois symptômes moteurs, souvent d'un seul côté du corps au début : <b>lenteur</b> des mouvements, <b>raideur</b> des muscles et <b>tremblements au repos</b>.</p>
+<p><b>Document 1.</b> Dans la profondeur de l'encéphale, une petite région appelée <b>substance noire</b> contient des neurones qui fabriquent de la <b>dopamine</b> grâce à une enzyme (la tyrosine hydroxylase). Leurs axones se projettent vers des régions qui contrôlent le cortex moteur et facilitent le démarrage des mouvements.</p>
+<p><b>Document 2.</b> Sur des coupes de cerveau observées après la mort, l'enzyme qui fabrique la dopamine est abondante chez une personne non malade, plus rare chez un malade atteint depuis 5 ans, presque absente chez un malade atteint depuis 15 ans.</p>
+<p><b>Document 3.</b> Un traitement par la <b>L-dopa</b>, molécule que les neurones transforment en dopamine, diminue fortement les symptômes pendant plusieurs années.</p>
+<p><b>Expliquer l'origine des symptômes de la maladie de Parkinson.</b></p>
+<p class="note">Données simplifiées, rédigées pour l'entraînement d'après un exercice de la classe.</p>`,
+    etapes: [
+      ['1. Poser le problème', '5 min', 'On cherche quelle anomalie du système nerveux explique des troubles du mouvement (lenteur, raideur, tremblements). Hypothèse : une atteinte d\'une région du cerveau qui participe au contrôle du mouvement, autre que le cortex moteur.'],
+      ['2. Exploiter le document 1', '10 min', 'Je vois que les neurones de la substance noire fabriquent de la dopamine et agissent sur des régions qui contrôlent le cortex moteur. Je sais que le cortex moteur commande le mouvement volontaire. J\'en déduis que ces neurones à dopamine participent au bon déroulement des mouvements.'],
+      ['3. Exploiter le document 2', '10 min', 'Je vois que l\'enzyme de fabrication de la dopamine diminue avec l\'ancienneté de la maladie. J\'en déduis que les neurones à dopamine de la substance noire disparaissent progressivement : la dopamine libérée diminue, et les symptômes s\'aggravent avec le temps.'],
+      ['4. Exploiter le document 3', '10 min', 'Apporter un précurseur de la dopamine réduit les symptômes : c\'est donc bien le manque de dopamine qui en est la cause. Limite : la L-dopa ne remplace pas les neurones perdus ; la maladie continue de progresser.'],
+      ['5. Conclure', '10 min', 'La maladie de Parkinson est une maladie neurodégénérative : la mort progressive des neurones à dopamine de la substance noire prive les circuits de contrôle du mouvement de ce neurotransmetteur. Le cortex moteur est mal piloté : mouvements lents, raides, tremblements. Schéma conseillé : substance noire → dopamine → circuits de contrôle → cortex moteur → motoneurones → muscles, en barrant l\'étape déficiente.'],
+    ],
+  },
   methode: {
-    titre: 'Réussir le schéma de l\'arc réflexe',
+    titre: 'Réussir le schéma de l\'arc réflexe et analyser une expérience',
     etapes: [
       ['Les cinq éléments', 'Récepteur, neurone afférent, centre nerveux, motoneurone, effecteur : vérifie qu\'aucun ne manque.'],
-      ['Les corps cellulaires', 'Ganglion rachidien pour le neurone sensoriel, corne ventrale pour le motoneurone : c\'est souvent noté.'],
+      ['Les corps cellulaires et les racines', 'Ganglion rachidien et racine dorsale pour le neurone sensoriel ; corne ventrale et racine ventrale pour le motoneurone : c\'est souvent noté.'],
       ['Le sens du message', 'Flèches du muscle vers la moelle, puis de la moelle vers le muscle. Un titre et une légende complète.'],
+      ['Analyser une expérience historique', 'Trois temps : « Je vois que… » (le résultat), « Je sais que… » (une connaissance), « J\'en déduis que… » (la conclusion). Exemple : Magendie et les racines du nerf.'],
       ['Localiser une atteinte', 'Remonte l\'arc élément par élément : où le message s\'arrête-t-il ? Utilise le mouvement volontaire pour tester le motoneurone et le muscle.'],
     ],
   },
+  revExtra: {
+    sous: "Réflexe : muscle → moelle → muscle, une synapse. Message : électrique (fréquence de PA) puis chimique (concentration de neurotransmetteur). Volontaire : cortex moteur → bulbe (croisement) → motoneurone, qui intègre tout.",
+    sections: {
+      0: { mnemo: "<b>R</b>apide, <b>I</b>nvolontaire, <b>S</b>téréotypé : un réflexe, c'est <b>RIS</b>.",
+        vf: [["Le réflexe myotatique fait intervenir le cerveau.", false, "Le délai de 30 ms ne permet qu'un aller-retour jusqu'à la moelle épinière."], ["Le réflexe myotatique participe au maintien de la posture.", true, "Il entretient le tonus musculaire."]] },
+      1: { mnemo: "<b>D</b>orsale = <b>D</b>étecter (sensoriel, entrée) ; <b>V</b>entrale = <b>V</b>ers le muscle (moteur, sortie).",
+        intrus: [[['Fuseau neuromusculaire', 'Ganglion rachidien', 'Racine ventrale', 'Cortex moteur'], 3, "Le cortex moteur ne fait pas partie de l'arc réflexe : il commande le mouvement volontaire."]] },
+      2: { mnemo: "Un PA, c'est un <b>interrupteur</b> : allumé ou éteint, jamais à moitié (tout ou rien). Pour dire « plus fort », on <b>clignote plus vite</b>." },
+      3: { mnemo: "Dans le neurone on parle en <b>fréquence</b>, dans la synapse en <b>concentration</b>. Le curare <b>bouche la serrure</b> de l'acétylcholine." },
+      4: { mnemo: "Les câbles moteurs font un <b>X</b> dans le bulbe : cerveau <b>gauche</b> → corps <b>droit</b>." },
+      5: { mnemo: "<b>Spatiale</b> = plusieurs <b>endroits</b> (synapses) en même temps ; <b>temporelle</b> = un endroit, plusieurs fois <b>de suite</b>.",
+        vf: [["Une synapse inhibitrice hyperpolarise le motoneurone.", true, "Elle l'éloigne du seuil (ex. : GABA)."], ["Le motoneurone envoie un message différent à chaque synapse qu'il reçoit.", false, "Il élabore un seul message moteur, codé en fréquence de PA."]] },
+      6: { mnemo: "Le cerveau, c'est de la <b>pâte à modeler</b> : il garde la forme de ce que tu répètes." },
+      7: { mnemo: "Où ça coupe ? <b>Cortex</b> (AVC) · <b>câble</b> (moelle) · <b>gaine</b> (sclérose en plaques) · <b>prise</b> nerf-muscle (myasthénie) · <b>dopamine</b> (Parkinson)." },
+      8: { mnemo: "Endo = <b>dedans</b> (fabriqué par le corps) ; exo = <b>dehors</b> (drogue, médicament). Les drogues <b>piratent</b> la dopamine du circuit de la récompense." },
+    },
+  },
+  kholle: [
+    "Décris le réflexe achilléen et montre, avec un calcul, que son centre nerveux est la moelle épinière.",
+    "Schématise l'arc réflexe myotatique en situant les corps cellulaires et les racines du nerf rachidien. Comment Magendie a-t-il établi le rôle des racines ?",
+    "Qu'est-ce qu'un potentiel d'action ? Explique la loi du tout ou rien et le codage du message nerveux.",
+    "Explique le fonctionnement de la plaque motrice et le mode d'action du curare.",
+    "Comment un mouvement volontaire de la main droite est-il commandé ? Quels arguments le montrent ?",
+    "Explique l'intégration par le motoneurone : synapses excitatrices et inhibitrices, sommations spatiale et temporelle.",
+    "Qu'est-ce que la plasticité cérébrale ? Donne deux situations où elle intervient.",
+    "Comment une drogue comme le cannabis peut-elle conduire à une addiction ?",
+  ],
   ressources: [
     ['Banque de sujets de bac SVT spécialité classés par thème (académie de Besançon)', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
-    ['Annabac 2024 SVT (Hatier) : fiche 8 « L\'arc réflexe myotatique » (p. 255), sujets 16, 17, 18 (p. 157-179)', ''],
+    ['Logiciel en ligne Somspat : simuler la sommation spatiale', 'http://philippe.cosentino.free.fr/productions/somspat/'],
+    ['Logiciel en ligne Somtemp : simuler la sommation temporelle (académie de Nice)', 'https://www.pedagogie.ac-nice.fr/svt/productions/somtemp/'],
     ['Planète SVT Terminale spécialité (Hachette, 2020), chapitre 11 (p. 259-282)', ''],
+    ['Cours, TP 5 à 8, exercices et fiche de mémorisation de l\'enseignant de SVT de l\'établissement (2025-2026)', ''],
+    ['Annabac 2024 SVT (Hatier) : fiche 8 « L\'arc réflexe myotatique » (p. 255)', ''],
   ],
 };
 
@@ -277,7 +438,15 @@ const muscle = {
 <li><b>Glycogénolyse</b> : dégradation du glycogène en glucose.</li>
 <li><b>Néoglucogenèse</b> : fabrication de glucose par le foie à partir de molécules non glucidiques.</li>
 <li>Le tissu adipeux stocke aussi de l'énergie sous forme de <b>triglycérides</b>.</li></ul>
-<p class="def">Le muscle utilise son glycogène pour lui-même. Seul le <b>foie</b> peut <b>libérer du glucose dans le sang</b>.</p>`,
+<p class="def">Le muscle utilise son glycogène pour lui-même. Seul le <b>foie</b> peut <b>libérer du glucose dans le sang</b>.</p>
+<div class="tbl"><table><thead><tr><th></th><th>Après un repas</th><th>À jeun</th><th>Pendant un effort</th></tr></thead><tbody>
+<tr><td>Glycémie</td><td>Monte un peu, puis revient vers 1 g/L</td><td>Stable, proche de 1 g/L</td><td>Stable, proche de 1 g/L</td></tr>
+<tr><td>Organe source</td><td>L'<b>intestin</b> (glucose de la digestion)</td><td>Le <b>foie</b> (glycogénolyse, néoglucogenèse)</td><td>Le <b>foie</b></td></tr>
+<tr><td>Organes qui prélèvent</td><td>Foie, muscles, tissu adipeux (stockage)</td><td>Cerveau, muscles au repos</td><td>Surtout les <b>muscles</b>, gros consommateurs</td></tr></tbody></table></div>
+<p><b>Comment le sait-on ?</b></p>
+<ul><li><b>Glucose radioactif</b> : après un repas contenant du glucose marqué, la radioactivité se retrouve dans le <b>foie</b> et les <b>muscles</b> (glycogène) et dans le <b>tissu adipeux</b> (triglycérides) : ce sont les organes de stockage.</li>
+<li><b>Le foie lavé de Claude Bernard</b> (1855) : un foie lavé à l'eau jusqu'à ce qu'il n'y ait plus de glucose en libère de nouveau quelques heures plus tard ; un muscle lavé, non. Le foie fabrique donc du glucose à partir de ses réserves (glycogène) et le libère.</li>
+<li><b>Une enzyme qui fait la différence</b> : foie et muscle possèdent les enzymes de synthèse et de dégradation du glycogène, mais seul le foie possède la <b>glucose-6-phosphatase</b>, indispensable pour faire sortir le glucose de la cellule vers le sang.</li></ul>`,
       autrement: "Le foie est le banquier du glucose : il range quand il y en a trop et redonne quand il en manque. Le muscle, lui, garde ses réserves pour son propre usage.",
     },
     {
@@ -287,7 +456,11 @@ const muscle = {
 <tr><td>Capteurs</td><td>Cellules <b>β</b> : sécrètent l'<b>insuline</b>, hormone hypoglycémiante</td><td>Cellules <b>α</b> : sécrètent le <b>glucagon</b>, hormone hyperglycémiante</td></tr>
 <tr><td>Action</td><td>Fixée sur ses récepteurs, l'insuline fait entrer le glucose dans les cellules du foie, des muscles et du tissu adipeux (transporteurs) et favorise son stockage (glycogénogenèse)</td><td>Fixé sur les récepteurs des cellules du foie, le glucagon déclenche la glycogénolyse et la sortie du glucose dans le sang</td></tr>
 <tr><td>Résultat</td><td>La glycémie redescend vers 1 g/L</td><td>La glycémie remonte vers 1 g/L</td></tr></tbody></table></div>
-<p>C'est une <b>boucle de régulation</b> : capteurs, messagers (hormones) et effecteurs ramènent la glycémie vers sa valeur de référence.</p>`,
+<p>C'est une <b>boucle de régulation</b> : capteurs, messagers (hormones) et effecteurs ramènent la glycémie vers sa valeur de référence.</p>
+<p><b>Comment le sait-on ?</b> L'<b>ablation du pancréas</b> chez l'animal provoque une forte hyperglycémie, mortelle ; une greffe de pancréas, n'importe où dans le corps pourvu qu'elle soit reliée à la circulation sanguine, rétablit une glycémie normale. Le pancréas agit donc par le <b>sang</b> : il a une fonction <b>endocrine</b>, assurée par les <b>îlots de Langerhans</b> (cellules α et β), dispersés au milieu du tissu qui fabrique les sucs digestifs.</p>
+<ul><li>Le message hormonal est codé par la <b>concentration</b> des hormones dans le sang. C'est le <b>rapport insuline / glucagon</b> qui décide si le foie stocke ou libère du glucose.</li>
+<li>Les cellules du <b>foie</b> ont des récepteurs à l'insuline et au glucagon. Les cellules des <b>muscles</b> et du <b>tissu adipeux</b> ont des récepteurs à l'insuline, mais pas au glucagon.</li>
+<li>Dans les muscles et le tissu adipeux, l'insuline fait monter vers la membrane des <b>transporteurs de glucose</b> (GLUT4), stockés dans des vésicules : le glucose entre davantage dans la cellule, où il est stocké (glycogène, triglycérides).</li></ul>`,
       autrement: "L'insuline ouvre les portes des cellules pour ranger le sucre ; le glucagon ouvre le coffre du foie pour le ressortir. Les deux ensemble tiennent la glycémie autour de 1 g/L.",
     },
     {
@@ -296,7 +469,12 @@ const muscle = {
 <div class="tbl"><table><thead><tr><th></th><th>Diabète de type 1</th><th>Diabète de type 2</th></tr></thead><tbody>
 <tr><td>Cause</td><td><b>Maladie auto-immune</b> : des lymphocytes T détruisent les cellules β ; l'insuline n'est presque plus produite</td><td><b>Insulinorésistance</b> : les cellules cibles répondent mal à l'insuline ; le pancréas en produit d'abord plus, puis les cellules β s'épuisent</td></tr>
 <tr><td>Qui ?</td><td>Souvent l'enfant ou l'adulte jeune</td><td>Le plus fréquent ; favorisé par le surpoids, la sédentarité et des facteurs génétiques</td></tr>
-<tr><td>Traitement</td><td>Injections d'insuline, à vie</td><td>Alimentation équilibrée et activité physique, puis médicaments, parfois insuline</td></tr></tbody></table></div>`,
+<tr><td>Traitement</td><td>Injections d'insuline, à vie</td><td>Alimentation équilibrée et activité physique, puis médicaments, parfois insuline</td></tr></tbody></table></div>
+<p>Symptômes : urines abondantes contenant du glucose, soif intense, amaigrissement (surtout dans le type 1). Complications à long terme : atteintes des yeux (risque de cécité), des reins, des nerfs, du cœur et des vaisseaux.</p>
+<p><b>Des maladies multifactorielles</b> : dans les deux cas, des facteurs <b>génétiques</b> et des facteurs <b>environnementaux</b> interagissent.</p>
+<ul><li><b>Type 1</b> : certains allèles (dits <b>de susceptibilité</b>, notamment des gènes du système immunitaire HLA) augmentent le risque. Exemple de données d'études familiales : risque d'environ 0,4 % dans la population générale, environ 5 % si un parent est atteint, environ 50 % pour le vrai jumeau d'un malade. Comme ce risque n'est pas de 100 % entre vrais jumeaux, l'environnement compte aussi : certaines infections virales (virus Coxsackie B4), l'alimentation précoce… Des <b>anticorps dirigés contre les îlots</b> apparaissent dans le sang des années avant les symptômes ; ils servent au diagnostic.</li>
+<li><b>Type 2</b> : il touche surtout les adultes de plus de 40 ans ; la grande majorité des malades sont en surpoids ou obèses. Le risque est très élevé quand un vrai jumeau est atteint, élevé quand un parent l'est. Dans environ 5 % des cas, un seul gène est en cause (diabète <b>monogénique</b>) ; dans la plupart des cas, de nombreux gènes ont chacun un petit effet (<b>polygénique</b>). Sa forte progression dans le monde s'explique surtout par le <b>mode de vie</b> : alimentation trop riche en sucres et en graisses, <b>sédentarité</b>.</li>
+<li><b>Évolution du type 2</b> : au début, les cellules β compensent l'insulinorésistance en augmentant leur nombre et leur activité (masse fonctionnelle) : la glycémie reste presque normale. Puis elles s'épuisent : la sécrétion d'insuline chute et l'hyperglycémie s'installe.</li></ul>`,
       autrement: "Type 1 : la clé (insuline) a disparu. Type 2 : la clé existe, mais la serrure fonctionne mal, et à force de forcer, le fabricant de clés s'épuise.",
     },
   ],
@@ -326,6 +504,10 @@ const muscle = {
     ['Insuline', "Hormone hypoglycémiante, sécrétée par les cellules β du pancréas."],
     ['Glucagon', "Hormone hyperglycémiante, sécrétée par les cellules α du pancréas."],
     ['Diabète', "Hyperglycémie chronique : ≥ 1,26 g/L à jeun ou ≥ 2 g/L à tout moment."],
+    ['Îlots de Langerhans', "Amas de cellules endocrines du pancréas (cellules α et β) qui sécrètent glucagon et insuline dans le sang."],
+    ['Glucose-6-phosphatase', "Enzyme présente dans le foie (pas dans le muscle) qui permet de libérer du glucose dans le sang."],
+    ['Insulinorésistance', "Mauvaise réponse des cellules cibles (foie, muscles, tissu adipeux) à l'insuline ; à l'origine du diabète de type 2."],
+    ['Maladie auto-immune', "Maladie où le système immunitaire attaque les cellules de l'organisme (ex. : diabète de type 1, myasthénie)."],
   ],
   fiche: {
     essentiel: [

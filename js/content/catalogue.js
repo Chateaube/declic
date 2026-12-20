@@ -111,8 +111,8 @@ export const META = {
  },
  "svt-systeme-nerveux": {
   "title": "Comportements, mouvement et système nerveux",
-  "duree": "Environ 2 h 30",
-  "nq": 7,
+  "duree": "Environ 4 h",
+  "nq": 13,
   "file": "svt-corps.js"
  },
  "svt-muscle-energie": {

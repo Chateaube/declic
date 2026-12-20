@@ -605,3 +605,8 @@ tr.rec td{background:color-mix(in srgb,var(--peche) 40%,var(--card))}
 .defi-opt-b.bad{background:color-mix(in srgb,#888 35%,var(--card))!important;color:var(--ink)!important}
 [data-mode=sobre] .d-a,[data-mode=sobre] .d-b,[data-mode=sobre] .d-c,[data-mode=sobre] .d-d,[data-mode=sobre] .d-e{background:var(--card)!important}
 .chaines{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0}.chaine{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg)}.chaine p{margin:4px 0 8px}
+/* Fibre nerveuse et sommation (thème 3) */
+.ix-fibre [data-m].on,.ix-somm [data-n].on{background:var(--accent);color:#fff}
+.ix-somm .sm-row{margin-bottom:10px}
+.ix-somm .sm-row .row-btns{margin-top:4px;gap:6px}
+.ix-fibre input[type=range]{width:100%}
