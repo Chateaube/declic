@@ -194,7 +194,7 @@ function pageHome() {
   <section class="sec"><div class="sec-head"><h2>Mes chapitres · ${FILIERES[S.filiere].nom}</h2><a href="#matieres">Toutes les matières →</a></div>
     <div class="grid4">${orderMine(mine.length ? mine : pilots).slice(0, 8).map(chapterCard).join('')}</div></section>
   <section class="sec grid2">
-    <a class="card cta lav" href="#fiches">${icon('file')}<div><b>Les fiches de révision</b><span>Une fiche par chapitre, 2 pages maximum, même code couleur partout.</span></div></a>
+    <a class="card cta lav" href="#fiches">${icon('file')}<div><b>Les fiches de révision</b><span>Une fiche illustrée par chapitre (carte mentale, schémas, exemples), 2 pages maximum.</span></div></a>
     <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Apprendre à réviser</b><span>La méthode DÉCLIC en 3 étapes, un minuteur et un plan de révision.</span></div></a>
   </section>`;
 }
@@ -797,6 +797,21 @@ const qbKey = () => 'qbank-' + (S.user?.id || 'anon');
 const qbGet = () => lsGet(qbKey(), {}) || {};
 function qbSave(res) { const st = qbGet(); res.forEach(({ key, ok }) => { st[key] = { ok, n: (st[key]?.n || 0) + 1, t: Date.now() }; }); lsSet(qbKey(), st); }
 // Ordre de priorité : ratées, puis jamais vues, puis réussies il y a le plus longtemps.
+// Sélection variée pour une partie : pas plus de 2 questions sur la même notion, pas deux fois la même bonne réponse,
+// au plus 2 questions « dans quelle catégorie » et 1 question « quels exemples » tirées du jeu de tri.
+function pickQ(bank, st, n) {
+  const out = [], seen = { n: {}, a: new Set(), g: 0, m: 0 }, rest = [];
+  for (const q of priority(bank, st)) {
+    if (out.length >= n) break;
+    const g = q.id[0] === 'g', m = q.id[0] === 'm', ans = q.gen ? '' : norm(q.a.map((k) => q.o[k]).join('|'));
+    const nk = q.n ? norm(q.n) : '';
+    if ((g && seen.g >= 2) || (m && seen.m >= 1) || (nk && (seen.n[nk] || 0) >= 2) || (ans && !g && seen.a.has(ans))) { rest.push(q); continue; }
+    out.push(q); if (g) seen.g++; if (m) seen.m++; if (nk) seen.n[nk] = (seen.n[nk] || 0) + 1; if (ans && !g) seen.a.add(ans);
+  }
+  // Petite banque : on complète seulement jusqu'à 5 questions
+  while (out.length < Math.min(n, 5) && rest.length) out.push(rest.shift());
+  return out;
+}
 function priority(bank, st) {
   const ko = [], neuf = [], ok = [];
   bank.forEach((q) => { const s = st[q.key]; (!s ? neuf : s.ok ? ok : ko).push(q); });
@@ -831,7 +846,7 @@ function rQuiz(c, el) {
     ${best ? `<p class="muted small">Record au défi chrono : <b>${best}</b> points.</p>` : ''}</div>`;
   const start = (chrono) => {
     const voix = !!$('#dv', el)?.checked; lsSet('defi-pref', { voix });
-    const Q = mix(priority(bank, qbGet()).slice(0, DUREES[dur][3])).map((q) => ready(q, voix));
+    const Q = mix(pickQ(bank, qbGet(), DUREES[dur][3])).map((q) => ready(q, voix));
     runQuiz(el, { Q, chrono, voix, recKey: 'defi-best-' + c.id, best,
       fin: async ({ ok, n, res }) => {
         const notions = [...new Set(res.filter((r) => !r.ok).map((r) => r.n))];
@@ -1143,9 +1158,9 @@ const POSTIT = ['#fff3a8', '#ffd6e0', '#cdeffd', '#d9f7c8', '#ffe1c2', '#e6dcff'
 function pageFiches() {
   const ids = Object.keys(META);
   const groups = Object.entries(FILIERES).map(([k, f]) => [f, SUBJECTS.filter((s) => s.filiere === k).map((s) => [s, s.chapitres.filter((c) => c.id && META[c.id])]).filter((x) => x[1].length)]).filter((g) => g[1].length);
-  main().innerHTML = `<section class="page-head"><h1>${icon('file')} Fiches de révision</h1><p class="lead">Une fiche par chapitre, 2 pages maximum : à lire sur l'écran ou à imprimer en A4. ${ids.length} fiches disponibles, les autres arrivent avec les chapitres.</p><p class="small">Même code couleur dans toutes les matières :</p>${legendeHtml()}</section>
+  main().innerHTML = `<section class="page-head"><h1>${icon('file')} Fiches de révision</h1><p class="lead">Une fiche illustrée par chapitre, 2 pages maximum : carte mentale dessinée, schémas, exemples à retenir. À lire sur l'écran ou à imprimer en A4. ${ids.length} fiches disponibles, les autres arrivent avec les chapitres.</p></section>
   ${groups.map(([f, subs]) => `<section class="sec"><h2>${esc(f.nom)}</h2>${subs.map(([s, chs]) => `<h3 class="fl-sub" style="--c:${subjColor(s)}">${icon(s.icon)} ${esc(s.nom)}</h3>
-    <div class="fl-grid">${chs.map((c) => { const C = META[c.id], i = s.chapitres.indexOf(c) + 1; return `<a class="fl-card" href="#fiche-${c.id}" style="--c:${subjColor(s)}"><span class="fl-mini"><i></i><i></i><i></i><i></i></span><span class="fl-n">Fiche ${i}</span><b>${esc(C.title)}</b></a>`; }).join('')}</div>`).join('')}</section>`).join('')}`;
+    <div class="fl-grid">${chs.map((c) => { const C = META[c.id], i = s.chapitres.indexOf(c) + 1; return `<a class="fl-card" href="#fiche-${c.id}" style="--c:${subjColor(s)}"><span class="fl-mini"><i></i><i></i><i></i><i></i></span><span class="fl-n">Fiche ${i}</span><b>${esc(C.title)}</b></a>`; }).join('')}</div>`).join('')}</section>`).join('')}<div class="card" style="margin-top:16px">${legendeHtml()}</div>`;
 }
 
 function pageFicheIllustree(id) {
