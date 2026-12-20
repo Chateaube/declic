@@ -630,3 +630,4 @@ u.cx-cause,u.cx-cons,u.cx-nuan,u.cx-illu{color:var(--c);text-decoration-thicknes
 .etlv-axes{display:grid;gap:8px;margin-top:10px}.etlv-axe{padding:10px 14px}.etlv-axe summary{display:flex;gap:10px;align-items:flex-start;cursor:pointer;list-style:none}.etlv-axe summary::-webkit-details-marker{display:none}
 .etlv-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .etlv-voc td{padding:4px 8px}.etlv-ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.etlv-ph ul{margin:4px 0;padding-left:18px}
+.etlv-mise{background:var(--soft,#f4f0ff);border-radius:12px;padding:10px 12px}

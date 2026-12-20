@@ -442,7 +442,9 @@ function pageEtlv() {
     <p class="small"><b>Chapitres liés :</b> ${a.liens.map(lien).join(' ')}</p>
     <h3>Vocabulary</h3><div class="tbl"><table class="etlv-voc"><tbody>${a.vocab.map(([e, f]) => `<tr><td lang="en"><b>${esc(e)}</b></td><td>${esc(f)}</td></tr>`).join('')}</tbody></table></div>
     <h3 lang="en">Case study: ${esc(a.cas.t)}</h3>${a.cas.html}
-    <h3>Questions d'oral</h3><ul lang="en">${a.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul></details>`;
+    <h3>Questions d'oral</h3><ul lang="en">${a.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
+    <p class="etlv-mise"><b>🎭 Mise en situation :</b> ${esc(a.mise)} <span class="muted small">(à faire en anglais)</span></p>
+    <p class="small"><b>Autres pistes :</b> ${a.pistes.map(esc).join(' · ')}</p></details>`;
   main().innerHTML = `<section class="page-head"><h1>${icon('compass')} ETLV : la gestion en anglais</h1><p class="lead">${esc(ETLV.intro)}</p></section>
   <section class="card"><h2>${icon('target')} L'épreuve orale d'ETLV</h2><ol class="go-steps">${ETLV.epreuve.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol><p class="small muted">${esc(ETLV.epreuveNote)}</p></section>
   <section class="card" style="margin-top:12px"><h2>Les axes, chapitre par chapitre</h2>
@@ -450,9 +452,11 @@ function pageEtlv() {
     <p class="small muted">Programme d'anglais en vigueur depuis la rentrée 2026. Les axes changent entre la 1re et la Terminale. Ouvre un axe pour voir le vocabulaire, un cas et des questions.</p>
     <div class="etlv-axes">${ETLV.annees[an].map(axe).join('')}</div></section>
   <section class="card" style="margin-top:12px"><h2>${icon('pen')} Préparer ma présentation d'organisation</h2><p class="small muted">Remplis chaque étape en anglais : tout est enregistré sur cet appareil. Vise 5 minutes à l'oral, sans lire.</p>
-    <div class="go-build">${ETLV.presenter.map(([k, t, h, ph]) => `<label class="field"><span><b lang="en">${esc(t)}</b> · <span class="small muted">${esc(h)}</span></span><textarea lang="en" data-ep="${k}" rows="2" placeholder="${esc(ph)}">${esc(pr[k] || '')}</textarea></label>`).join('')}</div></section>
+    <div class="go-build">${ETLV.presenter.map(([k, t, h, ph]) => `<label class="field"><span><b lang="en">${esc(t)}</b> · <span class="small muted">${esc(h)}</span></span><textarea lang="en" data-ep="${k}" rows="2" placeholder="${esc(ph)}">${esc(pr[k] || '')}</textarea></label>`).join('')}</div>
+    <h3>Conseils pour le jour J</h3><ul>${ETLV.conseils.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
   <section class="card" style="margin-top:12px"><h2>Phrases utiles</h2><div class="etlv-ph">${ETLV.phrases.map((g) => `<div><h3>${esc(g.t)}</h3><ul lang="en">${g.l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>
-  <p class="small muted">Sources : ${ETLV.sources.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</p>`;
+  <section class="card" style="margin-top:12px"><h2>Méthode : comprendre et écrire en anglais</h2><div class="etlv-ph">${ETLV.methode.map((g) => `<div><h3>${esc(g.t)}</h3><ol>${g.l.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div></section>
+  <p class="small muted">Sources : ${ETLV.sources.map(([t, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t)).join(' · ')}</p>`;
   $$('[data-an]').forEach((b) => b.onclick = () => { lsSet('etlv-annee', b.dataset.an); pageEtlv(); });
   $$('[data-ep]').forEach((t) => t.oninput = () => { pr[t.dataset.ep] = t.value; lsSet(kb, pr); });
 }
