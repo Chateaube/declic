@@ -4,6 +4,7 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 
 ## Technique
 - Site statique : `index.html`, `css/styles.css`, `js/` (modules ES, routage par `#`). Mode démo sans compte (localStorage) ; Supabase optionnel (`js/config.js`, vide).
+- ⚠️ Mise à jour par le site GitHub : glisser les **dossiers** (`css`, `js`, `tools`, `supabase`) et pas seulement les fichiers qu'ils contiennent, sinon tout arrive à plat à la racine et le site s'affiche vide (incident du 20/12/2026).
 - Test local : `python3 -m http.server` dans ce dossier (ne s'ouvre pas en double-cliquant sur index.html).
 - Chapitres : un fichier par thème dans `js/content/` ; après ajout, lancer `node tools/catalogue.mjs` (ajouter le fichier à sa liste FILES).
 - Champs d'un chapitre : sections, defs, fiche, mind, interactifs, schema, quiz, game, bac, methode, ressources, revExtra, kholle, chezNous. Questions supplémentaires : `js/content/banque.js`. Expériences : `js/content/experiences.js`.
