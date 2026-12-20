@@ -78,9 +78,9 @@ const nerveux = {
     },
     {
       t: 'La plasticité cérébrale',
-      html: `<p>Les cartes motrices de deux personnes ne sont pas identiques : elles dépendent de leur histoire, et surtout de leurs <b>apprentissages</b>. Chez un pianiste ou un violoniste, la zone qui commande les doigts est plus étendue. Même chez l'adulte, quelques semaines d'entraînement à un geste améliorent la performance et étendent la zone motrice correspondante.</p>
+      html: `<p>Les cartes motrices de deux personnes ne sont pas identiques : elles dépendent de leur histoire, et surtout de leurs <b>apprentissages</b>. Chez un pianiste ou un violoniste, la zone qui commande les doigts est plus étendue. Même chez l'adulte, quelques semaines d'entraînement à un geste améliorent la performance et étendent la zone motrice correspondante : chez une adulte qui apprend le piano, l'IRMf montre une zone activée plus étendue après cinq mois de pratique. Les cartes motrices font donc partie du <b>phénotype individuel</b>, construit au cours de la vie.</p>
 <p class="def">La <b>plasticité cérébrale</b> est la capacité du cerveau à se remanier tout au long de la vie, en créant, renforçant ou supprimant des connexions entre neurones. Elle est à la base de l'<b>apprentissage</b>.</p>
-<p>Elle explique aussi la <b>récupération</b> après un accident vasculaire cérébral (AVC) touchant le cortex moteur : avec la <b>rééducation</b>, des régions voisines de la zone détruite sont recrutées pour commander à nouveau les mouvements perdus. Quelques <b>nouveaux neurones</b> peuvent aussi se former et s'intégrer aux réseaux, mais en faible nombre : c'est une piste de recherche contre les maladies neurodégénératives.</p>`,
+<p>Elle explique aussi la <b>récupération</b> après un accident vasculaire cérébral (AVC) touchant le cortex moteur : avec la <b>rééducation</b>, des régions voisines de la zone détruite sont recrutées pour commander à nouveau les mouvements perdus. Chez des singes amputés d'un doigt, la zone du cortex qui le commandait est peu à peu occupée par les doigts voisins : les cartes se réorganisent pour compenser la perte. Ces remaniements sont possibles toute la vie, mais <b>moins importants avec l'âge</b>. Quelques <b>nouveaux neurones</b> peuvent aussi se former et s'intégrer aux réseaux, mais en faible nombre : c'est une piste de recherche contre les maladies neurodégénératives.</p>`,
       autrement: "Ton cerveau n'est pas câblé une fois pour toutes : chaque fois que tu répètes un geste, tu renforces et tu élargis le circuit qui le commande. C'est pour ça que l'entraînement paie, et que la rééducation marche.",
     },
     {
@@ -367,7 +367,7 @@ const muscle = {
     {
       t: 'Le mécanisme moléculaire de la contraction',
       html: `<p><b>Expérience :</b> on mesure la tension de fibres musculaires dont la membrane a été rendue perméable, placées dans différents milieux. Avec de l'ATP seul, la fibre ne se contracte pas. Avec de l'ATP et des ions <b>calcium</b> (Ca²⁺), elle se contracte. La contraction nécessite donc <b>ATP et Ca²⁺</b>.</p>
-<p>À l'arrivée d'un message nerveux moteur, le <b>réticulum sarcoplasmique</b>, réseau de membranes qui entoure les myofibrilles, libère du Ca²⁺ dans le cytoplasme. Le calcium <b>libère les sites de fixation</b> de la myosine sur l'actine. Le cycle se déroule alors ainsi :</p>
+<p>À l'arrivée d'un message nerveux moteur, le potentiel d'action musculaire né à la plaque motrice parcourt la membrane de la fibre et s'enfonce dans la cellule par des replis, les <b>tubules T</b>, accolés au <b>réticulum sarcoplasmique</b>, réseau de membranes qui entoure les myofibrilles. Celui-ci libère alors du Ca²⁺ dans le cytoplasme. Le calcium <b>libère les sites de fixation</b> de la myosine sur l'actine. Le cycle se déroule alors ainsi :</p>
 <ol><li>la tête de myosine, « armée » par l'hydrolyse d'un ATP, se fixe sur l'actine : un <b>pont</b> actine-myosine se forme ;</li>
 <li>la tête <b>bascule</b> : elle tire le filament d'actine vers le centre du sarcomère ;</li>
 <li>la fixation d'un <b>nouvel ATP</b> provoque la <b>rupture du pont</b> : la tête se détache ;</li>
@@ -445,6 +445,7 @@ const muscle = {
 <tr><td>Organes qui prélèvent</td><td>Foie, muscles, tissu adipeux (stockage)</td><td>Cerveau, muscles au repos</td><td>Surtout les <b>muscles</b>, gros consommateurs</td></tr></tbody></table></div>
 <p><b>Comment le sait-on ?</b></p>
 <ul><li><b>Glucose radioactif</b> : après un repas contenant du glucose marqué, la radioactivité se retrouve dans le <b>foie</b> et les <b>muscles</b> (glycogène) et dans le <b>tissu adipeux</b> (triglycérides) : ce sont les organes de stockage.</li>
+<li><b>Colorer le glycogène</b> (TP, ECE) : l'eau iodée colore le glycogène en brun-rouge (l'amidon des végétaux, en bleu-noir). Sur des coupes, le glycogène apparaît dans les cellules du foie et des muscles ; dans un muscle, il est bien moins abondant après un effort : il a servi de carburant.</li>
 <li><b>Le foie lavé de Claude Bernard</b> (1855) : un foie lavé à l'eau jusqu'à ce qu'il n'y ait plus de glucose en libère de nouveau quelques heures plus tard ; un muscle lavé, non. Le foie fabrique donc du glucose à partir de ses réserves (glycogène) et le libère.</li>
 <li><b>Une enzyme qui fait la différence</b> : foie et muscle possèdent les enzymes de synthèse et de dégradation du glycogène, mais seul le foie possède la <b>glucose-6-phosphatase</b>, indispensable pour faire sortir le glucose de la cellule vers le sang.</li></ul>`,
       autrement: "Le foie est le banquier du glucose : il range quand il y en a trop et redonne quand il en manque. Le muscle, lui, garde ses réserves pour son propre usage.",
