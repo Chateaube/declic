@@ -13,7 +13,7 @@ import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
 import { GO } from './content/grand-oral.js';
 import { ETLV } from './content/etlv-stmg.js';
 import { BANQUE } from './content/banque.js';
-import { renderRev } from './fiche.js';
+import { ficheHtml, legendeHtml } from './fiche.js';
 import { EXPERIENCES } from './content/experiences.js';
 import { generateFiche, ficheToText, EXEMPLE_COURS } from './generator.js';
 import { icon, mascot } from './icons.js';
@@ -194,7 +194,7 @@ function pageHome() {
   <section class="sec"><div class="sec-head"><h2>Mes chapitres · ${FILIERES[S.filiere].nom}</h2><a href="#matieres">Toutes les matières →</a></div>
     <div class="grid4">${orderMine(mine.length ? mine : pilots).slice(0, 8).map(chapterCard).join('')}</div></section>
   <section class="sec grid2">
-    <a class="card cta lav" href="#fiches">${icon('file')}<div><b>Les fiches de révision</b><span>Une fiche illustrée d'une page par chapitre, à lire ou à imprimer en A4.</span></div></a>
+    <a class="card cta lav" href="#fiches">${icon('file')}<div><b>Les fiches de révision</b><span>Une fiche par chapitre, 2 pages maximum, même code couleur partout.</span></div></a>
     <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Apprendre à réviser</b><span>La méthode DÉCLIC en 3 étapes, un minuteur et un plan de révision.</span></div></a>
   </section>`;
 }
@@ -643,26 +643,18 @@ function rCours(c, el) {
   $('#understood').onclick = () => { markDone(c.id, 'cours'); $('#understood').classList.add('ghost'); $('#understood').innerHTML = icon('check') + ' Cours terminé'; toast('Cours validé : +10 XP', 'success'); };
 }
 
+function ficheOpts(c) {
+  const s = subjectOf(c.id), num = s.chapitres.findIndex((x) => x.id === c.id) + 1;
+  return { matiere: s.nom, niveau: FILIERES[s.filiere].nom, num, source: s.manuel || '', maths: s.id === 'maths' };
+}
 function rFiche(c, el) {
-  const F = c.fiche, s = subjectOf(c.id), num = s.chapitres.findIndex((x) => x.id === c.id) + 1;
-  el.innerHTML = `<div id="rev"></div>
-  <details class="card rv-print" id="rvp"><summary><b>${icon('file')} Version à imprimer</b> <span class="small muted">· l'essentiel en 2 pages maximum</span></summary>
-  <div class="fiche printable">
-    <div class="fiche-head"><span class="pill">Fiche ${num} · ${esc(s.nom)}</span><h2>Fiche ${num} – ${esc(c.title)}</h2></div>
-    <h3>L'essentiel</h3><ol>${F.essentiel.map((x) => `<li>${x}</li>`).join('')}</ol>
-    <h3>Définitions</h3><dl class="fiche-defs">${c.defs.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${d}</dd>`).join('')}</dl>
-    <div class="retenir"><b>À retenir en une phrase :</b> ${esc(F.retenir)}</div>
-    <h3>Pièges à éviter</h3><ul class="pieges">${F.pieges.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-  </div>
-  <div class="row-btns noprint"><button class="btn ghost" id="pr">${icon('file')} Imprimer</button><button class="btn ghost" id="cp">Copier le texte</button></div></details>
-  <section class="noprint"><h2>${icon('layers')} Flashcards : révision espacée</h2><div id="fc"></div></section>`;
+  const F = c.fiche;
+  el.innerHTML = `<div class="row-btns noprint" style="margin-bottom:10px"><button class="btn" id="pr">${icon('file')} Imprimer (A4, 2 pages max.)</button><button class="btn ghost" id="cp">Copier le texte</button></div>
+  ${ficheHtml(c, ficheOpts(c))}
+  <section class="noprint" style="margin-top:18px"><h2>${icon('layers')} Flashcards : révision espacée</h2><div id="fc"></div></section>`;
   markDone(c.id, 'fiche');
-  renderRev($('#rev'), c, { uid: S.user?.id || 'anon', num, matiere: s.nom, onDone: () => markDone(c.id, 'fiche'),
-    finalQuiz: (box) => { const bank = bankOf(c); runQuiz(box, { Q: mix(priority(bank, qbGet()).slice(0, 20)).map((q) => ready(q, false)), chrono: false, voix: false, again: () => { box.innerHTML = '<button class="btn big" id="rvGo2">▶ Relancer le quiz final</button>'; box.querySelector('#rvGo2').onclick = () => rFiche(c, el); }, more: `<a class="btn ghost" href="#chapitre-${c.id}--cours">Revoir le cours</a>` }); } });
-  const before = () => { const d = $('#rvp'); if (d) d.open = true; };
-  try { addEventListener('beforeprint', before); } catch (e) { /* rien */ }
-  $('#pr').onclick = () => { before(); try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } };
-  $('#cp').onclick = async () => { try { await navigator.clipboard.writeText([c.title, '', ...F.essentiel.map((x) => '- ' + strip(x)), '', ...c.defs.map(([t, d]) => `${t} : ${strip(d)}`), '', 'À retenir : ' + F.retenir, '', 'Pièges :', ...F.pieges.map((x) => '- ' + x)].join('\n')); toast('Fiche copiée.', 'success'); } catch (e) { toast('Copie impossible : sélectionne le texte à la main.', 'error'); } };
+  $('#pr').onclick = () => { try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } };
+  $('#cp').onclick = async () => { try { await navigator.clipboard.writeText([c.title, '', 'En une phrase : ' + F.retenir, '', 'Idées clés :', ...F.essentiel.map((x) => '- ' + strip(x)), '', 'Vocabulaire :', ...c.defs.map(([t, d]) => `${t} : ${strip(d)}`), '', 'Pièges :', ...F.pieges.map((x) => '- ' + x)].join('\n')); toast('Fiche copiée.', 'success'); } catch (e) { toast('Copie impossible : sélectionne le texte à la main.', 'error'); } };
   flashcards($('#fc'), c.defs, c.id);
 }
 // Flashcards en révision espacée (boîtes de Leitner) : lendemain, 3 jours, 1 semaine, 1 mois
@@ -1145,44 +1137,24 @@ function pageFavoris() {
 // ---------------------------------------------------------------------
 
 // ---------------------------------------------------------------------
-// Fiches illustrées prêtes à imprimer (une page A4 par chapitre)
+// Fiches de révision prêtes à imprimer (A4, 2 pages maximum)
 // ---------------------------------------------------------------------
 const POSTIT = ['#fff3a8', '#ffd6e0', '#cdeffd', '#d9f7c8', '#ffe1c2', '#e6dcff'];
 function pageFiches() {
   const ids = Object.keys(META);
   const groups = Object.entries(FILIERES).map(([k, f]) => [f, SUBJECTS.filter((s) => s.filiere === k).map((s) => [s, s.chapitres.filter((c) => c.id && META[c.id])]).filter((x) => x[1].length)]).filter((g) => g[1].length);
-  main().innerHTML = `<section class="page-head"><h1>${icon('file')} Fiches de révision</h1><p class="lead">Une fiche illustrée d'une page par chapitre : à lire sur l'écran ou à imprimer en A4. ${ids.length} fiches disponibles, les autres arrivent avec les chapitres.</p></section>
+  main().innerHTML = `<section class="page-head"><h1>${icon('file')} Fiches de révision</h1><p class="lead">Une fiche par chapitre, 2 pages maximum : à lire sur l'écran ou à imprimer en A4. ${ids.length} fiches disponibles, les autres arrivent avec les chapitres.</p><p class="small">Même code couleur dans toutes les matières :</p>${legendeHtml()}</section>
   ${groups.map(([f, subs]) => `<section class="sec"><h2>${esc(f.nom)}</h2>${subs.map(([s, chs]) => `<h3 class="fl-sub" style="--c:${subjColor(s)}">${icon(s.icon)} ${esc(s.nom)}</h3>
     <div class="fl-grid">${chs.map((c) => { const C = META[c.id], i = s.chapitres.indexOf(c) + 1; return `<a class="fl-card" href="#fiche-${c.id}" style="--c:${subjColor(s)}"><span class="fl-mini"><i></i><i></i><i></i><i></i></span><span class="fl-n">Fiche ${i}</span><b>${esc(C.title)}</b></a>`; }).join('')}</div>`).join('')}</section>`).join('')}`;
 }
 
-// Couleur de surligneur par matière (comme un Stabilo)
-const STABILO = { management1: '#9ff0b8', msgn: '#9ff0b8', droit1: '#d7c4ff', droit: '#d7c4ff', economie1: '#ffcf9e', economie: '#ffcf9e', sgn1: '#fff176', mercatique: '#ffb3d1', maths: '#a9d8ff', physique: '#8fe3dc', svt: '#c6f28a' };
-const INK = { management1: '#0f7a4d', msgn: '#0f7a4d', droit1: '#5b3cc4', droit: '#5b3cc4', economie1: '#c2560c', economie: '#c2560c', sgn1: '#9a7b00', mercatique: '#c2185b', maths: '#1a5fb4', physique: '#0f766e', svt: '#3f7d16' };
-// Met en valeur, dans une phrase, le premier mot-clé du chapitre qu'elle contient
-function stab(txt, keys) {
-  let out = esc(txt);
-  for (const k of keys) { const re = new RegExp(`(^|[^\\p{L}])(${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=[^\\p{L}]|$)`, 'iu'); if (re.test(out)) { out = out.replace(re, '$1<mark>$2</mark>'); break; } }
-  return out;
-}
 function pageFicheIllustree(id) {
   const c = CHAPTERS[id], s = c && subjectOf(id);
   if (!c) return notFound();
-  const i = s.chapitres.findIndex((x) => x.id === id) + 1;
-  const F = c.fiche, steps = (c.schema?.steps || []).slice(0, 5), defs = c.defs.slice(0, 5);
-  const keys = c.defs.map((d) => esc(d[0])).sort((a, b) => b.length - a.length);
-  main().innerHTML = `<nav class="crumb noprint"><a href="#fiches">Fiches</a> › ${esc(s.nom)} › Fiche ${i}</nav>
-  <div class="row-btns noprint" style="margin-bottom:14px"><button class="btn" id="pr">${icon('file')} Imprimer (A4)</button><a class="btn ghost" href="#chapitre-${id}">Ouvrir le chapitre complet</a></div>
-  <article class="bristol" style="--stab:${STABILO[s.id] || '#fff176'};--encre:${INK[s.id] || '#1a5fb4'}">
-    <span class="trou l"></span><span class="trou r"></span>
-    <header class="b-head"><p class="b-mat"><span>${esc(s.nom)}</span></p><h1>${esc(c.title)}</h1><p class="b-niv">${esc(FILIERES[s.filiere].nom)} · fiche ${i}</p></header>
-    ${steps.length ? `<section class="b-sec"><h2><span>Schéma</span></h2><div class="b-schema ${steps.length > 4 ? 'v' : ''}">${steps.map((st, k) => `${k ? '<span class="b-fl">➜</span>' : ''}<div class="b-step" style="--t:${[-1.5, 1, -0.5, 1.5, -1][k]}deg"><b>${esc(st.t)}</b>${st.sub ? `<small>${esc(st.sub)}</small>` : ''}</div>`).join('')}</div></section>` : ''}
-    <section class="b-sec"><h2><span>C'est quoi ?</span></h2><ul class="b-defs">${defs.map((d) => `<li><mark>${esc(d[0])}</mark> : ${esc(d[1])}</li>`).join('')}</ul></section>
-    <section class="b-sec"><h2><span>L'essentiel</span></h2><ul class="b-ess">${F.essentiel.slice(0, 6).map((e) => `<li>${stab(e, keys)}</li>`).join('')}</ul></section>
-    <section class="b-ret"><p class="b-ret-t">À retenir !</p><p>${esc(F.retenir)}</p></section>
-    ${F.pieges?.length ? `<section class="b-sec b-att"><h2><span>Attention !</span></h2><ul>${F.pieges.slice(0, 2).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
-    <p class="b-src">${esc(s.manuel || 'DÉCLIC')}</p>
-  </article>`;
+  const o = ficheOpts(c);
+  main().innerHTML = `<nav class="crumb noprint"><a href="#fiches">Fiches</a> › ${esc(s.nom)} › Fiche ${o.num}</nav>
+  <div class="row-btns noprint" style="margin-bottom:14px"><button class="btn" id="pr">${icon('file')} Imprimer (A4, 2 pages max.)</button><a class="btn ghost" href="#chapitre-${id}">Ouvrir le chapitre complet</a></div>
+  ${ficheHtml(c, o)}`;
   $('#pr').onclick = () => window.print();
 }
 

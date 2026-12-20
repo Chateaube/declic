@@ -14,7 +14,7 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Pas de PDF ni de capture de manuel : reformuler, redessiner les schémas, citer la source avec l'année (ex. « Hatier 2025 »). Les élèves n'ont que le manuel SVT.
 - Pas de nom d'auteur sur le site. Nom : DÉCLIC (logo à décider par la directrice).
 - Corriger les erreurs évidentes sans le signaler sur le site, mais les signaler à la directrice.
-- Cours longs OK ; fiche imprimable ≤ 2 pages.
+- Cours longs OK ; fiche imprimable ≤ 2 pages. Fiche de révision unique (js/fiche.js, `ficheHtml`), la même dans l'onglet Fiche et sur #fiche-<id> : fond blanc, pas de style manuscrit ni de dessin, seulement le schéma en flèches. Code couleur identique pour toutes les matières (20/12/2026) : bleu = vocabulaire, vert = idées clés/règles/formules, orange = exemples/chiffres/dates, rouge = pièges, violet = à retenir. Ordre : En une phrase → Le fil du chapitre → Les idées clés → Vocabulaire → Exemple (chez nous) / Pièges → Pour s'en souvenir → Je sais l'expliquer ?
 
 ## État (déc. 2026)
 - Fait : SVT Tle (13 chapitres ; le 20/12/2026, les 11 chapitres des thèmes 1, 2A, 2B (climats passés) et 3 (nerveux, muscle) ont été repris ou enrichis d'après les cours, TP, TD et fiches de mémorisation de l'enseignant — dossiers « SVT T1 », « SVT T2 », « SVT T3 » — avec khôlles et exercices pas à pas ; interactifs `fibre` et `sommation` ajoutés ; « réchauffement » complété d'après le Bilan du manuel et des données vérifiées : GIEC AR6, OMM 2025, PNACC-3), ES Tle (biodiversité, atmosphère, climat, évolution humaine), maths/PC/STMG de base, examen blanc, khôlle, flashcards, thèmes, voix.
