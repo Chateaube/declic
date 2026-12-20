@@ -11,6 +11,7 @@ import { SPECIALITES, EMC_1RE, SGN_CHAMPS } from './dossiers.js';
 import { INTERACTIFS } from './interactifs.js';
 import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
 import { GO } from './content/grand-oral.js';
+import { ETLV } from './content/etlv-stmg.js';
 import { BANQUE } from './content/banque.js';
 import { renderRev } from './fiche.js';
 import { EXPERIENCES } from './content/experiences.js';
@@ -216,7 +217,7 @@ function pageMatieres() {
   <div class="grid3">${SUBJECTS.filter((s) => s.filiere === S.filiere).map((s) => {
     const ready = s.chapitres.filter((c) => c.id).length;
     return `<a class="scard" href="#matiere-${s.id}" style="--c:${subjColor(s)}"><span class="sicon">${icon(s.icon)}</span><b>${esc(s.nom)}</b><span class="muted small">${s.chapitres.length} chapitres · ${ready} disponible${ready > 1 ? 's' : ''}</span></a>`;
-  }).join('')}</div>`;
+  }).join('')}${S.filiere.startsWith('stmg') ? `<a class="scard" href="#etlv" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>ETLV (anglais)</b><span class="muted small">Les axes reliés aux chapitres de STMG</span></a>` : ''}</div>`;
   $$('.seg button').forEach((b) => b.onclick = async () => { S.filiere = b.dataset.f; lsSet('filiere', S.filiere); if (S.user && S.profile) { S.profile.filiere = S.filiere; try { await S.store.updateProfile({ filiere: S.filiere }); } catch (e) { /* non bloquant */ } } pageMatieres(); });
 }
 
@@ -256,7 +257,7 @@ function pageMatiere(id) {
   const s = SUBJECTS.find((x) => x.id === id); if (!s) return notFound();
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › ${esc(s.nom)}</nav>
   <section class="subj-head" style="--c:${subjColor(s)}"><span class="sicon big">${icon(s.icon)}</span><div><span class="pill">${FILIERES[s.filiere].nom}</span><h1>${esc(s.nom)}</h1></div></section>
-  <div class="row-btns" style="margin:12px 0">${s.chapitres.some((c) => c.id && META[c.id]?.nq) ? `<a class="btn" href="#examen-${s.id}">${icon('target')} Examen blanc chronométré</a>` : ''}${s.chapitres.some((c) => c.prog?.liens) ? `<a class="btn ghost" href="#carte-${s.id}">${icon('compass')} Carte des liens entre chapitres</a>` : ''}${s.source || s.methodeEcrit ? `<a class="btn ghost" href="#epreuve-${s.id}">${icon('pen')} L'épreuve : méthode et sujets</a>` : ''}</div>
+  <div class="row-btns" style="margin:12px 0">${s.chapitres.some((c) => c.id && META[c.id]?.nq) ? `<a class="btn" href="#examen-${s.id}">${icon('target')} Examen blanc chronométré</a>` : ''}${s.chapitres.some((c) => c.prog?.liens) ? `<a class="btn ghost" href="#carte-${s.id}">${icon('compass')} Carte des liens entre chapitres</a>` : ''}${s.filiere.startsWith('stmg') ? `<a class="btn ghost" href="#etlv">${icon('compass')} ETLV : la gestion en anglais</a>` : ''}${s.source || s.methodeEcrit ? `<a class="btn ghost" href="#epreuve-${s.id}">${icon('pen')} L'épreuve : méthode et sujets</a>` : ''}</div>
   <ol class="chap-list">${s.chapitres.map((c, i) => c.id ? `<li><a href="#chapitre-${c.id}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${RUBRIQUES.length} rubriques · ${esc(META[c.id].duree)}</span></span>${ring(chapPct(c.id), 46)}</a></li>`
     : c.prog ? `<li><a href="#programme-${s.id}-${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${esc(c.prog.partie)}${c.prog.page ? ` · manuel p. ${c.prog.page}` : ''} · ${c.id ? 'chapitre complet' : 'programme et « Je sais… »'}</span></span>${ring(progPct(s.id, i + 1, c.prog), 46)}</a></li>`
     : `<li class="soon"><span><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">Bientôt disponible</span></span></span></li>`).join('')}</ol>
@@ -431,6 +432,30 @@ function pageOutils() {
     ${g.rows.map(([n, u, r, ch, ex]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b> ↗</a></td><td>${esc(r)}</td><td>${esc(ch)}</td><td>${esc(ex)}</td></tr>`).join('')}</tbody></table></div></section>`).join('')}`;
 }
 
+
+// ETLV STMG (anglais) : page commune 1re / Terminale, organisée par axe
+function pageEtlv() {
+  const kb = 'etlv-pres-' + (S.user?.id || 'anon'), pr = lsGet(kb, {}) || {};
+  let an = lsGet('etlv-annee', S.filiere === 'stmg' ? 'Tle' : '1re'); if (!ETLV.annees[an]) an = '1re';
+  const lien = ([t, id]) => id && META[id] ? `<a class="pill small" href="#chapitre-${id}">${esc(t)}</a>` : `<span class="pill small">${esc(t)}</span>`;
+  const axe = (a) => `<details class="card etlv-axe"><summary><span class="etlv-n">${a.n}</span><span><b>${esc(a.fr)}</b><span class="muted small"> · <i lang="en">${esc(a.en)}</i></span><br><span class="small">${esc(a.sens)}</span></span></summary>
+    <p class="small"><b>Chapitres liés :</b> ${a.liens.map(lien).join(' ')}</p>
+    <h3>Vocabulary</h3><div class="tbl"><table class="etlv-voc"><tbody>${a.vocab.map(([e, f]) => `<tr><td lang="en"><b>${esc(e)}</b></td><td>${esc(f)}</td></tr>`).join('')}</tbody></table></div>
+    <h3 lang="en">Case study: ${esc(a.cas.t)}</h3>${a.cas.html}
+    <h3>Questions d'oral</h3><ul lang="en">${a.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul></details>`;
+  main().innerHTML = `<section class="page-head"><h1>${icon('compass')} ETLV : la gestion en anglais</h1><p class="lead">${esc(ETLV.intro)}</p></section>
+  <section class="card"><h2>${icon('target')} L'épreuve orale d'ETLV</h2><ol class="go-steps">${ETLV.epreuve.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol><p class="small muted">${esc(ETLV.epreuveNote)}</p></section>
+  <section class="card" style="margin-top:12px"><h2>Les axes, chapitre par chapitre</h2>
+    <div class="seg" role="tablist">${Object.keys(ETLV.annees).map((k) => `<button role="tab" aria-selected="${k === an}" data-an="${k}">${k === '1re' ? '1re STMG' : 'Terminale STMG'}</button>`).join('')}</div>
+    <p class="small muted">Programme d'anglais en vigueur depuis la rentrée 2026. Les axes changent entre la 1re et la Terminale. Ouvre un axe pour voir le vocabulaire, un cas et des questions.</p>
+    <div class="etlv-axes">${ETLV.annees[an].map(axe).join('')}</div></section>
+  <section class="card" style="margin-top:12px"><h2>${icon('pen')} Préparer ma présentation d'organisation</h2><p class="small muted">Remplis chaque étape en anglais : tout est enregistré sur cet appareil. Vise 5 minutes à l'oral, sans lire.</p>
+    <div class="go-build">${ETLV.presenter.map(([k, t, h, ph]) => `<label class="field"><span><b lang="en">${esc(t)}</b> · <span class="small muted">${esc(h)}</span></span><textarea lang="en" data-ep="${k}" rows="2" placeholder="${esc(ph)}">${esc(pr[k] || '')}</textarea></label>`).join('')}</div></section>
+  <section class="card" style="margin-top:12px"><h2>Phrases utiles</h2><div class="etlv-ph">${ETLV.phrases.map((g) => `<div><h3>${esc(g.t)}</h3><ul lang="en">${g.l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>
+  <p class="small muted">Sources : ${ETLV.sources.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</p>`;
+  $$('[data-an]').forEach((b) => b.onclick = () => { lsSet('etlv-annee', b.dataset.an); pageEtlv(); });
+  $$('[data-ep]').forEach((t) => t.oninput = () => { pr[t.dataset.ep] = t.value; lsSet(kb, pr); });
+}
 
 function pageGrandOral() {
   const key = 'go-auto-' + (S.user?.id || 'anon'); const auto = lsGet(key, {}) || {};
@@ -1374,7 +1399,7 @@ function pageReserve() {
   <p class="small muted">Pour créer ton compte, demande le code de ta classe à ton professeur ou à la vie scolaire.</p>${demoBtns()}`);
   bindEnt(); bindDemo();
 }
-const ROUTES = { 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   TIMERS.forEach(clearInterval); TIMERS = []; hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }
   let h = decodeURIComponent(location.hash.slice(1));
