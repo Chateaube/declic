@@ -22,9 +22,12 @@ export default {
     {
       t: 'Les clones et leur évolution',
       html: `<p>La <b>mitose</b> produit deux cellules filles en principe identiques à la cellule mère. L'ensemble des cellules issues d'une même cellule par mitoses est un <b>clone</b>. Exemples : les cellules de l'épiderme, un lymphocyte B qui se multiplie face à un microbe, une plante obtenue par bouture.</p>
-<p>Mais la copie de l'ADN n'est pas parfaite : l'ADN polymérase fait environ une erreur pour un million de paires de bases. Avec 6,4 milliards de paires de bases, cela fait environ <b>6 400 mutations à chaque division</b>.</p>
-<p>Pour passer d'une cellule-œuf à environ 3 × 10<sup>13</sup> cellules, il faut environ <b>45 divisions successives</b> (2<sup>n</sup> = 3 × 10<sup>13</sup>, donc n = ln(3 × 10<sup>13</sup>) / ln 2 ≈ 45). Chaque cellule d'un adulte porte donc au moins 6 400 × 45 ≈ 288 000 mutations.</p>
-<p class="def">Une cellule mutée transmet sa mutation à toutes ses descendantes : elle forme un <b>sous-clone</b>. C'est l'<b>évolution clonale</b>. La plupart des mutations sont sans effet visible (grains de beauté, taches de naissance) ; si elles touchent les gènes qui contrôlent la division, la cellule peut se diviser sans arrêt : c'est le début d'un <b>cancer</b>.</p>`,
+<p>Mais la copie de l'ADN n'est pas parfaite. L'ADN polymérase se trompe environ une fois sur 100 000 nucléotides ; des systèmes de <b>réparation</b> corrigent presque toutes ces erreurs, si bien qu'il reste environ <b>une mutation pour un milliard</b> (10<sup>9</sup>) de nucléotides copiés. Ces mutations sont <b>spontanées</b> et <b>aléatoires</b>, et leur nombre augmente avec la taille du génome copié : avec 6,4 milliards de paires de bases, cela fait <b>quelques mutations à chaque division</b>.</p>
+<p>Pour passer d'une cellule-œuf à environ 3 × 10<sup>13</sup> cellules, il faut au moins <b>45 divisions successives</b> (2<sup>n</sup> = 3 × 10<sup>13</sup>, donc n = ln(3 × 10<sup>13</sup>) / ln 2 ≈ 45). Les mutations s'accumulent d'une division à l'autre : un nouveau-né n'est donc pas un clone parfait, mais une <b>mosaïque</b> de sous-clones aux génomes légèrement différents.</p>
+<p class="def">Une cellule mutée transmet sa mutation à toutes ses descendantes : elle forme un <b>sous-clone</b>. C'est l'<b>évolution clonale</b>. La plupart des mutations sont sans effet visible (grains de beauté, taches de naissance) ; si elles touchent les gènes qui contrôlent la division, la cellule peut se diviser sans arrêt : c'est le début d'un <b>cancer</b>.</p>
+<p>Une mutation n'a pas besoin de toucher la partie codante d'un gène pour agir : une mutation de la <b>séquence régulatrice</b> du gène <i>TERT</i>, en amont de la partie codante, augmente son expression et permet à la cellule de se diviser indéfiniment, ce qu'on observe dans de nombreux cancers.</p>
+<ul><li>Mutation dans la <b>lignée somatique</b> (cellules du corps) : un sous-clone se forme dans l'individu, mais la mutation n'est <b>pas transmise</b> aux enfants.</li>
+<li>Mutation dans la <b>lignée germinale</b> (cellules à l'origine des gamètes) : si le gamète muté participe à une fécondation, toutes les cellules de l'enfant la portent. C'est un <b>nouvel allèle</b>, source de diversité, sur lequel la sélection naturelle pourra agir.</li></ul>`,
       autrement: 'Un clone, c\'est une famille de cellules issues d\'une même mère. À chaque copie, de petites fautes se glissent ; une cellule qui a une faute la transmet à toutes ses filles, et forme une nouvelle branche de la famille.',
     },
     {
@@ -95,9 +98,34 @@ export default {
       autrement: 'Pour qu\'un enfant ait une maladie récessive, il faut deux « malchances » en même temps : une venant de la mère, une venant du père. On multiplie les deux probabilités.',
     },
     {
+      t: 'Hérédité liée au sexe et analyses génétiques',
+      html: `<p>Chez l'humain, les femmes ont deux chromosomes X (XX), les hommes un X et un Y (XY). Un gène porté par le chromosome X n'existe donc qu'en <b>un seul exemplaire</b> chez l'homme.</p>
+<p class="def">Indice au bac : si le croisement de deux lignées pures donne une F1 où <b>mâles et femelles n'ont pas le même phénotype</b>, ou si les résultats changent quand on inverse le sexe des parents, le gène est porté par un <b>chromosome sexuel</b>.</p>
+<ul><li>Un allèle <b>récessif</b> porté par X s'exprime toujours chez l'homme, qui n'a pas d'autre X pour le masquer : ces maladies (hémophilie, myopathie de Duchenne, daltonisme) touchent surtout les garçons, qui ont reçu l'allèle de leur mère, souvent porteuse saine.</li>
+<li>Un gène porté par Y ne touche que les garçons, qui l'ont reçu de leur père.</li>
+<li>Écriture : on note le chromosome, par exemple (X<sup>a</sup>//Y) pour un homme et (X<sup>A</sup>//X<sup>a</sup>) pour une femme porteuse.</li></ul>
+<p><b>Les analyses génétiques prédictives.</b> Pour connaître le risque qu'un enfant soit atteint, on part de l'<b>arbre généalogique</b> et des lois de la transmission. Le <b>séquençage de l'ADN</b> donne aujourd'hui directement le génotype d'une personne, de ses parents ou d'un enfant à naître. Les <b>bases de données</b> associant génotypes et phénotypes de milliers de personnes permettent de relier certains allèles à certaines maladies.</p>
+<p>Exemple, la <b>mucoviscidose</b> : on connaît des centaines d'allèles mutés du même gène. Selon la combinaison des deux allèles d'une personne, les troubles vont de très légers à très sévères. L'analyse génétique éclaire alors les familles sur les risques de transmission.</p>`,
+      autrement: "Une fille a deux X : si l'un porte une « faute », l'autre peut la cacher. Un garçon n'a qu'un X : la moindre faute se voit. C'est pour ça que certaines maladies touchent surtout les garçons.",
+    },
+    {
       t: 'Quand la méiose se passe mal',
-      html: `<p>Une <b>anomalie de répartition des chromosomes</b> (non-disjonction) pendant la méiose produit des gamètes possédant un chromosome en trop ou en moins. Après fécondation, la cellule-œuf peut présenter une anomalie du nombre de chromosomes, comme une <b>trisomie 21</b> (trois chromosomes 21).</p>
+      html: `<p>Une <b>anomalie de répartition des chromosomes</b> (non-disjonction) pendant la méiose produit des gamètes possédant un chromosome en trop ou en moins :</p>
+<ul><li>en <b>anaphase I</b>, les deux chromosomes homologues d'une paire migrent au même pôle ;</li>
+<li>en <b>anaphase II</b>, les deux chromatides d'un chromosome migrent au même pôle.</li></ul>
+<p>Après fécondation par un gamète normal, la cellule-œuf a 3 exemplaires d'un chromosome (<b>trisomie</b>) ou un seul (<b>monosomie</b>), et toutes les cellules de l'individu aussi. Exemples :</p>
+<div class="tbl"><table><thead><tr><th>Anomalie</th><th>Caryotype</th><th>Remarque</th></tr></thead><tbody>
+<tr><td><b>Trisomie 21</b> (syndrome de Down)</td><td>47 chromosomes, trois chromosomes 21</td><td>La plus fréquente des anomalies viables (environ 1 naissance sur 700) ; non-disjonction chez la mère ou le père</td></tr>
+<tr><td>Trisomie 18</td><td>47 chromosomes, trois chromosomes 18</td><td>Grave, survie le plus souvent courte</td></tr>
+<tr><td>Syndrome de <b>Turner</b></td><td>45 chromosomes, un seul X (X0)</td><td>Femmes, le plus souvent stériles</td></tr>
+<tr><td>Syndrome de <b>Klinefelter</b></td><td>47 chromosomes, XXY</td><td>Hommes, souvent stériles</td></tr></tbody></table></div>
+<p>Beaucoup d'autres anomalies du nombre de chromosomes ne sont pas viables : l'embryon est éliminé en tout début de grossesse.</p>
 <p>Un <b>crossing-over inégal</b> (les chromatides ne s'échangent pas des fragments de même longueur) donne un chromosome avec deux copies d'un gène et un autre sans ce gène. La copie en trop peut muter et devenir un nouveau gène : c'est l'origine des <b>familles multigéniques</b> (par exemple les gènes des globines). Ces accidents sont souvent néfastes, mais ils sont aussi une source de nouveauté pour l'évolution.</p>
+<ul><li>Les gènes d'une famille multigénique ont des séquences semblables (plus de 20 % d'identité), signe d'une <b>origine commune</b>.</li>
+<li>Plus deux gènes de la famille se ressemblent, plus la duplication qui les sépare est <b>récente</b> (exemple : les gènes des globines α1 et α2, presque identiques). On peut ainsi reconstituer la chronologie des duplications.</li>
+<li>En accumulant des mutations différentes, les copies finissent par coder des protéines aux <b>fonctions nouvelles</b> (globines de l'embryon, du fœtus, de l'adulte, myoglobine du muscle).</li>
+<li>Un crossing-over entre chromosomes de <b>paires différentes</b> déplace un fragment sur un autre chromosome : c'est une <b>translocation</b>.</li>
+<li>Ces changements du caryotype peuvent empêcher la reproduction avec les individus au caryotype d'origine : un <b>isolement reproducteur</b> qui peut amorcer une <b>spéciation</b>.</li></ul>
 <p>Des <b>mutations</b>, modifications de la séquence de l'ADN, sont aussi à l'origine de nouveaux allèles. Elles ne sont transmises à la descendance que si elles touchent les cellules de la lignée germinale.</p>`,
       autrement: 'Si une paire de chromosomes ne se sépare pas correctement, un gamète en reçoit un de trop : c\'est l\'origine de la trisomie 21.',
     },
@@ -124,6 +152,13 @@ export default {
     ['Chiasma', 'Point où deux chromatides de chromosomes homologues se croisent en prophase I : trace visible d\'un crossing-over.'],
     ['Famille multigénique', 'Ensemble de gènes apparentés issus de duplications d\'un gène ancestral puis de mutations.'],
     ['Arbre généalogique', 'Schéma d\'une famille qui montre qui est atteint d\'un caractère ou d\'une maladie, génération par génération.'],
+    ['Mosaïque', 'Individu formé de sous-clones de cellules aux génomes légèrement différents, à cause des mutations accumulées lors des mitoses.'],
+    ['Lignée germinale', 'Cellules à l\'origine des gamètes ; seules leurs mutations peuvent être transmises aux descendants.'],
+    ['Lignée somatique', 'Ensemble des cellules du corps qui ne donnent pas de gamètes.'],
+    ['Hérédité liée au sexe', 'Transmission d\'un caractère dont le gène est porté par un chromosome sexuel (X ou Y).'],
+    ['Non-disjonction', 'Mauvaise séparation des chromosomes homologues (anaphase I) ou des chromatides (anaphase II) pendant la méiose.'],
+    ['Trisomie / monosomie', 'Présence de trois exemplaires / d\'un seul exemplaire d\'un chromosome au lieu de deux.'],
+    ['Translocation', 'Déplacement d\'un fragment de chromosome sur un chromosome d\'une autre paire.'],
   ],
   fiche: {
     essentiel: [
@@ -224,8 +259,19 @@ export default {
       ['Rejoue la méiose', 'Avance le schéma interactif sans regarder les légendes et nomme chaque étape à voix haute.'],
     ],
   },
+  kholle: [
+    "Qu'est-ce qu'un clone ? Pourquoi un être humain est-il une mosaïque de sous-clones ?",
+    "À quelle condition une mutation est-elle transmise à la descendance ?",
+    "Schématise la méiose d'une cellule à 2n = 4 et montre le brassage interchromosomique.",
+    "Explique le brassage intrachromosomique et les conditions pour qu'il soit visible dans un test-cross.",
+    "Comment un test-cross permet-il de savoir si deux gènes sont liés ou indépendants ?",
+    "Pourquoi certaines maladies récessives touchent-elles surtout les garçons ?",
+    "Comment se forme une trisomie 21 ? Distingue les deux origines possibles.",
+    "Comment naît une famille multigénique ? Comment reconstituer son histoire ?",
+  ],
   ressources: [
     ['Banque de sujets de bac SVT spécialité classés par thème (académie de Besançon)', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
+    ['Cours, TD (Mendel, mucoviscidose, hérédité liée au sexe), TP brassages et familles multigéniques, exercices et fiche de mémorisation de l\'enseignant de SVT de l\'établissement (2025-2026)', ''],
     ['Fiches Spécial Bac SVT Tle (Magnard, 2022) : fiches 1 à 5 (p. 7-16)', ''],
     ['Mes années BAC, Les fiches SVT Tle (Bordas, 2021) : fiches 3 à 6 (p. 9-16), méthode « Interpréter un arbre généalogique » (p. 139)', ''],
     ['Annabac 2024 SVT (Hatier) : sujet 1 corrigé étape par étape (p. 17-31), fiches 1 à 3 (p. 240-244), sujet 27 Mucoviscidose (p. 270)', ''],

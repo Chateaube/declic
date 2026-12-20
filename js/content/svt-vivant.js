@@ -8,77 +8,139 @@ const diversification = {
   subject: 'svt',
   title: 'La diversification du vivant sans reproduction sexuée',
   programme: 'Programme de spécialité SVT de Terminale générale, thème « La Terre, la vie et l\'organisation du vivant », partie « Génétique et évolution » : la complexification des génomes et d\'autres mécanismes de diversification du vivant.',
-  duree: 'Environ 2 h',
-  intro: `<p>Au chapitre 1, la diversité venait de la méiose et de la fécondation. Mais le vivant se diversifie aussi autrement : des gènes passent d'une espèce à une autre, des êtres vivants s'associent durablement, des comportements se transmettent par apprentissage.</p>
-<p>Ce chapitre présente ces mécanismes, et une idée étonnante : les <b>mitochondries</b> de nos cellules et les <b>chloroplastes</b> des plantes sont d'anciennes bactéries.</p>`,
+  duree: 'Environ 3 h',
+  intro: `<p>Au chapitre précédent, la diversité venait de la méiose et de la fécondation : c'est la transmission <b>verticale</b> des gènes, des parents aux enfants. Mais le vivant se diversifie aussi autrement : des gènes passent d'une espèce à une autre, des êtres vivants s'associent durablement, des comportements se transmettent par apprentissage.</p>
+<p>Ce chapitre présente ces mécanismes, et une idée étonnante : les <b>mitochondries</b> de nos cellules et les <b>chloroplastes</b> des plantes sont d'anciennes bactéries.</p>
+<p class="small muted">Lien avec le chapitre « L'inéluctable évolution des génomes » : tous ces mécanismes créent de la diversité sur laquelle la sélection naturelle et la dérive vont agir.</p>`,
   sections: [
     {
       t: 'Les transferts horizontaux de gènes',
-      html: `<p>Un transfert est dit <b>vertical</b> quand les gènes passent des parents aux descendants. Il est <b>horizontal</b> quand des gènes passent d'un organisme à un autre <b>sans reproduction</b>, parfois entre espèces différentes.</p>
-<p>Chez les bactéries, ces transferts sont fréquents. Trois mécanismes : la <b>transformation</b> (la bactérie capte de l'ADN libre), la <b>conjugaison</b> (ADN reçu d'une autre bactérie par un pont entre cytoplasmes) et la <b>transduction</b> (ADN apporté par un virus).</p>
-<p class="def">Conséquence majeure pour la santé : des gènes de <b>résistance aux antibiotiques</b> se répandent rapidement d'une bactérie à l'autre, y compris entre espèces.</p>
-<p>Des transferts existent aussi chez les eucaryotes. Exemple : certains nématodes (vers microscopiques) digèrent les parois des cellules végétales grâce à des gènes hérités de bactéries du sol. Chez les mammifères, une protéine indispensable au placenta vient d'un gène de virus intégré il y a des millions d'années.</p>`,
-      autrement: 'Transfert vertical : on hérite de ses parents. Transfert horizontal : on « emprunte » un gène à un voisin, même d\'une autre espèce, comme on copierait une recette.',
+      html: `<p>Un transfert est dit <b>vertical</b> quand les gènes passent des parents aux descendants (reproduction, mitose). Il est <b>horizontal</b> quand un organisme intègre des gènes venant d'un autre organisme <b>dont il ne descend pas</b>, parfois d'une autre espèce.</p>
+<p class="def">Ces transferts sont possibles grâce à l'<b>universalité de l'ADN</b> : même molécule et même code génétique chez tous les êtres vivants. Un gène étranger peut donc être lu par la cellule qui le reçoit et modifier son phénotype.</p>
+<p><b>Comment le sait-on ? Griffith (1928), puis Avery, MacLeod et McCarty (1944).</b> Chez le pneumocoque, la souche S (capsulée) tue la souris, la souche R (sans capsule) non. Des S tuées par la chaleur sont inoffensives… mais mélangées à des R vivantes, elles tuent la souris, et on retrouve dans son sang des bactéries S vivantes : les R ont été <b>transformées</b> en S. Avery et ses collègues montrent que le « principe transformant » est l'<b>ADN</b> des S : en détruisant les protéines, la transformation a lieu ; en détruisant l'ADN, elle n'a plus lieu.</p>
+<p>Chez les bactéries, trois mécanismes :</p>
+<ul><li><b>Transformation</b> : la bactérie capte un fragment d'ADN libre dans son milieu ;</li>
+<li><b>Conjugaison</b> : une bactérie transmet à une autre, par un pont cytoplasmique, un <b>plasmide</b> (petite molécule d'ADN circulaire, indépendante du chromosome bactérien) ;</li>
+<li><b>Transfert par un virus</b> (transduction) : un virus emporte un fragment d'ADN d'une cellule infectée vers une autre cellule qu'il peut infecter.</li></ul>
+<p>Ces échanges sont une forme de <b>sexualité sans reproduction</b> : mise en commun de génomes, sans augmentation du nombre d'individus.</p>`,
+      autrement: "Transfert vertical : on hérite de ses parents. Transfert horizontal : on « emprunte » un gène à un voisin, même d'une autre espèce, comme on copierait une recette. Ça marche parce que tout le vivant lit l'ADN avec le même code.",
+    },
+    {
+      t: 'Transferts horizontaux, évolution et santé',
+      html: `<p><b>Dans notre propre génome.</b> Environ 8 % du génome humain (près de 300 millions de nucléotides) vient de <b>virus</b> qui ont intégré leur ADN dans celui de nos ancêtres.</p>
+<p class="def">Exemple : les <b>syncytines</b>, protéines qui font fusionner les cellules de la couche externe de l'embryon (trophoblaste) pour former le <b>placenta</b>. Leurs gènes ressemblent à des gènes de virus (comme le virus MPMV, qui fait fusionner les cellules qu'il infecte). L'arbre phylogénétique montre que des syncytines différentes sont apparues <b>plusieurs fois indépendamment</b>, chez différents groupes de mammifères et même chez un lézard à placenta : chaque fois par un transfert venu d'un virus.</p>
+<ul><li>Certains <b>pucerons</b> sont roses grâce à des gènes de pigments (caroténoïdes) reçus de champignons : un animal qui fabrique lui-même ces pigments, c'est exceptionnel.</li>
+<li>Certains vers microscopiques (nématodes) digèrent les parois des cellules végétales grâce à des gènes reçus de bactéries.</li></ul>
+<p><b>Pour la santé humaine, deux faces :</b></p>
+<ul><li><b>Négative</b> : les gènes de <b>résistance aux antibiotiques</b>, souvent portés par des plasmides, passent très vite d'une bactérie à l'autre, même entre espèces. Des infections deviennent difficiles à soigner.</li>
+<li><b>Positive</b> : l'humain utilise ces transferts en <b>transgenèse</b>. On introduit par exemple le gène humain de l'<b>insuline</b> dans des bactéries ou des levures, qui la produisent pour les diabétiques. Même principe pour certains vaccins.</li></ul>`,
+      autrement: "Un bout de virus, installé dans l'ADN de nos ancêtres il y a des millions d'années, sert aujourd'hui à fabriquer le placenta. Les transferts horizontaux ne sont pas une curiosité : ils ont façonné notre propre génome.",
+    },
+    {
+      t: 'Les endosymbioses aujourd\'hui',
+      html: `<p class="def">Une <b>symbiose</b> est une association durable à bénéfice réciproque. Quand l'un des partenaires vit à l'intérieur des tissus ou des <b>cellules</b> de l'autre, c'est une <b>endosymbiose</b>. Elle commence par la <b>phagocytose</b> d'une cellule par une autre, sans digestion.</p>
+<p><b>Le puceron du pois et sa bactérie (<i>Buchnera</i>).</b> La bactérie vit dans des cellules spécialisées du puceron et lui fabrique des acides aminés absents de la sève dont il se nourrit ; le puceron lui offre abri et nourriture. Elle est transmise de la mère aux descendants. Au fil des générations, la bactérie a <b>perdu une grande partie de ses gènes</b> : elle ne peut plus vivre seule. Une endosymbiose s'accompagne donc d'une évolution des génomes des deux partenaires.</p>
+<p><b>Un cas célèbre, et une hypothèse réfutée : la limace de mer <i>Elysia chlorotica</i>.</b> Elle mange une algue (<i>Vaucheria</i>), garde ses chloroplastes vivants dans les cellules de son tube digestif et fait la photosynthèse pendant des mois (on parle de <b>kleptoplastie</b>, « vol de plastes »). En 2008, des chercheurs ont proposé qu'un gène d'algue (<i>psbO</i>) avait été transféré dans le génome de la limace. Mais le séquençage du génome de ses œufs (2013), puis d'autres limaces du même groupe, n'a trouvé <b>aucun gène d'algue</b> transmis. Aujourd'hui, on pense que les chloroplastes fonctionnent longtemps sans gène transféré. C'est un bel exemple de science qui se corrige avec de nouvelles données.</p>`,
+      autrement: "Une cellule en avale une autre et ne la digère pas : elles se rendent service. Avec le temps, la cellule invitée perd des gènes et ne peut plus vivre seule. Pour la limace verte, l'idée d'un gène « volé » à l'algue a été vérifiée… et abandonnée.",
     },
     {
       t: 'Mitochondries et chloroplastes : d\'anciennes bactéries',
-      html: `<p class="def">Une <b>endosymbiose</b> est une association durable dans laquelle un organisme vit à l'intérieur des cellules d'un autre, au bénéfice des deux.</p>
-<p>Il y a environ 2 milliards d'années, une cellule eucaryote primitive a englobé (phagocyté) une bactérie capable de respirer, <b>sans la digérer</b>. Cette bactérie est devenue la <b>mitochondrie</b>. Plus tard, une cellule a englobé une <b>cyanobactérie</b> capable de photosynthèse : elle est devenue le <b>chloroplaste</b>.</p>
+      html: `<p>Il y a environ 2 milliards d'années, une cellule a englobé (phagocyté) une bactérie capable de respirer, une <b>α-protéobactérie</b>, <b>sans la digérer</b> : elle est devenue la <b>mitochondrie</b>. Plus tard, une cellule a englobé une <b>cyanobactérie</b> capable de photosynthèse : elle est devenue le <b>chloroplaste</b>. C'est la <b>théorie endosymbiotique</b>.</p>
 <p><b>Les arguments :</b></p>
-<ul><li>ces organites ont leur propre <b>ADN circulaire</b>, comme les bactéries, et leurs propres ribosomes ;</li>
-<li>ils se divisent par <b>division</b>, comme les bactéries ;</li>
+<ul><li>ces organites ont leur propre <b>ADN circulaire</b>, comme les bactéries, et leurs propres <b>ribosomes</b>, de type bactérien ;</li>
+<li>ils se multiplient par <b>division</b>, comme les bactéries ;</li>
 <li>ils sont entourés de <b>deux membranes</b> : l'interne vient de la bactérie, l'externe de la cellule qui l'a englobée ;</li>
-<li>les chloroplastes et les cyanobactéries ont des structures communes (thylakoïdes).</li></ul>
-<p>L'ADN des mitochondries est transmis par l'ovule : chez l'humain, cette <b>hérédité cytoplasmique</b> vient à 100 % de la mère.</p>
-<p>L'association est devenue <b>héréditaire et obligatoire</b> : une grande partie des gènes de la bactérie a été transférée au noyau de la cellule hôte.</p>`,
-      autrement: 'Une cellule a avalé une bactérie… et ne l\'a pas digérée. Elles sont restées ensemble, et la bactérie est devenue la « centrale électrique » de la cellule.',
+<li>chloroplastes et cyanobactéries ont des structures communes (thylakoïdes) ;</li>
+<li>surtout, leur <b>ADN est plus proche de celui de certaines bactéries</b> que de l'ADN du noyau de la cellule : dans les arbres phylogénétiques, mitochondries et chloroplastes se placent <b>parmi les bactéries</b>.</li></ul>
+<p class="def">Leur génome a <b>régressé</b> : une grande partie des gènes de la bactérie a été perdue ou transférée au noyau de la cellule hôte. L'association est devenue <b>héréditaire et obligatoire</b>.</p>
+<p>Les gènes des mitochondries et des chloroplastes se transmettent indépendamment du noyau : c'est l'<b>hérédité cytoplasmique</b>. Chez l'humain, les mitochondries viennent de l'ovule, donc à 100 % de la mère.</p>
+<p>Comme les arbres phylogénétiques sont construits en comparant des séquences d'ADN et de protéines, les transferts horizontaux et les endosymbioses compliquent leur lecture : un gène peut raconter une histoire différente de celle de l'espèce qui le porte.</p>`,
+      autrement: "Une cellule a avalé une bactérie… et ne l'a pas digérée. Elles sont restées ensemble, et la bactérie est devenue la « centrale électrique » de la cellule. Elle en garde des traces : son propre petit ADN, de type bactérien.",
     },
     {
-      t: 'Diversification sans modification du génome',
-      html: `<p>Le vivant se diversifie aussi sans changer les gènes :</p>
-<ul><li><b>Les symbioses</b> : associations à bénéfice réciproque. Le lichen associe une algue (qui fait la photosynthèse) et un champignon (qui apporte eau et sels minéraux et protège). Notre <b>microbiote</b> intestinal aide à la digestion.</li>
-<li><b>Le parasitisme</b> : l'un des partenaires vit aux dépens de l'autre.</li>
-<li><b>Le phénotype étendu</b> : des constructions faites à partir du milieu (barrage du castor, nid, « berceau » décoré du jardinier satiné pour attirer une femelle).</li>
-<li><b>La transmission culturelle</b> : des comportements appris (chants d'oiseaux, utilisation d'outils par les chimpanzés, pratiques humaines) se transmettent d'une génération à l'autre. Un nouveau chant peut même isoler une population.</li></ul>`,
-      autrement: 'Pas besoin de changer d\'ADN pour se diversifier : s\'associer avec un partenaire ou apprendre une nouvelle façon de faire suffit parfois.',
+      t: 'Le phénotype étendu : s\'associer à des objets',
+      html: `<p>Des vrais jumeaux ont le même génotype, mais ne sont pas identiques : leur histoire compte. Le phénotype peut aussi se diversifier <b>sans modifier le génome</b>.</p>
+<p class="def">Le <b>phénotype étendu</b> (notion proposée par Richard Dawkins en 1982) regroupe les effets d'un être vivant sur son environnement, en particulier les objets qu'il construit ou utilise.</p>
+<ul><li><b>Habitat</b> : nid, barrage du castor, terrier.</li>
+<li><b>Protection et survie</b> : la larve de trichoptère se construit un fourreau de grains de sable, de brindilles ou de coquilles selon ce qu'elle trouve ; le bernard-l'ermite s'abrite dans une coquille vide.</li>
+<li><b>Séduction</b> : le mâle de l'oiseau jardinier satiné construit un berceau de brindilles décoré d'objets bleus (fleurs, plumes, parfois plastiques) ; les femelles choisissent les plus beaux berceaux.</li></ul>
+<p>Ces constructions diffèrent d'un individu ou d'une population à l'autre, selon le milieu : c'est une diversité non génétique, qui peut influencer la survie et la reproduction, donc l'évolution.</p>`,
+      autrement: "Ton « phénotype » ne s'arrête pas à ta peau : le nid d'un oiseau ou le fourreau d'une larve en font partie. Deux individus aux gènes proches peuvent fabriquer des choses très différentes selon ce qu'ils trouvent autour d'eux.",
+    },
+    {
+      t: 'S\'associer à d\'autres êtres vivants',
+      html: `<p>Un être vivant peut aussi étendre son phénotype en s'associant à d'autres êtres vivants. Ces associations sont <b>non héréditaires</b> : elles se refont à chaque génération.</p>
+<div class="tbl"><table><thead><tr><th>Association</th><th>Type</th><th>Nouveauté pour les partenaires</th></tr></thead><tbody>
+<tr><td><b>Fabacées</b> (haricot, pois, soja) et bactéries <b>Rhizobium</b></td><td>Symbiose</td><td>Les bactéries, logées dans des <b>nodosités</b> des racines, fixent l'azote de l'air ; la plante leur fournit des sucres. La plante peut pousser sur un sol pauvre en azote.</td></tr>
+<tr><td><b>Coraux</b> et algues (zooxanthelles)</td><td>Endosymbiose</td><td>L'algue fournit des sucres par photosynthèse ; le corail lui offre abri et CO₂. Les récifs peuvent se construire dans des eaux pauvres.</td></tr>
+<tr><td><b>Lichen</b> : algue et champignon</td><td>Symbiose</td><td>Une nouvelle forme de vie, capable de coloniser les rochers nus.</td></tr>
+<tr><td>Humain et <b>microbiote</b> intestinal</td><td>Symbiose</td><td>Digestion de fibres, protection contre des microbes pathogènes.</td></tr>
+<tr><td><b>Fourmi</b> et petite douve (ver plat parasite)</td><td>Parasitisme</td><td>Le parasite modifie le comportement de la fourmi : elle grimpe et reste accrochée en haut des herbes, où un mouton la mangera, ce qui permet au ver de poursuivre son cycle.</td></tr></tbody></table></div>
+<p>Les symbioses apportent de <b>nouvelles fonctions</b> (métabolisme, protection) et facilitent l'adaptation. Les parasites, eux, modifient le phénotype, et souvent le comportement, de leur hôte, en général sans le tuer.</p>`,
+      autrement: "Le haricot ne sait pas capter l'azote de l'air, mais ses bactéries oui : à deux, ils font ce qu'aucun ne fait seul. À l'inverse, un parasite peut « piloter » le comportement de son hôte pour son propre profit.",
+    },
+    {
+      t: 'Transmission culturelle et évolution culturelle',
+      html: `<p>Un comportement <b>acquis</b> (appris) peut se transmettre dans une population, par <b>imitation</b> et <b>apprentissage</b> :</p>
+<ul><li>de façon <b>verticale</b>, des parents aux jeunes ;</li>
+<li>de façon <b>horizontale</b>, entre individus d'une même génération.</li></ul>
+<p class="def">Le partage et la transmission de pratiques et de savoirs dans une population constituent une <b>culture</b>. Sa transformation au cours du temps est l'<b>évolution culturelle</b> : des innovations apparaissent, sont conservées si elles sont utiles, abandonnées si elles ne servent pas, ou perdues par hasard.</p>
+<ul><li><b>Les baleines à bosse du golfe du Maine.</b> En 1980, un chercheur observe une baleine qui frappe la surface de l'eau avec sa queue avant de plonger et de souffler un rideau de bulles qui regroupe les poissons : le <b>lobtail feeding</b>. Ce comportement apparaît après la disparition des harengs, remplacés par des lançons, plus difficiles à regrouper. En quelques années, il se répand surtout chez les baleines qui fréquentent des individus qui le pratiquent déjà : il se transmet par apprentissage social.</li>
+<li><b>Les chimpanzés</b> utilisent des outils différents selon les populations (pierres pour casser les noix, bâtons pour pêcher les termites) ; les jeunes apprennent en observant les adultes.</li>
+<li><b>Les macaques</b> de l'île de Koshima (Japon) : une jeune femelle s'est mise à laver ses patates douces dans l'eau ; le comportement s'est répandu dans le groupe.</li>
+<li>Les <b>chants d'oiseaux</b> ou des <b>baleines</b>, et chez l'humain les <b>langues</b> et les techniques, varient d'une population à l'autre. Un nouveau chant peut même isoler une population et favoriser une spéciation.</li></ul>`,
+      autrement: "Les gènes ne sont pas les seuls à se transmettre : les savoir-faire aussi, quand les jeunes imitent les anciens ou leurs voisins. Une bonne idée se répand, une mauvaise disparaît : la culture évolue, beaucoup plus vite que les gènes.",
     },
   ],
   chezNous: "Les <b>coraux</b> des récifs du sud-ouest de Madagascar, près de Toliara, vivent en symbiose avec des algues microscopiques installées dans leurs cellules : l'algue fournit des sucres grâce à la photosynthèse, le corail lui offre abri et CO₂. Quand l'eau devient trop chaude, le corail expulse ses algues et blanchit : un lien direct avec le chapitre 10 sur le réchauffement.",
   defs: [
-    ['Transfert horizontal', 'Passage de gènes d\'un organisme à un autre sans reproduction.'],
-    ['Transfert vertical', 'Passage de gènes des parents aux descendants.'],
-    ['Endosymbiose', 'Association durable dans laquelle un organisme vit dans les cellules d\'un autre.'],
-    ['Mitochondrie', 'Organite de la respiration, issu d\'une bactérie endosymbiotique.'],
+    ['Transfert horizontal', 'Intégration par un organisme de matériel génétique venant d\'un autre organisme dont il ne descend pas.'],
+    ['Transfert vertical', 'Passage de gènes des parents aux descendants, ou de la cellule mère aux cellules filles.'],
+    ['Universalité de l\'ADN', 'Même molécule et même code génétique chez tous les êtres vivants, ce qui permet les transferts de gènes entre espèces.'],
+    ['Transformation', 'Une bactérie intègre un fragment d\'ADN libre présent dans son milieu (Griffith, 1928 ; Avery, 1944).'],
+    ['Conjugaison', 'Transfert d\'ADN, souvent un plasmide, d\'une bactérie à une autre par un pont cytoplasmique.'],
+    ['Transduction', 'Transfert d\'ADN d\'une cellule à une autre par l\'intermédiaire d\'un virus.'],
+    ['Plasmide', 'Petite molécule d\'ADN circulaire d\'une bactérie, indépendante de son chromosome ; porte souvent des gènes de résistance.'],
+    ['Transgenèse', 'Introduction d\'un gène étranger (transgène) dans un être vivant, qui l\'exprime ; naturelle ou par génie génétique.'],
+    ['Syncytine', 'Protéine qui fait fusionner les cellules du trophoblaste pour former le placenta ; codée par un gène d\'origine virale.'],
+    ['Symbiose', 'Association durable à bénéfice réciproque entre deux êtres vivants.'],
+    ['Endosymbiose', 'Symbiose dans laquelle un partenaire vit à l\'intérieur des cellules de l\'autre.'],
+    ['Théorie endosymbiotique', 'Mitochondries et chloroplastes descendent de bactéries englobées par une cellule, il y a environ 2 milliards d\'années.'],
+    ['Mitochondrie', 'Organite de la respiration, issu d\'une α-protéobactérie endosymbiotique.'],
     ['Chloroplaste', 'Organite de la photosynthèse, issu d\'une cyanobactérie endosymbiotique.'],
-    ['Symbiose', 'Association durable à bénéfice réciproque entre deux espèces.'],
+    ['Hérédité cytoplasmique', 'Transmission des gènes des mitochondries ou des chloroplastes, indépendante du noyau ; chez l\'humain, elle vient de la mère.'],
+    ['Phénotype étendu', 'Effets d\'un être vivant sur son environnement : constructions, objets utilisés (Dawkins, 1982).'],
     ['Microbiote', 'Ensemble des micro-organismes qui vivent dans un organisme, par exemple l\'intestin.'],
-    ['Phénotype étendu', 'Effets d\'un organisme sur son environnement (constructions, objets utilisés).'],
-    ['Transmission culturelle', 'Transmission d\'un comportement par apprentissage, sans passer par les gènes.'],
-    ['Transformation', 'Une bactérie intègre de l\'ADN libre présent dans son milieu (Griffith, 1928).'],
-    ['Conjugaison', 'Transfert d\'ADN d\'une bactérie à une autre par contact, grâce à un pont cytoplasmique.'],
-    ['Transduction', 'Transfert d\'ADN d\'une bactérie à une autre par l\'intermédiaire d\'un virus (phage).'],
-    ['Hérédité cytoplasmique', 'Transmission des gènes des mitochondries ou des chloroplastes ; chez l\'humain, elle vient de la mère.'],
+    ['Parasitisme', 'Association où l\'un des partenaires vit aux dépens de l\'autre.'],
+    ['Culture', 'Ensemble des pratiques et des savoirs partagés et transmis dans une population.'],
+    ['Évolution culturelle', 'Transformation au cours du temps de la culture d\'une population, par innovations, sélection, abandon ou perte.'],
   ],
   fiche: {
     essentiel: [
-      'Transfert horizontal : gènes échangés sans reproduction (bactéries, virus) ; diffusion des résistances aux antibiotiques.',
-      'Mitochondrie = ancienne bactérie respirante ; chloroplaste = ancienne cyanobactérie.',
-      'Arguments : ADN circulaire, ribosomes propres, division, double membrane.',
-      'L\'endosymbiose est devenue héréditaire et obligatoire ; des gènes sont passés au noyau.',
-      'Sans modifier le génome : symbioses (lichen, microbiote), phénotype étendu, transmission culturelle.',
+      'Transfert horizontal : gènes intégrés d\'un organisme dont on ne descend pas ; possible grâce à l\'universalité de l\'ADN. Preuve : transformation des pneumocoques (Griffith 1928, Avery 1944).',
+      'Trois mécanismes chez les bactéries : transformation (ADN libre), conjugaison (plasmide, pont cytoplasmique), transduction (virus).',
+      'Chez les eucaryotes : 8 % du génome humain d\'origine virale ; syncytines du placenta ; pucerons roses.',
+      'Santé : résistances aux antibiotiques (−) ; transgenèse, insuline, vaccins (+).',
+      'Endosymbiose : association dans les cellules ; le génome de l\'endosymbiote régresse (Buchnera du puceron). Elysia : hypothèse de transfert de gène réfutée.',
+      'Mitochondrie = α-protéobactérie ; chloroplaste = cyanobactérie. Arguments : ADN circulaire et apparenté aux bactéries, ribosomes, division, double membrane. Hérédité cytoplasmique.',
+      'Sans modifier le génome : phénotype étendu (berceau, fourreau, nid), associations (Rhizobium, coraux, lichen, microbiote, parasites).',
+      'Culture : comportements appris transmis verticalement ou horizontalement (baleines, chimpanzés, macaques, langues) ; évolution culturelle.',
     ],
-    retenir: 'Le vivant se diversifie aussi par emprunt de gènes, par association d\'êtres vivants et par transmission de comportements.',
+    retenir: 'Le vivant se diversifie aussi par emprunt de gènes, par association d\'êtres vivants (jusqu\'à l\'intégration de bactéries devenues organites) et par transmission de comportements appris.',
     pieges: [
       'Un transfert horizontal ne se fait pas des parents aux enfants : c\'est le transfert vertical.',
       'La double membrane est un argument : l\'externe vient de la cellule hôte.',
+      'Une symbiose comme Rhizobium-haricot se refait à chaque génération : elle n\'est pas héréditaire, contrairement à la mitochondrie.',
       'Un comportement transmis par apprentissage n\'est pas inscrit dans les gènes.',
     ],
   },
   mind: [
-    { t: 'Transferts horizontaux', items: ['Bactéries, virus', 'Résistance aux antibiotiques', 'Aussi chez les eucaryotes'] },
-    { t: 'Endosymbioses', items: ['Mitochondrie', 'Chloroplaste', 'ADN circulaire', 'Double membrane'] },
-    { t: 'Associations', items: ['Symbiose : lichen', 'Microbiote', 'Parasitisme'] },
-    { t: 'Sans gènes', items: ['Phénotype étendu', 'Chants, outils', 'Transmission culturelle'] },
+    { t: 'Transferts horizontaux', items: ['Universalité de l\'ADN', 'Transformation, conjugaison, virus', 'Griffith, Avery'] },
+    { t: 'Évolution et santé', items: ['8 % de notre ADN viral', 'Syncytines, placenta', 'Antibiorésistance', 'Transgenèse'] },
+    { t: 'Endosymbioses', items: ['Buchnera du puceron', 'Mitochondrie, chloroplaste', 'Génome qui régresse', 'Hérédité cytoplasmique'] },
+    { t: 'Phénotype étendu', items: ['Berceau, fourreau, nid', 'Dawkins'] },
+    { t: 'Associations', items: ['Rhizobium, coraux, lichen', 'Microbiote', 'Parasites'] },
+    { t: 'Culture', items: ['Imitation, apprentissage', 'Baleines, chimpanzés', 'Évolution culturelle'] },
   ],
   interactifs: [{ kind: 'alignement', mode: 'parente', titre: 'D\'où vient la mitochondrie ?', consigne: 'Compare une séquence d\'ADN de mitochondrie à celles de plusieurs êtres vivants.', consigne2: 'Séquences simplifiées pour l\'entraînement, inspirées d\'un gène d\'ARN ribosomique.', seqs: [['Mitochondrie (humain)', 'AGCTTGACGGTACCGTAAGGCTTAACGGTC'], ['Bactérie respirante', 'AGCTTGACGGTACCGTTAGGCTTAACGGAC'], ['Cyanobactérie', 'AGCATGACGCTACGGTTAGCCTTATCGGAC'], ['Noyau (humain)', 'TGCATCACGCTTCGGATAGCCATATCCGAC']], question: 'De quel être vivant la séquence mitochondriale est-elle la plus proche ?', conclusion: 'La séquence de la mitochondrie ressemble beaucoup plus à celle d\'une bactérie respirante qu\'à l\'ADN du noyau de la même cellule : un argument fort pour l\'origine bactérienne des mitochondries (endosymbiose).' }],
   schema: {
@@ -95,27 +157,34 @@ const diversification = {
     ],
   },
   quiz: [
-    { q: 'Un transfert horizontal de gènes se fait…', o: ['des parents aux enfants', 'entre organismes, sans reproduction', 'uniquement entre individus de même espèce'], a: 1, e: 'Il passe d\'un organisme à un autre, sans reproduction, parfois entre espèces différentes.', n: 'Transferts' },
-    { q: 'Quelle conséquence des transferts horizontaux inquiète la santé publique ?', o: ['La diffusion de la résistance aux antibiotiques', 'La trisomie 21', 'Le diabète'], a: 0, e: 'Les gènes de résistance passent d\'une bactérie à l\'autre, même entre espèces.', n: 'Transferts' },
-    { q: 'Quel argument soutient l\'origine bactérienne des mitochondries ?', o: ['Elles possèdent un ADN circulaire', 'Elles sont dans le noyau', 'Elles n\'ont qu\'une membrane'], a: 0, e: 'ADN circulaire, ribosomes propres, division et double membrane rapprochent mitochondries et bactéries.', n: 'Endosymbiose' },
+    { q: 'Un transfert horizontal de gènes se fait…', o: ['des parents aux enfants', 'entre organismes dont l\'un ne descend pas de l\'autre', 'uniquement entre individus de même espèce'], a: 1, e: 'Il passe d\'un organisme à un autre, sans reproduction, parfois entre espèces différentes.', n: 'Transferts' },
+    { q: 'Dans l\'expérience de Griffith, des pneumocoques R vivants mélangés à des S tués tuent la souris car…', o: ['les R ont intégré de l\'ADN des S', 'les S tués ont ressuscité', 'les R étaient déjà dangereux'], a: 0, e: 'Les R ont été transformées : elles ont intégré l\'ADN des S et sont devenues S. Avery a montré que c\'est l\'ADN.', n: 'Transferts' },
+    { q: 'La conjugaison bactérienne transfère le plus souvent…', o: ['un plasmide', 'une mitochondrie', 'un chromosome entier de levure'], a: 0, e: 'Petite molécule d\'ADN circulaire, passée par un pont cytoplasmique.', n: 'Transferts' },
+    { q: 'Quelle conséquence des transferts horizontaux inquiète la santé publique ?', o: ['La diffusion de la résistance aux antibiotiques', 'La trisomie 21', 'Le diabète'], a: 0, e: 'Les gènes de résistance passent d\'une bactérie à l\'autre, même entre espèces.', n: 'Santé' },
+    { q: 'Les syncytines, nécessaires à la formation du placenta, sont codées par des gènes…', o: ['d\'origine virale', 'apparus par crossing-over inégal', 'venus des chloroplastes'], a: 0, e: 'Des gènes de virus intégrés dans le génome de mammifères, plusieurs fois indépendamment.', n: 'Évolution' },
+    { q: 'Quel argument soutient l\'origine bactérienne des mitochondries ?', o: ['Leur ADN est circulaire et apparenté à celui de bactéries', 'Elles sont dans le noyau', 'Elles n\'ont qu\'une membrane'], a: 0, e: 'ADN circulaire et de type bactérien, ribosomes propres, division et double membrane.', n: 'Endosymbiose' },
     { q: 'D\'où vient la membrane externe du chloroplaste ?', o: ['De la cyanobactérie', 'De la cellule qui l\'a englobée', 'Du noyau'], a: 1, e: 'Lors de la phagocytose, la vésicule formée par la cellule hôte entoure la bactérie.', n: 'Endosymbiose' },
-    { q: 'Le lichen est…', o: ['une algue seule', 'une symbiose entre une algue et un champignon', 'un parasite des arbres'], a: 1, e: 'L\'algue fournit la matière organique, le champignon l\'eau, les sels minéraux et la protection.', n: 'Symbioses' },
-    { q: 'Le chant d\'une population d\'oiseaux, appris par les jeunes, est un exemple de…', o: ['transfert horizontal', 'transmission culturelle', 'mutation'], a: 1, e: 'Le chant se transmet par apprentissage, sans modification des gènes.', n: 'Transmission culturelle' },
+    { q: 'Au fil des générations, le génome d\'une bactérie endosymbiotique…', o: ['régresse : elle perd des gènes', 'double de taille', 'reste identique'], a: 0, e: 'Des gènes sont perdus ou transférés au noyau de l\'hôte : elle ne peut plus vivre seule.', n: 'Endosymbiose' },
+    { q: 'Le berceau décoré de l\'oiseau jardinier satiné est un exemple de…', o: ['phénotype étendu', 'transfert horizontal', 'endosymbiose'], a: 0, e: 'Une construction faite à partir du milieu, qui joue sur la reproduction.', n: 'Phénotype étendu' },
+    { q: 'Les nodosités des racines de haricot contiennent…', o: ['des bactéries qui fixent l\'azote de l\'air', 'des champignons parasites', 'des chloroplastes'], a: 0, e: 'Symbiose avec Rhizobium : azote pour la plante, sucres pour les bactéries.', n: 'Associations' },
+    { q: 'Le lobtail feeding s\'est répandu chez les baleines du golfe du Maine surtout…', o: ['entre individus qui se fréquentent', 'par mutation chez tous les individus en même temps', 'par transfert horizontal de gènes'], a: 0, e: 'Il se transmet par apprentissage social : c\'est une transmission culturelle.', n: 'Culture' },
   ],
   game: {
     kind: 'classify',
     titre: 'Quel mécanisme de diversification ?',
     consigne: 'Classe chaque exemple selon le mécanisme qui diversifie le vivant.',
-    cats: ['Transfert horizontal', 'Endosymbiose', 'Symbiose ou association', 'Transmission culturelle'],
+    cats: ['Transfert horizontal', 'Endosymbiose', 'Association ou phénotype étendu', 'Transmission culturelle'],
     items: [
-      ['Une bactérie reçoit d\'une autre espèce un gène de résistance à un antibiotique.', 0, 'Gène passé sans reproduction : transfert horizontal.'],
+      ['Une bactérie reçoit d\'une autre espèce un plasmide de résistance à un antibiotique.', 0, 'Gène passé sans reproduction : transfert horizontal.'],
       ['Les chloroplastes des cellules d\'une feuille d\'épinard.', 1, 'Ancienne cyanobactérie englobée : endosymbiose.'],
       ['Des jeunes chimpanzés apprennent à casser des noix avec une pierre.', 3, 'Comportement appris et transmis.'],
-      ['Le microbiote intestinal aide à digérer les fibres.', 2, 'Association à bénéfice réciproque.'],
+      ['Le microbiote intestinal aide à digérer les fibres.', 2, 'Association à bénéfice réciproque, non héréditaire.'],
       ['Un gène de virus, intégré dans l\'ADN des mammifères, sert à former le placenta.', 0, 'Gène venu d\'un virus : transfert horizontal.'],
-      ['Les mitochondries de nos muscles.', 1, 'Ancienne bactérie respirante : endosymbiose.'],
-      ['Un lichen sur un rocher.', 2, 'Symbiose algue-champignon.'],
-      ['Un nouveau chant apparaît dans une population de pinsons.', 3, 'Chant appris : transmission culturelle, qui peut isoler la population.'],
+      ['La bactérie Buchnera vit dans les cellules du puceron et lui fabrique des acides aminés.', 1, 'Elle vit dans les cellules de son hôte : endosymbiose.'],
+      ['Une larve de trichoptère se construit un fourreau de grains de sable.', 2, 'Objet du milieu utilisé : phénotype étendu.'],
+      ['Des macaques se mettent à laver leurs patates douces dans la mer.', 3, 'Innovation répandue par imitation.'],
+      ['Des bactéries pneumocoques R intègrent l\'ADN de bactéries S mortes.', 0, 'Transformation bactérienne.'],
+      ['Une fourmi parasitée par un ver plat reste accrochée en haut d\'une herbe.', 2, 'Le parasite modifie le comportement de son hôte.'],
     ],
   },
   bac: {
@@ -142,20 +211,50 @@ const diversification = {
       'Au cours de l\'évolution, une grande partie des gènes de la cyanobactérie a été transférée au noyau de la cellule hôte. Le chloroplaste dépend des protéines codées par ces gènes : l\'association est devenue obligatoire.',
     ],
   },
-  methode: {
-    titre: 'Argumenter une origine endosymbiotique',
+  pasapas: {
+    titre: 'Exercice pas à pas : comment se transmet le lobtail feeding des baleines ?',
+    duree: '40 minutes',
+    sujet: `<p>En 1980, dans le golfe du Maine (États-Unis), un chercheur observe une baleine à bosse qui frappe la surface de l'eau avec sa queue juste avant de plonger et de souffler un rideau de bulles. Les poissons, regroupés par les bulles, sont plus faciles à capturer : c'est le <b>lobtail feeding</b>.</p>
+<p><b>Document 1.</b> À partir de 1979, les harengs disparaissent du golfe ; les baleines se nourrissent de lançons, plus difficiles à regrouper. Le nombre de baleines pratiquant le lobtail feeding passe de 1 en 1980 à plusieurs dizaines dix ans plus tard, et à près de 40 % de la population observée vers 2007.</p>
+<p><b>Document 2.</b> Parmi les baleines qui ont adopté le comportement, la proportion est bien plus forte chez celles qui ont souvent nagé avec des baleines le pratiquant déjà. Le fait d'être apparentée à une baleine qui le pratique a peu d'effet.</p>
+<p><b>Document 3.</b> Un graphique des liens sociaux montre que les baleines pratiquant le lobtail feeding occupent surtout le centre du réseau, là où les liens sont les plus nombreux.</p>
+<p><b>Montrer que le lobtail feeding est un comportement transmis par voie culturelle, et expliquer en quoi c'est une source de diversification du vivant.</b></p>
+<p class="note">Données simplifiées et arrondies, rédigées pour l'entraînement d'après un exercice de la classe (sujet de bac 2019).</p>`,
     etapes: [
-      ['Compte les membranes', 'Organite : 2 ; bactérie : 1. La différence s\'explique par la phagocytose.'],
-      ['Cherche les points communs', 'ADN circulaire, ribosomes, division, structures communes (thylakoïdes).'],
-      ['Raconte le scénario', 'Phagocytose sans digestion → échanges → transferts de gènes vers le noyau → association obligatoire.'],
+      ['1. Poser le problème', '5 min', 'Un comportement nouveau se répand dans une population. Deux hypothèses : il est inné (lié aux gènes, transmis des parents aux jeunes) ou acquis (appris, transmis entre individus qui se côtoient). Ce que les documents doivent permettre de trancher.'],
+      ['2. Exploiter le document 1', '8 min', 'Je vois que le comportement apparaît juste après un changement de proies, puis se répand en quelques années. Je sais qu\'un nouveau caractère génétique ne peut pas se répandre aussi vite dans une population de grands animaux qui vivent longtemps. J\'en déduis que c\'est une innovation de comportement, en réponse à un changement du milieu.'],
+      ['3. Exploiter les documents 2 et 3', '12 min', 'Je vois que la probabilité d\'adopter le comportement dépend surtout des contacts avec des baleines qui le pratiquent, peu de la parenté. J\'en déduis une transmission par imitation et apprentissage, surtout horizontale (entre individus d\'une même génération), plutôt qu\'une transmission génétique.'],
+      ['4. Expliquer la diversification', '8 min', 'Les baleines du golfe du Maine se distinguent désormais d\'autres populations par une pratique de chasse : c\'est une diversité de phénotype sans modification du génome. Si l\'innovation est avantageuse (meilleure capture des lançons), elle est conservée : c\'est une évolution culturelle.'],
+      ['5. Conclure', '7 min', 'Le lobtail feeding est un comportement acquis, apparu après la disparition des harengs et transmis socialement. Il illustre la transmission culturelle chez l\'animal, source de diversification non génétique du vivant.'],
     ],
   },
+  methode: {
+    titre: 'Argumenter une origine endosymbiotique et exploiter une expérience historique',
+    etapes: [
+      ['Compte les membranes', 'Organite : 2 ; bactérie : 1. La différence s\'explique par la phagocytose.'],
+      ['Cherche les points communs', 'ADN circulaire, ribosomes, division, structures communes (thylakoïdes), et surtout parenté des séquences d\'ADN.'],
+      ['Raconte le scénario', 'Phagocytose sans digestion → échanges → perte et transfert de gènes vers le noyau → association obligatoire.'],
+      ['Expérience historique', 'Pour Griffith ou Avery : compare chaque lot au témoin, dis ce qui change, puis conclus (« je vois que, je sais que, j\'en déduis que »).'],
+      ['Inné ou acquis ?', 'Pour un comportement : s\'il se répand vite et selon les contacts sociaux plutôt que selon la parenté, il est transmis culturellement.'],
+    ],
+  },
+  kholle: [
+    "Qu'est-ce qu'un transfert horizontal de gènes ? Pourquoi est-il possible entre espèces très différentes ?",
+    "Décris l'expérience de Griffith et ce qu'Avery y a ajouté.",
+    "Présente les trois mécanismes de transfert horizontal chez les bactéries.",
+    "Pourquoi dit-on que les transferts horizontaux ont deux faces pour la santé humaine ?",
+    "Donne les arguments de la théorie endosymbiotique pour la mitochondrie et le chloroplaste.",
+    "Qu'est-ce que le phénotype étendu ? Donne deux exemples.",
+    "Distingue symbiose, endosymbiose et parasitisme avec un exemple chacun.",
+    "Comment un comportement peut-il se transmettre et évoluer sans modification des gènes ?",
+  ],
   ressources: [
     ['Banque de sujets de bac SVT spécialité classés par thème (académie de Besançon)', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
-    ['Annabac 2024 SVT (Hatier) : fiche 4 (p. 245-246), sujets 2, 5, 6 (p. 32-75)', ''],
-    ['Fiches bac SVT Tle (Hatier, Bac 2024) : fiches 6 et 9 (p. 17-18, 23-24)', ''],
-    ['Mes années BAC, Les fiches SVT Tle (Bordas, 2021) : fiches 7 à 9 et schéma de synthèse (p. 17-22)', ''],
     ['Planète SVT Terminale spécialité (Hachette, 2020), chapitre 2 (p. 39-60)', ''],
+    ['Cours des chapitres 2 et 4, TD transferts horizontaux et endosymbioses, TP14, exercice lobtail feeding et fiche de mémorisation de l\'enseignant de SVT de l\'établissement (2025-2026)', ''],
+    ['Bhattacharya et al., analyse du génome des œufs d\'Elysia chlorotica, Molecular Biology and Evolution (2013)', ''],
+    ['Annabac 2024 SVT (Hatier) : fiche 4 (p. 245-246), sujets 2, 5, 6 (p. 32-75)', ''],
+    ['Mes années BAC, Les fiches SVT Tle (Bordas, 2021) : fiches 7 à 9 et schéma de synthèse (p. 17-22)', ''],
   ],
 };
 
@@ -164,9 +263,10 @@ const populations = {
   subject: 'svt',
   title: 'L\'inéluctable évolution des génomes au sein des populations',
   programme: 'Programme de spécialité SVT de Terminale générale, thème « La Terre, la vie et l\'organisation du vivant », partie « Génétique et évolution » : l\'inéluctable évolution des génomes au sein des populations.',
-  duree: 'Environ 2 h',
-  intro: `<p>Les fréquences des allèles dans une population changent-elles au fil des générations ? Pour répondre, on compare la réalité à un modèle mathématique où rien ne change : le <b>modèle de Hardy-Weinberg</b>. Quand la réalité s'en écarte, c'est qu'une force évolutive agit.</p>
-<p>Ce chapitre n'a pas de sujet dans les vieilles annales : il était exclu de l'écrit. <b>En 2027, il peut tomber.</b></p>`,
+  duree: 'Environ 3 h',
+  intro: `<p>Une <b>population</b> est un ensemble d'individus d'une même espèce, vivant au même endroit et se reproduisant entre eux. Ils n'ont pas tous les mêmes allèles : la population a une <b>diversité génétique</b>, mesurée par les fréquences de ses allèles.</p>
+<p>Ces fréquences changent-elles au fil des générations ? Pour répondre, on compare la réalité à un modèle mathématique où rien ne change : le <b>modèle de Hardy-Weinberg</b>. Quand la réalité s'en écarte, c'est qu'une <b>force évolutive</b> agit.</p>
+<p class="small muted">Ce chapitre n'a pas de sujet dans les vieilles annales : il était exclu de l'écrit. En 2027, il peut tomber.</p>`,
   sections: [
     {
       t: 'Le modèle de Hardy-Weinberg',
@@ -180,30 +280,51 @@ const populations = {
     {
       t: 'Une population idéale… qui n\'existe pas',
       html: `<p>Le modèle suppose une population :</p>
-<ul><li>de très grand effectif (pas de hasard d'échantillonnage) ;</li><li>où les couples se forment au hasard ;</li><li>sans mutation ;</li><li>sans sélection ;</li><li>sans migration (ni arrivées ni départs).</li></ul>
+<ul><li>de très grand effectif (pas de hasard d'échantillonnage, donc pas de <b>dérive</b>) ;</li><li>où les couples se forment au hasard (<b>panmixie</b>, pas de préférence sexuelle) ;</li><li>sans <b>mutation</b> ;</li><li>sans <b>sélection</b> ;</li><li>sans <b>migration</b> (ni arrivées ni départs).</li></ul>
 <p>Dans la nature, au moins une de ces conditions n'est jamais remplie. L'écart entre les fréquences observées et celles prévues par le modèle révèle donc l'action d'une <b>force évolutive</b>.</p>
-<p><b>Calcul type.</b> Dans un échantillon de 416 plantes, 220 sont AA, 66 sont AB et 130 sont BB. f(A) = (2 × 220 + 66) / (2 × 416) = 506 / 832 ≈ 0,61 ; f(B) ≈ 0,39. On compare ensuite p², 2pq et q² aux fréquences observées.</p>`,
+<p><b>Calcul type.</b> Dans un échantillon de 416 plantes, 220 sont AA, 66 sont AB et 130 sont BB. f(A) = (2 × 220 + 66) / (2 × 416) = 506 / 832 ≈ 0,61 ; f(B) ≈ 0,39. On compare ensuite p², 2pq et q² aux fréquences observées.</p>
+<p>Au contraire, chez 1 000 personnes, on compte pour le gène <i>CCR5</i> 795 (A//A), 190 (A//Δ32) et 15 (Δ32//Δ32). p = (2 × 795 + 190) / 2 000 = 0,89 ; q = 0,11. Effectifs attendus : 792, 196 et 12 : très proches des effectifs observés, cette population est conforme au modèle pour ce gène.</p>`,
       autrement: 'Le modèle sert de « témoin » : si la population réelle ne colle pas au modèle, quelque chose la fait évoluer. Reste à trouver quoi.',
     },
     {
-      t: 'Les forces évolutives',
-      html: `<div class="tbl"><table><thead><tr><th>Force</th><th>Effet sur les fréquences des allèles</th></tr></thead><tbody>
-<tr><td><b>Mutations</b></td><td>Créent de nouveaux allèles : source de la variabilité.</td></tr>
-<tr><td><b>Sélection naturelle</b></td><td>Un allèle qui favorise la survie ou la reproduction dans un milieu donné devient plus fréquent.</td></tr>
-<tr><td><b>Sélection sexuelle</b></td><td>Les individus aux caractères préférés par les partenaires se reproduisent davantage.</td></tr>
-<tr><td><b>Dérive génétique</b></td><td>Variations dues au hasard de la reproduction ; forte dans les <b>petites populations</b>, où un allèle peut disparaître ou se fixer.</td></tr>
-<tr><td><b>Migrations</b></td><td>Apportent ou retirent des allèles.</td></tr></tbody></table></div>
-<p>La plupart des allèles sont <b>neutres</b> : leurs variations de fréquence sont surtout dues à la dérive.</p>
-<p>Exemple de sélection : dans deux forêts, les chenilles sont abondantes à des dates différentes. Chez les mésanges, l'allèle « ponte précoce » est avantageux là où les chenilles arrivent tôt, l'allèle « ponte tardive » là où elles arrivent tard. Chaque milieu sélectionne un allèle différent.</p>`,
-      autrement: 'Mutation = on ajoute des billes nouvelles ; sélection = le milieu retire plus souvent certaines billes ; dérive = on tire au hasard dans un petit sac, et le hasard pèse lourd.',
+      t: 'La sélection naturelle',
+      html: `<p class="def">Dans un milieu donné, certains allèles sont <b>favorables</b> : les individus qui les portent survivent mieux ou se reproduisent davantage, et laissent plus de descendants. La fréquence de ces allèles <b>augmente</b> au fil des générations ; celle des allèles défavorables diminue. C'est la <b>sélection naturelle</b>.</p>
+<p>Elle agit automatiquement dès que trois conditions sont réunies : il existe des <b>variants</b> dans la population ; ces variations sont au moins en partie <b>héréditaires</b> ; elles modifient le <b>succès reproducteur</b>. Un caractère qui améliore la survie et la reproduction dans un milieu est une <b>adaptation</b>.</p>
+<ul><li><b>Les moustiques et les insecticides.</b> Dans le sud de la France, les moustiques (<i>Culex</i>) résistants aux insecticides organophosphorés produisent beaucoup plus d'<b>estérases</b>, enzymes qui dégradent l'insecticide : ils possèdent plusieurs copies des gènes de ces enzymes, apparues par <b>duplication</b>. Entre 1968 et 2002, la fréquence des moustiques résistants est passée d'environ 5 % à 90 % dans la zone traitée : l'insecticide élimine les sensibles, les résistants se reproduisent. La résistance a aussi gagné la zone non traitée, par <b>migration</b>.</li>
+<li><b>Les éléphants et le braconnage.</b> Les braconniers tuent les éléphants à grandes défenses. Dans des parcs d'Afrique très braconnés (Mozambique, Zambie), la proportion de femelles <b>sans défenses</b>, caractère héréditaire, a fortement augmenté en quelques décennies : elles survivent mieux. Si le braconnage cesse, l'avantage disparaît.</li>
+<li><b>La drépanocytose et le paludisme.</b> L'allèle HbS de l'hémoglobine donne la drépanocytose chez les homozygotes ; mais les hétérozygotes résistent mieux au paludisme. Dans les régions à paludisme, l'allèle HbS est donc maintenu à une fréquence élevée.</li></ul>
+<p>Un allèle n'est donc pas avantageux dans l'absolu, mais <b>dans un milieu donné</b> : si le milieu change, la sélection change aussi.</p>`,
+      autrement: "Le milieu fait le tri : ceux dont les allèles marchent le mieux ici laissent plus de petits. L'insecticide « choisit » les moustiques résistants, le braconnier « choisit » les éléphantes sans défenses. Sans intention : c'est automatique.",
     },
     {
-      t: 'L\'espèce, une notion qui évolue',
-      html: `<p class="def">Une <b>espèce</b> est un ensemble de populations dont les individus peuvent se reproduire entre eux et avoir une descendance fertile, et qui sont <b>isolées génétiquement</b> des autres.</p>
-<p>Les barrières peuvent être géographiques (mer, montagne), mais aussi comportementales (chant, parade), temporelles (dates de reproduction différentes) ou chromosomiques.</p>
-<p>Quand deux populations sont séparées, mutations, sélection et dérive les font diverger. Avec le temps, elles peuvent ne plus pouvoir se reproduire entre elles : c'est la <b>spéciation</b>. L'espèce n'est donc pas figée : c'est une étape dans une histoire.</p>
-<p>Exemple classique : les pinsons des îles Galápagos, étudiés par Darwin, descendent d'un ancêtre commun venu du continent ; isolés sur différentes îles, ils ont donné plusieurs espèces aux becs adaptés à leur nourriture.</p>`,
-      autrement: 'Sépare deux groupes assez longtemps, chacun évolue de son côté, et ils finissent par devenir deux espèces. C\'est ce qui s\'est passé pour les pinsons des Galápagos.',
+      t: 'La dérive génétique',
+      html: `<p class="def">À chaque génération, seul un <b>échantillon</b> des gamètes possibles participe à la fécondation, tiré <b>au hasard</b>. Les fréquences des allèles varient donc d'une génération à l'autre, sans lien avec un avantage : c'est la <b>dérive génétique</b>.</p>
+<ul><li>Son effet est <b>fort dans les petites populations</b> et faible dans les grandes : avec peu d'individus, le hasard pèse lourd.</li>
+<li>Un allèle peut <b>disparaître</b> ou au contraire se <b>fixer</b> (fréquence 100 %) : la population perd de la diversité.</li>
+<li>Elle touche surtout les allèles <b>neutres</b>, qui n'apportent ni avantage ni désavantage : c'est la majorité des allèles.</li></ul>
+<p><b>Effet fondateur.</b> Dans le parc d'Addo (Afrique du Sud), il ne restait que 11 éléphants en 1931, dont plusieurs femelles sans défenses. Sans braconnage depuis, la population a grandi, mais la grande majorité des femelles y sont sans défenses : les fréquences des fondateurs, dues au hasard, se sont maintenues.</p>
+<p>Chaque simulation de dérive donne un résultat différent : c'est le signe que le hasard agit.</p>`,
+      autrement: "Tire 10 billes dans un sac qui en contient autant de rouges que de bleues : tu n'auras pas forcément 5 et 5. Dans une petite population, ce hasard d'échantillonnage peut faire disparaître une couleur en quelques générations.",
+    },
+    {
+      t: 'Mutations, migrations et sélection sexuelle',
+      html: `<div class="tbl"><table><thead><tr><th>Force</th><th>Effet sur les fréquences des allèles</th></tr></thead><tbody>
+<tr><td><b>Mutations</b></td><td>Créent de nouveaux allèles : source de toute la variabilité. Phénomène rare à l'échelle d'un gène.</td></tr>
+<tr><td><b>Migrations</b> (flux de gènes)</td><td>Des individus venus d'ailleurs apportent des allèles ; d'autres partent. Fréquent, car les populations sont rarement isolées. Les migrations rapprochent les populations.</td></tr>
+<tr><td><b>Sélection sexuelle</b></td><td>Les partenaires ne se choisissent pas au hasard : les individus aux caractères préférés (plumage du paon, chant, taille) se reproduisent davantage. Elle explique le fort <b>dimorphisme sexuel</b> de certaines espèces, même quand ces caractères gênent la survie.</td></tr>
+<tr><td><b>Sélection naturelle</b></td><td>Augmente la fréquence des allèles avantageux dans un milieu.</td></tr>
+<tr><td><b>Dérive génétique</b></td><td>Variations au hasard, fortes dans les petites populations.</td></tr></tbody></table></div>
+<p>En pratique, plusieurs forces agissent en même temps. Pour analyser un exemple, demande-toi : la population est-elle petite ? un phénotype est-il avantagé dans ce milieu ? des individus arrivent-ils d'ailleurs ? les partenaires se choisissent-ils ?</p>`,
+      autrement: 'Mutation = on ajoute des billes nouvelles ; migration = on mélange avec le sac du voisin ; sélection sexuelle = certaines billes sont plus souvent choisies pour faire des petits.',
+    },
+    {
+      t: 'Des populations aux espèces : la spéciation',
+      html: `<p>Une espèce est formée de populations génétiquement différentes, qui évoluent sans cesse. Quand deux populations cessent d'échanger des gènes, chacune évolue de son côté (mutations, sélection, dérive) : elles se <b>différencient</b>.</p>
+<p class="def">Une <b>espèce</b> est classiquement un ensemble d'individus capables de se reproduire entre eux et d'avoir une descendance fertile. Définition plus moderne : une population (ou un ensemble de populations) <b>suffisamment isolée génétiquement</b> des autres. Une espèce n'existe que pendant un temps limité : c'est une étape dans une histoire.</p>
+<p>Les barrières peuvent être <b>géographiques</b> (mer, montagne), <b>comportementales</b> (chant, parade), <b>temporelles</b> (dates de reproduction différentes) ou <b>chromosomiques</b>. Quand les populations ne peuvent plus se reproduire entre elles, ou ne donnent que des <b>hybrides stériles</b>, la <b>spéciation</b> est réalisée.</p>
+<ul><li><b>Les souris de Madère.</b> Arrivées avec les navigateurs portugais il y a quelques siècles, les souris de l'île forment aujourd'hui six groupes, chacun avec ses propres <b>fusions de chromosomes</b> (de 22 à 30 chromosomes au lieu de 40). Les hybrides entre groupes sont peu fertiles : une spéciation en 500 à 1 000 ans, très rapide.</li>
+<li><b>Les pinsons des Galápagos</b>, étudiés par Darwin, descendent d'un ancêtre venu du continent ; isolés sur différentes îles, ils ont donné plusieurs espèces aux becs adaptés à leur nourriture.</li></ul>`,
+      autrement: 'Sépare deux groupes assez longtemps, chacun évolue de son côté, et ils finissent par ne plus pouvoir faire des petits fertiles ensemble : ce sont deux espèces. Chez les souris de Madère, il a suffi de quelques siècles.',
     },
   ],
   chezNous: "Madagascar s'est séparée de l'Inde il y a environ 90 millions d'années. Isolées, les populations ont évolué de leur côté : tous les <b>lémuriens</b> et la grande majorité des caméléons et des plantes de l'île n'existent nulle part ailleurs. C'est un exemple frappant de spéciation par isolement géographique, qui se raisonne comme celui des pinsons des Galápagos.",
@@ -211,33 +332,44 @@ const populations = {
     ['Population', 'Ensemble d\'individus de même espèce vivant au même endroit et se reproduisant entre eux.'],
     ['Fréquence allélique', 'Proportion d\'un allèle parmi tous les allèles du gène dans la population.'],
     ['Modèle de Hardy-Weinberg', 'Modèle d\'une population idéale où les fréquences des allèles restent stables.'],
-    ['Sélection naturelle', 'Reproduction plus importante des individus porteurs d\'allèles avantageux dans un milieu donné.'],
-    ['Dérive génétique', 'Variation aléatoire des fréquences alléliques, forte dans les petites populations.'],
-    ['Sélection sexuelle', 'Sélection liée au choix des partenaires de reproduction.'],
-    ['Espèce', 'Ensemble de populations interfécondes, à descendance fertile, isolées génétiquement des autres.'],
-    ['Spéciation', 'Apparition de nouvelles espèces à partir d\'une population ancestrale.'],
+    ['Panmixie', 'Formation des couples au hasard, sans préférence entre partenaires.'],
+    ['Force évolutive', 'Mécanisme qui modifie les fréquences des allèles : mutation, sélection, dérive, migration.'],
+    ['Sélection naturelle', 'Augmentation de la fréquence des allèles qui améliorent la survie ou la reproduction dans un milieu donné.'],
+    ['Adaptation', 'Caractère qui améliore la survie et la reproduction d\'un individu dans un milieu donné.'],
+    ['Dérive génétique', 'Variation aléatoire des fréquences alléliques due au hasard de l\'échantillonnage des gamètes, forte dans les petites populations.'],
+    ['Effet fondateur', 'Population fondée par quelques individus : ses fréquences alléliques reflètent, par hasard, celles des fondateurs.'],
+    ['Allèle neutre', 'Allèle qui n\'apporte ni avantage ni désavantage dans le milieu considéré.'],
+    ['Flux de gènes', 'Échange d\'allèles entre populations par migration d\'individus.'],
+    ['Sélection sexuelle', 'Sélection liée au choix des partenaires ; explique le dimorphisme sexuel.'],
+    ['Espèce', 'Ensemble d\'individus interféconds à descendance fertile ; aujourd\'hui, population suffisamment isolée génétiquement des autres.'],
+    ['Isolement reproducteur', 'Impossibilité pour deux populations d\'échanger des gènes (barrière géographique, comportementale, temporelle ou chromosomique).'],
+    ['Spéciation', 'Apparition d\'une nouvelle espèce à partir d\'une population ancestrale.'],
   ],
   fiche: {
     essentiel: [
-      'p + q = 1 ; génotypes attendus : p² (AA), 2pq (Aa), q² (aa).',
-      'Population idéale : fréquences des allèles stables.',
-      'Conditions : grand effectif, couples au hasard, ni mutation, ni sélection, ni migration.',
-      'Écart au modèle → une force évolutive agit : mutation, sélection (naturelle, sexuelle), dérive, migration.',
-      'Dérive : forte dans les petites populations ; la plupart des allèles sont neutres.',
-      'Espèce : populations interfécondes isolées génétiquement ; la spéciation suit leur séparation.',
+      'p + q = 1 ; génotypes attendus : p² (AA), 2pq (Aa), q² (aa). f(A) = (2 × nAA + nAa) / 2N.',
+      'Population idéale : fréquences des allèles stables. Conditions : grand effectif, panmixie, ni mutation, ni sélection, ni migration.',
+      'Écart au modèle → une force évolutive agit.',
+      'Sélection naturelle : variants + hérédité + succès reproducteur différent. Ex. : moustiques résistants (duplication des estérases), éléphantes sans défenses, HbS et paludisme.',
+      'Dérive : hasard de l\'échantillonnage des gamètes ; forte dans les petites populations ; perte de diversité ; effet fondateur (Addo).',
+      'Mutations (nouveaux allèles), migrations (flux de gènes), sélection sexuelle (dimorphisme).',
+      'Espèce : populations isolées génétiquement ; spéciation après isolement reproducteur (souris de Madère, pinsons des Galápagos).',
     ],
-    retenir: 'Le modèle de Hardy-Weinberg décrit ce qui se passerait sans évolution ; tout écart révèle une force évolutive.',
+    retenir: 'Le modèle de Hardy-Weinberg décrit ce qui se passerait sans évolution ; dans la réalité, sélection, dérive, mutations et migrations font inéluctablement évoluer les génomes des populations, jusqu\'à la spéciation.',
     pieges: [
       'Calcule f(A) avec les allèles : chaque individu en porte deux (divise par 2 × effectif).',
       'Le modèle ne dit pas que les populations réelles sont stables : il sert de référence.',
       'La sélection naturelle n\'a pas de but : un allèle est avantageux dans un milieu donné, pas dans l\'absolu.',
+      'La dérive concerne surtout les petites populations et les allèles neutres ; ne l\'invoque pas pour une très grande population.',
     ],
   },
   mind: [
     { t: 'Modèle', items: ['p + q = 1', 'p², 2pq, q²', 'Fréquences stables'] },
     { t: 'Conditions', items: ['Grand effectif', 'Panmixie', 'Ni mutation, ni sélection, ni migration'] },
-    { t: 'Forces évolutives', items: ['Mutations', 'Sélection naturelle', 'Sélection sexuelle', 'Dérive', 'Migrations'] },
-    { t: 'Espèce', items: ['Interfécondité', 'Barrières', 'Spéciation', 'Pinsons des Galápagos'] },
+    { t: 'Sélection naturelle', items: ['Moustiques résistants', 'Éléphantes sans défenses', 'HbS et paludisme'] },
+    { t: 'Dérive', items: ['Petites populations', 'Effet fondateur', 'Allèles neutres'] },
+    { t: 'Autres forces', items: ['Mutations', 'Migrations', 'Sélection sexuelle'] },
+    { t: 'Espèce', items: ['Isolement reproducteur', 'Hybrides stériles', 'Souris de Madère', 'Galápagos'] },
   ],
   interactifs: [{ kind: 'derive', titre: 'Simule la dérive génétique', consigne: 'Choisis la taille des populations et l\'avantage de l\'allèle A, puis lance la simulation : compare les petites et les grandes populations.' }],
   schema: {
@@ -256,9 +388,13 @@ const populations = {
     { q: 'Dans le modèle de Hardy-Weinberg, si p = 0,7, la fréquence attendue des hétérozygotes est…', o: ['0,21', '0,42', '0,49'], a: 1, e: 'q = 0,3 ; 2pq = 2 × 0,7 × 0,3 = 0,42.', n: 'Modèle' },
     { q: 'Que prévoit le modèle de Hardy-Weinberg ?', o: ['Des fréquences d\'allèles stables', 'La disparition des allèles rares', 'Des fréquences qui varient au hasard'], a: 0, e: 'Dans une population idéale, les fréquences des allèles ne changent pas.', n: 'Modèle' },
     { q: 'Quelle condition n\'est PAS une hypothèse du modèle ?', o: ['Effectif très grand', 'Sélection naturelle forte', 'Absence de migration'], a: 1, e: 'Le modèle suppose l\'absence de sélection.', n: 'Conditions' },
-    { q: 'La dérive génétique a le plus d\'effet…', o: ['dans les grandes populations', 'dans les petites populations', 'seulement chez les bactéries'], a: 1, e: 'Dans une petite population, le hasard de la reproduction peut faire disparaître ou fixer un allèle.', n: 'Dérive' },
-    { q: 'Deux populations d\'oiseaux de la même région ne se reproduisent plus entre elles car leurs chants sont différents. C\'est une barrière…', o: ['géographique', 'comportementale', 'chromosomique'], a: 1, e: 'Le chant sert à reconnaître un partenaire : c\'est une barrière comportementale.', n: 'Espèce' },
     { q: 'Dans un échantillon de 100 individus : 50 AA, 40 Aa, 10 aa. La fréquence de l\'allèle A est…', o: ['0,5', '0,7', '0,9'], a: 1, e: '(2 × 50 + 40) / 200 = 140 / 200 = 0,7.', n: 'Calcul' },
+    { q: 'La dérive génétique a le plus d\'effet…', o: ['dans les grandes populations', 'dans les petites populations', 'seulement chez les bactéries'], a: 1, e: 'Dans une petite population, le hasard de la reproduction peut faire disparaître ou fixer un allèle.', n: 'Dérive' },
+    { q: 'Entre 1968 et 2002, les moustiques résistants aux insecticides passent de 5 % à 90 % dans la zone traitée. Force principale ?', o: ['La sélection naturelle', 'La dérive génétique', 'La sélection sexuelle'], a: 0, e: 'L\'insecticide élimine les sensibles ; les résistants (gènes d\'estérases dupliqués) se reproduisent.', n: 'Sélection' },
+    { q: 'Pourquoi l\'allèle HbS reste-t-il fréquent dans les régions à paludisme ?', o: ['Les hétérozygotes résistent mieux au paludisme', 'Il n\'a aucun effet', 'Il est apporté par les moustiques'], a: 0, e: 'L\'avantage des hétérozygotes compense le désavantage des homozygotes malades.', n: 'Sélection' },
+    { q: 'Une population fondée par 11 éléphants garde, des décennies plus tard, une forte proportion de femelles sans défenses, sans braconnage. On parle…', o: ['d\'effet fondateur (dérive)', 'de sélection sexuelle', 'de mutation'], a: 0, e: 'Les fréquences des quelques fondateurs, dues au hasard, se maintiennent.', n: 'Dérive' },
+    { q: 'Le plumage spectaculaire du paon mâle s\'explique surtout par…', o: ['la sélection sexuelle', 'la dérive', 'la migration'], a: 0, e: 'Les femelles choisissent les mâles les plus colorés : sélection sexuelle, source de dimorphisme.', n: 'Autres forces' },
+    { q: 'Deux populations d\'oiseaux de la même région ne se reproduisent plus entre elles car leurs chants sont différents. C\'est une barrière…', o: ['géographique', 'comportementale', 'chromosomique'], a: 1, e: 'Le chant sert à reconnaître un partenaire : c\'est une barrière comportementale.', n: 'Espèce' },
   ],
   game: {
     kind: 'classify',
@@ -293,18 +429,45 @@ const populations = {
       'La petite population a un effectif très faible : le hasard de la reproduction (dérive génétique) peut faire varier fortement les fréquences et presque éliminer un allèle. On peut aussi envisager une sélection défavorable aux fleurs blanches ou une fondation par quelques individus surtout [rouge].',
     ],
   },
+  pasapas: {
+    titre: 'Exercice pas à pas : des moustiques résistants aux insecticides',
+    duree: '45 minutes',
+    sujet: `<p>Dans le sud de la France, on pulvérise depuis les années 1960 des insecticides (organophosphorés) contre les moustiques <i>Culex pipiens</i> sur une bande côtière ; l'arrière-pays n'est pas traité.</p>
+<p><b>Document 1.</b> On mesure l'activité des estérases, enzymes qui dégradent l'insecticide, chez 32 moustiques. Les 7 moustiques résistants ont une activité bien plus forte que les sensibles.</p>
+<p><b>Document 2.</b> Les moustiques sensibles ont un exemplaire de chaque gène d'estérase (A et B). Selon les souches, les moustiques résistants en ont plusieurs copies (par exemple 5 gènes A et 5 gènes B, ou 9 copies du gène B).</p>
+<p><b>Document 3.</b> Fréquence des moustiques résistants : environ 0,05 en 1968 et 0,9 en 2002 dans la zone traitée ; elle augmente aussi, plus lentement, dans l'arrière-pays non traité.</p>
+<p><b>Expliquer l'apparition des moustiques résistants, puis l'évolution de leur fréquence.</b></p>
+<p class="note">Données simplifiées, rédigées pour l'entraînement d'après un exercice de la classe.</p>`,
+    etapes: [
+      ['1. Poser le problème', '5 min', 'Deux questions : d\'où viennent les résistants (origine génétique de la résistance) ? Pourquoi deviennent-ils majoritaires (force évolutive) ?'],
+      ['2. Documents 1 et 2', '12 min', 'Je vois que les résistants ont plus d\'estérases et plus de copies des gènes qui les codent. Je sais que des crossing-over inégaux, à la méiose, peuvent dupliquer un gène. J\'en déduis que la résistance vient de duplications des gènes d\'estérases : plus de copies → plus d\'enzymes → l\'insecticide est dégradé plus vite. Ces duplications sont apparues au hasard, sans que l\'insecticide les provoque.'],
+      ['3. Document 3', '12 min', 'Je vois que la fréquence des résistants passe de 5 % à 90 % en 34 ans dans la zone traitée. Je sais qu\'un allèle avantageux dans un milieu voit sa fréquence augmenter. J\'en déduis une sélection naturelle : l\'insecticide tue les sensibles, les résistants survivent, se reproduisent et transmettent leurs gènes dupliqués.'],
+      ['4. L\'arrière-pays', '8 min', 'La résistance gagne aussi la zone non traitée, plus lentement : les moustiques se déplacent ; des résistants migrent et apportent leurs allèles (flux de gènes). Sans insecticide, ils n\'y sont pas avantagés, ce qui explique une augmentation plus lente.'],
+      ['5. Conclure', '8 min', 'Les duplications (crossing-over inégaux) ont créé la diversité ; l\'insecticide a sélectionné les résistants ; la migration a répandu la résistance. La population de moustiques n\'est pas à l\'équilibre de Hardy-Weinberg : sélection et migration la font évoluer.'],
+    ],
+  },
   methode: {
-    titre: 'Réussir un calcul de Hardy-Weinberg',
+    titre: 'Réussir un calcul de Hardy-Weinberg et identifier une force évolutive',
     etapes: [
       ['Compte les allèles', 'Chaque individu en porte deux : le total d\'allèles vaut 2 × N.'],
       ['Vérifie p + q = 1', 'C\'est ton contrôle de calcul.'],
       ['Compare dans un tableau', 'Colonnes « observé » et « attendu » pour les trois génotypes.'],
-      ['Conclus avec une force', 'Écart → nomme la condition non respectée et la force probable (dérive si petit effectif, sélection si un phénotype est défavorisé…).'],
+      ['Conclus avec une force', 'Écart → nomme la condition non respectée et la force probable : dérive si petit effectif, sélection si un phénotype est avantagé dans ce milieu, migration si des individus arrivent, sélection sexuelle si les partenaires se choisissent.'],
     ],
   },
+  kholle: [
+    "Énonce le modèle de Hardy-Weinberg et ses conditions. À quoi sert-il ?",
+    "Calcule les fréquences alléliques à partir d'effectifs de génotypes et compare au modèle.",
+    "Quelles sont les trois conditions pour qu'une sélection naturelle s'exerce ? Donne un exemple.",
+    "Explique l'évolution de la résistance des moustiques aux insecticides.",
+    "Qu'est-ce que la dérive génétique ? Pourquoi est-elle plus forte dans les petites populations ?",
+    "Comment la sélection sexuelle peut-elle maintenir un caractère qui gêne la survie ?",
+    "Qu'est-ce qu'une espèce ? Comment une spéciation peut-elle se produire ? Appuie-toi sur un exemple.",
+  ],
   ressources: [
     ['Banque de sujets de bac SVT spécialité classés par thème (académie de Besançon)', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
     ['Planète SVT Terminale spécialité (Hachette, 2020), chapitre 3 (p. 61-84) et méthode « Dégager une problématique » (p. 81)', ''],
+    ['Cours du chapitre 3, TD drépanocytose, exercice sur la résistance des moustiques et fiche de mémorisation de l\'enseignant de SVT de l\'établissement (2025-2026)', ''],
     ['Fiches bac SVT Tle (Hatier, Bac 2024) : fiches 7 et 8 (p. 19-22)', ''],
   ],
 };
@@ -314,37 +477,52 @@ const datation = {
   subject: 'svt',
   title: 'Le temps et les roches',
   programme: 'Programme de spécialité SVT de Terminale générale, thème « La Terre, la vie et l\'organisation du vivant », partie « À la recherche du passé géologique de notre planète » : le temps et les roches.',
-  duree: 'Environ 2 h',
-  intro: `<p>Pour raconter l'histoire de la Terre, il faut d'abord savoir <b>dans quel ordre</b> les événements se sont produits, puis <b>quand</b>. Deux méthodes se complètent : la <b>chronologie relative</b>, qui range les événements les uns par rapport aux autres, et la <b>chronologie absolue</b>, qui donne un âge chiffré grâce à la radioactivité.</p>`,
+  duree: 'Environ 3 h',
+  intro: `<p>Pour raconter l'histoire de la Terre, il faut d'abord savoir <b>dans quel ordre</b> les événements se sont produits, puis <b>quand</b>. Deux méthodes se complètent : la <b>chronologie relative</b>, qui range les événements les uns par rapport aux autres, et la <b>chronologie absolue</b>, qui donne un âge chiffré grâce à la radioactivité.</p>
+<p>Elles reposent sur le <b>principe d'actualisme</b> : les phénomènes qui ont agi dans le passé sont les mêmes que ceux qu'on observe aujourd'hui (sédimentation, érosion, volcanisme…).</p>`,
   sections: [
     {
-      t: 'La chronologie relative : quatre principes',
+      t: 'La chronologie relative : quatre principes géométriques',
       html: `<div class="tbl"><table><thead><tr><th>Principe</th><th>Ce qu'il dit</th></tr></thead><tbody>
-<tr><td><b>Superposition</b></td><td>Une couche sédimentaire est plus récente que celle qu'elle recouvre (si elles n'ont pas été retournées).</td></tr>
-<tr><td><b>Continuité</b></td><td>Une même couche a le même âge sur toute son étendue.</td></tr>
-<tr><td><b>Recoupement</b></td><td>Une structure (faille, filon, intrusion) est plus récente que les couches qu'elle recoupe.</td></tr>
-<tr><td><b>Inclusion</b></td><td>Un morceau de roche inclus dans une autre est plus ancien qu'elle.</td></tr></tbody></table></div>
-<p>S'ajoute l'<b>identité paléontologique</b> : deux couches qui contiennent les mêmes <b>fossiles stratigraphiques</b> ont le même âge, même si elles sont éloignées. Un bon fossile stratigraphique appartient à une espèce qui a vécu peu de temps (environ un million d'années) et qui était très répandue.</p>
-<p>Une <b>discordance</b> (couches horizontales reposant sur des couches plissées et érodées) montre que le plissement et l'érosion ont eu lieu entre les deux dépôts.</p>`,
-      autrement: 'Comme une pile de linge : ce qui est en haut a été posé en dernier. Et si un coup de ciseaux traverse la pile, il a été donné après que tout soit empilé.',
+<tr><td><b>Superposition</b></td><td>Une couche sédimentaire ou une coulée de lave, déposée à l'horizontale, est plus récente que celle qu'elle recouvre (si l'ensemble n'a pas été retourné).</td></tr>
+<tr><td><b>Continuité latérale</b></td><td>Une même couche a le même âge sur toute son étendue. Deux couches de nature différente, encadrées en dessous et au-dessus par les mêmes couches, ont le même âge.</td></tr>
+<tr><td><b>Recoupement</b></td><td>Une structure (faille, pli, filon, intrusion de magma, surface d'érosion) est plus récente que ce qu'elle recoupe.</td></tr>
+<tr><td><b>Inclusion</b></td><td>Un objet inclus dans un autre est plus ancien que lui : un galet est plus ancien que le conglomérat qui l'entoure, une enclave plus ancienne que le magma qui l'a englobée.</td></tr></tbody></table></div>
+<p>Ces principes s'appliquent à <b>toutes les échelles</b> : paysage et carte géologique (kilomètres), affleurement, échantillon de roche, et jusqu'à la <b>lame mince</b> observée au microscope (un minéral inclus dans un autre est plus ancien).</p>
+<p class="def">Une <b>discordance</b> est un contact anormal entre deux ensembles de couches qui ne sont pas parallèles (par exemple des couches horizontales posées sur des couches plissées). Elle traduit une interruption de la sédimentation : les couches du dessous ont été déformées et souvent <b>émergées et érodées</b> avant que les couches du dessus ne se déposent. La discordance est plus récente que les couches qu'elle tronque et plus ancienne que celles qui la recouvrent.</p>`,
+      autrement: "Comme une pile de linge : ce qui est en haut a été posé en dernier. Si un coup de ciseaux traverse la pile, il a été donné après que tout a été empilé. Et un objet coincé dans un vêtement existait avant d'y être cousu.",
+    },
+    {
+      t: 'Les fossiles stratigraphiques',
+      html: `<p class="def">Le principe d'<b>identité paléontologique</b> : deux couches qui contiennent les mêmes <b>fossiles stratigraphiques</b> ont le même âge, même si elles sont très éloignées et de nature différente.</p>
+<p>Un bon fossile stratigraphique appartient à une espèce qui a <b>évolué rapidement</b> (elle a existé peu de temps, environ un million d'années), qui était <b>répandue sur une grande étendue</b> et <b>abondante</b>. Exemples : <b>trilobites</b> (Paléozoïque), <b>ammonites</b> (Mésozoïque), <b>foraminifères</b> (organismes marins microscopiques à coquille).</p>
+<p>Ce principe permet des <b>corrélations</b> là où la continuité ne peut pas s'appliquer (deux affleurements séparés), et il évite au contraire de croire du même âge deux couches qui se ressemblent seulement. Un ensemble de fossiles qui ont vécu en même temps définit une <b>biozone</b>.</p>
+<p><b>Exemple de TP : la plage de Zumaia</b> (Pays basque espagnol). Une fine couche d'argile y sépare des roches du Crétacé supérieur de roches du Paléocène (limite à 66 millions d'années). Sous la loupe binoculaire, les roches du Crétacé contiennent de grands foraminifères variés (comme les globotruncanidés), qui disparaissent brutalement à la limite ; au-dessus, on ne trouve que de petites formes différentes. On peut donc dater un échantillon prélevé près de cette limite en identifiant ses foraminifères.</p>`,
+      autrement: "Certains fossiles sont des « tampons de date » : l'espèce n'a existé que peu de temps mais partout. Si tu la trouves dans une roche, tu sais de quand date la roche, même à l'autre bout du monde.",
     },
     {
       t: 'L\'échelle des temps géologiques',
-      html: `<p>En combinant ces principes à l'échelle du globe, les géologues ont construit l'<b>échelle stratigraphique</b>, découpée en ères, périodes et étages.</p>
-<p>Les limites correspondent à de grands changements de la biodiversité : apparition de groupes (diversification des animaux au début du Cambrien) ou <b>crises biologiques</b> (fin du Permien, fin du Crétacé avec la disparition des dinosaures non aviens). Chaque étage est défini par un affleurement de référence, le <b>stratotype</b>.</p>
+      html: `<p>En combinant ces principes à l'échelle du globe, les géologues ont construit l'<b>échelle stratigraphique</b>, découpée (du plus long au plus court) en <b>ères</b>, <b>périodes</b> et <b>étages</b>.</p>
+<ul><li>Les limites correspondent à de grands changements des fossiles : <b>apparitions</b> de groupes (diversification des animaux au début du Cambrien) ou <b>disparitions</b> lors de <b>crises biologiques</b>.</li>
+<li>Fin du <b>Paléozoïque</b> (vers 252 Ma) : disparition des trilobites et de la plupart des espèces marines. Fin du <b>Mésozoïque</b> (66 Ma) : disparition des ammonites et des dinosaures non aviens. Puis vient le <b>Cénozoïque</b>.</li>
+<li>Exemples de périodes : Ordovicien, Carbonifère, Permien (Paléozoïque) ; Trias, Jurassique, Crétacé (Mésozoïque) ; Paléogène, Néogène, Quaternaire (Cénozoïque).</li>
+<li>Chaque étage est défini par un affleurement de référence mondiale, son <b>stratotype</b>, dont il porte souvent le nom (le Campanien, étage du Crétacé, vient de la Champagne).</li></ul>
+<p class="def">La chronologie absolue a ensuite donné un âge chiffré à ces limites : l'échelle stratigraphique est devenue l'<b>échelle chronostratigraphique</b>. C'est la <b>complémentarité</b> des deux méthodes qui l'a construite.</p>
 <p>Le détail de l'échelle n'est pas à apprendre : il faut savoir l'utiliser.</p>`,
-      autrement: 'L\'échelle des temps est un calendrier géant, dont les « chapitres » commencent ou finissent souvent par une grande extinction.',
+      autrement: "L'échelle des temps est un calendrier géant, dont les « chapitres » commencent ou finissent souvent par une grande extinction. La radioactivité a ensuite mis des dates sur les pages.",
     },
     {
       t: 'La chronologie absolue : la radioactivité',
-      html: `<p>Certains éléments sont <b>radioactifs</b> : un élément « père » se désintègre en élément « fils » stable, à vitesse constante. La <b>période</b> (ou demi-vie) est le temps au bout duquel la moitié des atomes pères s'est désintégrée.</p>
-<p>Quand un minéral cristallise, il piège des éléments radioactifs et devient un <b>système clos</b> : plus rien n'entre ni ne sort. Le « chronomètre » démarre à cette <b>fermeture du système</b>. En mesurant les quantités d'atomes pères et fils, on calcule le temps écoulé.</p>
-<div class="tbl"><table><thead><tr><th>Couple</th><th>Période</th><th>Utilisation</th></tr></thead><tbody>
-<tr><td><sup>14</sup>C → <sup>14</sup>N</td><td>5 730 ans</td><td>Restes organiques jusqu'à environ 50 000 ans</td></tr>
-<tr><td><sup>40</sup>K → <sup>40</sup>Ar</td><td>1,3 milliard d'années</td><td>Roches volcaniques de quelques milliers à plusieurs centaines de millions d'années</td></tr>
-<tr><td><sup>87</sup>Rb → <sup>87</sup>Sr</td><td>49 milliards d'années</td><td>Roches magmatiques anciennes (granites)</td></tr></tbody></table></div>
-<p>On choisit le chronomètre selon l'âge supposé et le type de roche.</p>`,
-      autrement: 'Un élément radioactif, c\'est un sablier qui s\'écoule toujours à la même vitesse. On le retourne quand le minéral se forme ; en regardant combien de sable est passé, on sait depuis quand.',
+      html: `<p>Certains isotopes sont <b>radioactifs</b> : un élément « <b>père</b> » (P) se désintègre spontanément en élément « <b>fils</b> » (F) stable, à un rythme constant, insensible à la température ou à la pression. Le nombre d'atomes pères diminue selon une loi <b>exponentielle</b> : P = P<sub>0</sub> × e<sup>−λt</sup>, où λ est la <b>constante de désintégration</b>.</p>
+<p>La <b>demi-vie</b> (ou période, T) est le temps au bout duquel la moitié des atomes pères s'est désintégrée : après une demi-vie il en reste 1/2, après deux 1/4, après trois 1/8. On a T = ln 2 / λ.</p>
+<p class="def">Quand un minéral cristallise (ou qu'un organisme meurt), il ne fait plus d'échanges avec l'extérieur : c'est la <b>fermeture du système</b>. Le « chronomètre » démarre à ce moment. En mesurant au <b>spectromètre de masse</b> les quantités d'atomes pères et fils, on calcule le temps écoulé.</p>
+<div class="tbl"><table><thead><tr><th>Radiochronomètre</th><th>Demi-vie</th><th>Utilisation</th></tr></thead><tbody>
+<tr><td><sup>14</sup>C → <sup>14</sup>N</td><td>5 730 ans</td><td>Restes organiques, jusqu'à environ 50 000 ans</td></tr>
+<tr><td><sup>40</sup>K → <sup>40</sup>Ar</td><td>1,3 milliard d'années</td><td>Roches volcaniques, de quelques centaines de milliers à plusieurs centaines de millions d'années</td></tr>
+<tr><td><sup>87</sup>Rb → <sup>87</sup>Sr</td><td>49 milliards d'années</td><td>Roches magmatiques et métamorphiques anciennes (granites), de quelques dizaines de millions à plusieurs milliards d'années</td></tr>
+<tr><td><sup>238</sup>U → <sup>206</sup>Pb et <sup>235</sup>U → <sup>207</sup>Pb</td><td>4,5 et 0,7 milliard d'années</td><td>Zircons, jusqu'aux plus vieilles roches (4,4 milliards d'années)</td></tr></tbody></table></div>
+<p>Un chronomètre est utilisable environ entre 1/100 et 10 fois sa demi-vie. On le choisit selon l'<b>âge supposé</b> (estimé par la chronologie relative) et la <b>nature de la roche</b>. Des minéraux d'une même roche peuvent donner des âges un peu différents s'ils ne se sont pas fermés à la même température.</p>`,
+      autrement: "Un élément radioactif, c'est un sablier qui s'écoule toujours à la même vitesse. On le retourne quand le minéral se forme ; en regardant combien de sable est passé, on sait depuis quand. Pour un temps court on prend un petit sablier (¹⁴C), pour des milliards d'années un très grand (Rb, U).",
     },
     {
       t: 'La méthode rubidium-strontium et l\'isochrone',
@@ -352,43 +530,63 @@ const datation = {
 <p>Dans plusieurs minéraux d'une même roche, on mesure les rapports <sup>87</sup>Sr/<sup>86</sup>Sr et <sup>87</sup>Rb/<sup>86</sup>Sr, et on place les points sur un graphique.</p>
 <ul><li>À la formation, tous les minéraux ont le même <sup>87</sup>Sr/<sup>86</sup>Sr : les points sont sur une droite horizontale.</li>
 <li>Avec le temps, les minéraux riches en rubidium produisent plus de <sup>87</sup>Sr : les points restent alignés, mais la droite se redresse.</li></ul>
-<p class="def">Les points forment une droite, l'<b>isochrone</b>. <b>Plus sa pente est forte, plus la roche est vieille.</b> L'âge se calcule à partir de la pente (le calcul est donné dans les sujets).</p>`,
-      autrement: 'Chaque minéral est un sablier différent. Avec le temps, ceux qui avaient plus de « sable » (rubidium) en ont laissé passer plus : la droite qui les relie penche de plus en plus.',
+<p class="def">Les points forment une droite, l'<b>isochrone</b>, de coefficient directeur a = e<sup>λt</sup> − 1. <b>Plus sa pente est forte, plus la roche est vieille.</b> On en tire t = ln(a + 1) / λ. Si les points ne sont pas alignés, le système n'est pas resté clos : la datation n'est pas fiable.</p>`,
+      autrement: "Chaque minéral est un sablier différent. Avec le temps, ceux qui avaient plus de « sable » (rubidium) en ont laissé passer plus : la droite qui les relie penche de plus en plus.",
+    },
+    {
+      t: 'La méthode uranium-plomb : Concordia et Discordia',
+      html: `<p>Les <b>zircons</b>, minéraux très résistants, contiennent de l'uranium mais presque pas de plomb à leur formation. Deux désintégrations se déroulent en parallèle : <sup>238</sup>U → <sup>206</sup>Pb et <sup>235</sup>U → <sup>207</sup>Pb.</p>
+<ul><li>Pour un zircon resté clos, les deux rapports <sup>206</sup>Pb/<sup>238</sup>U et <sup>207</sup>Pb/<sup>235</sup>U donnent le même âge : le point se place sur une courbe graduée en âges, la <b>Concordia</b>. Sa position donne directement l'âge.</li>
+<li>Si un événement (par exemple un <b>métamorphisme</b>) a fait perdre du plomb, les points de plusieurs zircons s'alignent sur une droite, la <b>Discordia</b>. Son intersection haute avec la Concordia donne l'âge de <b>cristallisation</b> ; son intersection basse, l'âge de la <b>perturbation</b> (réouverture du système).</li></ul>
+<p>C'est cette méthode qui a daté les plus vieux minéraux connus (zircons d'Australie, 4,4 milliards d'années) et l'âge de la Terre (4,55 milliards d'années, à partir des météorites).</p>`,
+      autrement: "Deux sabliers d'uranium tournent en même temps dans le zircon. S'ils donnent la même heure, le point est sur la Concordia. Si un « choc » a renversé un peu de sable, les points s'alignent sur la Discordia, qui donne à la fois la date de départ et la date du choc.",
     },
   ],
   chezNous: "Les <b>ammonites</b> fossiles que l'on trouve sur les marchés viennent souvent de la région de Mahajanga, riche en roches sédimentaires du Mésozoïque. Ce sont de bons fossiles stratigraphiques : elles permettent de dater les couches qui les contiennent, comme dans les calcaires du Jura.",
   defs: [
-    ['Chronologie relative', 'Ordre dans lequel se sont produits des événements géologiques.'],
-    ['Chronologie absolue', 'Âge chiffré d\'une roche ou d\'un événement.'],
+    ['Chronologie relative', 'Ordre dans lequel se sont produits des événements géologiques, sans âge chiffré.'],
+    ['Chronologie absolue', 'Âge chiffré (en Ma ou Ga) d\'une roche ou d\'un événement, par radiochronologie.'],
+    ['Actualisme', 'Principe selon lequel les phénomènes du passé sont les mêmes que ceux d\'aujourd\'hui.'],
     ['Principe de superposition', 'Une couche est plus récente que celle qu\'elle recouvre.'],
+    ['Principe de continuité', 'Une couche a le même âge sur toute son étendue.'],
     ['Principe de recoupement', 'Une structure est plus récente que ce qu\'elle recoupe.'],
-    ['Fossile stratigraphique', 'Fossile d\'une espèce qui a vécu peu de temps et sur une grande étendue ; il date les couches.'],
-    ['Discordance', 'Contact entre des couches qui ne sont pas parallèles, témoignant d\'un plissement et d\'une érosion.'],
-    ['Période radioactive', 'Temps au bout duquel la moitié des atomes d\'un élément radioactif s\'est désintégrée.'],
-    ['Système clos', 'Minéral qui n\'échange plus d\'éléments avec l\'extérieur depuis sa cristallisation.'],
+    ['Principe d\'inclusion', 'Un objet inclus dans un autre est plus ancien que lui.'],
+    ['Identité paléontologique', 'Deux couches qui contiennent les mêmes fossiles stratigraphiques ont le même âge.'],
+    ['Fossile stratigraphique', 'Fossile d\'une espèce à évolution rapide, abondante et très répandue ; il date les couches.'],
+    ['Discordance', 'Contact entre deux ensembles de couches non parallèles, témoignant d\'une déformation et d\'une érosion entre les deux dépôts.'],
+    ['Stratotype', 'Affleurement de référence mondiale qui définit un étage.'],
+    ['Échelle chronostratigraphique', 'Découpage des temps géologiques en ères, périodes, étages, daté par la chronologie absolue.'],
+    ['Demi-vie', 'Temps au bout duquel la moitié des atomes d\'un élément radioactif s\'est désintégrée.'],
+    ['Fermeture du système', 'Moment (cristallisation, mort) à partir duquel l\'objet n\'échange plus d\'éléments avec l\'extérieur.'],
+    ['Radiochronomètre', 'Couple d\'isotopes père-fils utilisé pour dater (¹⁴C, K-Ar, Rb-Sr, U-Pb).'],
     ['Isochrone', 'Droite formée par les minéraux d\'une roche dans la méthode Rb-Sr ; sa pente donne l\'âge.'],
+    ['Concordia', 'Courbe des rapports Pb/U de minéraux restés clos dans la méthode U-Pb ; graduée en âges.'],
   ],
   fiche: {
     essentiel: [
-      'Relatif : superposition, continuité, recoupement, inclusion, identité paléontologique.',
-      'Bon fossile stratigraphique : espèce de courte durée et très répandue.',
-      'Limites de l\'échelle des temps : crises biologiques et apparitions de groupes.',
-      'Absolu : désintégration radioactive à vitesse constante ; le chronomètre démarre à la fermeture du système.',
-      '¹⁴C (≈ 50 000 ans max), K-Ar (roches volcaniques), Rb-Sr (roches anciennes).',
-      'Rb-Sr : isochrone ; plus la pente est forte, plus la roche est vieille.',
+      'Relatif : superposition, continuité latérale, recoupement, inclusion (toutes échelles, jusqu\'à la lame mince) + identité paléontologique.',
+      'Discordance : déformation et érosion entre deux dépôts ; plus récente que ce qu\'elle tronque.',
+      'Bon fossile stratigraphique : évolution rapide, abondant, très répandu (trilobites, ammonites, foraminifères).',
+      'Échelle : ères > périodes > étages ; limites = apparitions et disparitions de groupes ; stratotypes. Datée par l\'absolu : échelle chronostratigraphique.',
+      'Absolu : désintégration P → F à vitesse constante, loi exponentielle ; demi-vie ; chronomètre démarré à la fermeture du système.',
+      'Choix du chronomètre selon l\'âge supposé et la roche : ¹⁴C (≤ 50 000 ans), K-Ar, Rb-Sr, U-Pb.',
+      'Rb-Sr : isochrone, pente a = e^λt − 1 ; plus la pente est forte, plus la roche est vieille.',
+      'U-Pb : Concordia (âge direct) ; Discordia : âge de cristallisation (haut) et de perturbation (bas).',
     ],
-    retenir: 'La chronologie relative range les événements ; la radioactivité leur donne un âge. Les deux se vérifient l\'une l\'autre.',
+    retenir: 'La chronologie relative range les événements ; la radioactivité leur donne un âge. C\'est leur complémentarité qui a permis de construire l\'échelle des temps géologiques.',
     pieges: [
       'Le ¹⁴C ne date pas les roches de millions d\'années : au-delà de 50 000 ans, il n\'en reste presque plus.',
-      'L\'âge obtenu est celui de la cristallisation du minéral, pas celui de la formation de la Terre.',
+      'L\'âge obtenu est celui de la fermeture du système (cristallisation), pas celui de la formation de la Terre.',
       'Une faille qui recoupe des couches est plus récente qu\'elles, même si elle est « en dessous ».',
+      'N\'oublie pas les épisodes d\'érosion dans une chronologie : ce sont aussi des événements.',
     ],
   },
   mind: [
-    { t: 'Relatif', items: ['Superposition', 'Continuité', 'Recoupement', 'Inclusion', 'Fossiles stratigraphiques'] },
+    { t: 'Relatif', items: ['Superposition', 'Continuité', 'Recoupement', 'Inclusion', 'Toutes échelles'] },
+    { t: 'Fossiles', items: ['Identité paléontologique', 'Évolution rapide, répandus', 'Foraminifères de Zumaia'] },
     { t: 'Échelle des temps', items: ['Ères, périodes, étages', 'Crises biologiques', 'Stratotypes'] },
-    { t: 'Absolu', items: ['Père → fils', 'Période', 'Système clos'] },
-    { t: 'Chronomètres', items: ['¹⁴C', 'K-Ar', 'Rb-Sr : isochrone'] },
+    { t: 'Absolu', items: ['Père → fils', 'Demi-vie, λ', 'Fermeture du système'] },
+    { t: 'Chronomètres', items: ['¹⁴C', 'K-Ar', 'Rb-Sr : isochrone', 'U-Pb : Concordia'] },
   ],
   interactifs: [{ kind: 'isochrone', titre: 'Fais vieillir un granite', consigne: 'Déplace le curseur du temps : regarde la droite isochrone se redresser, puis relève le défi de la roche mystère.' }],
   schema: {
@@ -406,11 +604,15 @@ const datation = {
   },
   quiz: [
     { q: 'Un filon de basalte traverse trois couches sédimentaires. Il est…', o: ['plus ancien que les trois couches', 'plus récent que les trois couches', 'du même âge que la couche du milieu'], a: 1, e: 'Principe de recoupement : ce qui recoupe est plus récent que ce qui est recoupé.', n: 'Relatif' },
-    { q: 'Un bon fossile stratigraphique appartient à une espèce…', o: ['qui a vécu longtemps, dans une petite région', 'qui a vécu peu de temps, sur une grande étendue', 'encore vivante aujourd\'hui'], a: 1, e: 'Courte durée = précision ; grande étendue = corrélations lointaines possibles.', n: 'Fossiles' },
-    { q: 'La période radioactive est le temps au bout duquel…', o: ['tous les atomes pères ont disparu', 'la moitié des atomes pères s\'est désintégrée', 'le minéral cristallise'], a: 1, e: 'Après une période, il reste la moitié des atomes pères ; après deux, le quart.', n: 'Absolu' },
+    { q: 'Dans une lame mince, un cristal de grenat contient une inclusion de coésite. On en déduit que…', o: ['la coésite est plus ancienne que le grenat qui l\'entoure', 'le grenat est plus ancien', 'ils ont le même âge'], a: 0, e: 'Principe d\'inclusion, valable aussi à l\'échelle du minéral.', n: 'Relatif' },
+    { q: 'Des couches horizontales reposent sur des couches plissées et tronquées. Entre les deux dépôts, il y a eu…', o: ['un plissement puis une érosion', 'seulement un dépôt continu', 'une intrusion de granite'], a: 0, e: 'C\'est une discordance : déformation, émersion et érosion avant le nouveau dépôt.', n: 'Relatif' },
+    { q: 'Un bon fossile stratigraphique appartient à une espèce…', o: ['qui a vécu longtemps, dans une petite région', 'qui a évolué rapidement et était très répandue', 'encore vivante aujourd\'hui'], a: 1, e: 'Courte durée = précision ; grande étendue = corrélations lointaines possibles.', n: 'Fossiles' },
+    { q: 'Un stratotype est…', o: ['un affleurement de référence qui définit un étage', 'un fossile', 'un radiochronomètre'], a: 0, e: 'Les étages portent souvent le nom du lieu de leur stratotype.', n: 'Échelle' },
+    { q: 'La demi-vie est le temps au bout duquel…', o: ['tous les atomes pères ont disparu', 'la moitié des atomes pères s\'est désintégrée', 'le minéral cristallise'], a: 1, e: 'Après une demi-vie, il reste la moitié des atomes pères ; après deux, le quart.', n: 'Absolu' },
+    { q: 'Après trois demi-vies, il reste…', o: ['1/3 des atomes pères', '1/8 des atomes pères', '1/6 des atomes pères'], a: 1, e: '1/2 × 1/2 × 1/2 = 1/8.', n: 'Absolu' },
     { q: 'Pour dater un granite de 300 millions d\'années, on choisit…', o: ['le carbone 14', 'la méthode rubidium-strontium', 'aucune méthode n\'est possible'], a: 1, e: 'Le ¹⁴C ne dépasse pas 50 000 ans ; le Rb-Sr convient aux roches magmatiques anciennes.', n: 'Chronomètres' },
     { q: 'Dans la méthode Rb-Sr, une isochrone plus pentue indique une roche…', o: ['plus jeune', 'plus vieille', 'du même âge'], a: 1, e: 'Avec le temps, les minéraux riches en Rb produisent plus de ⁸⁷Sr : la pente augmente.', n: 'Isochrone' },
-    { q: 'Le chronomètre radioactif d\'un minéral démarre…', o: ['à la formation de la Terre', 'quand le minéral devient un système clos', 'quand on le prélève'], a: 1, e: 'À la cristallisation, le minéral n\'échange plus d\'éléments : c\'est la fermeture du système.', n: 'Absolu' },
+    { q: 'Dans la méthode U-Pb, l\'intersection basse de la Discordia avec la Concordia donne…', o: ['l\'âge de la cristallisation', 'l\'âge de la perturbation (réouverture du système)', 'l\'âge de la Terre'], a: 1, e: 'L\'intersection haute donne la cristallisation, la basse l\'événement qui a fait perdre du plomb.', n: 'U-Pb' },
   ],
   game: {
     kind: 'classify',
@@ -449,20 +651,46 @@ const datation = {
       'Le ¹⁴C a une période de 5 730 ans : au-delà d\'environ 50 000 ans, il n\'en reste presque plus. Il ne sert de plus qu\'aux restes organiques. On utilise K-Ar, adapté aux roches volcaniques.',
     ],
   },
-  methode: {
-    titre: 'Réussir une chronologie',
+  pasapas: {
+    titre: 'Exercice pas à pas : l\'histoire d\'une éclogite, lue dans une lame mince',
+    duree: '35 minutes',
+    sujet: `<p>Une <b>éclogite</b> est une roche métamorphique qui se forme sous très forte pression, dans un contexte de subduction. L'échantillon étudié a été ramené en surface par les mouvements tectoniques (dans la chaîne de l'Himalaya). Il provient d'anciennes laves mises en place dans la croûte continentale, lors d'une fracturation du continent bien antérieure à la chaîne.</p>
+<p>Au microscope, on observe un cristal de <b>grenat craquelé</b>, qui contient une <b>inclusion de coésite</b> entourée d'une <b>couronne de quartz</b>.</p>
+<p><b>Données.</b> Quartz et coésite ont la même formule (SiO₂). Le quartz est stable jusqu'à environ 100 km de profondeur ; la coésite se forme au-delà de 100 km. La transformation est réversible. Volume molaire : quartz 2,27 cm³, coésite 2,06 cm³.</p>
+<p><b>Proposer une histoire géologique de cet échantillon, en argumentant.</b></p>
+<p class="note">D'après un TD de la classe.</p>`,
     etapes: [
-      ['Liste d\'abord', 'Écris tous les événements (dépôts, plis, failles, filons, érosions) avant de les ordonner.'],
-      ['Un principe par étape', 'Pour chaque événement, cite le principe utilisé : c\'est ce qui rapporte les points.'],
-      ['Encadre avec les dates', 'Une roche datée donne un « avant » et un « après » pour les autres événements.'],
-      ['Choisis le bon chronomètre', 'Âge supposé et nature de la roche : ¹⁴C, K-Ar ou Rb-Sr.'],
+      ['1. Repérer les indices', '5 min', 'Liste-les : origine magmatique (laves continentales), coésite (> 100 km), grenat (minéral d\'éclogite, haute pression), couronne de quartz autour de la coésite, craquelures du grenat.'],
+      ['2. Appliquer le principe d\'inclusion', '7 min', 'La coésite est incluse dans le grenat : elle existait avant que le grenat ne l\'emprisonne, ou s\'est formée en même temps. La couronne de quartz se forme autour de la coésite : elle est postérieure.'],
+      ['3. Traduire en profondeurs', '8 min', 'Coésite → la roche est descendue au-delà de 100 km : c\'est la subduction. Quartz autour de la coésite → la roche est ensuite remontée au-dessus de 100 km : c\'est l\'exhumation, et la coésite a commencé à se retransformer en quartz.'],
+      ['4. Expliquer les craquelures', '7 min', 'Le quartz a un volume molaire plus grand que la coésite (2,27 contre 2,06 cm³) : en se formant à la place de la coésite, il gonfle d\'environ 10 % et fait éclater le grenat qui l\'enferme.'],
+      ['5. Raconter dans l\'ordre', '8 min', '1. Mise en place des laves dans la croûte continentale (fracturation). 2. Enfouissement à plus de 100 km lors de la subduction : métamorphisme, formation du grenat et de la coésite. 3. Exhumation : la coésite se transforme en partie en quartz, qui fait craqueler le grenat. Une histoire racontée à l\'échelle d\'un seul cristal.'],
     ],
   },
+  methode: {
+    titre: 'Reconstituer une histoire géologique',
+    etapes: [
+      ['Lister', 'Couches, plis, failles, filons, intrusions, surfaces d\'érosion, minéraux : tout est un événement, y compris l\'érosion.'],
+      ['Ordonner', 'Superposition pour les dépôts, recoupement pour ce qui traverse, inclusion pour ce qui est englobé. Cite le principe à chaque étape.'],
+      ['Corréler', 'Fossiles stratigraphiques pour relier deux affleurements ou placer une couche dans l\'échelle des temps.'],
+      ['Dater', 'Choisis le chronomètre selon l\'âge supposé et la roche ; vérifie que les points de l\'isochrone sont alignés.'],
+      ['Rédiger', 'Une liste numérotée du plus ancien au plus récent, chaque étape justifiée par un principe.'],
+    ],
+  },
+  kholle: [
+    "Énonce les quatre principes géométriques de la chronologie relative avec un exemple chacun.",
+    "Qu'est-ce qu'un bon fossile stratigraphique ? À quoi sert-il ?",
+    "Qu'est-ce qu'une discordance ? Comment l'interpréter ?",
+    "Comment a été construite l'échelle chronostratigraphique ?",
+    "Explique le principe de la datation absolue et le choix d'un radiochronomètre.",
+    "Explique la méthode Rb-Sr et la lecture d'une isochrone.",
+    "Comment lit-on une Concordia et une Discordia ?",
+  ],
   ressources: [
     ['Banque de sujets de bac SVT spécialité classés par thème (académie de Besançon)', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
-    ['Annabac 2024 SVT (Hatier) : fiche 5 « Chronologies relative et absolue » (p. 247-249), sujets 7 et 8 (p. 79-95)', ''],
-    ['Fiches bac SVT Tle (Hatier, Bac 2024) : fiches 11 et 12 (p. 27-30)', ''],
+    ['Défi Lyell : s\'entraîner à la chronologie relative (académie de Nice)', 'https://www.pedagogie.ac-nice.fr/svt/productions/defi-lyell/'],
     ['Planète SVT Terminale spécialité (Hachette, 2020), chapitre 4 (p. 85-104)', ''],
+    ['Cours, TD chronologie relative, TP1 fossiles stratigraphiques et fiche de mémorisation de l\'enseignant de SVT de l\'établissement (2025-2026)', ''],
   ],
 };
 

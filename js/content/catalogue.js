@@ -129,20 +129,20 @@ export const META = {
  },
  "svt-diversification": {
   "title": "La diversification du vivant sans reproduction sexuée",
-  "duree": "Environ 2 h",
-  "nq": 6,
+  "duree": "Environ 3 h",
+  "nq": 11,
   "file": "svt-vivant.js"
  },
  "svt-populations": {
   "title": "L'inéluctable évolution des génomes au sein des populations",
-  "duree": "Environ 2 h",
-  "nq": 6,
+  "duree": "Environ 3 h",
+  "nq": 10,
   "file": "svt-vivant.js"
  },
  "svt-temps-roches": {
   "title": "Le temps et les roches",
-  "duree": "Environ 2 h",
-  "nq": 6,
+  "duree": "Environ 3 h",
+  "nq": 10,
   "file": "svt-vivant.js"
  },
  "svt-plantes": {
@@ -153,8 +153,8 @@ export const META = {
  },
  "svt-passe-mouvemente": {
   "title": "Les traces du passé mouvementé de la Terre",
-  "duree": "Environ 2 h",
-  "nq": 5,
+  "duree": "Environ 3 h",
+  "nq": 10,
   "file": "svt-fin.js"
  },
  "svt-reproduction-plantes": {

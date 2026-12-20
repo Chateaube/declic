@@ -9,74 +9,139 @@ const orogenese = {
   subject: 'svt',
   title: 'Les traces du passé mouvementé de la Terre',
   programme: 'Programme de spécialité SVT de Terminale générale, thème « La Terre, la vie et l\'organisation du vivant », partie « À la recherche du passé géologique de notre planète » : les traces du passé mouvementé de la Terre.',
-  duree: 'Environ 2 h',
-  intro: `<p>Dans les Alpes, à plus de 3 000 m d'altitude, on trouve des roches qui se sont formées au fond d'un océan. Comment sont-elles arrivées là ?</p>
+  duree: 'Environ 3 h',
+  intro: `<p>Dans les Alpes, à plus de 2 500 m d'altitude, on trouve des roches qui se sont formées au fond d'un océan. Comment sont-elles arrivées là ?</p>
 <p>Les continents gardent la trace d'océans qui se sont ouverts puis refermés, et de chaînes de montagnes aujourd'hui usées. Ce chapitre apprend à lire ces traces pour reconstituer un <b>cycle orogénique</b> : ouverture d'un océan, subduction, collision.</p>
-<p>Ce chapitre n'a pas de sujet dans les anciennes annales : il était exclu de l'écrit. <b>En 2027, il peut tomber.</b></p>`,
+<p class="small muted">Ce chapitre n'a pas de sujet dans les anciennes annales : il était exclu de l'écrit. En 2027, il peut tomber. Il réutilise les outils du chapitre « Le temps et les roches » et les connaissances de 1re sur la lithosphère.</p>`,
   sections: [
     {
+      t: 'Rappels de 1re : deux lithosphères différentes',
+      html: `<div class="tbl"><table><thead><tr><th></th><th>Lithosphère océanique</th><th>Lithosphère continentale</th></tr></thead><tbody>
+<tr><td>Croûte</td><td>Basalte (en surface) et gabbro (en profondeur), environ 7 km</td><td>Granite surtout, environ 30 km (jusqu'à 70 km sous les montagnes)</td></tr>
+<tr><td>Densité de la croûte</td><td>Environ 2,9 à 3</td><td>Environ 2,7</td></tr>
+<tr><td>Âge</td><td>De 0 (à la dorsale) à environ 200 Ma au maximum</td><td>Très variable, jusqu'à 4 milliards d'années et plus</td></tr>
+<tr><td>Relief</td><td>Fonds à environ 4 000 m de profondeur en moyenne</td><td>Altitude moyenne d'environ 800 m</td></tr></tbody></table></div>
+<p class="def">La lithosphère océanique, plus dense en vieillissant, finit par plonger dans le manteau (<b>subduction</b>) : aucun fond océanique n'a plus de 200 millions d'années. La lithosphère continentale, plus légère, <b>reste en surface</b> : elle accumule les traces de toute l'histoire de la Terre.</p>`,
+      autrement: "Les océans sont « jetables » : leur fond est recyclé dans le manteau en moins de 200 millions d'années. Les continents, trop légers pour couler, gardent la mémoire de milliards d'années.",
+    },
+    {
       t: 'Des chaînes de montagnes d\'âges différents',
-      html: `<p>Sur une carte du monde, les continents montrent des <b>ceintures orogéniques</b> (anciennes chaînes de montagnes) d'âges très variés :</p>
-<ul><li>des chaînes <b>récentes</b>, aux reliefs élevés : Alpes, Himalaya, Andes ;</li>
-<li>des chaînes <b>anciennes</b>, très érodées, dont il ne reste que les racines : la chaîne hercynienne (Massif central, Bretagne, Vosges), formée il y a environ 300 millions d'années.</li></ul>
-<p>Les zones les plus anciennes, au cœur des continents, sont des <b>boucliers</b> de plus d'un milliard d'années., comme le bouclier canadien ou une grande partie de l'Afrique.</p>`,
-      autrement: 'Les continents sont des puzzles de vieilles montagnes. Les plus jeunes sont encore hautes, les plus vieilles ont été rabotées par l\'érosion pendant des centaines de millions d\'années.',
+      html: `<p class="def">L'<b>orogenèse</b> est la formation d'une chaîne de montagnes, le plus souvent par <b>collision</b> de deux continents après la fermeture d'un océan. Les chaînes formées au cours d'une même orogenèse dessinent une <b>ceinture orogénique</b>.</p>
+<p>Sur la carte géologique de la France, on repère <b>deux orogenèses</b> :</p>
+<div class="tbl"><table><thead><tr><th></th><th>Orogenèse hercynienne (varisque)</th><th>Orogenèse alpine</th></tr></thead><tbody>
+<tr><td>Chaînes</td><td>Massif armoricain, Massif central, Vosges</td><td>Alpes, Pyrénées, Jura</td></tr>
+<tr><td>Âge</td><td>Fin du Paléozoïque (environ 380 à 300 Ma)</td><td>Cénozoïque (depuis environ 60 Ma, encore active)</td></tr>
+<tr><td>Relief</td><td>Faible, arrondi : chaîne très érodée, il n'en reste que les racines</td><td>Élevé, pointu : chaîne jeune</td></tr>
+<tr><td>Roches</td><td>Granites, gneiss, schistes, restes d'ophiolites</td><td>Roches sédimentaires plissées, roches métamorphiques, ophiolites</td></tr></tbody></table></div>
+<p><b>Les Vosges</b> : au nord d'une grande faille, des roches sédimentaires du Paléozoïque et des roches magmatiques de type subduction ; au sud, des roches de croûte continentale profonde, des restes de lithosphère océanique (péridotites, sédiments marins), des roches métamorphiques et des failles inverses : les traces d'une ancienne chaîne de collision.</p>
+<p>La ceinture alpine ne se limite pas aux Alpes : elle comprend aussi l'Atlas, les Balkans, le Caucase et l'Himalaya. Au cœur des continents affleurent des <b>boucliers</b> de plus d'un milliard d'années (bouclier canadien, une grande partie de l'Afrique).</p>`,
+      autrement: "Les continents sont des puzzles de vieilles montagnes. Les plus jeunes (Alpes) sont encore hautes et pointues ; les plus vieilles (Massif central) ont été rabotées par l'érosion pendant des centaines de millions d'années.",
     },
     {
-      t: 'Les traces d\'un océan disparu : les ophiolites',
-      html: `<p class="def">Une <b>ophiolite</b> est un morceau de lithosphère océanique qui se retrouve sur un continent, charrié par-dessus lors de la fermeture d'un océan. Ce phénomène s'appelle l'<b>obduction</b>.</p>
+      t: 'Les ophiolites, témoins d\'océans disparus',
+      html: `<p class="def">Une <b>ophiolite</b> est un fragment d'une ancienne lithosphère océanique qui se retrouve au sein d'une chaîne de montagnes. Sa présence témoigne d'un <b>océan disparu</b>.</p>
 <p>On la reconnaît à sa succession de roches, la même que sous les océans actuels, de haut en bas :</p>
-<div class="steps four"><div>Sédiments<span>radiolarites, déposés au fond de l'océan</span></div><div>Basaltes en coussins<span>refroidis au contact de l'eau</span></div><div>Gabbros<span>magma refroidi lentement en profondeur</span></div><div>Péridotites<span>manteau</span></div></div>
-<p>Le Chenaillet, dans les Alpes, est une ophiolite célèbre : il témoigne d'un océan alpin aujourd'hui disparu. La ligne qui marque la fermeture d'un océan, entre deux anciens continents, est une <b>suture</b>.</p>`,
-      autrement: 'Une ophiolite, c\'est un morceau de fond d\'océan resté coincé sur un continent, comme un témoin d\'une mer disparue.',
+<div class="steps four"><div>Sédiments<span>radiolarites, déposés au fond de l'océan</span></div><div>Basaltes en coussins<span>laves refroidies au contact de l'eau</span></div><div>Gabbros<span>magma refroidi lentement en profondeur</span></div><div>Péridotites<span>manteau, souvent transformées (serpentinisées)</span></div></div>
+<p>Dans les Alpes, les ophiolites s'alignent le long d'une ligne interprétée comme une <b>suture</b> : la cicatrice de l'océan alpin (océan liguro-piémontais), refermé entre les plaques européenne et africaine.</p>
+<p>Deux façons d'arriver en surface :</p>
+<ul><li>par <b>obduction</b> : un morceau de lithosphère océanique est charrié <b>par-dessus</b> le continent, sans avoir été enfoui. Ses roches ne montrent qu'un métamorphisme de dorsale, à basse pression (hydrothermal, faciès schiste vert : hornblende, chlorite). Exemple : le <b>Chenaillet</b>.</li>
+<li>par <b>subduction puis exhumation</b> : la lithosphère océanique a plongé en profondeur, puis certaines roches sont remontées lors de la collision. Exemple : le <b>Mont Viso</b>.</li></ul>`,
+      autrement: "Une ophiolite, c'est un morceau de fond d'océan resté coincé dans une montagne, comme un témoin d'une mer disparue. Soit il a été poussé par-dessus le continent (Chenaillet), soit il est descendu puis remonté (Viso).",
     },
     {
-      t: 'Les traces de l\'ouverture d\'un océan',
-      html: `<p>Avant qu'un océan se forme, le continent s'étire et se fracture : c'est un <b>rift</b>, comme le rift est-africain aujourd'hui.</p>
-<p>Quand l'océan s'ouvre, les bords du continent deviennent des <b>marges passives</b>. On y reconnaît :</p>
-<ul><li>des <b>failles normales</b> qui découpent le continent en blocs basculés ;</li>
-<li>des sédiments déposés pendant l'étirement, dont l'épaisseur varie en éventail contre les failles.</li></ul>
-<p>Exemple classique : les deux rives de l'océan Atlantique (Europe et Afrique d'un côté, Amériques de l'autre) sont des marges passives, formées quand la Pangée s'est fragmentée.</p>`,
-      autrement: 'Avant de se casser en deux, un continent s\'étire comme une pâte : il se fend en blocs qui basculent. Ces cicatrices restent sur les bords des continents.',
+      t: 'La subduction et la collision : lire les roches métamorphiques',
+      html: `<p>En s'enfonçant dans une zone de subduction, le gabbro océanique subit une pression de plus en plus forte, alors que la température augmente peu : <b>haute pression, basse température</b> (HP-BT). Ses minéraux se transforment : c'est le <b>métamorphisme</b>.</p>
+<div class="tbl"><table><thead><tr><th>Lieu (Alpes)</th><th>Roche</th><th>Minéraux repères</th><th>Ce qu'elle raconte</th></tr></thead><tbody>
+<tr><td>Chenaillet</td><td>Métagabbro faciès schiste vert</td><td>Hornblende, chlorite</td><td>Hydratation près de la dorsale, sans enfouissement</td></tr>
+<tr><td>Queyras</td><td>Métagabbro faciès <b>schiste bleu</b></td><td><b>Glaucophane</b></td><td>Enfouissement à environ 20-30 km : subduction</td></tr>
+<tr><td>Mont Viso</td><td>Métagabbro faciès <b>éclogite</b></td><td><b>Jadéite et grenat</b></td><td>Enfouissement plus profond (plus de 40 km)</td></tr>
+<tr><td>(certaines éclogites)</td><td>Éclogite à <b>coésite</b></td><td>Coésite</td><td>Plus de 100 km : métamorphisme d'ultra haute pression</td></tr></tbody></table></div>
+<p class="def">Les roches à glaucophane, jadéite et grenat, nées en subduction, sont la preuve que l'océan a disparu en s'enfonçant sous un continent. On n'en voit en surface que des vestiges, <b>exhumés</b> (remontés) par les mouvements tectoniques et l'érosion.</p>
+<p><b>La collision.</b> Quand l'océan est entièrement refermé, les deux continents se rencontrent. La croûte se raccourcit et s'épaissit : <b>plis</b>, <b>failles inverses</b>, <b>chevauchements</b>, <b>nappes de charriage</b>. Au col du Lautaret, des terrains anciens reposent sur des terrains plus récents : un chevauchement a superposé les couches à l'envers de l'ordre normal. Sur la carte, un chevauchement est figuré par un trait surmonté de triangles.</p>`,
+      autrement: "Chaque minéral est un baromètre : la glaucophane dit « j'ai été enfoui », la jadéite et le grenat « encore plus profond », la coésite « au-delà de 100 km ». En lisant les roches, on suit le fond de l'océan dans sa descente.",
     },
     {
-      t: 'Le scénario d\'un cycle orogénique',
-      html: `<div class="steps four"><div>1. Rifting<span>le continent s'étire et se fracture</span></div><div>2. Océanisation<span>une dorsale crée de la lithosphère océanique</span></div><div>3. Subduction<span>l'océan plonge sous un continent et se referme</span></div><div>4. Collision<span>les deux continents se rencontrent : chaîne de montagnes</span></div></div>
-<p>Pendant la subduction et la collision, des roches sont enfouies en profondeur et transformées (<b>métamorphisme</b>), puis certaines remontent. Une fois la chaîne formée, l'érosion l'use lentement.</p>
-<p>La chronologie relative et absolue (chapitre 4) permet de dater chaque étape.</p>`,
-      autrement: 'Un océan naît, vit et meurt : il s\'ouvre, puis il plonge sous un continent, et quand il a entièrement disparu, deux continents se cognent et une montagne se dresse.',
+      t: 'La naissance d\'un océan : rifts et marges passives',
+      html: `<p>Avant qu'un océan se forme, un continent s'étire et se fracture : c'est un <b>rift</b>.</p>
+<p><b>Un rift actuel : le rift est-africain.</b> Les mesures GPS montrent que la région s'écarte. Des <b>failles normales</b> parallèles découpent un <b>fossé d'effondrement</b> en marches d'escalier. La lithosphère s'amincit, l'asthénosphère chaude remonte, d'où de nombreux <b>volcans</b> (Kilimandjaro, Erta Ale). Dans la région de l'Afar, le fond du rift passe sous le niveau de la mer (lac Assal, à Djibouti) : on y voit les premiers stades d'un océan.</p>
+<p><b>Les marges passives</b> sont les bords d'un océan formé par rifting, comme les deux rives de l'Atlantique. Sans séismes ni volcans, elles montrent le passage progressif de la croûte continentale, amincie, à la croûte océanique, avec :</p>
+<ul><li>des <b>failles normales</b> courbes (<b>failles listriques</b>) qui délimitent des <b>blocs basculés</b> ;</li>
+<li>des sédiments <b>anté-rift</b> (déposés avant, en couches parallèles au socle, basculées avec lui), <b>syn-rift</b> (déposés pendant le basculement, en <b>éventail</b> contre les failles) et <b>post-rift</b> (déposés après, horizontaux, avec des fossiles marins).</li></ul>
+<p class="def">Failles normales, blocs basculés et sédiments en éventail sont les traces d'une <b>ancienne marge passive</b>, donc de l'ouverture d'un océan. L'âge des sédiments syn-rift donne l'<b>âge du rifting</b>. Les deux marges d'un même océan sont dites <b>conjuguées</b> : elles proviennent de la déchirure d'un même continent.</p>
+<p>Dans les Alpes (vers Bourg-d'Oisans), on retrouve des blocs basculés du Jurassique : la marge de l'océan alpin, ouvert entre −200 et −155 Ma environ.</p>`,
+      autrement: "Avant de se casser en deux, un continent s'étire comme une pâte : il se fend en blocs qui basculent, et les sédiments qui se déposent pendant ce temps s'étalent en éventail. Ces cicatrices restent sur les bords des continents.",
+    },
+    {
+      t: 'Le cycle orogénique alpin et les cycles de Wilson',
+      html: `<div class="steps four"><div>1. Rifting<span>le continent s'étire : failles normales, blocs basculés (vers −240 à −155 Ma)</span></div><div>2. Océanisation<span>une dorsale fabrique la lithosphère de l'océan alpin (vers −155 à −65 Ma)</span></div><div>3. Subduction<span>l'océan plonge et se referme : schistes bleus, éclogites (vers −80 à −40 Ma)</span></div><div>4. Collision<span>raccourcissement et épaississement : chaîne alpine (depuis −40 Ma)</span></div></div>
+<p class="def">Un <b>cycle orogénique</b> est la succession : rifting continental → accrétion océanique → subduction (et parfois obduction) → collision → érosion de la chaîne. On peut dater chaque étape avec la chronologie relative et absolue.</p>
+<p><b>Les cycles de Wilson.</b> Le géologue Tuzo Wilson a proposé que la Terre alterne des phases de <b>regroupement</b> des continents en un <b>supercontinent</b> (par subductions puis collisions) et des phases de <b>dislocation</b> (rifts puis nouveaux océans). La reconstitution des anciennes ceintures orogéniques, la <b>paléogéographie</b>, montre que plusieurs cycles se sont succédé : la Pangée (vers 300 Ma), et avant elle Rodinia (vers 1 milliard d'années) et d'autres plus anciens.</p>`,
+      autrement: "Un océan naît, vit et meurt : il s'ouvre, puis il plonge sous un continent, et quand il a entièrement disparu, deux continents se cognent et une montagne se dresse. Puis tout recommence ailleurs : c'est le cycle de Wilson.",
     },
   ],
   chezNous: "Le socle de Madagascar est très ancien : il garde la trace de chaînes de montagnes de plus de 500 millions d'années. L'île faisait partie du Gondwana ; elle s'est détachée de l'Afrique il y a environ 160 millions d'années, puis de l'Inde vers 90 millions d'années. Le canal du Mozambique et la côte Est sont donc les traces de ces ouvertures océaniques, comme les rives de l'Atlantique.",
   defs: [
-    ['Ceinture orogénique', 'Zone d\'un continent correspondant à une ancienne chaîne de montagnes.'],
-    ['Ophiolite', 'Fragment de lithosphère océanique charrié sur un continent.'],
-    ['Obduction', 'Charriage de lithosphère océanique par-dessus un continent.'],
+    ['Orogenèse', 'Formation d\'une chaîne de montagnes, le plus souvent par collision après la fermeture d\'un océan.'],
+    ['Ceinture orogénique', 'Alignement de chaînes de montagnes formées au cours d\'une même orogenèse.'],
+    ['Ophiolite', 'Fragment d\'ancienne lithosphère océanique (péridotites, gabbros, basaltes en coussins, sédiments) au sein d\'une chaîne.'],
+    ['Obduction', 'Charriage d\'un morceau de lithosphère océanique par-dessus une marge continentale.'],
     ['Suture', 'Zone qui marque l\'emplacement d\'un océan refermé entre deux continents.'],
-    ['Rift', 'Zone où un continent s\'étire et se fracture.'],
-    ['Marge passive', 'Bord d\'un continent issu de l\'ouverture d\'un océan, découpé par des failles normales.'],
-    ['Faille normale', 'Faille liée à un étirement.'],
-    ['Cycle orogénique', 'Succession ouverture d\'un océan, subduction, collision, formation d\'une chaîne.'],
+    ['Subduction', 'Enfoncement de la lithosphère océanique dans le manteau, sous une autre plaque.'],
+    ['Exhumation', 'Remontée vers la surface de roches enfouies, par les mouvements tectoniques et l\'érosion.'],
+    ['Métamorphisme', 'Transformation à l\'état solide des minéraux d\'une roche sous l\'effet de la pression et de la température.'],
+    ['Faciès schiste bleu', 'Roche métamorphique de haute pression et basse température, à glaucophane : témoin de subduction.'],
+    ['Faciès éclogite', 'Roche métamorphique de très haute pression, à jadéite et grenat : témoin d\'une subduction profonde.'],
+    ['Rift', 'Zone où un continent s\'étire et se fracture, bordée de failles normales.'],
+    ['Faille normale', 'Faille liée à un étirement ; courbée en profondeur, c\'est une faille listrique.'],
+    ['Bloc basculé', 'Compartiment de croûte continentale incliné entre deux failles normales lors du rifting.'],
+    ['Marge passive', 'Bordure d\'un continent issue de l\'ouverture d\'un océan, sans séismes ni volcans, découpée en blocs basculés.'],
+    ['Sédiments syn-rift', 'Sédiments déposés pendant le basculement des blocs, en éventail ; ils datent le rifting.'],
+    ['Chevauchement', 'Faille inverse à faible pendage qui fait passer des terrains par-dessus d\'autres, en compression.'],
+    ['Cycle orogénique', 'Succession rifting, accrétion océanique, subduction, collision, érosion.'],
+    ['Supercontinent', 'Continent réunissant la plupart des terres émergées, formé par subductions puis collisions (ex. : Pangée).'],
   ],
   fiche: {
     essentiel: [
-      'Continents = mosaïque de chaînes d\'âges différents ; les anciennes sont érodées.',
-      'Ophiolite : sédiments, basaltes en coussins, gabbros, péridotites = ancien océan (obduction).',
-      'Suture : trace d\'un océan refermé.',
-      'Rift et marges passives (failles normales, blocs basculés) = traces de l\'ouverture d\'un océan.',
-      'Cycle : rifting → océanisation → subduction → collision → érosion.',
+      'Lithosphère océanique ≤ 200 Ma (recyclée par subduction) ; continentale légère, très ancienne : elle garde les traces.',
+      'France : orogenèse hercynienne (fin du Paléozoïque : Massif central, Armorique, Vosges) et alpine (Cénozoïque : Alpes, Pyrénées).',
+      'Ophiolite = péridotites + gabbros + basaltes en coussins + radiolarites → océan disparu. Obduction (Chenaillet) ou subduction puis exhumation (Viso). Suture.',
+      'Métamorphisme HP-BT de subduction : schiste bleu (glaucophane, Queyras), éclogite (jadéite, grenat, Viso), coésite (> 100 km).',
+      'Collision : plis, failles inverses, chevauchements, nappes de charriage (Lautaret).',
+      'Rift (est-africain) puis marges passives : failles normales listriques, blocs basculés, sédiments anté-, syn- (éventail) et post-rift. Syn-rift = âge du rifting.',
+      'Cycle orogénique alpin : rifting (Trias-Jurassique) → océan (−155 à −65 Ma) → subduction (−80 à −40 Ma) → collision (depuis −40 Ma).',
+      'Cycles de Wilson : supercontinents et dislocations alternent (Pangée vers 300 Ma).',
     ],
-    retenir: 'Les roches des continents racontent la vie et la mort d\'océans anciens : ouverture, subduction, collision.',
+    retenir: 'Les continents gardent la mémoire des océans disparus : ophiolites et roches de subduction pour leur fermeture, blocs basculés pour leur ouverture, plis et chevauchements pour la collision.',
     pieges: [
-      'Obduction (l\'océan passe sur le continent) n\'est pas subduction (il passe dessous).',
-      'Failles normales = étirement ; plis et failles inverses = compression.',
+      'Failles normales = étirement (ouverture) ; failles inverses et chevauchements = compression (collision).',
+      'Une ophiolite à métamorphisme de dorsale seulement (Chenaillet) a été obductée ; une ophiolite à glaucophane ou jadéite est passée par la subduction.',
+      'Une marge passive ne porte ni volcans ni séismes : ne la confonds pas avec une marge active (subduction).',
     ],
   },
   mind: [
-    { t: 'Chaînes', items: ['Récentes : Alpes', 'Anciennes : hercynienne', 'Boucliers'] },
-    { t: 'Océan disparu', items: ['Ophiolites', 'Obduction', 'Suture'] },
-    { t: 'Ouverture', items: ['Rift', 'Marges passives', 'Failles normales'] },
-    { t: 'Cycle', items: ['Rifting', 'Subduction', 'Collision', 'Érosion'] },
+    { t: 'Deux lithosphères', items: ['Océanique ≤ 200 Ma', 'Continentale ancienne et légère'] },
+    { t: 'Chaînes', items: ['Hercynienne, ancienne', 'Alpine, récente', 'Ceintures orogéniques'] },
+    { t: 'Océan disparu', items: ['Ophiolites', 'Obduction / exhumation', 'Suture'] },
+    { t: 'Subduction', items: ['Schiste bleu : glaucophane', 'Éclogite : jadéite, grenat', 'Coésite'] },
+    { t: 'Ouverture', items: ['Rift est-africain', 'Failles normales, blocs basculés', 'Sédiments en éventail'] },
+    { t: 'Cycle', items: ['Rifting, océan, subduction, collision', 'Cycles de Wilson', 'Supercontinents'] },
+  ],
+  interactifs: [
+    { kind: 'legende', titre: 'Complète le cycle orogénique et ses indices', consigne: 'Place chaque étiquette dans la bonne case : une étape du cycle, et l\'indice qu\'on en retrouve dans une chaîne de montagnes.', w: 560, h: 360, titreSchema: 'Le cycle orogénique et ses traces',
+      zones: [{ x: 8, y: 50, w: 266, h: 300, c: '#2e86ab', t: 'Étapes' }, { x: 286, y: 50, w: 266, h: 300, c: '#c98a00', t: 'Indices dans la chaîne' }],
+      nodes: [
+        { id: 't', x: 280, y: 22, w: 320, label: 'De l\'ouverture à la collision', fixe: true },
+        { id: 'r', x: 140, y: 100, w: 230, label: 'Rifting' },
+        { id: 'o', x: 140, y: 170, w: 230, label: 'Océanisation' },
+        { id: 's', x: 140, y: 240, w: 230, label: 'Subduction' },
+        { id: 'c', x: 140, y: 310, w: 230, label: 'Collision' },
+        { id: 'ri', x: 420, y: 100, w: 240, label: 'Blocs basculés, failles normales' },
+        { id: 'oi', x: 420, y: 170, w: 240, label: 'Ophiolites' },
+        { id: 'si', x: 420, y: 240, w: 240, label: 'Schistes bleus, éclogites' },
+        { id: 'ci', x: 420, y: 310, w: 240, label: 'Plis, chevauchements' },
+      ],
+      edges: [['r', 'o', 'etape'], ['o', 's', 'etape'], ['s', 'c', 'etape'], ['r', 'ri', 'etape'], ['o', 'oi', 'etape'], ['s', 'si', 'etape'], ['c', 'ci', 'etape']],
+      conclusion: "Rifting : failles normales et blocs basculés (marges passives). Océanisation : lithosphère océanique, retrouvée en ophiolites. Subduction : métamorphisme HP-BT (schistes bleus, éclogites). Collision : plis, failles inverses, chevauchements." },
   ],
   schema: {
     kind: 'flow',
@@ -92,24 +157,31 @@ const orogenese = {
     ],
   },
   quiz: [
-    { q: 'Une ophiolite est…', o: ['un fragment d\'ancien océan sur un continent', 'un volcan actif', 'un fossile marin'], a: 0, e: 'C\'est de la lithosphère océanique charriée sur un continent : la trace d\'un océan disparu.', n: 'Ophiolites' },
-    { q: 'Dans une ophiolite, quelles roches trouve-t-on de haut en bas ?', o: ['Péridotites, gabbros, basaltes', 'Sédiments, basaltes, gabbros, péridotites', 'Granites, basaltes, sédiments'], a: 1, e: 'Même succession que sous les océans actuels : sédiments, basaltes en coussins, gabbros, péridotites.', n: 'Ophiolites' },
+    { q: 'Pourquoi ne trouve-t-on pas de fond océanique de plus de 200 millions d\'années ?', o: ['La lithosphère océanique disparaît par subduction', 'Les océans sont tous récents par hasard', 'Elle fond à la dorsale'], a: 0, e: 'Plus dense en vieillissant, elle plonge dans le manteau ; la lithosphère continentale, légère, reste en surface.', n: 'Lithosphères' },
+    { q: 'Une ophiolite est…', o: ['un fragment d\'ancien océan dans une chaîne de montagnes', 'un volcan actif', 'un fossile marin'], a: 0, e: 'C\'est de la lithosphère océanique : la trace d\'un océan disparu.', n: 'Ophiolites' },
+    { q: 'Dans une ophiolite, quelles roches trouve-t-on de haut en bas ?', o: ['Péridotites, gabbros, basaltes', 'Sédiments, basaltes, gabbros, péridotites', 'Granites, basaltes, sédiments'], a: 1, e: 'Même succession que sous les océans actuels.', n: 'Ophiolites' },
+    { q: 'Un métagabbro à glaucophane (faciès schiste bleu) témoigne…', o: ['d\'une subduction', 'd\'un rift', 'd\'une simple érosion'], a: 0, e: 'Haute pression, basse température : la roche a été enfouie dans une zone de subduction.', n: 'Subduction' },
+    { q: 'Les ophiolites du Chenaillet ne montrent qu\'un métamorphisme de dorsale. Elles sont arrivées en surface par…', o: ['obduction', 'subduction profonde puis exhumation', 'volcanisme'], a: 0, e: 'Elles n\'ont pas été enfouies : elles ont été charriées sur le continent.', n: 'Ophiolites' },
     { q: 'Des failles normales et des blocs basculés indiquent…', o: ['une compression', 'un étirement', 'une collision'], a: 1, e: 'Les failles normales traduisent un étirement : rift puis marge passive.', n: 'Ouverture' },
-    { q: 'Quel est l\'ordre d\'un cycle orogénique ?', o: ['Collision, subduction, rifting', 'Rifting, océanisation, subduction, collision', 'Subduction, rifting, collision'], a: 1, e: 'Un océan s\'ouvre, puis se referme par subduction, et la collision forme une chaîne.', n: 'Cycle' },
+    { q: 'Quels sédiments permettent de dater le rifting ?', o: ['Les sédiments syn-rift, en éventail', 'Les sédiments post-rift', 'Les radiolarites'], a: 0, e: 'Ils se sont déposés pendant le basculement des blocs, donc pendant le rifting.', n: 'Ouverture' },
+    { q: 'Au col du Lautaret, des terrains anciens reposent sur des terrains récents. On en déduit…', o: ['un chevauchement lié à la collision', 'une erreur de datation', 'un rift'], a: 0, e: 'La compression a fait passer des terrains par-dessus d\'autres : chevauchement.', n: 'Collision' },
+    { q: 'Quel est l\'ordre d\'un cycle orogénique ?', o: ['Collision, subduction, rifting', 'Rifting, océanisation, subduction, collision', 'Subduction, rifting, collision'], a: 1, e: 'Un océan s\'ouvre, puis se referme par subduction, et la collision forme la chaîne.', n: 'Cycle' },
     { q: 'La chaîne hercynienne a des reliefs faibles car…', o: ['elle est très ancienne et érodée', 'elle n\'a jamais été haute', 'elle est en formation'], a: 0, e: 'Formée il y a environ 300 millions d\'années, elle a été rabotée par l\'érosion.', n: 'Chaînes' },
   ],
   game: {
     kind: 'classify',
-    titre: 'Ouverture ou fermeture ?',
-    consigne: 'Chaque indice témoigne-t-il de l\'ouverture d\'un océan ou de sa fermeture ?',
-    cats: ['Ouverture d\'un océan', 'Fermeture d\'un océan'],
+    titre: 'Quelle étape du cycle orogénique ?',
+    consigne: 'Chaque indice témoigne d\'une étape du cycle : à toi de la retrouver.',
+    cats: ['Rifting, ouverture', 'Océan', 'Subduction', 'Collision'],
     items: [
       ['Des failles normales et des blocs basculés.', 0, 'Étirement : rift puis marge passive.'],
-      ['Une ophiolite au sommet d\'une montagne.', 1, 'Lithosphère océanique charriée lors de la fermeture.'],
+      ['Des sédiments en éventail contre des failles.', 0, 'Dépôts syn-rift, pendant le basculement.'],
+      ['Des basaltes en coussins surmontés de radiolarites.', 1, 'Lithosphère et sédiments océaniques : ophiolite.'],
+      ['Un métagabbro à glaucophane.', 2, 'Faciès schiste bleu : enfouissement en subduction.'],
+      ['Une éclogite à grenat et jadéite.', 2, 'Haute pression : subduction profonde.'],
+      ['Des plis et des chevauchements.', 3, 'Compression liée à la collision.'],
       ['Un rift comme celui d\'Afrique de l\'Est.', 0, 'Le continent s\'étire et se fracture.'],
-      ['Une suture entre deux anciens continents.', 1, 'Elle marque l\'océan refermé.'],
-      ['Des sédiments en éventail contre des failles.', 0, 'Dépôts pendant l\'étirement.'],
-      ['Des plis et des chevauchements.', 1, 'Compression liée à la collision.'],
+      ['Des terrains anciens posés sur des terrains plus récents.', 3, 'Chevauchement, nappe de charriage.'],
     ],
   },
   bac: {
@@ -128,17 +200,49 @@ const orogenese = {
       'Un rift a ouvert un océan (océanisation par une dorsale) ; l\'océan s\'est refermé par subduction, un fragment a été obducté ; puis la collision a formé la chaîne de montagnes, où l\'ophiolite se trouve aujourd\'hui.',
     ],
   },
+  pasapas: {
+    titre: 'Exercice pas à pas : reconstituer l\'histoire des Alpes',
+    duree: '50 minutes',
+    sujet: `<p>On dispose d'observations faites dans les Alpes françaises et italiennes :</p>
+<div class="tbl"><table><thead><tr><th>Lieu</th><th>Observation</th><th>Âge des roches</th></tr></thead><tbody>
+<tr><td>Bourg-d'Oisans</td><td>Blocs de socle basculés entre des failles normales ; sédiments en éventail contre les failles</td><td>Sédiments syn-rift du Jurassique inférieur (vers −200 à −180 Ma)</td></tr>
+<tr><td>Chenaillet</td><td>Péridotites, gabbros, basaltes en coussins, radiolarites ; gabbros à hornblende et chlorite</td><td>Environ −160 Ma</td></tr>
+<tr><td>Queyras</td><td>Métagabbros à glaucophane</td><td>Métamorphisme vers −60 Ma</td></tr>
+<tr><td>Mont Viso</td><td>Métagabbros à jadéite et grenat</td><td>Métamorphisme vers −50 à −45 Ma</td></tr>
+<tr><td>Col du Lautaret</td><td>Terrains anciens chevauchant des terrains plus récents ; plis</td><td>Déformation depuis environ −40 Ma</td></tr></tbody></table></div>
+<p><b>Reconstituer les grandes étapes de la formation des Alpes, en argumentant chacune avec les observations.</b></p>
+<p class="note">Données simplifiées, rédigées pour l'entraînement d'après le TP de la classe sur l'origine des chaînes de montagnes de France.</p>`,
+    etapes: [
+      ['1. Classer les indices', '10 min', 'Pour chaque lieu, demande-toi : étirement, océan, subduction ou collision ? Bourg-d\'Oisans = étirement ; Chenaillet = océan ; Queyras et Viso = subduction ; Lautaret = collision.'],
+      ['2. Le rifting', '8 min', 'Failles normales, blocs basculés et sédiments en éventail : marge passive, donc ouverture d\'un océan. Les sédiments syn-rift datent le rifting vers −200 à −180 Ma.'],
+      ['3. L\'océan alpin', '8 min', 'La succession du Chenaillet est celle d\'une lithosphère océanique : c\'est une ophiolite. Son métamorphisme de dorsale (hornblende, chlorite) montre qu\'elle n\'a pas été enfouie : elle a été obductée. L\'océan existait vers −160 Ma.'],
+      ['4. La subduction', '10 min', 'Glaucophane (schiste bleu) puis jadéite et grenat (éclogite) : métamorphisme de haute pression et basse température, de plus en plus profond. Une partie de l\'océan a plongé en subduction vers −60 à −45 Ma, puis ces roches ont été exhumées.'],
+      ['5. La collision et la conclusion', '14 min', 'Plis et chevauchements du Lautaret : compression, raccourcissement de la croûte après la fermeture de l\'océan, depuis −40 Ma. Conclusion : les Alpes sont le résultat d\'un cycle orogénique complet (rifting, océanisation, subduction, collision), daté grâce à la chronologie relative et absolue. Un schéma en 4 étapes est très apprécié.'],
+    ],
+  },
   methode: {
     titre: 'Lire les traces d\'un cycle orogénique',
     etapes: [
-      ['Identifie les roches', 'Péridotites + gabbros + basaltes = océan ; granites et gneiss = continent.'],
-      ['Lis les déformations', 'Failles normales = étirement ; plis et chevauchements = compression.'],
-      ['Raconte dans l\'ordre', 'Rifting, océanisation, subduction, collision, érosion. Date avec le chapitre 4.'],
+      ['Identifie les roches', 'Péridotites + gabbros + basaltes + radiolarites = océan ; granites et gneiss = continent.'],
+      ['Lis les minéraux', 'Hornblende, chlorite = dorsale ; glaucophane = schiste bleu ; jadéite, grenat = éclogite ; coésite = ultra haute pression.'],
+      ['Lis les déformations', 'Failles normales, blocs basculés = étirement ; plis, failles inverses, chevauchements = compression.'],
+      ['Raconte dans l\'ordre', 'Rifting, océanisation, subduction, collision, érosion. Date avec le chapitre « Le temps et les roches ».'],
     ],
   },
+  kholle: [
+    "Pourquoi la lithosphère continentale garde-t-elle des traces beaucoup plus anciennes que la lithosphère océanique ?",
+    "Compare les deux orogenèses visibles en France.",
+    "Qu'est-ce qu'une ophiolite ? Explique les deux façons dont elle peut se retrouver dans une chaîne.",
+    "Comment les roches métamorphiques des Alpes témoignent-elles d'une subduction ?",
+    "Décris une marge passive et explique comment dater le rifting.",
+    "Le rift est-africain est-il un océan en formation ? Argumente.",
+    "Présente le cycle orogénique alpin avec ses indices et ses âges.",
+    "Qu'est-ce qu'un cycle de Wilson ?",
+  ],
   ressources: [
     ['Banque de sujets de bac SVT spécialité classés par thème (académie de Besançon)', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
     ['Planète SVT Terminale spécialité (Hachette, 2020), chapitre 5 (p. 105-126) et méthode « Répondre à une problématique » (p. 123)', ''],
+    ['Cours, TP4 rifts continentaux, TP12 chaînes de montagnes de France, révisions de 1re et fiche de mémorisation de l\'enseignant de SVT de l\'établissement (2025-2026)', ''],
     ['Mes années BAC, Les fiches SVT Tle (Bordas, 2021) : fiches 17 à 19 (p. 39-44)', ''],
   ],
 };
