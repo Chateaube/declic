@@ -21,6 +21,9 @@ export const LOGICIELS = {
 
 // Par chapitre : [logiciel, activité proposée, inspirée des sujets d'ECE]
 export const OUTILS_CHAPITRE = {
+  'maths-limites-fonctions': [['numworks', 'Dans l\'application Grapheur, trace f(x) = (2x + 1)/(x − 1), puis zoome vers x = 1 et vers les grandes valeurs de x : repère les deux asymptotes.'], ['geogebra', 'Trace f(x) = e^x / x^3, puis règle la fenêtre jusqu\'à x = 20 : quand l\'exponentielle finit-elle par l\'emporter ?']],
+  'maths-derivation': [['geogebra', 'Trace f(x) = x^3 − 3x^2 + 2, puis la commande Tangente(A, f) avec un point A sur la courbe : déplace A et observe quand la courbe passe au-dessus ou en dessous de sa tangente.'], ['numworks', 'Dans le Grapheur, trace f(x) = x^3 + x − 1, puis utilise Calculer > Zéro pour trouver la solution de f(x) = 0 entre 0 et 1.']],
+  'maths-ln': [['geogebra', 'Trace f(x) = e^x, g(x) = ln(x) et la droite y = x : vérifie la symétrie des deux courbes.'], ['numworks', 'Dans l\'application Suites, définis u(n) = 1,04^n et cherche dans le tableau le premier n tel que u(n) ≥ 2 ; compare avec ln(2)/ln(1,04).']],
   'maths-suites': [['numworks', 'Dans l\'application Suites, définis u(n+1) = 0,8 u(n) + 3 avec u(0) = 1, affiche le tableau de valeurs puis le graphique : la suite semble-t-elle converger, et vers quelle valeur ?'], ['geogebra', 'Avec la commande Suite(0.5^n, n, 0, 20), affiche les premiers termes d\'une suite géométrique, puis remplace 0.5 par un curseur a : pour quelles valeurs de a la suite tend-elle vers 0 ?']],
   'svt-genetique': [['geniegen', 'Compare l\'allèle normal et l\'allèle muté de l\'hémoglobine (drépanocytose) ou du gène CFTR (mucoviscidose) et repère la mutation.'], ['libmol', 'Observe une vraie molécule d\'ADN en 3D.']],
   'svt-diversification': [['geniegen', 'Compare des séquences de mitochondries, de bactéries et de cyanobactéries pour argumenter l\'endosymbiose.'], ['phylo', 'Construis un arbre de parenté entre bactéries et eucaryotes.']],

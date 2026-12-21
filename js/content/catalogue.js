@@ -91,6 +91,24 @@ export const META = {
   "nq": 8,
   "file": "maths-suites.js"
  },
+ "maths-limites-fonctions": {
+  "title": "Limites de fonctions",
+  "duree": "Environ 3 h",
+  "nq": 10,
+  "file": "maths-analyse.js"
+ },
+ "maths-derivation": {
+  "title": "Dérivation, convexité et continuité",
+  "duree": "Environ 4 h",
+  "nq": 10,
+  "file": "maths-analyse.js"
+ },
+ "maths-ln": {
+  "title": "Fonction logarithme népérien",
+  "duree": "Environ 3 h",
+  "nq": 10,
+  "file": "maths-analyse.js"
+ },
  "svt-genetique": {
   "title": "Génétique : méiose, fécondation et brassage",
   "duree": "Environ 3 h",
