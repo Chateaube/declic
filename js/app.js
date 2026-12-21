@@ -282,7 +282,7 @@ function annabacBlock(s, n) {
     ${d.sujets.length ? `<h3>Sujets corrigés pour t'entraîner</h3><ul class="pg-ann-l">${d.sujets.map(([k, t, p, ty, o]) => `<li><span class="pg-ann-n">Sujet ${k}</span>${esc(t)} <span class="pg-tag ${ATYPE[ty][1]}">${ATYPE[ty][0]}</span><span class="muted small"> p. ${p}${o ? ' · ' + esc(o) : ''}</span></li>`).join('')}</ul>` : ''}
     <p class="small muted">Fais le sujet en temps limité (1 h pour l'exercice 1, 1 h 15 pour l'exercice 2) avant de lire le corrigé.${d.sujets.some((x) => x[3] === 'ece') ? ' Le sujet d\'ECE n\'est pas à ton examen, mais il entraîne au raisonnement sur documents.' : ''}</p></section>`;
 }
-const TAGS = { ece: ['TP', 'Activité pratique : utile pour l\'exercice 2 de l\'écrit (pas d\'ECE pour les candidats individuels)'], go: ['Grand oral', 'Bonne piste pour une question de Grand oral'], collab: ['Travail de groupe', 'Travail collaboratif'] };
+const TAGS = { demo: ['Démo', 'Démonstration au programme : à savoir refaire'], tp: ['TP', 'Travaux pratiques : algorithme, tableur ou logiciel'], ece: ['TP', 'Activité pratique : utile pour l\'exercice 2 de l\'écrit (pas d\'ECE pour les candidats individuels)'], go: ['Grand oral', 'Bonne piste pour une question de Grand oral'], collab: ['Travail de groupe', 'Travail collaboratif'] };
 const chapLink = (s, n) => { const c = s.chapitres[n - 1]; return c ? `#programme-${s.id}-${n}` : '#'; };
 function pageProgramme(arg) {
   const m = /^(.+)-(\d+)$/.exec(arg || ''), s = m && SUBJECTS.find((x) => x.id === m[1]), n = m ? +m[2] : 0, c = s?.chapitres[n - 1], P = c?.prog;

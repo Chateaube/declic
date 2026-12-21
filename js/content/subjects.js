@@ -8,6 +8,7 @@
 // à faire valider par les enseignants avant ajout du contenu.
 // =====================================================================
 import { META } from './catalogue.js';
+import { PROGRAMME_MATHS_TLE, SOURCE_MATHS, GO_MATHS } from './programme-maths-tle.js';
 import { PROGRAMME_SVT_TLE, SOURCE_SVT, ANNABAC_SVT, METHODE_ECRIT_SVT, GO_SVT, SUJETS_BAC_SVT, ARGUMENTER_SVT } from './programme-svt-tle.js';
 
 export { META };
@@ -49,18 +50,9 @@ export const SUBJECTS = [
     chapitres: L(["L'intervention de l'État dans l'économie", "Défaillances du marché et de l'État", "Les politiques économiques et sociales", "Activité, emploi et chômage", "Les politiques de l'emploi", "Le commerce international", "Croissance soutenable et développement"]) },
   { id: 'mercatique', filiere: 'stmg', nom: 'Mercatique', couleur: 'corail', icon: 'target', manuel: 'manuel à préciser',
     chapitres: L([["La segmentation, le ciblage et le positionnement", 'mercatique-segmentation'], "Autres chapitres : à compléter avec l'enseignant d'après le programme"]) },
-  { id: 'maths', filiere: 'generale', nom: 'Mathématiques', couleur: 'bleu', icon: 'sigma',
-    chapitres: [
-      { t: 'Les suites : récurrence et limites', id: 'maths-suites' },
-      { t: 'Limites de fonctions et continuité' },
-      { t: 'Dérivation et convexité' },
-      { t: 'La fonction logarithme népérien' },
-      { t: 'Primitives et équations différentielles' },
-      { t: 'Calcul intégral' },
-      { t: 'Combinatoire et dénombrement' },
-      { t: 'Probabilités : loi binomiale, sommes de variables aléatoires, loi des grands nombres' },
-      { t: 'Géométrie dans l\'espace' },
-    ] },
+  { id: 'maths', filiere: 'generale', nom: 'Mathématiques', couleur: 'bleu', icon: 'sigma', manuel: 'Barbazo Terminale spécialité mathématiques, Hachette, éd. 2020',
+    source: SOURCE_MATHS, grandOral: GO_MATHS,
+    chapitres: PROGRAMME_MATHS_TLE.map((c) => ({ t: c.t, id: c.id, prog: c })) },
   { id: 'pc', filiere: 'generale', nom: 'Physique-chimie', couleur: 'peche', icon: 'flask',
     chapitres: [
       { t: 'Constitution et transformations de la matière' },
