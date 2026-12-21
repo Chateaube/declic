@@ -12,6 +12,7 @@ import { INTERACTIFS } from './interactifs.js';
 import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
 import { GO } from './content/grand-oral.js';
 import { ETLV } from './content/etlv-stmg.js';
+import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
 import { BANQUE } from './content/banque.js';
 import { ficheHtml, legendeHtml } from './fiche.js';
 import { EXPERIENCES } from './content/experiences.js';
@@ -434,14 +435,22 @@ function pageOutils() {
 
 
 // ETLV STMG (anglais) : page commune 1re / Terminale, organisée par axe
-function pageEtlv() {
+function pageEtlv(open) {
   const kb = 'etlv-pres-' + (S.user?.id || 'anon'), pr = lsGet(kb, {}) || {};
-  let an = lsGet('etlv-annee', S.filiere === 'stmg' ? 'Tle' : '1re'); if (!ETLV.annees[an]) an = '1re';
+  let an = lsGet('etlv-annee', S.filiere === 'stmg' ? 'Tle' : '1re'); const om = /^(1re|Tle)-(\d)$/.exec(open || ''); if (om) { an = om[1]; lsSet('etlv-annee', an); } if (!ETLV.annees[an]) an = '1re';
   const lien = ([t, id]) => id && META[id] ? `<a class="pill small" href="#chapitre-${id}">${esc(t)}</a>` : `<span class="pill small">${esc(t)}</span>`;
-  const axe = (a) => `<details class="card etlv-axe"><summary><span class="etlv-n">${a.n}</span><span><b>${esc(a.fr)}</b><span class="muted small"> · <i lang="en">${esc(a.en)}</i></span><br><span class="small">${esc(a.sens)}</span></span></summary>
+  const sp = canSpeak() ? (txt) => `<button class="listen" data-en="${esc(txt)}" aria-label="Écouter en anglais" title="Écouter en anglais">🔊</button>` : () => '';
+  const lecon = (L) => !L ? '' : `<div class="etlv-lecon"><p class="pill">📖 Lesson</p><h3 lang="en">${esc(L.titre)} ${sp(L.texte.join(' '))}</h3>
+    <div lang="en" class="etlv-txt">${L.texte.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+    <div class="etlv-focus"><h4 lang="en">${esc(L.focus.t)}</h4><div lang="en">${L.focus.html}</div>${META[L.focus.chap] ? `<p class="small"><a href="#chapitre-${L.focus.chap}">→ Revoir le chapitre en français : ${esc(META[L.focus.chap].title)}</a></p>` : ''}</div>
+    <h4>Comprehension questions</h4><ol lang="en" class="etlv-q">${L.questions.map(([q, r]) => `<li>${esc(q)}<details><summary>Answer</summary><p>${esc(r)}</p></details></li>`).join('')}</ol>
+    <details class="etlv-mod"><summary><b>🎤 Exemple de présentation de 5 minutes sur ${esc(L.org)}</b></summary><p class="small muted">Un modèle pour voir ce qu'on attend de toi. Ne l'apprends pas par cœur : fais la même chose avec ton organisation.</p>
+      ${L.modele.map(([s, x]) => `<p lang="en"><b>${esc(s)}.</b> ${esc(x)} ${sp(x)}</p>`).join('')}</details></div>`;
+  const axe = (a) => `<details class="card etlv-axe" id="ax-${an}-${a.n}" ${om && +om[2] === a.n ? 'open' : ''}><summary><span class="etlv-n">${a.n}</span><span><b>${esc(a.fr)}</b><span class="muted small"> · <i lang="en">${esc(a.en)}</i></span><br><span class="small">${esc(a.sens)}</span></span></summary>
     <p class="small"><b>Chapitres liés :</b> ${a.liens.map(lien).join(' ')}</p>
+    ${an === '1re' ? lecon(LECONS_1RE[a.n]) : ''}
     <h3>Vocabulary</h3><div class="tbl"><table class="etlv-voc"><tbody>${a.vocab.map(([e, f]) => `<tr><td lang="en"><b>${esc(e)}</b></td><td>${esc(f)}</td></tr>`).join('')}</tbody></table></div>
-    <h3 lang="en">Case study: ${esc(a.cas.t)}</h3>${a.cas.html}
+    ${an === '1re' && LECONS_1RE[a.n] ? '' : `<h3 lang="en">Case study: ${esc(a.cas.t)}</h3>${a.cas.html}`}
     <h3>Questions d'oral</h3><ul lang="en">${a.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
     <p class="etlv-mise"><b>🎭 Mise en situation :</b> ${esc(a.mise)} <span class="muted small">(à faire en anglais)</span></p>
     <p class="small"><b>Autres pistes :</b> ${a.pistes.map(esc).join(' · ')}</p></details>`;
@@ -458,6 +467,8 @@ function pageEtlv() {
   <section class="card" style="margin-top:12px"><h2>Méthode : comprendre et écrire en anglais</h2><div class="etlv-ph">${ETLV.methode.map((g) => `<div><h3>${esc(g.t)}</h3><ol>${g.l.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div></section>
   <p class="small muted">Sources : ${ETLV.sources.map(([t, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t)).join(' · ')}</p>`;
   $$('[data-an]').forEach((b) => b.onclick = () => { lsSet('etlv-annee', b.dataset.an); pageEtlv(); });
+  $$('[data-en]').forEach((b) => b.onclick = (e) => { e.preventDefault(); speakEn(b.dataset.en); });
+  if (om) setTimeout(() => $('#ax-' + om[1] + '-' + om[2])?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   $$('[data-ep]').forEach((t) => t.oninput = () => { pr[t.dataset.ep] = t.value; lsSet(kb, pr); });
 }
 
@@ -636,6 +647,8 @@ function rCours(c, el) {
     <p class="small xp-sec">⚠️ ${esc(x.securite)}</p></aside>`).join('')}
   ${c.chezNous ? `<aside class="chez"><h2>🌍 Et chez nous ?</h2><p>${c.chezNous}</p></aside>` : ''}
   <section class="card defs"><h2>${icon('book')} Les définitions à connaître</h2><dl>${c.defs.map((d) => `<div><dt>${esc(d[0])}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></section>
+  ${ETLV_CHAPITRES[c.id] ? `<aside class="card etlv-box"><h2>🇬🇧 En anglais (ETLV)</h2><p class="etlv-mots">${ETLV_CHAPITRES[c.id].mots.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p>
+    <p class="small"><b>Pour l'oral d'ETLV :</b> ${ETLV_CHAPITRES[c.id].axes.map((n) => { const A = ETLV.annees['1re'].find((x) => x.n === n), L = LECONS_1RE[n]; return `<a class="pill small" href="#etlv--1re-${n}">${esc(A.fr)}${L ? ' · ' + esc(L.org) : ''}</a>`; }).join(' ')}</p></aside>` : ''}
   <div class="end-row"><button class="btn big ${done(c.id, 'cours') ? 'ghost' : ''}" id="understood">${icon('check')} ${done(c.id, 'cours') ? 'Cours terminé' : 'J\'ai compris ce cours'}</button></div>`;
   $$('.toc a').forEach((a) => a.onclick = (e) => { e.preventDefault(); $('#s' + a.dataset.s).scrollIntoView({ behavior: 'smooth' }); });
   $$('.listen', el).forEach((b) => b.onclick = () => { const on = b.classList.toggle('on'); $$('.listen', el).forEach((x) => { if (x !== b) { x.classList.remove('on'); x.textContent = '🔊'; } }); if (!on) { hush(); b.textContent = '🔊'; return; } const sec = c.sections[+b.dataset.l]; speak(sec.t + '. ' + strip(sec.html)); if (!lsGet('voix-tip', 0)) { lsSet('voix-tip', 1); toast('Voix trop robotique ? Choisis-en une plus naturelle dans « Mon espace ».', 'info'); } b.textContent = '⏹'; });
@@ -729,6 +742,15 @@ function bestVoice() {
   return V.sort((x, y) => score(y) - score(x))[0] || null;
 }
 try { if (canSpeak()) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } } catch (e) { /* rien */ }
+// Lecture en anglais (ETLV)
+function speakEn(txt) {
+  if (!canSpeak()) return;
+  try {
+    speechSynthesis.cancel();
+    const V = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)), v = V.find((x) => /en-GB/i.test(x.lang) && /natural|premium|enhanced|google/i.test(x.name)) || V.find((x) => /en-GB/i.test(x.lang)) || V[0];
+    const u = new SpeechSynthesisUtterance(String(txt)); u.lang = v?.lang || 'en-GB'; if (v) u.voice = v; u.rate = 0.9; speechSynthesis.speak(u);
+  } catch (e) { /* lecture indisponible */ }
+}
 function speak(txt) {
   if (!canSpeak()) return;
   try {
@@ -1405,6 +1427,7 @@ function route() {
   if (h.startsWith('chapitre-')) { const [id, tab] = h.slice(9).split('--'); page = 'chapitre'; arg = [id, tab]; }
   else if (h.startsWith('matiere-')) { page = 'matiere'; arg = h.slice(8); }
   else if (h.startsWith('fiche-')) { page = 'fiche'; arg = h.slice(6); }
+  else if (h.startsWith('etlv--')) { page = 'etlv'; arg = h.slice(6); }
   else if (h.startsWith('programme-')) { page = 'programme'; arg = h.slice(10); }
   else if (h.startsWith('carte-')) { page = 'carte'; arg = h.slice(6); }
   else if (h.startsWith('examen-')) { page = 'examen'; arg = h.slice(7); }
@@ -1432,6 +1455,7 @@ function route() {
   else if (page === 'examen') pageExamen(arg);
   else if (page === 'epreuve') pageEpreuve(arg);
   else if (page === 'dossiers') pageDossiers(arg);
+  else if (page === 'etlv') pageEtlv(arg);
   else (ROUTES[page] || notFound)();
   if (!h.includes('--') || !h.startsWith('chapitre-')) window.scrollTo(0, 0);
   else { const p = $('.tabs'); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView(); }
