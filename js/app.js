@@ -15,6 +15,7 @@ import { ETLV } from './content/etlv-stmg.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
+import { GUIDES_MERCATIQUE } from './content/mercatique-guides.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
 import { IA_TRI, IA_BESOINS, IA_ERREURS, IA_VERIF } from './content/ia.js';
 import { MYTHES } from './content/mythes.js';
@@ -27,6 +28,7 @@ import { icon, mascot } from './icons.js';
 import { esc, strip, norm, lsGet, lsSet, dateFr } from './util.js';
 import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, ENT_PROVIDER, ENT_NOM, INSCRIPTION_LIBRE } from './config.js';
 
+Object.assign(GUIDES, GUIDES_MERCATIQUE);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = () => $('#main');
@@ -308,6 +310,7 @@ function pageMatiere(id) {
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › ${esc(s.nom)}</nav>
   <section class="subj-head" style="--c:${subjColor(s)}"><span class="sicon big">${icon(s.icon)}</span><div><span class="pill">${FILIERES[s.filiere].nom}</span><h1>${esc(s.nom)}</h1></div></section>
   <div class="row-btns" style="margin:12px 0">${s.chapitres.some((c) => c.id && META[c.id]?.nq) ? `<a class="btn" href="#examen-${s.id}">${icon('target')} Examen blanc chronométré</a>` : ''}${s.chapitres.some((c) => c.prog?.liens) ? `<a class="btn ghost" href="#carte-${s.id}">${icon('compass')} Carte des liens entre chapitres</a>` : ''}${s.filiere.startsWith('stmg') ? `<a class="btn ghost" href="#etlv">${icon('compass')} ETLV : la gestion en anglais</a>` : ''}${s.source || s.methodeEcrit ? `<a class="btn ghost" href="#epreuve-${s.id}">${icon('pen')} L'épreuve : méthode et sujets</a>` : ''}</div>
+  ${s.auBac ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>Au bac 2027 :</b> ${esc(s.auBac)}</p><p class="small" style="margin:6px 0 0"><a href="${s.auBacUrl}" target="_blank" rel="noopener">Texte officiel du 29 octobre 2026 ↗</a> · <a href="#grand-oral">Grand oral</a></p></div>` : ''}
   <ol class="chap-list">${s.chapitres.map((c, i) => c.id ? `<li><a href="#chapitre-${c.id}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${RUBRIQUES.length} rubriques · ${esc(META[c.id].duree)}</span></span>${ring(chapPct(c.id), 46)}</a></li>`
     : c.prog ? `<li><a href="#programme-${s.id}-${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${esc(c.prog.partie)}${c.prog.page ? ` · manuel p. ${c.prog.page}` : ''} · ${c.id ? 'chapitre complet' : 'programme et « Je sais… »'}</span></span>${ring(progPct(s.id, i + 1, c.prog), 46)}</a></li>`
     : `<li class="soon"><span><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">Bientôt disponible</span></span></span></li>`).join('')}</ol>
@@ -724,9 +727,9 @@ function rGuide(c, el, k = 0) {
   const total = () => G.questions.reduce((a, q, i) => a + pts(q, st[i]), 0);
   el.innerHTML = `<div class="gd">
   ${all.length > 1 ? `<div class="row-btns">${all.map((g, i) => `<button class="btn small ${i === k ? '' : 'ghost'}" data-ex="${i}">Exercice ${i + 1}</button>`).join('')}</div>` : ''}
-  <section class="card"><h2>${esc(G.titre)}</h2><p class="small muted">⏱ ${G.duree} min · ${G.points} points${G.philo ? ' d\'entraînement' : ' (comme au bac)'} · meilleur score : <b id="gdBest">${meil >= 0 ? String(meil).replace('.', ',') : '—'}</b></p>
+  <section class="card"><h2>${esc(G.titre)}</h2><p class="small muted">⏱ ${G.duree} min · ${G.points} points${G.philo || G.redige ? ' d\'entraînement' : ' (comme au bac)'} · meilleur score : <b id="gdBest">${meil >= 0 ? String(meil).replace('.', ',') : '—'}</b></p>
   ${G.source ? `<p class="small muted">${esc(G.source)}. Correction rédigée pour DÉCLIC : une proposition, pas la seule réponse possible.</p>` : ''}${G.enonce}<p class="small"><b>Notions en jeu :</b> ${G.notions.map(esc).join(' · ')}</p>
-  <p class="small">Mode d'emploi : ${G.philo ? 'écris d\'abord ta réponse au brouillon, puis choisis.' : 'cherche chaque question sur ton brouillon, tape ton résultat.'} Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. Dans les questions à choix, une mauvaise réponse coûte aussi des points. Puis compare ta rédaction avec le modèle.</p>
+  <p class="small">Mode d'emploi : ${G.philo || G.redige ? 'écris d\'abord ta réponse au brouillon, puis choisis.' : 'cherche chaque question sur ton brouillon, tape ton résultat.'} Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. Dans les questions à choix, une mauvaise réponse coûte aussi des points. Puis compare ta rédaction avec le modèle.</p>
   <div class="row-btns"><button class="btn" id="gdGo">▶ Lancer le chrono</button><span id="gdChrono" class="pill">0:00</span><span class="pill">Score : <b id="gdScore">0</b> / ${G.points}</span></div></section>
   ${G.questions.map((q, i) => `<section class="card gd-q" data-i="${i}"><h3>Question ${i + 1} <small class="muted">· ${q.points} pt · ≈ ${q.temps} min</small></h3><p>${q.q}</p>
     ${q.verif.type === 'qcm' ? `<div class="es-opts">${q.verif.o.map((o, j) => [o, j]).sort(() => (q.verif.o.length > 2 ? Math.random() - .5 : 0)).map(([o, j]) => `<button class="btn ghost small" data-o="${j}">${esc(o)}</button>`).join('')}</div>` : `<div class="row-btns"><input type="text" inputmode="decimal" class="es-in" aria-label="Ton résultat"><button class="btn small" data-chk>Vérifier</button></div>`}
@@ -744,14 +747,14 @@ function rGuide(c, el, k = 0) {
       clearInterval(timer); const best = Math.max(0, meil || 0);
       if (s > best) { lsSet(key, String(s).replace('.', ',')); $('#gdBest', el).textContent = String(s).replace('.', ','); }
       const f = $('#gdFin', el); f.hidden = false;
-      f.innerHTML = `<h2>Bilan : ${String(s).replace('.', ',')} / ${G.points}</h2><p>${s >= G.points * 0.8 ? 'Très bien : tu es prêt pour ce type d\'exercice au bac.' : s >= G.points / 2 ? 'Bon début. Refais l\'exercice dans quelques jours sans indice.' : G.philo ? 'Relis la méthode et les notions, puis recommence.' : 'Revois « L\'essentiel bac » de ce chapitre, puis recommence : la 2e fois va beaucoup plus vite.'}</p>${G.philo ? '<p>Maintenant, rédige l\'introduction complète sur ta copie, puis relis la langue : c\'est là que se joue la moyenne.</p>' : '<p class="small">Pour t\'entraîner sur de vrais sujets : <a href="https://www.apmep.fr/Annales-Terminale-Generale" target="_blank" rel="noopener">annales corrigées de l\'APMEP</a>.</p>'}`;
+      f.innerHTML = `<h2>Bilan : ${String(s).replace('.', ',')} / ${G.points}</h2><p>${s >= G.points * 0.8 ? G.redige ? 'Très bien : tu maîtrises ces notions.' : 'Très bien : tu es prêt pour ce type d\'exercice au bac.' : s >= G.points / 2 ? 'Bon début. Refais l\'exercice dans quelques jours sans indice.' : G.redige ? 'Relis le cours, puis recommence.' : G.philo ? 'Relis la méthode et les notions, puis recommence.' : 'Revois « L\'essentiel bac » de ce chapitre, puis recommence : la 2e fois va beaucoup plus vite.'}</p>${G.fin ? `<p>${esc(G.fin)}</p>` : G.philo ? '<p>Maintenant, rédige l\'introduction complète sur ta copie, puis relis la langue : c\'est là que se joue la moyenne.</p>' : '<p class="small">Pour t\'entraîner sur de vrais sujets : <a href="https://www.apmep.fr/Annales-Terminale-Generale" target="_blank" rel="noopener">annales corrigées de l\'APMEP</a>.</p>'}`;
     }
   };
   $('#gdGo', el).onclick = () => { if (timer) return; t0 = Date.now(); timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); const ch = $('#gdChrono', el); if (!ch) return clearInterval(timer); ch.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}${s > G.duree * 60 ? ' ⚠️' : ''}`; }, 1000); };
   $$('.gd-q', el).forEach((box) => {
     const i = +box.dataset.i, q = G.questions[i], s = st[i], fb = $('.gd-fb', box);
     const good = () => { s.ok = true; fb.innerHTML = `<p class="ok">✅ Juste ! ${s.vu ? '' : `(+${String(pts(q, s)).replace('.', ',')} pt)`} Compare maintenant ta rédaction avec le modèle.</p>`; $('.gd-sol', box).hidden = false; box.querySelectorAll('input,[data-o],[data-chk],[data-ind]').forEach((x) => x.disabled = true); upd(); };
-    const bad = (rep) => { s.fx.push(String(rep).slice(0, 60)); trace(); fb.innerHTML = `<p class="ko">❌ Ce n'est pas ça. ${G.philo ? 'Relis la question' : 'Vérifie ton calcul'} ou prends un indice.</p>`; };
+    const bad = (rep) => { s.fx.push(String(rep).slice(0, 60)); trace(); fb.innerHTML = `<p class="ko">❌ Ce n'est pas ça. ${G.philo || G.redige ? 'Relis la question' : 'Vérifie ton calcul'} ou prends un indice.</p>`; };
     box.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { if (+b.dataset.o === q.verif.a) { b.classList.add('on'); good(); } else { b.classList.add('ko'); b.disabled = true; s.err++; bad(q.verif.o[+b.dataset.o]); } });
     const chk = $('[data-chk]', box); if (chk) chk.onclick = () => {
       const raw = $('.es-in', box).value.trim().replace(/\s/g, '').replace(/,/g, '.').replace(/−/g, '-');

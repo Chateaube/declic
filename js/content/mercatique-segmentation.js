@@ -6,7 +6,7 @@ export default {
   programme: 'Mercatique, Terminale STMG, thème 1 (la définition de l\'offre), question 1.1 : « La personnalisation de l\'offre est-elle incontournable ? »',
   duree: 'Environ 1 h 30',
   intro: `<p>Une marque de baskets ne vend pas de la même façon à un ado qui suit les tendances, à un coureur de marathon et à un parent qui cherche des chaussures solides pour l'école. Aucune entreprise ne peut satisfaire tout le monde avec une seule offre.</p>
-<p>La <b>segmentation</b> aide à découper un marché en groupes de clients proches, le <b>ciblage</b> à choisir ceux qu'on veut servir, et le <b>positionnement</b> à décider de l'image à leur donner. Ces trois étapes sont la base de toute démarche mercatique : au bac, on te demandera souvent de les repérer dans le cas d'une entreprise réelle ou fictive.</p>`,
+<p>La <b>segmentation</b> aide à découper un marché en groupes de clients proches, le <b>ciblage</b> à choisir ceux qu'on veut servir, et le <b>positionnement</b> à décider de l'image à leur donner. Ces trois étapes sont la base de toute démarche mercatique : en classe comme au Grand oral, tu devras savoir les repérer dans le cas d'une entreprise réelle ou fictive.</p>`,
   sections: [
     {
       t: 'Pourquoi segmenter un marché ?',
@@ -22,6 +22,7 @@ export default {
 <tr><td><b>Géographiques</b></td><td>Pays, région, zone urbaine ou rurale, climat</td></tr>
 <tr><td><b>Psychographiques</b></td><td>Style de vie, valeurs, personnalité, centres d'intérêt (sensibilité écologique, goût pour le sport…)</td></tr>
 <tr><td><b>Comportementaux</b></td><td>Fréquence et quantité d'achat, fidélité, avantages recherchés (prix, qualité, praticité), moment ou situation d'usage</td></tr></tbody></table></div>
+<p class="small">Ton manuel nomme cinq familles : il met à part les critères <b>économiques</b> (revenu, profession) et parle de <b>styles de vie</b> pour les critères psychographiques. Les deux classements sont justes : utilise celui de ton professeur.</p>
 <p>On combine souvent plusieurs critères. Sur les marchés entre entreprises (B to B), on utilise aussi la taille de l'entreprise cliente, son secteur d'activité ou son volume d'achat.</p>
 <p>Grâce au <b>numérique</b>, les entreprises collectent des données (historique d'achat, navigation, localisation) qui permettent une segmentation très fine. Cette collecte doit respecter la réglementation sur la protection des données personnelles (RGPD).</p>`,
       autrement: 'Pour regrouper les clients, on regarde qui ils sont (âge, revenu), où ils vivent, comment ils pensent (valeurs, style de vie) et comment ils achètent.',
@@ -47,12 +48,33 @@ export default {
       autrement: 'Après avoir fait les groupes, l\'entreprise choisit à qui elle s\'adresse : à tout le monde pareil, à chaque groupe différemment, à un seul groupe, ou à chaque client individuellement.',
     },
     {
+      t: 'Personnaliser : à quel prix ?',
+      html: `<p>Plus l'offre est personnalisée, plus elle plaît au client, mais plus elle coûte à l'entreprise.</p>
+<div class="tbl"><table><thead><tr><th>Ce que l'entreprise y gagne</th><th>Ce qu'elle risque</th></tr></thead><tbody>
+<tr><td>Un client satisfait, qui revient</td><td>Des coûts de production plus élevés</td></tr>
+<tr><td>Un prix de vente plus élevé accepté</td><td>Des délais plus longs</td></tr>
+<tr><td>Une image qui la distingue</td><td>Un marché plus étroit, des données personnelles à protéger</td></tr></tbody></table></div>
+<p><b>Répondre à la question du programme.</b> Incontournable ? Souvent utile, car les clients comparent et les données permettent de mieux les connaître. Mais pas toujours : pour du sel, du riz ou de l'essence, un prix bas et une bonne disponibilité comptent plus. Entre les deux, on peut personnaliser une partie seulement : un même tee-shirt, imprimé au choix.</p>`,
+      autrement: 'Un gâteau d\'anniversaire à ton prénom, c\'est mieux, mais c\'est plus cher et il faut commander à l\'avance.',
+    },
+    {
       t: 'Le positionnement',
       html: `<p class="def"><b>Le positionnement</b> est la place que l'entreprise veut que son offre occupe dans l'esprit des consommateurs de la cible, par rapport aux offres concurrentes.</p>
 <p>Un bon positionnement est <b>simple</b>, <b>crédible</b>, <b>attractif</b> pour la cible et <b>distinctif</b> par rapport aux concurrents.</p>
 <p>On le représente souvent sur une <b>carte perceptuelle</b> (ou carte de positionnement) : deux axes choisis selon les attentes des clients (par exemple le prix et le caractère naturel du produit), sur lesquels on place les marques telles qu'elles sont perçues.</p>
 <p>Le positionnement guide ensuite le <b>marchéage</b> (plan de marchéage) : produit, prix, distribution et communication doivent être cohérents avec lui.</p>`,
       autrement: 'Le positionnement, c\'est la phrase que tu veux voir dans la tête des clients quand ils pensent à ton produit : « c\'est le moins cher », « c\'est le plus écolo »…',
+    },
+    {
+      t: 'Le couple produit-marché',
+      html: `<p class="def"><b>Le couple produit-marché</b> associe une offre précise à un segment précis : quel produit, pour quels clients ?</p>
+<p>Exemple inventé, pour un atelier de couture de Tamatave :</p>
+<div class="tbl"><table><thead><tr><th>Produit</th><th>Segment</th><th>Attente principale</th></tr></thead><tbody>
+<tr><td>Uniformes en série</td><td>Écoles et entreprises (B2B)</td><td>Prix, délai, quantité</td></tr>
+<tr><td>Robes sur mesure</td><td>Futures mariées</td><td>Pièce unique, essayages</td></tr>
+<tr><td>Sacs en raphia</td><td>Visiteurs de passage</td><td>Souvenir facile à transporter</td></tr></tbody></table></div>
+<p>L'intérêt : chaque couple peut avoir son prix, ses lieux de vente et sa communication. Quand on te demande d'<b>analyser les choix de l'offre</b>, fais ce tableau au brouillon.</p>`,
+      autrement: 'Pose-toi une seule question : quel produit pour qui ? Si tu ne sais pas répondre, l\'offre n\'est pas claire pour le client non plus.',
     },
   ],
   defs: [
@@ -66,6 +88,8 @@ export default {
     ['Stratégie différenciée', 'Offre adaptée à chaque segment visé.'],
     ['Stratégie concentrée', 'Offre destinée à un seul segment, souvent une niche.'],
     ['Positionnement', 'Place que l\'offre doit occuper dans l\'esprit de la cible par rapport aux concurrents.'],
+    ['Couple produit-marché', 'Association d\'une offre précise et d\'un segment précis.'],
+    ['Marketing individualisé (one-to-one)', 'Offre adaptée à chaque client, un par un.'],
     ['Carte perceptuelle', 'Schéma à deux axes qui situe les marques selon la perception des consommateurs.'],
   ],
   fiche: {
@@ -75,11 +99,13 @@ export default {
       'Un bon segment est homogène, distinct, mesurable, accessible et rentable.',
       'Ciblage : stratégie indifférenciée, différenciée, concentrée ou personnalisée.',
       'Positionnement : place voulue dans l\'esprit de la cible face aux concurrents ; simple, crédible, attractif, distinctif.',
+      'Couple produit-marché : quel produit pour quel segment ? Personnaliser plaît, mais coûte plus cher.',
       'Le positionnement oriente tout le marchéage (produit, prix, distribution, communication).',
     ],
     retenir: 'Segmenter (faire des groupes), cibler (choisir ses groupes), positionner (choisir son image) : trois étapes dans cet ordre, avant de construire le marchéage.',
     pieges: [
       'Ne confonds pas cible (à qui ?) et positionnement (quelle image ?).',
+      'Différencié : une offre par groupe. Individualisé : une offre par client.',
       '« Aimer le sport » est psychographique ; « acheter chaque semaine » est comportemental.',
       'Une stratégie concentrée vise un seul segment, pas forcément un petit nombre de produits.',
     ],
@@ -90,6 +116,7 @@ export default {
     { t: 'Bon segment', items: ['Homogène', 'Distinct', 'Mesurable', 'Accessible', 'Rentable'] },
     { t: 'Ciblage', items: ['Indifférencié', 'Différencié', 'Concentré', 'Personnalisé', 'Cœur de cible'] },
     { t: 'Positionnement', items: ['Simple', 'Crédible', 'Attractif', 'Distinctif', 'Carte perceptuelle'] },
+    { t: 'Couple produit-marché', items: ['Quel produit ?', 'Pour quel segment ?', 'Coût de la personnalisation'] },
   ],
   interactifs: [{ kind: 'positionnement', titre: 'Positionne ta marque', consigne: 'Place ta nouvelle marque sur la carte de positionnement et observe la réaction : concurrence frontale ou espace libre ?' }],
   schema: {
@@ -113,6 +140,9 @@ export default {
     { q: 'Un constructeur propose une citadine pour les jeunes, un monospace pour les familles et une berline pour les cadres. Sa stratégie est…', o: ['concentrée', 'différenciée', 'indifférenciée'], a: 1, e: 'Une offre adaptée à chacun des segments visés : stratégie différenciée.', n: 'Ciblage' },
     { q: 'Un segment que l\'entreprise ne peut pas atteindre par ses canaux de communication n\'est pas…', o: ['homogène', 'accessible', 'distinct'], a: 1, e: 'Un bon segment doit être accessible par la distribution et la communication.', n: 'Qualités d\'un segment' },
     { q: 'Le positionnement correspond à…', o: ['l\'emplacement du produit en rayon', 'la place de l\'offre dans l\'esprit de la cible face aux concurrents', 'le choix des segments à atteindre'], a: 1, e: 'Le choix des segments est le ciblage ; le positionnement est l\'image voulue dans l\'esprit de la cible.', n: 'Positionnement' },
+    { q: 'Un couple produit-marché associe…', o: ['un prix et une promotion', 'une offre et un segment de clients', 'deux produits complémentaires'], a: 1, e: 'La question à se poser : quel produit, pour quels clients ?', n: 'Couple produit-marché' },
+    { q: 'Un fabricant laisse chaque client choisir la couleur, la taille et le moteur de son scooter. C\'est un marketing…', o: ['individualisé', 'différencié', 'indifférencié'], a: 0, e: 'L\'offre est adaptée à chaque client, et non à un groupe.', n: 'Personnalisation' },
+    { q: 'Quel est le principal inconvénient d\'une offre très personnalisée ?', o: ['elle ne plaît pas aux clients', 'elle coûte plus cher et prend plus de temps à produire', 'elle empêche tout positionnement'], a: 1, e: 'Chaque commande est particulière : les coûts et les délais augmentent.', n: 'Personnalisation' },
     { q: 'Sur une carte perceptuelle, les axes sont choisis…', o: ['au hasard', 'selon les critères qui comptent pour les clients', 'toujours selon le chiffre d\'affaires'], a: 1, e: 'Les axes représentent des attentes importantes pour les clients (prix, qualité, naturalité…), telles qu\'ils les perçoivent.', n: 'Positionnement' },
   ],
   game: {

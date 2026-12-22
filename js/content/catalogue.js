@@ -82,7 +82,7 @@ export const META = {
  "mercatique-segmentation": {
   "title": "La segmentation, le ciblage et le positionnement",
   "duree": "Environ 1 h 30",
-  "nq": 8,
+  "nq": 11,
   "file": "mercatique-segmentation.js"
  },
  "maths-suites": {
