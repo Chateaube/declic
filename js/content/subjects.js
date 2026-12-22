@@ -51,7 +51,7 @@ export const SUBJECTS = [
   { id: 'economie', filiere: 'stmg', nom: 'Économie', couleur: 'bleu', icon: 'chart', manuel: 'Réflexe Économie Tle STMG, Nathan, pochette éd. 2026 (plan du programme officiel en attendant le sommaire)',
     chapitres: L(["L'intervention de l'État dans l'économie", "Défaillances du marché et de l'État", "Les politiques économiques et sociales", "Activité, emploi et chômage", "Les politiques de l'emploi", "Le commerce international", "Croissance soutenable et développement"]) },
   { id: 'mercatique', filiere: 'stmg', nom: 'Mercatique', couleur: 'corail', icon: 'target', manuel: 'Réseaux STMG Mercatique Tle, Delagrave, éd. 2026',
-    auBac: 'À partir de la session 2027, l\'écrit de MSGN porte sur le programme commun, pas sur la mercatique. Elle te sert pour ton étude et ton Grand oral (coefficient 12), et pour tes notes de l\'année. Pour l\'écrit, révise d\'abord la partie commune de MSGN.', auBacUrl: 'https://www.education.gouv.fr/bo/2026/Hebdo44/MENE2627404N',
+    auBac: 'À partir de la session 2027, l\'écrit de MSGN porte sur le programme commun, pas sur la mercatique. C\'est pareil pour les candidats individuels : ils passent les mêmes épreuves terminales. La mercatique te sert pour ton étude et ton Grand oral (coefficient 12). Pour l\'écrit, révise d\'abord la partie commune de MSGN.', auBacUrl: 'https://www.education.gouv.fr/bo/2026/Hebdo44/MENE2627404N',
     chapitres: PROGRAMME_MERCATIQUE_TLE.map((c) => ({ t: c.t, id: c.id, prog: c })) },
   { id: 'maths', filiere: 'generale', nom: 'Mathématiques', couleur: 'bleu', icon: 'sigma', manuel: 'Barbazo Terminale spécialité mathématiques, Hachette, éd. 2020',
     source: SOURCE_MATHS, grandOral: GO_MATHS,
