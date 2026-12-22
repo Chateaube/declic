@@ -172,7 +172,6 @@ export default {
       ['Rejoue les erreurs', 'Refais le quiz deux jours plus tard : les questions ratées sont tes priorités.'],
     ],
   },
-  english: [['sequence', 'suite'], ['term', 'terme'], ['mathematical induction', 'raisonnement par récurrence'], ['base case / inductive step', 'initialisation / hérédité'], ['increasing / decreasing', 'croissante / décroissante'], ['bounded', 'bornée'], ['to converge / to diverge', 'converger / diverger'], ['limit', 'limite']],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 1 « Suites numériques et récurrence » (p. 10-39) et chapitre 2 « Limites de suites » (p. 40-73)', ''],
     ['Programmes du lycée général et technologique (Éduscol)', 'https://eduscol.education.gouv.fr'],

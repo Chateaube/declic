@@ -170,7 +170,6 @@ const limites = {
     'Comment calcule-t-on la limite d\'une fonction composée ?',
     'Pourquoi faut-il parfois distinguer limite à gauche et limite à droite ?',
   ],
-  english: [['limit', 'limite'], ['to tend to / to approach', 'tendre vers'], ['asymptote', 'asymptote'], ['indeterminate form', 'forme indéterminée'], ['squeeze theorem', 'théorème des gendarmes'], ['composite function', 'fonction composée']],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 3 « Limites de fonctions » (p. 74-107)', ''],
     ['Programmes de mathématiques du lycée (Éduscol)', 'https://eduscol.education.gouv.fr/1723/programmes-et-ressources-en-mathematiques-voie-gt'],
@@ -358,7 +357,6 @@ const derivation = {
     'Pourquoi une fonction dérivable est-elle continue ? Donne une fonction continue non dérivable.',
     'Montre que eˣ ≥ x + 1 pour tout réel x.',
   ],
-  english: [['composite function', 'fonction composée'], ['domain / range', 'ensemble de définition / ensemble des images'], ['second derivative', 'dérivée seconde'], ['concave up / concave down', 'convexe / concave'], ['point of inflection', 'point d\'inflexion'], ['continuous', 'continue'], ['intermediate value theorem', 'théorème des valeurs intermédiaires']],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 4 « Dérivation, convexité et continuité » (p. 108-143)', ''],
     ['Programmes de mathématiques du lycée (Éduscol)', 'https://eduscol.education.gouv.fr/1723/programmes-et-ressources-en-mathematiques-voie-gt'],
@@ -376,7 +374,7 @@ const ln = {
   sections: [
     {
       t: 'Définition : la réciproque de l\'exponentielle',
-      html: `<p class="def">Pour tout réel ${x} &gt; 0, <b>ln ${x}</b> est l'unique réel <i>y</i> tel que ${ex('y')} = ${x}. Autrement dit : <i>y</i> = ln ${x} ⇔ ${x} = ${ex('y')}.</p>
+      html: `<p class="def">Pour tout réel <i>a</i> &gt; 0, l'équation ${ex(x)} = <i>a</i> a une unique solution : on la note <b>ln <i>a</i></b>. La fonction ln, définie sur ]0 ; +∞[, est la <b>réciproque</b> de l'exponentielle : <i>y</i> = ln ${x} ⇔ ${x} = ${ex('y')}.</p>
 <ul><li>ln 1 = 0 et ln e = 1 (avec e ≈ 2,718).</li>
 <li>Pour tout ${x} &gt; 0 : ${ex('ln x')} = ${x}. Pour tout réel ${x} : ln(${ex(x)}) = ${x}.</li>
 <li>Les courbes de exp et de ln sont <b>symétriques</b> par rapport à la droite <i>y</i> = ${x}.</li></ul>
@@ -385,7 +383,7 @@ const ln = {
     },
     {
       t: 'Propriétés algébriques',
-      html: `<p class="def">Pour tous réels <i>a</i> &gt; 0 et <i>b</i> &gt; 0 et tout entier <i>n</i> : ln(<i>ab</i>) = ln <i>a</i> + ln <i>b</i>.</p>
+      html: `<p class="def">Pour tous réels <i>a</i> &gt; 0 et <i>b</i> &gt; 0 : ln(<i>ab</i>) = ln <i>a</i> + ln <i>b</i> (relation fonctionnelle). Et pour tout entier relatif <i>n</i> :</p>
 <div class="tbl"><table><tbody>
 <tr><td>ln(1/<i>a</i>) = −ln <i>a</i></td><td>ln(<i>a</i>/<i>b</i>) = ln <i>a</i> − ln <i>b</i></td></tr>
 <tr><td>ln(<i>a</i><sup><i>n</i></sup>) = <i>n</i> ln <i>a</i></td><td>ln(√<i>a</i>) = ½ ln <i>a</i></td></tr></tbody></table></div>
@@ -406,8 +404,8 @@ const ln = {
       t: 'Étude de la fonction ln',
       html: `<p class="def">ln est dérivable sur ]0 ; +∞[ et <b>ln'(${x}) = 1/${x}</b>. Elle est donc strictement croissante. Sa dérivée seconde −1/${x}<sup>2</sup> est négative : ln est <b>concave</b>.</p>
 <ul><li>Limites : ln ${x} tend vers +∞ en +∞, et vers −∞ en 0 (asymptote verticale ${x} = 0).</li>
-<li>Signe : ln ${x} &lt; 0 sur ]0 ; 1[, ln ${x} &gt; 0 sur ]1 ; +∞[.</li>
-<li><b>Croissances comparées</b> : ln ${x} / ${x} tend vers 0 en +∞ (${x} l'emporte sur ln ${x}) ; ${x} ln ${x} tend vers 0 en 0.</li>
+<li>Signe : ln <i>a</i> ≤ 0 ⇔ <i>a</i> ∈ ]0 ; 1] ; ln <i>a</i> ≥ 0 ⇔ <i>a</i> ∈ [1 ; +∞[.</li>
+<li><b>Croissances comparées</b> : ln ${x} / ${x} tend vers 0 en +∞ (${x} l'emporte sur ln ${x}) ; ${x} ln ${x} tend vers 0 en 0 ; plus généralement ln ${x} / ${x}<sup><i>n</i></sup> → 0 en +∞ et ${x}<sup><i>n</i></sup> ln ${x} → 0 en 0 (<i>n</i> ≥ 1).</li>
 <li>Composée : (ln <i>u</i>)' = <i>u</i>'/<i>u</i> si <i>u</i> &gt; 0.</li>
 <li>Tangente en 1 : <i>y</i> = ${x} − 1. Comme ln est concave, ln ${x} ≤ ${x} − 1 pour tout ${x} &gt; 0.</li></ul>`,
       autrement: "ln monte toujours, mais de plus en plus lentement : pour passer de 10 à 11, il faut multiplier x par e, encore et encore. Elle finit par dépasser n'importe quel nombre, mais très tard.",
@@ -527,6 +525,7 @@ const ln = {
       ['Domaine d\'abord', 'Avant toute équation avec ln, écris la condition : ce qui est dans le ln doit être strictement positif.'],
       ['ln et exp se défont', 'eˣ = A ⇔ x = ln A ; ln x = B ⇔ x = eᴮ.'],
       ['Le piège du signe', 'Pour un seuil avec 0 < q < 1, ln q est négatif : le sens de l\'inégalité change.'],
+      ['Trouver des paramètres', 'Si f(x) = a·x + b·ln x avec a et b inconnus, chaque information de l\'énoncé (f(1), f\'(1), un point de la courbe…) donne une équation : il faut autant d\'équations que d\'inconnues.'],
       ['Penser aux autres matières', 'pH, décibels, magnitude : de bons exemples pour un Grand oral.'],
     ],
   },

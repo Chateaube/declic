@@ -37,15 +37,17 @@ const trigo = {
 <div class="tbl"><table><thead><tr><th>Sur [−π ; π]</th><th>Variations</th></tr></thead><tbody>
 <tr><td>cos</td><td>croissante sur [−π ; 0], décroissante sur [0 ; π] ; maximum 1 en 0</td></tr>
 <tr><td>sin</td><td>décroissante sur [−π ; −π/2], croissante sur [−π/2 ; π/2], décroissante sur [π/2 ; π]</td></tr></tbody></table></div>
-<p><b>Limite à connaître</b> : sin ${x} / ${x} tend vers 1 quand ${x} tend vers 0. C'est le nombre dérivé de sin en 0 : sin'(0) = cos 0 = 1.</p>`,
+<p>Plus généralement, si <i>u</i> est dérivable : (cos <i>u</i>)' = −<i>u</i>' sin <i>u</i> et (sin <i>u</i>)' = <i>u</i>' cos <i>u</i>. Exemple : (${x} − 3 cos ${x})' = 1 + 3 sin ${x}.</p>
+<p><b>Limites à connaître</b> : sin ${x} / ${x} tend vers 1 et (cos ${x} − 1)/${x} tend vers 0 quand ${x} tend vers 0 (ce sont les nombres dérivés de sin et cos en 0). En revanche, cos et sin <b>n'ont pas de limite</b> en +∞ ni en −∞ : elles oscillent sans fin.</p>`,
       autrement: "Dériver sin, c'est décaler la vague d'un quart de tour : on obtient cos. Dériver encore donne −sin, puis −cos, puis on retombe sur sin : un cycle de quatre.",
     },
     {
       t: 'Équations et inéquations sur [−π ; π]',
       html: `<p>On s'aide toujours du <b>cercle trigonométrique</b> : on trace la droite verticale (pour cos) ou horizontale (pour sin) et on lit les points d'intersection.</p>
-<ul><li><b>cos ${x} = <i>a</i></b> (−1 &lt; <i>a</i> &lt; 1) : deux solutions opposées, α et −α. Exemple : cos ${x} = 1/2 ⇔ ${x} = π/3 ou ${x} = −π/3.</li>
-<li><b>sin ${x} = <i>a</i></b> : solutions α et π − α (ramenées dans [−π ; π]). Exemple : sin ${x} = √2/2 ⇔ ${x} = π/4 ou ${x} = 3π/4.</li>
-<li><b>Inéquations</b> : on lit l'arc du cercle qui convient. Exemple : cos ${x} ≥ 1/2 ⇔ ${x} ∈ [−π/3 ; π/3] ; sin ${x} &lt; 0 ⇔ ${x} ∈ ]−π ; 0[.</li></ul>`,
+<ul><li><b>cos ${x} = <i>a</i></b> : aucune solution si <i>a</i> &gt; 1 ou <i>a</i> &lt; −1 ; si −1 &lt; <i>a</i> &lt; 1, deux solutions opposées θ et −θ, où θ ∈ ]0 ; π[ vérifie cos θ = <i>a</i>. Exemple : cos ${x} = 1/2 ⇔ ${x} = π/3 ou ${x} = −π/3. Si <i>a</i> n'est pas une valeur remarquable, la calculatrice (en radians, touche cos⁻¹ ou acos) donne θ : cos θ = 0,3 donne θ ≈ 1,27.</li>
+<li><b>sin ${x} = <i>a</i></b> : si 0 &lt; <i>a</i> &lt; 1, solutions θ et π − θ ; si −1 &lt; <i>a</i> &lt; 0, solutions θ et −π − θ (θ est la solution entre −π/2 et π/2). Exemple : sin ${x} = 1/2 ⇔ ${x} = π/6 ou ${x} = 5π/6.</li>
+<li><b>Inéquations</b> : on lit l'arc du cercle qui convient. Exemples : cos ${x} ≤ 1/2 ⇔ ${x} ∈ [−π ; −π/3] ∪ [π/3 ; π] ; sin ${x} ≤ 1/2 ⇔ ${x} ∈ [−π ; π/6] ∪ [5π/6 ; π] ; sin ${x} &lt; 0 ⇔ ${x} ∈ ]−π ; 0[.</li></ul>
+<p class="note"><b>Au bac</b> : repère d'abord l'intervalle de travail, place les points sur le cercle et colorie l'arc des solutions. Et connais par cœur les valeurs remarquables.</p>`,
       autrement: "Résoudre cos x = 1/2, c'est chercher sur le cercle les points dont l'ombre horizontale tombe à 1/2 : il y en a deux, un en haut et un en bas, symétriques.",
     },
   ],
@@ -66,7 +68,7 @@ const trigo = {
       'cos et sin sont 2π-périodiques ; cos est paire, sin est impaire : on étudie sur [0 ; π].',
       'cos\' = −sin ; sin\' = cos ; (cos(ax + b))\' = −a sin(ax + b) ; (sin(ax + b))\' = a cos(ax + b).',
       'Sur [−π ; π] : cos est maximale en 0 ; sin est croissante sur [−π/2 ; π/2].',
-      'sin x / x tend vers 1 quand x tend vers 0.',
+      'sin x / x → 1 et (cos x − 1)/x → 0 en 0 ; pas de limite en ±∞.',
       'cos x = a : x = ±α ; sin x = a : x = α ou π − α ; inéquations : lire l\'arc sur le cercle.',
     ],
     retenir: 'cos et sin sont des fonctions périodiques, l\'une paire et l\'autre impaire, qui se dérivent l\'une en l\'autre ; pour résoudre une équation ou une inéquation, on lit les solutions sur le cercle trigonométrique.',
@@ -151,7 +153,7 @@ const trigo = {
     etapes: [
       ['Le tableau des valeurs', 'Apprends le tableau 0, π/6, π/4, π/3, π/2 : il sert dans tous les exercices.'],
       ['Toujours un cercle', 'Pour une équation ou une inéquation, dessine le cercle : c\'est plus sûr que la mémoire.'],
-      ['Mode radians', 'Vérifie le réglage de ta calculatrice avant le bac.'],
+      ['Mode radians', 'Vérifie le réglage de ta calculatrice avant le bac ; pour une valeur non remarquable, utilise cos⁻¹ (acos) ou sin⁻¹.'],
       ['Dérivées en boucle', 'sin → cos → −sin → −cos → sin.'],
     ],
   },
@@ -189,11 +191,14 @@ const primitives = {
     {
       t: 'Calculer des primitives',
       html: `<div class="tbl"><table><thead><tr><th>Fonction</th><th>Une primitive</th><th>Fonction</th><th>Une primitive</th></tr></thead><tbody>
-<tr><td>${x}<sup><i>n</i></sup> (<i>n</i> ≠ −1)</td><td>${x}<sup><i>n</i>+1</sup>/(<i>n</i> + 1)</td><td>${ex(x)}</td><td>${ex(x)}</td></tr>
+<tr><td><i>a</i> (constante)</td><td><i>ax</i></td><td>${ex(x)}</td><td>${ex(x)}</td></tr>
+<tr><td>${x}<sup><i>n</i></sup> (<i>n</i> entier relatif, <i>n</i> ≠ 0 et −1)</td><td>${x}<sup><i>n</i>+1</sup>/(<i>n</i> + 1)</td><td><i>u</i>'/<i>u</i><sup>2</sup> (<i>u</i> ≠ 0)</td><td>−1/<i>u</i></td></tr>
 <tr><td>1/${x} (${x} &gt; 0)</td><td>ln ${x}</td><td>1/${x}<sup>2</sup></td><td>−1/${x}</td></tr>
 <tr><td>1/√${x}</td><td>2√${x}</td><td>cos ${x} ; sin ${x}</td><td>sin ${x} ; −cos ${x}</td></tr>
 <tr><td><i>u</i>' ${ex('u')}</td><td>${ex('u')}</td><td><i>u</i>'/<i>u</i> (<i>u</i> &gt; 0)</td><td>ln <i>u</i></td></tr>
-<tr><td><i>u</i>' <i>u</i><sup><i>n</i></sup></td><td><i>u</i><sup><i>n</i>+1</sup>/(<i>n</i> + 1)</td><td><i>u</i>'/√<i>u</i></td><td>2√<i>u</i></td></tr></tbody></table></div>
+<tr><td><i>u</i>' <i>u</i><sup><i>n</i></sup></td><td><i>u</i><sup><i>n</i>+1</sup>/(<i>n</i> + 1)</td><td><i>u</i>'/√<i>u</i> (<i>u</i> &gt; 0)</td><td>2√<i>u</i></td></tr>
+<tr><td colspan="2">(<i>v</i>' ∘ <i>u</i>) × <i>u</i>' (cas général)</td><td colspan="2"><i>v</i> ∘ <i>u</i></td></tr></tbody></table></div>
+<p><b>Opérations</b> : si <i>F</i> et <i>G</i> sont des primitives de <i>f</i> et <i>g</i>, alors <i>F</i> + <i>G</i> est une primitive de <i>f</i> + <i>g</i>, et <i>kF</i> une primitive de <i>kf</i>. Attention : il n'existe <b>aucune formule</b> pour la primitive d'un produit ou d'un quotient ; il faut reconnaître une forme du tableau.</p>
 <p><b>Méthode</b> : on reconnaît une forme du tableau, quitte à ajuster une constante. Exemple : ${x}${ex('x²')} = ½ × 2${x}${ex('x²')}, de la forme ½ <i>u</i>'${ex('u')} : une primitive est ½ ${ex('x²')}. On vérifie toujours en dérivant.</p>`,
       autrement: "Trouver une primitive, c'est jouer aux devinettes : « quelle fonction, une fois dérivée, donne celle-ci ? ». Le tableau est ta liste de réponses, et la dérivée te sert de vérification.",
     },
@@ -201,12 +206,14 @@ const primitives = {
       t: 'L\'équation y\' = ay',
       html: `<p class="def">Les solutions sur ℝ de l'équation <b><i>y</i>' = <i>ay</i></b> (<i>a</i> réel) sont les fonctions ${x} ↦ <i>C</i>${ex('ax')}, où <i>C</i> est une constante réelle.</p>
 <p>Avec la condition <i>y</i>(0) = <i>y</i><sub>0</sub>, l'unique solution est ${x} ↦ <i>y</i><sub>0</sub>${ex('ax')}.</p>
+<p>Si <i>f</i> et <i>g</i> sont solutions de <i>y</i>' = <i>ay</i>, alors <i>f</i> + <i>g</i> et <i>kf</i> le sont aussi.</p>
 <p>Exemple : la désintégration radioactive. Le nombre de noyaux <i>N</i>(<i>t</i>) vérifie <i>N</i>' = −λ<i>N</i> : la vitesse de disparition est proportionnelle au nombre de noyaux présents. Donc <i>N</i>(<i>t</i>) = <i>N</i><sub>0</sub>${ex('−λt')}.</p>`,
       autrement: "y' = ay veut dire : plus il y en a, plus ça change vite. C'est la loi des intérêts composés, des bactéries qui se divisent, ou des noyaux radioactifs qui disparaissent : la solution est toujours une exponentielle.",
     },
     {
       t: 'Les équations y\' = ay + b et y\' = ay + f',
       html: `<p class="def">Pour <i>a</i> ≠ 0, les solutions de <b><i>y</i>' = <i>ay</i> + <i>b</i></b> sont les fonctions ${x} ↦ <i>C</i>${ex('ax')} − <i>b</i>/<i>a</i>. La fonction constante −<i>b</i>/<i>a</i> est la <b>solution d'équilibre</b>.</p>
+<p>Exemple simple : <i>y</i>' = <i>y</i> + 1 a pour solutions ${x} ↦ <i>C</i>${ex(x)} − 1 ; celle qui vérifie <i>g</i>(0) = 1 donne <i>C</i> − 1 = 1, donc <i>g</i>(${x}) = 2${ex(x)} − 1.</p>
 <p><b>Exemple : refroidissement.</b> Un plat à 90 °C refroidit dans une pièce à 20 °C : <i>T</i>' = −0,1(<i>T</i> − 20), soit <i>T</i>' = −0,1<i>T</i> + 2. Les solutions sont <i>T</i>(<i>t</i>) = 20 + <i>C</i>${ex('−0,1t')}. Avec <i>T</i>(0) = 90 : <i>C</i> = 70, donc <i>T</i>(<i>t</i>) = 20 + 70${ex('−0,1t')}, qui tend vers 20 °C.</p>
 <p class="def">Pour <b><i>y</i>' = <i>ay</i> + <i>f</i></b> : si <i>g</i> est une solution particulière (elle est donnée dans l'énoncé), les solutions sont les fonctions <i>g</i> + <i>C</i>${ex('ax')}.</p>
 <p>Exemple : <i>y</i>' = −<i>y</i> + 2${x}. On vérifie que <i>g</i>(${x}) = 2${x} − 2 est solution : <i>g</i>' = 2 et −<i>g</i> + 2${x} = 2. Les solutions sont ${x} ↦ 2${x} − 2 + <i>C</i>${ex('−x')}.</p>`,
@@ -318,6 +325,7 @@ const primitives = {
       ['Dériver pour vérifier', 'Une primitive se vérifie en 10 secondes : dérive-la.'],
       ['Ajuster la constante', 'Si la forme u\'eᵘ ou u\'/u est « presque » là, multiplie et divise par le nombre qui manque.'],
       ['Réciter les solutions', 'y\' = ay → Ce^(ax) ; y\' = ay + b → Ce^(ax) − b/a.'],
+      ['Revoir la 1re', 'Les exercices de ce chapitre utilisent beaucoup l\'exponentielle et la trigonométrie de 1re : révise leurs dérivées.'],
       ['Interpréter', 'Dans un problème concret, termine par la limite : vers quel équilibre la grandeur se stabilise-t-elle ?'],
     ],
   },
