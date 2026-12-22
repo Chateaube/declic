@@ -109,6 +109,24 @@ export const META = {
   "nq": 10,
   "file": "maths-analyse.js"
  },
+ "maths-trigo": {
+  "title": "Fonctions trigonométriques",
+  "duree": "Environ 3 h",
+  "nq": 10,
+  "file": "maths-analyse-2.js"
+ },
+ "maths-primitives": {
+  "title": "Primitives et équations différentielles",
+  "duree": "Environ 4 h",
+  "nq": 10,
+  "file": "maths-analyse-2.js"
+ },
+ "maths-integrale": {
+  "title": "Calcul intégral",
+  "duree": "Environ 4 h",
+  "nq": 10,
+  "file": "maths-analyse-2.js"
+ },
  "svt-genetique": {
   "title": "Génétique : méiose, fécondation et brassage",
   "duree": "Environ 3 h",
