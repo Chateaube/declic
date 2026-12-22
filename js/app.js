@@ -14,14 +14,16 @@ import { GO } from './content/grand-oral.js';
 import { ETLV } from './content/etlv-stmg.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
+import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
 import { BANQUE } from './content/banque.js';
 import { ficheHtml, legendeHtml } from './fiche.js';
+import { envoyer, vider } from './envoi.js';
 import { EXPERIENCES } from './content/experiences.js';
 import { generateFiche, ficheToText, EXEMPLE_COURS } from './generator.js';
 import { icon, mascot } from './icons.js';
 import { esc, strip, norm, lsGet, lsSet, dateFr } from './util.js';
-import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, ENT_PROVIDER, ENT_NOM } from './config.js';
+import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, ENT_PROVIDER, ENT_NOM, INSCRIPTION_LIBRE } from './config.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -37,7 +39,7 @@ const LEVELS = [[0, 'Curieux'], [100, 'Explorateur'], [250, 'Stratège'], [500, 
 const S = {
   store: null, user: null, profile: null,
   progress: new Map(), quiz: [], fav: new Set(), fiches: [],
-  filiere: lsGet('filiere', 'stmg'), query: '', editFiche: null, guided: null,
+  act: [], filiere: lsGet('filiere', 'stmg'), query: '', editFiche: null, guided: null,
 };
 
 // ---------------------------------------------------------------------
@@ -110,18 +112,33 @@ const subjColor = (s) => `var(--${s.couleur})`;
 // ---------------------------------------------------------------------
 async function loadUserData() {
   S.user = S.store.user();
-  S.progress = new Map(); S.quiz = []; S.fav = new Set(); S.fiches = []; S.profile = null;
+  S.progress = new Map(); S.quiz = []; S.fav = new Set(); S.fiches = []; S.act = []; S.profile = null;
   if (S.user) {
     try {
-      const [profile, prog, quiz, fav, fiches] = await Promise.all([S.store.getProfile(), S.store.getProgress(), S.store.getQuizResults(), S.store.getFavorites(), S.store.listFiches()]);
-      S.profile = profile; S.quiz = quiz; S.fav = new Set(fav); S.fiches = fiches;
+      await vider(S.store, S.user.id);
+      const [act, profile, prog, quiz, fav, fiches] = await Promise.all([S.store.getActivites(), S.store.getProfile(), S.store.getProgress(), S.store.getQuizResults(), S.store.getFavorites(), S.store.listFiches()]);
+      S.profile = profile; S.act = act; S.quiz = quiz; S.fav = new Set(fav); S.fiches = fiches;
       prog.forEach((r) => { if (!S.progress.has(r.chapter_id)) S.progress.set(r.chapter_id, new Map()); S.progress.get(r.chapter_id).set(r.rubrique, r.done_at); });
       if (profile?.filiere) S.filiere = profile.filiere;
     } catch (e) { toast(e.message || 'Impossible de charger tes données.', 'error'); }
   }
   applyLook(); renderAccount();
 }
+const equipe = () => ['prof', 'direction'].includes(S.profile?.role);
+// Suivi d'un exercice : chaque réponse est enregistrée, même si l'élève s'arrête en route.
+function suivre(c, type, exo = 0) {
+  const a = { id: crypto.randomUUID(), chapter_id: c.id, type, exo, score: 0, total: 0, fini: false, duree: 0, detail: [], created_at: new Date().toISOString() }, t0 = Date.now(); let timer = null;
+  return (score, total, fini, detail) => {
+    if (!S.user || equipe()) return;
+    Object.assign(a, { score, total, fini, detail, duree: Math.min(14400, Math.round((Date.now() - t0) / 1000)), updated_at: new Date().toISOString() });
+    if (!S.act.includes(a)) S.act.unshift(a);
+    clearTimeout(timer); const uid = S.user.id, go = () => envoyer(S.store, uid, 'act', { ...a });
+    if (fini) go(); else timer = setTimeout(go, 1200);
+  };
+}
+const meilleurGuide = (id, k) => S.act.filter((a) => a.type === 'guide' && a.chapter_id === id && a.exo === k && a.fini).reduce((m, a) => Math.max(m, +a.score), -1);
 function renderAccount() {
+  const nv = $('.nav-suivi'); if (nv) { nv.hidden = !equipe(); $('.nav-extra').hidden = equipe(); $('.nav-fiches').hidden = equipe(); }
   const b = $('#accountBtn');
   if (S.user) { const p = S.profile?.pseudo || 'Mon espace'; b.innerHTML = `<span class="avatar">${esc(p.charAt(0).toUpperCase())}</span><span class="lbl">${esc(p)}</span>`; b.href = '#espace'; }
   else { b.innerHTML = `${icon('user')}<span class="lbl">Connexion</span>`; b.href = '#connexion'; }
@@ -147,6 +164,7 @@ function chapterCard(id) {
 }
 
 function pageHome() {
+  if (equipe()) return go('suivi');
   const pilots = Object.keys(META);
   if (!S.user) {
     main().innerHTML = `
@@ -157,7 +175,7 @@ function pageHome() {
         <p class="lead">DÉCLIC t'accompagne chapitre par chapitre : un cours expliqué de plusieurs façons, des fiches, des cartes mentales, des schémas à manipuler, des quiz corrigés et des sujets type bac.</p>
         ${RESERVE_ELEVES ? `<p class="small muted">Réservé aux élèves inscrits.</p>` : ''}
         ${demoBtns()}
-        <div class="row-btns">${ENT_PROVIDER ? `<button class="btn big" id="entBtn">${icon('user')} Me connecter avec l'${esc(ENT_NOM)}</button><a class="btn ghost big" href="#connexion">Autre connexion</a>` : `<a class="btn big" href="#connexion">Me connecter</a><a class="btn ghost big" href="#inscription">Créer mon compte élève</a>`}</div>
+        <div class="row-btns">${ENT_PROVIDER ? `<button class="btn big" id="entBtn">${icon('user')} Me connecter avec l'${esc(ENT_NOM)}</button><a class="btn ghost big" href="#connexion">Autre connexion</a>` : `<a class="btn big" href="#connexion">Me connecter</a>${INSCRIPTION_LIBRE ? '<a class="btn ghost big" href="#inscription">Créer mon compte élève</a>' : ''}`}</div>
       </div>
       <div class="hero-art">${mascot(220)}<div class="float f1">${icon('check')} Quiz réussi</div><div class="float f2">${icon('flame')} +40 XP</div><div class="float f3">${icon('star')} Badge débloqué</div></div>
     </section>
@@ -214,13 +232,39 @@ async function chooseFiliere(f) {
   go('matieres');
 }
 
+// Philosophie : une seule page pour les deux voies, filtrée selon la filière
+function pagePhilo(arg) {
+  if (arg && GUIDES_PHILO[arg]) {
+    main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › <a href="#philo">Philosophie</a> › Entraînement guidé</nav><div id="ph"></div>`;
+    return rGuide({ id: arg }, $('#ph'));
+  }
+  const tech = S.filiere.startsWith('stmg'), V = EPREUVE[tech ? 'techno' : 'generale'], N = NOTIONS.filter((n) => !tech || n.techno);
+  const steps = (L) => `<ol class="go-steps">${L.map(([t, d, x]) => `<li><b>${esc(t)}<br><span class="pill small">${esc(d)}</span></b><span>${esc(x)}</span></li>`).join('')}</ol>`;
+  main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › Philosophie</nav>
+  <section class="page-head"><h1>${icon('brain')} Philosophie</h1><p class="lead">${esc(V.nom)} : ${V.notions} notions, 4 heures, coefficient ${V.coef}. Trois sujets au choix : deux dissertations ou une explication de texte.</p></section>
+  <section class="card ph-alerte"><h2>⚠️ Nouveau au bac 2027 : la langue peut te coûter la moyenne</h2><p>Une copie dont l'orthographe, la syntaxe, l'organisation et le vocabulaire sont défaillants <b>ne peut pas obtenir la moyenne</b>, même si les idées sont bonnes. Garde 20 minutes pour relire.</p>
+    <details><summary><b>Ma liste de relecture</b></summary><ul>${RELECTURE.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details><p class="small"><a href="${V.url}" target="_blank" rel="noopener">Texte officiel (BO spécial n° 4 du 17 septembre 2026) ↗</a></p></section>
+  <section class="card"><h2>${icon('compass')} M'entraîner pas à pas</h2><p class="small muted">Tu construis un vrai sujet de bac, étape par étape, avec des indices et un modèle.</p>
+    ${(tech ? ['philo-debattre', 'philo-durkheim', 'philo-heureux'] : ['philo-heureux', 'philo-durkheim', 'philo-debattre']).map((id) => `<a class="sv-e" href="#philo--${id}"><span><b>${esc(GUIDES_PHILO[id][0].titre)}</b><span class="small muted">${esc(GUIDES_PHILO[id][0].source)} · 30 min</span></span>${icon('arrow')}</a>`).join('')}</section>
+  <section class="card"><h2>${icon('pen')} Réussir la dissertation</h2>${steps(PH_METHODE.dissertation)}<h3>Les 5 étapes de l'introduction</h3><p>${PH_METHODE.intro.map(([a, b], i) => `<b>${i + 1}. ${esc(a)}</b> : ${esc(b)}`).join('<br>')}</p><h3>À éviter</h3><ul>${PH_METHODE.eviter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
+  <section class="card"><h2>${icon('eye')} Réussir l'explication de texte</h2><p>${esc(V.texte)} Tu n'as pas besoin de connaître l'auteur : tout est dans le texte.</p>${steps(PH_METHODE.texte)}</section>
+  <section class="card"><h2>${icon('book')} Les ${V.notions} notions</h2><p class="small muted">Lis la question, réponds dans ta tête, puis ouvre. Les idées d'auteurs sont résumées, ce ne sont pas des citations.</p>
+    ${N.map((n) => `<details class="ph-n" id="ph-${n.k}" ${arg === n.k ? 'open' : ''}><summary><b>${esc(n.nom)}</b><span>${esc(n.q)}</span></summary>
+      <p><mark class="ph-m m1">Définition</mark> ${esc(n.def)}</p><p><mark class="ph-m m2">À distinguer</mark></p><ul>${n.dist.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p><mark class="ph-m m3">Trois idées d'auteurs</mark></p><ul>${n.auteurs.map(([a, i]) => `<li><b>${esc(a)}</b> : ${esc(i)}</li>`).join('')}</ul>
+      <p><mark class="ph-m m4">Un exemple à réutiliser</mark> ${esc(n.ex)}</p><p class="small"><b>Déjà tombé :</b><br>${n.sujets.map(esc).join('<br>')}</p></details>`).join('')}</section>
+  <section class="card"><h2>${icon('layers')} Les repères : des couples de mots qui débloquent</h2><p class="small muted">Quand tu ne sais pas quoi dire sur un sujet, cherche lequel de ces couples s'applique : il donne souvent le problème ou la troisième partie.</p>
+    ${REPERES.map(([t, d, x]) => `<details class="ph-n"><summary><b>${esc(t)}</b></summary><p>${esc(d)}</p><p><mark class="ph-m m4">Exemple</mark> ${esc(x)}</p></details>`).join('')}</section>
+  <section class="card"><h2>${icon('user')} Si tu vas au rattrapage</h2><p>20 minutes de préparation, 10 minutes d'exposé au maximum, 10 minutes d'entretien au maximum. En candidat individuel, c'est toi qui prépares et apportes la liste de ce que tu as étudié${tech ? ' (les textes et les questions associées)' : ', avec l\'œuvre'}. Demande à ton professeur de la vérifier avant le mois de juin.</p></section>`;
+  if (arg && $('#ph-' + arg)) setTimeout(() => $('#ph-' + arg).scrollIntoView(), 60);
+}
 function pageMatieres() {
   main().innerHTML = `<section class="page-head"><h1>Les matières</h1>
     <div class="seg" role="tablist">${Object.entries(FILIERES).map(([k, f]) => `<button role="tab" aria-selected="${k === S.filiere}" data-f="${k}">${f.nom}</button>`).join('')}</div></section>
   <div class="grid3">${SUBJECTS.filter((s) => s.filiere === S.filiere).map((s) => {
     const ready = s.chapitres.filter((c) => c.id).length;
     return `<a class="scard" href="#matiere-${s.id}" style="--c:${subjColor(s)}"><span class="sicon">${icon(s.icon)}</span><b>${esc(s.nom)}</b><span class="muted small">${s.chapitres.length} chapitres · ${ready} disponible${ready > 1 ? 's' : ''}</span></a>`;
-  }).join('')}${S.filiere.startsWith('stmg') ? `<a class="scard" href="#etlv" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>ETLV (anglais)</b><span class="muted small">Les axes reliés aux chapitres de STMG</span></a>` : ''}</div>`;
+  }).join('')}${S.filiere !== 'stmg1' ? `<a class="scard" href="#philo" style="--c:var(--corail)"><span class="sicon">${icon('brain')}</span><b>Philosophie</b><span class="muted small">${S.filiere === 'stmg' ? 7 : 17} notions · méthode · sujets guidés</span></a>` : ''}${S.filiere.startsWith('stmg') ? `<a class="scard" href="#etlv" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>ETLV (anglais)</b><span class="muted small">Les axes reliés aux chapitres de STMG</span></a>` : ''}</div>`;
   $$('.seg button').forEach((b) => b.onclick = async () => { S.filiere = b.dataset.f; lsSet('filiere', S.filiere); if (S.user && S.profile) { S.profile.filiere = S.filiere; try { await S.store.updateProfile({ filiere: S.filiere }); } catch (e) { /* non bloquant */ } } pageMatieres(); });
 }
 
@@ -659,54 +703,59 @@ function rEssentiel(c, el) {
     <div class="es-atoi"><p class="pill">✏️ À toi</p>${qHtml(m.atoi, reg(m.atoi))}</div></section>`).join('')}
   <p class="small muted">Ton professeur, ton manuel ou ton cours de soutien n'utilisent pas toujours la même méthode : c'est normal. Au bac, toute méthode correcte et bien justifiée rapporte les points. Garde celle que tu comprends le mieux.</p></div>`;
   $$('[data-next]', el).forEach((b) => b.onclick = () => { const h = b.previousElementSibling.querySelector('li[hidden]'); if (h) h.hidden = false; if (!b.previousElementSibling.querySelector('li[hidden]')) b.remove(); });
-  const fb = (box, ok, q) => { box.querySelector('.es-fb').innerHTML = `<p class="${ok ? 'ok' : 'ko'}">${ok ? '✅ Bravo !' : '❌ Pas tout à fait.'} ${esc(q.e)}</p>${!ok && q.rappel ? `<p class="es-rappel">📌 <b>Rappel :</b> ${esc(q.rappel)}</p>` : ''}`; };
+  const note = suivre(c, 'essentiel'), vus = new Map();
+  const fb = (box, ok, q, rep) => { const k = +box.dataset.k, v = vus.get(k) || { n: q.pre ? 'Base de 1re' : 'Méthode', q: q.q.slice(0, 140), ok: false, fx: [] }; v.ok = ok; if (!ok) v.fx = [...v.fx, String(rep).slice(0, 60)].slice(-4); vus.set(k, v); const V = [...vus.values()]; note(V.filter((x) => x.ok).length, Q.length, vus.size === Q.length, V);
+    box.querySelector('.es-fb').innerHTML = `<p class="${ok ? 'ok' : 'ko'}">${ok ? '✅ Bravo !' : '❌ Pas tout à fait.'} ${esc(q.e)}</p>${!ok && q.rappel ? `<p class="es-rappel">📌 <b>Rappel :</b> ${esc(q.rappel)}</p>` : ''}`; };
   $$('.es-q', el).forEach((box) => { const q = Q[+box.dataset.k];
-    box.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => { box.querySelectorAll('[data-i]').forEach((x) => x.disabled = true); b.classList.add(+b.dataset.i === q.a ? 'on' : 'ko'); fb(box, +b.dataset.i === q.a, q); });
-    const nb = box.querySelector('[data-num]'); if (nb) nb.onclick = () => { const v = parseFloat(box.querySelector('.es-in').value.replace(',', '.').replace('−', '-')); fb(box, Math.abs(v - q.rep) <= (q.tol || 0.01), q); };
+    box.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => { box.querySelectorAll('[data-i]').forEach((x) => x.disabled = true); b.classList.add(+b.dataset.i === q.a ? 'on' : 'ko'); fb(box, +b.dataset.i === q.a, q, q.o[+b.dataset.i]); });
+    const nb = box.querySelector('[data-num]'); if (nb) nb.onclick = () => { const v = parseFloat(box.querySelector('.es-in').value.replace(',', '.').replace('−', '-')); fb(box, Math.abs(v - q.rep) <= (q.tol || 0.01), q, box.querySelector('.es-in').value); };
   });
 }
 // Exercice guidé type bac : question par question, indices payants, rédaction modèle, score
 function rGuide(c, el, k = 0) {
-  const all = GUIDES[c.id], G = all[k], key = `guide-${c.id}-${k}`;
-  const st = G.questions.map(() => ({ ind: 0, err: 0, ok: false, vu: false }));
+  const all = GUIDES[c.id] || GUIDES_PHILO[c.id], G = all[k], key = `guide-${c.id}-${k}`;
+  const st = G.questions.map(() => ({ ind: 0, err: 0, ok: false, vu: false, fx: [] })), note = suivre(c, 'guide', k);
+  const meil = S.user ? meilleurGuide(c.id, k) : parseFloat(String(lsGet(key, '-1')).replace(',', '.'));
   let t0 = null, timer = null;
   const pts = (q, s) => s.ok && !s.vu ? q.points * [1, 0.75, 0.5][s.ind] * (q.verif.o ? Math.max(0, 1 - s.err / (q.verif.o.length - 1)) : 1) : 0;
   const total = () => G.questions.reduce((a, q, i) => a + pts(q, st[i]), 0);
   el.innerHTML = `<div class="gd">
   ${all.length > 1 ? `<div class="row-btns">${all.map((g, i) => `<button class="btn small ${i === k ? '' : 'ghost'}" data-ex="${i}">Exercice ${i + 1}</button>`).join('')}</div>` : ''}
-  <section class="card"><h2>${esc(G.titre)}</h2><p class="small muted">⏱ ${G.duree} min · ${G.points} points (comme au bac) · meilleur score : <b id="gdBest">${lsGet(key, '—')}</b></p>
-  ${G.enonce}<p class="small"><b>Notions en jeu :</b> ${G.notions.map(esc).join(' · ')}</p>
-  <p class="small">Mode d'emploi : cherche chaque question sur ton brouillon, tape ton résultat. Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. Dans les questions à choix, une mauvaise réponse coûte aussi des points. Puis compare ta rédaction avec le modèle.</p>
+  <section class="card"><h2>${esc(G.titre)}</h2><p class="small muted">⏱ ${G.duree} min · ${G.points} points${G.philo ? ' d\'entraînement' : ' (comme au bac)'} · meilleur score : <b id="gdBest">${meil >= 0 ? String(meil).replace('.', ',') : '—'}</b></p>
+  ${G.source ? `<p class="small muted">${esc(G.source)}. Correction rédigée pour DÉCLIC : une proposition, pas la seule réponse possible.</p>` : ''}${G.enonce}<p class="small"><b>Notions en jeu :</b> ${G.notions.map(esc).join(' · ')}</p>
+  <p class="small">Mode d'emploi : ${G.philo ? 'écris d\'abord ta réponse au brouillon, puis choisis.' : 'cherche chaque question sur ton brouillon, tape ton résultat.'} Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. Dans les questions à choix, une mauvaise réponse coûte aussi des points. Puis compare ta rédaction avec le modèle.</p>
   <div class="row-btns"><button class="btn" id="gdGo">▶ Lancer le chrono</button><span id="gdChrono" class="pill">0:00</span><span class="pill">Score : <b id="gdScore">0</b> / ${G.points}</span></div></section>
   ${G.questions.map((q, i) => `<section class="card gd-q" data-i="${i}"><h3>Question ${i + 1} <small class="muted">· ${q.points} pt · ≈ ${q.temps} min</small></h3><p>${q.q}</p>
-    ${q.verif.type === 'qcm' ? `<div class="es-opts">${q.verif.o.map((o, j) => `<button class="btn ghost small" data-o="${j}">${esc(o)}</button>`).join('')}</div>` : `<div class="row-btns"><input type="text" inputmode="decimal" class="es-in" aria-label="Ton résultat"><button class="btn small" data-chk>Vérifier</button></div>`}
+    ${q.verif.type === 'qcm' ? `<div class="es-opts">${q.verif.o.map((o, j) => [o, j]).sort(() => (q.verif.o.length > 2 ? Math.random() - .5 : 0)).map(([o, j]) => `<button class="btn ghost small" data-o="${j}">${esc(o)}</button>`).join('')}</div>` : `<div class="row-btns"><input type="text" inputmode="decimal" class="es-in" aria-label="Ton résultat"><button class="btn small" data-chk>Vérifier</button></div>`}
     <div class="gd-fb" aria-live="polite"></div>
     <div class="row-btns"><button class="btn ghost small" data-ind>💡 Indice</button><button class="btn ghost small" data-sol>Voir la rédaction modèle</button></div>
     <div class="gd-ind"></div><div class="gd-sol" hidden><p class="small"><b>✍️ Rédaction modèle</b></p><div class="gd-red">${q.redaction}</div>${q.piege ? `<p class="es-rappel">⚠️ <b>Piège :</b> ${esc(q.piege)}</p>` : ''}</div></section>`).join('')}
   <section class="card" id="gdFin" hidden></section>
   ${VRAIS_SUJETS[c.id] ? `<section class="card"><h2>${icon('pen')} De vrais sujets de bac sur ce thème</h2><ul>${VRAIS_SUJETS[c.id].map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">Cherche la date dans les <a href="https://www.apmep.fr/Annales-Terminale-Generale" target="_blank" rel="noopener">annales de l'APMEP</a> : énoncés et corrigés gratuits.</p></section>` : ''}</div>`;
   $$('[data-ex]', el).forEach((b) => b.onclick = () => rGuide(c, el, +b.dataset.ex));
+  const trace = () => note(Math.round(total() * 100) / 100, G.points, st.every((x) => x.ok || x.vu), G.questions.map((q, i) => ({ n: 'Question ' + (i + 1), q: strip(q.q).slice(0, 140), ok: st[i].ok && !st[i].vu, vu: st[i].vu, ind: st[i].ind, fx: st[i].fx.slice(-4) })).filter((d) => d.ok || d.vu || d.ind || d.fx.length));
   const upd = () => {
+    trace();
     const s = Math.round(total() * 100) / 100; $('#gdScore', el).textContent = String(s).replace('.', ',');
     if (st.every((x) => x.ok || x.vu)) {
-      clearInterval(timer); const best = parseFloat(String(lsGet(key, '0')).replace(',', '.')) || 0;
+      clearInterval(timer); const best = Math.max(0, meil || 0);
       if (s > best) { lsSet(key, String(s).replace('.', ',')); $('#gdBest', el).textContent = String(s).replace('.', ','); }
       const f = $('#gdFin', el); f.hidden = false;
-      f.innerHTML = `<h2>Bilan : ${String(s).replace('.', ',')} / ${G.points}</h2><p>${s >= G.points * 0.8 ? 'Très bien : tu es prêt pour ce type d\'exercice au bac.' : s >= G.points / 2 ? 'Bon début. Refais l\'exercice dans quelques jours sans indice.' : 'Revois « L\'essentiel bac » de ce chapitre, puis recommence : la 2e fois va beaucoup plus vite.'}</p><p class="small">Pour t'entraîner sur de vrais sujets : <a href="https://www.apmep.fr/Annales-Terminale-Generale" target="_blank" rel="noopener">annales corrigées de l'APMEP</a>.</p>`;
+      f.innerHTML = `<h2>Bilan : ${String(s).replace('.', ',')} / ${G.points}</h2><p>${s >= G.points * 0.8 ? 'Très bien : tu es prêt pour ce type d\'exercice au bac.' : s >= G.points / 2 ? 'Bon début. Refais l\'exercice dans quelques jours sans indice.' : G.philo ? 'Relis la méthode et les notions, puis recommence.' : 'Revois « L\'essentiel bac » de ce chapitre, puis recommence : la 2e fois va beaucoup plus vite.'}</p>${G.philo ? '<p>Maintenant, rédige l\'introduction complète sur ta copie, puis relis la langue : c\'est là que se joue la moyenne.</p>' : '<p class="small">Pour t\'entraîner sur de vrais sujets : <a href="https://www.apmep.fr/Annales-Terminale-Generale" target="_blank" rel="noopener">annales corrigées de l\'APMEP</a>.</p>'}`;
     }
   };
   $('#gdGo', el).onclick = () => { if (timer) return; t0 = Date.now(); timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); const ch = $('#gdChrono', el); if (!ch) return clearInterval(timer); ch.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}${s > G.duree * 60 ? ' ⚠️' : ''}`; }, 1000); };
   $$('.gd-q', el).forEach((box) => {
     const i = +box.dataset.i, q = G.questions[i], s = st[i], fb = $('.gd-fb', box);
     const good = () => { s.ok = true; fb.innerHTML = `<p class="ok">✅ Juste ! ${s.vu ? '' : `(+${String(pts(q, s)).replace('.', ',')} pt)`} Compare maintenant ta rédaction avec le modèle.</p>`; $('.gd-sol', box).hidden = false; box.querySelectorAll('input,[data-o],[data-chk],[data-ind]').forEach((x) => x.disabled = true); upd(); };
-    const bad = () => { fb.innerHTML = '<p class="ko">❌ Ce n\'est pas ça. Vérifie ton calcul ou prends un indice.</p>'; };
-    box.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { if (+b.dataset.o === q.verif.a) { b.classList.add('on'); good(); } else { b.classList.add('ko'); b.disabled = true; s.err++; bad(); } });
+    const bad = (rep) => { s.fx.push(String(rep).slice(0, 60)); trace(); fb.innerHTML = `<p class="ko">❌ Ce n'est pas ça. ${G.philo ? 'Relis la question' : 'Vérifie ton calcul'} ou prends un indice.</p>`; };
+    box.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { if (+b.dataset.o === q.verif.a) { b.classList.add('on'); good(); } else { b.classList.add('ko'); b.disabled = true; s.err++; bad(q.verif.o[+b.dataset.o]); } });
     const chk = $('[data-chk]', box); if (chk) chk.onclick = () => {
       const raw = $('.es-in', box).value.trim().replace(/\s/g, '').replace(/,/g, '.').replace(/−/g, '-');
       const m = raw.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/); const val = m ? parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(raw);
-      if (!isNaN(val) && Math.abs(val - q.verif.rep) <= q.verif.tol) good(); else bad();
+      if (!isNaN(val) && Math.abs(val - q.verif.rep) <= q.verif.tol) good(); else if (raw) bad($('.es-in', box).value.trim());
     };
-    $('[data-ind]', box).onclick = () => { if (s.ind >= q.indices.length) return; $('.gd-ind', box).insertAdjacentHTML('beforeend', `<p class="es-rappel">💡 ${esc(q.indices[s.ind])}</p>`); s.ind++; if (s.ind >= q.indices.length) $('[data-ind]', box).disabled = true; };
+    $('[data-ind]', box).onclick = () => { if (s.ind >= q.indices.length) return; $('.gd-ind', box).insertAdjacentHTML('beforeend', `<p class="es-rappel">💡 ${esc(q.indices[s.ind])}</p>`); s.ind++; trace(); if (s.ind >= q.indices.length) $('[data-ind]', box).disabled = true; };
     $('[data-sol]', box).onclick = () => { if (!s.ok) { s.vu = true; fb.innerHTML = '<p class="small muted">Correction affichée : 0 point pour cette question. Lis-la, puis refais la question seul(e) sur ton brouillon.</p>'; box.querySelectorAll('input,[data-o],[data-chk],[data-ind]').forEach((x) => x.disabled = true); } $('.gd-sol', box).hidden = false; upd(); };
   });
 }
@@ -949,7 +998,7 @@ function rQuiz(c, el) {
         const notions = [...new Set(res.filter((r) => !r.ok).map((r) => r.n))];
         S.quiz.unshift({ chapter_id: c.id, score: ok, total: n, wrong_notions: notions, created_at: new Date().toISOString() });
         markDone(c.id, 'quiz');
-        if (S.user) { try { await S.store.saveQuiz(c.id, ok, n, notions); } catch (e) { /* hors ligne */ } }
+        if (S.user) { if (!equipe()) await envoyer(S.store, S.user.id, 'quiz', [c.id, ok, n, notions, new Date().toISOString()]); }
       },
       again: () => rQuiz(c, el), more: `<a class="btn ghost" href="#chapitre-${c.id}--fiche">Relire la fiche</a>` });
   };
@@ -1214,6 +1263,7 @@ function buildIndex() {
     c.sections.forEach((x, i) => INDEX.push({ href: `#chapitre-${c.id}--cours`, title: `${c.title} · ${x.t}`, sub: s.nom, text: strip(x.html) + ' ' + x.autrement, w: 2 }));
     c.defs.forEach((d) => INDEX.push({ href: `#chapitre-${c.id}--cours`, title: d[0], sub: `Définition · ${s.nom}`, text: strip(d[1]), w: 4 }));
   });
+  NOTIONS.forEach((n) => INDEX.push({ href: `#philo--${n.k}`, title: n.nom, sub: 'Philosophie · Terminale', text: [n.q, n.def, ...n.dist, ...n.auteurs.flat(), ...n.sujets].join(' '), w: 3 }));
   SUBJECTS.forEach((s) => { INDEX.push({ href: `#matiere-${s.id}`, title: s.nom, sub: FILIERES[s.filiere].nom, text: s.chapitres.map((c) => c.t).join(' '), w: 3 }); s.chapitres.filter((c) => !c.id).forEach((c) => INDEX.push({ href: `#matiere-${s.id}`, title: c.t, sub: `${s.nom} · bientôt`, text: '', w: 1 })); });
 }
 function search(q) {
@@ -1343,7 +1393,7 @@ function editor(fiche) {
 // Espace élève
 // ---------------------------------------------------------------------
 function needLogin(what) {
-  main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Connecte-toi pour accéder à ${what}</h2><p class="muted">Ton compte garde tes résultats, ta progression, tes favoris et tes fiches, sur tous tes appareils.</p><div class="row-btns center"><a class="btn" href="#connexion">Me connecter</a><a class="btn ghost" href="#inscription">Créer un compte</a></div></div>`;
+  main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Connecte-toi pour accéder à ${what}</h2><p class="muted">Ton compte garde tes résultats, ta progression, tes favoris et tes fiches, sur tous tes appareils.</p><div class="row-btns center"><a class="btn" href="#connexion">Me connecter</a>${INSCRIPTION_LIBRE ? '<a class="btn ghost" href="#inscription">Créer un compte</a>' : ''}</div></div>`;
 }
 function pageEspace() {
   if (!S.user) return needLogin('ton espace');
@@ -1365,7 +1415,7 @@ function pageEspace() {
         <p class="err" id="perr" role="alert"></p><button class="btn">Enregistrer mon profil</button></form></section>
     <section class="card"><h2>${icon('lock')} Sécurité</h2>
       ${S.store.mode === 'supabase' ? `<form id="pwf" novalidate><label class="field"><span>Nouveau mot de passe</span><input id="pw1" type="password" autocomplete="new-password" minlength="8"></label><label class="field"><span>Confirmation</span><input id="pw2" type="password" autocomplete="new-password"></label><p class="small muted">8 caractères minimum, avec au moins une lettre et un chiffre.</p><p class="err" id="pwerr" role="alert"></p><button class="btn ghost">Changer mon mot de passe</button></form>` : '<p class="muted">En mode démo, les mots de passe ne sont pas gérés.</p>'}
-      <hr><button class="btn ghost danger" id="reset">Effacer mes résultats et ma progression</button>
+      ${S.store.mode === 'supabase' ? '<hr><p class="small muted">Tes résultats sont visibles par tes professeurs et la direction, pour t\'aider là où tu bloques. Pour faire effacer tes données, demande à la direction.</p>' : '<hr><button class="btn ghost danger" id="reset">Effacer mes résultats et ma progression</button>'}
       <hr><button class="btn ghost" id="logout">${icon('logout')} Me déconnecter</button></section>
   </div>`;
   $('#pf').onsubmit = async (e) => {
@@ -1382,7 +1432,7 @@ function pageEspace() {
   };
   $$('[data-open]').forEach((b) => b.onclick = () => { const f = S.fiches.find((x) => x.id === b.dataset.open); S.editFiche = { id: f.id, titre: f.titre, matiere: f.matiere, contenu: JSON.parse(JSON.stringify(f.contenu || {})) }; go('generateur'); });
   $$('[data-del]').forEach((b) => { let sure = false; b.onclick = async () => { if (!sure) { sure = true; b.textContent = 'Confirmer'; return; } try { await S.store.deleteFiche(b.dataset.del); S.fiches = S.fiches.filter((x) => x.id !== b.dataset.del); toast('Fiche supprimée.', 'success'); pageEspace(); } catch (e) { toast(e.message, 'error'); } }; });
-  let sureR = false; $('#reset').onclick = async () => { if (!sureR) { sureR = true; $('#reset').textContent = 'Confirmer : tout effacer'; return; } try { await S.store.resetResults(); S.progress = new Map(); S.quiz = []; toast('Résultats effacés.', 'success'); pageEspace(); } catch (e) { toast(e.message, 'error'); } };
+  let sureR = false; if ($('#reset')) $('#reset').onclick = async () => { if (!sureR) { sureR = true; $('#reset').textContent = 'Confirmer : tout effacer'; return; } try { await S.store.resetResults(); S.progress = new Map(); S.quiz = []; S.act = []; toast('Résultats effacés.', 'success'); pageEspace(); } catch (e) { toast(e.message, 'error'); } };
   $('#logout').onclick = async () => { await S.store.signOut(); toast('Tu es déconnecté. À bientôt !', 'success'); go('accueil'); };
   bindVoicePanel();
 }
@@ -1401,18 +1451,18 @@ function pageInscription() {
   if (S.user) return go('espace');
   authShell('Créer mon compte', `<form id="f" novalidate>
     <label class="field"><span>Pseudo</span><input id="ps" maxlength="40" autocomplete="nickname" required></label>
-    <label class="field"><span>Code de ma classe</span><input id="cc" autocomplete="off" autocapitalize="characters" required></label><p class="small muted">Donné par ton professeur ou la vie scolaire. Sans ce code, l'inscription est refusée.</p>
+    <label class="field"><span>Code de ma classe</span><input id="cc" autocomplete="off" autocapitalize="characters"></label><p class="small muted">Donné par ton professeur ou la vie scolaire. Laisse vide seulement si la direction a préparé ton compte.</p>
     <label class="field"><span>Adresse e-mail</span><input id="em" type="email" autocomplete="email" required></label>
     ${pwField('pw', 'Mot de passe', 'new-password')}<p class="small muted">8 caractères minimum, avec au moins une lettre et un chiffre.</p>
     ${pwField('pw2', 'Confirmer le mot de passe', 'new-password')}
     <fieldset class="field"><legend>Ma filière</legend><div class="radios">${Object.entries(FILIERES).map(([k, f]) => `<label><input type="radio" name="fil" value="${k}" ${k === S.filiere ? 'checked' : ''}> ${f.nom}</label>`).join('')}</div></fieldset>
-    <label class="check"><input type="checkbox" id="ok"> J'accepte que DÉCLIC enregistre mon pseudo, mon adresse e-mail et mes résultats pour suivre ma progression. Je peux les effacer à tout moment.</label>
+    <label class="check"><input type="checkbox" id="ok"> J'accepte que DÉCLIC enregistre mon pseudo, mon adresse e-mail et mes résultats pour suivre ma progression. Mes professeurs et la direction peuvent les voir pour m'aider.</label>
     <p class="err" id="err" role="alert"></p><button class="btn big wide" id="sub">Créer mon compte</button>
     <p class="center small">Déjà inscrit ? <a href="#connexion">Me connecter</a></p></form>`);
   $('#f').onsubmit = async (e) => {
     e.preventDefault();
     const pseudo = $('#ps').value.trim(), email = $('#em').value.trim(), pw = $('#pw').value, pw2 = $('#pw2').value, filiere = $('[name=fil]:checked').value, code = $('#cc').value.trim().toUpperCase();
-    const err = !pseudo ? 'Choisis un pseudo.' : !code ? 'Indique le code de ta classe.' : !emailOk(email) ? 'Adresse e-mail invalide.' : (S.store.mode === 'supabase' && pwCheck(pw)) || (pw !== pw2 ? 'Les deux mots de passe ne correspondent pas.' : '') || (!$('#ok').checked ? 'Coche la case pour accepter l\'enregistrement de tes résultats.' : '');
+    const err = !pseudo ? 'Choisis un pseudo.' : !emailOk(email) ? 'Adresse e-mail invalide.' : (S.store.mode === 'supabase' && pwCheck(pw)) || (pw !== pw2 ? 'Les deux mots de passe ne correspondent pas.' : '') || (!$('#ok').checked ? 'Coche la case pour accepter l\'enregistrement de tes résultats.' : '');
     if (err) { $('#err').textContent = err; return; }
     const b = $('#sub'); busy(b, true, 'Création du compte…');
     try {
@@ -1425,14 +1475,14 @@ function pageInscription() {
 function pageConnexion() {
   if (S.user) return go('espace');
   authShell('Me connecter', `${ENT_PROVIDER ? `<button class="btn big wide" id="entBtn">Me connecter avec l'${esc(ENT_NOM)}</button><p class="center small muted">ou avec mon adresse e-mail</p>` : ''}<form id="f" novalidate>
-    <label class="field"><span>Adresse e-mail</span><input id="em" type="email" autocomplete="email" required></label>
+    <label class="field"><span>Identifiant (ou adresse e-mail)</span><input id="em" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required></label>
     ${pwField('pw', 'Mot de passe', 'current-password')}
     <p class="err" id="err" role="alert"></p><button class="btn big wide" id="sub">Me connecter</button>
-    <p class="center small"><a href="#mdp-oublie">Mot de passe oublié ?</a> · <a href="#inscription">Créer un compte</a></p></form>`);
+    <p class="center small"><a href="#mdp-oublie">Mot de passe oublié ?</a> ${INSCRIPTION_LIBRE ? ' · <a href="#inscription">Créer un compte</a>' : ''}</p>${INSCRIPTION_LIBRE ? '' : '<p class="center small muted">Ton identifiant et ton mot de passe te sont donnés par ton établissement.</p>'}</form>`);
   bindEnt();
   $('#f').onsubmit = async (e) => {
     e.preventDefault(); const email = $('#em').value.trim(), pw = $('#pw').value;
-    if (!emailOk(email)) { $('#err').textContent = 'Adresse e-mail invalide.'; return; }
+    if (!email) { $('#err').textContent = 'Saisis ton identifiant.'; return; }
     if (S.store.mode === 'supabase' && !pw) { $('#err').textContent = 'Saisis ton mot de passe.'; return; }
     const b = $('#sub'); busy(b, true, 'Connexion…');
     try { await S.store.signIn({ email, password: pw }); await loadUserData(); toast('Content de te revoir !', 'success'); go('accueil'); }
@@ -1440,7 +1490,7 @@ function pageConnexion() {
   };
 }
 function pageMdpOublie() {
-  authShell('Mot de passe oublié', `<form id="f" novalidate><p class="muted">Indique ton adresse : tu recevras un lien pour choisir un nouveau mot de passe.</p>
+  authShell('Mot de passe oublié', `<form id="f" novalidate><p class="muted">Si tu te connectes avec un identifiant (sans adresse e-mail), demande un nouveau mot de passe à la direction. Avec une adresse e-mail, tu recevras un lien.</p>
     <label class="field"><span>Adresse e-mail</span><input id="em" type="email" autocomplete="email" required></label>
     <p class="err" id="err" role="alert"></p><button class="btn big wide" id="sub">Recevoir le lien</button><p class="center small"><a href="#connexion">Retour à la connexion</a></p></form>`);
   $('#f').onsubmit = async (e) => {
@@ -1469,9 +1519,15 @@ function notFound() { main().innerHTML = `<div class="empty">${mascot(110, 'calm
 // ---------------------------------------------------------------------
 function demoBtns() {
   if (S.store.mode === 'supabase') return '';
-  return `<div class="demo-enter card"><b>${icon('play')} Essayer la démo sans créer de compte</b><div class="row-btns">${Object.entries(FILIERES).map(([k, f]) => `<button class="btn" data-demo="${k}">${esc(f.nom)}</button>`).join('')}</div><p class="small muted" style="margin:0">Tu pourras changer de classe dans « Mon espace ».</p></div>`;
+  return `<div class="demo-enter card"><b>${icon('play')} Essayer la démo sans créer de compte</b><div class="row-btns">${Object.entries(FILIERES).map(([k, f]) => `<button class="btn" data-demo="${k}">${esc(f.nom)}</button>`).join('')}<button class="btn ghost" data-demo-prof>Espace prof (élèves fictifs)</button></div><p class="small muted" style="margin:0">Tu pourras changer de classe dans « Mon espace ».</p></div>`;
 }
 function bindDemo() {
+  $$('[data-demo-prof]').forEach((b) => b.onclick = async () => {
+    const email = 'demo-direction@declic.local';
+    try { await S.store.signIn({ email }); } catch (e) { await S.store.signUp({ email, pseudo: 'Direction', filiere: 'generale' }); }
+    await S.store.updateProfile({ role: 'direction', nom: 'Direction (démo)' });
+    location.hash = '#suivi'; setTimeout(() => location.reload(), 50);
+  });
   $$('[data-demo]').forEach((b) => b.onclick = async () => {
     const f = b.dataset.demo, email = 'demo-' + f + '@declic.local';
     try { await S.store.signIn({ email }); } catch (e) { await S.store.signUp({ email, pseudo: 'Démo', filiere: f, code: 'DEMO' }); }
@@ -1483,11 +1539,11 @@ function bindDemo() {
 function pageReserve() {
   authShell('Espace réservé aux élèves', `<p>Les cours, fiches, quiz et sujets de DÉCLIC sont réservés aux élèves inscrits${ETABLISSEMENT ? ` (${esc(ETABLISSEMENT)})` : ''}.</p>
   ${ENT_PROVIDER ? `<button class="btn big wide" id="entBtn">Me connecter avec l'${esc(ENT_NOM)}</button>` : ''}
-  <div class="row-btns"><a class="btn ${ENT_PROVIDER ? 'ghost' : ''}" href="#connexion">Me connecter</a><a class="btn ghost" href="#inscription">Créer mon compte élève</a></div>
-  <p class="small muted">Pour créer ton compte, demande le code de ta classe à ton professeur ou à la vie scolaire.</p>${demoBtns()}`);
+  <div class="row-btns"><a class="btn ${ENT_PROVIDER ? 'ghost' : ''}" href="#connexion">Me connecter</a>${INSCRIPTION_LIBRE ? '<a class="btn ghost" href="#inscription">Créer mon compte élève</a>' : ''}</div>
+  <p class="small muted">${INSCRIPTION_LIBRE ? 'Pour créer ton compte, demande le code de ta classe à ton professeur ou à la vie scolaire.' : 'Ton identifiant et ton mot de passe te sont donnés par ton établissement.'}</p>${demoBtns()}`);
   bindEnt(); bindDemo();
 }
-const ROUTES = { etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   TIMERS.forEach(clearInterval); TIMERS = []; hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }
   let h = decodeURIComponent(location.hash.slice(1));
@@ -1502,6 +1558,8 @@ function route() {
   if (h.startsWith('chapitre-')) { const [id, tab] = h.slice(9).split('--'); page = 'chapitre'; arg = [id, tab]; }
   else if (h.startsWith('matiere-')) { page = 'matiere'; arg = h.slice(8); }
   else if (h.startsWith('fiche-')) { page = 'fiche'; arg = h.slice(6); }
+  else if (h.startsWith('suivi--')) { page = 'suivi-eleve'; arg = h.slice(7); }
+  else if (h === 'philo' || h.startsWith('philo--')) { page = 'philo'; arg = h.slice(7); }
   else if (h.startsWith('etlv--')) { page = 'etlv'; arg = h.slice(6); }
   else if (h.startsWith('programme-')) { page = 'programme'; arg = h.slice(10); }
   else if (h.startsWith('carte-')) { page = 'carte'; arg = h.slice(6); }
@@ -1509,7 +1567,7 @@ function route() {
   else if (h.startsWith('epreuve-')) { page = 'epreuve'; arg = h.slice(8); }
   else if (h === 'dossiers' || h.startsWith('dossiers-')) { page = 'dossiers'; arg = h.slice(9); }
   if (page !== 'chapitre' || (S.guided && arg[0] !== S.guided.id)) { if (page !== 'chapitre') S.guided = null; }
-  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' ? 'matieres' : page === 'fiche' ? 'fiches' : page)));
+  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' ? 'matieres' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
   const OPEN = ['accueil', 'connexion', 'inscription', 'mdp-oublie', 'nouveau-mdp', 'qualite', 'sources'];
   if (RESERVE_ELEVES && !S.user && !OPEN.includes(page)) { pageReserve(); main().focus({ preventScroll: true }); return; }
   const need = page === 'chapitre' ? [arg[0]] : page === 'fiche' ? [arg] : page === 'recherche' ? Object.keys(META)
@@ -1530,6 +1588,8 @@ function route() {
   else if (page === 'examen') pageExamen(arg);
   else if (page === 'epreuve') pageEpreuve(arg);
   else if (page === 'dossiers') pageDossiers(arg);
+  else if (page === 'suivi-eleve') pageEquipe('pageEleve', arg);
+  else if (page === 'philo') pagePhilo(arg);
   else if (page === 'etlv') pageEtlv(arg);
   else (ROUTES[page] || notFound)();
   if (!h.includes('--') || !h.startsWith('chapitre-')) window.scrollTo(0, 0);
@@ -1540,6 +1600,12 @@ function route() {
 // ---------------------------------------------------------------------
 // Démarrage
 // ---------------------------------------------------------------------
+async function pageEquipe(quoi, arg) {
+  if (!equipe()) return notFound();
+  main().innerHTML = `<div class="empty loading">${mascot(80, 'calme')}<p>Chargement du suivi…</p></div>`;
+  const at = location.hash, m = await import('./suivi.js');
+  if (location.hash === at) m[quoi]({ S, main: main(), META, SUBJECTS, FILIERES, subjectOf, toast, icon }, arg);
+}
 async function boot() {
   applyLookEarly();
   S.store = await createStore();

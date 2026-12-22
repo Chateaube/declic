@@ -26,6 +26,10 @@ export function frError(e) {
   return 'Une erreur est survenue. Réessaie dans un instant.';
 }
 
+// Les comptes créés par la direction utilisent un identifiant (prenom.nom) sans adresse e-mail.
+const DOMAINE_COMPTES = 'declic.invalid';
+const versEmail = (x) => (x.includes('@') ? x : x.trim().toLowerCase() + '@' + DOMAINE_COMPTES);
+
 class StoreError extends Error {}
 const fail = (msg) => { throw new StoreError(msg); };
 
@@ -45,6 +49,8 @@ async function supabaseStore() {
     listeners.forEach((f) => f(user));
   });
   const need = () => { if (!user) fail('Connecte-toi pour enregistrer ta progression.'); return user.id; };
+  const tout = async (table, cols, ordre) => { let out = [], i = 0; for (;;) { const d = await q(sb.from(table).select(cols).order(ordre, { ascending: false }).range(i, i + 999)); out = out.concat(d); if (d.length < 1000) return out; i += 1000; } };
+  const PROFIL = 'pseudo,filiere,couleur,mode,created_at,role,nom,classe,classes_suivies';
   const q = async (p) => { const { data, error } = await p; if (error) fail(frError(error)); return data; };
 
   return {
@@ -63,7 +69,7 @@ async function supabaseStore() {
       return { needsConfirmation: !data.session };
     },
     async signIn({ email, password }) {
-      const { error } = await sb.auth.signInWithPassword({ email, password });
+      const { error } = await sb.auth.signInWithPassword({ email: versEmail(email), password });
       if (error) fail(frError(error));
     },
     async signInEnt(provider) {
@@ -81,11 +87,11 @@ async function supabaseStore() {
     },
     async getProfile() {
       if (!user) return null;
-      return q(sb.from('profiles').select('pseudo,filiere,couleur,mode,created_at').eq('id', user.id).single());
+      return q(sb.from('profiles').select(PROFIL).eq('id', user.id).single());
     },
     async updateProfile(patch) {
       const id = need();
-      return q(sb.from('profiles').update(patch).eq('id', id).select('pseudo,filiere,couleur,mode,created_at').single());
+      return q(sb.from('profiles').update(patch).eq('id', id).select(PROFIL).single());
     },
     async getProgress() {
       if (!user) return [];
@@ -95,9 +101,27 @@ async function supabaseStore() {
       const id = need();
       await q(sb.from('progress').upsert({ user_id: id, chapter_id, rubrique }, { onConflict: 'user_id,chapter_id,rubrique', ignoreDuplicates: true }));
     },
-    async saveQuiz(chapter_id, score, total, wrong_notions) {
+    async saveQuiz(chapter_id, score, total, wrong_notions, created_at = new Date().toISOString()) {
       const id = need();
-      await q(sb.from('quiz_results').insert({ user_id: id, chapter_id, score, total, wrong_notions }));
+      await q(sb.from('quiz_results').insert({ user_id: id, chapter_id, score, total, wrong_notions, created_at }));
+    },
+    async saveActivite(a) { const id = need(); await q(sb.from('activites').upsert({ ...a, user_id: id })); },
+    async getActivites() {
+      if (!user) return [];
+      return q(sb.from('activites').select('id,chapter_id,type,exo,score,total,fini,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false }).limit(500));
+    },
+    // Espace professeur : les règles de la base ne renvoient que les élèves autorisés.
+    async suivi() {
+      const [profils, progress, quiz, activites] = await Promise.all([
+        tout('profiles', 'id,pseudo,nom,classe,filiere,role,classes_suivies,created_at', 'created_at'), tout('progress', 'user_id,chapter_id,rubrique,done_at', 'done_at'),
+        tout('quiz_results', 'user_id,chapter_id,score,total,wrong_notions,created_at', 'created_at'), tout('activites', 'user_id,chapter_id,type,exo,score,total,fini,duree,detail,updated_at', 'updated_at')]);
+      return { profils, progress, quiz, activites };
+    },
+    async comptes(body) {
+      const { data, error } = await sb.functions.invoke('comptes', { body });
+      if (error) { let m = ''; try { m = (await error.context.json()).erreur; } catch (e) { /* rien */ } fail(m || frError(error)); }
+      if (data.erreur) fail(data.erreur);
+      return data;
     },
     async getQuizResults() {
       if (!user) return [];
@@ -126,11 +150,7 @@ async function supabaseStore() {
       const id = need();
       await q(sb.from('fiches').delete().eq('id', fid).eq('user_id', id));
     },
-    async resetResults() {
-      const id = need();
-      await q(sb.from('progress').delete().eq('user_id', id));
-      await q(sb.from('quiz_results').delete().eq('user_id', id));
-    },
+    async resetResults() { fail('Demande à la direction pour effacer tes résultats.'); },
     async report({ chapter_id, rubrique, message }) {
       const id = need();
       await q(sb.from('signalements').insert({ user_id: id, chapter_id, rubrique, message }));
@@ -182,7 +202,11 @@ function demoStore() {
       const d = D();
       if (!d.progress.some((r) => r.chapter_id === chapter_id && r.rubrique === rubrique)) { d.progress.push({ chapter_id, rubrique, done_at: new Date().toISOString() }); save(); }
     },
-    async saveQuiz(chapter_id, score, total, wrong_notions) { D().quiz.unshift({ chapter_id, score, total, wrong_notions, created_at: new Date().toISOString() }); save(); },
+    async saveQuiz(chapter_id, score, total, wrong_notions, created_at = new Date().toISOString()) { D().quiz.unshift({ chapter_id, score, total, wrong_notions, created_at }); save(); },
+    async saveActivite(a) { const d = D(); d.act = (d.act || []).filter((x) => x.id !== a.id); d.act.unshift(a); d.act = d.act.slice(0, 200); save(); },
+    async getActivites() { return user ? (D().act || []).slice() : []; },
+    async suivi() { return (await import('./demo-suivi.js')).donneesFictives(); },
+    async comptes(b) { if (b.action === 'supprimer') return { ok: true }; return { comptes: (b.noms || ['Élève fictif']).map((nom) => ({ nom, identifiant: nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.'), mdp: 'exemple-1234-demo' })) }; },
     async getQuizResults() { return user ? D().quiz.slice() : []; },
     async getFavorites() { return user ? D().fav.slice() : []; },
     async toggleFavorite(id, on) { const d = D(); d.fav = d.fav.filter((x) => x !== id); if (on) d.fav.push(id); save(); },
@@ -194,7 +218,7 @@ function demoStore() {
       save(); return { id: f.id };
     },
     async deleteFiche(id) { const d = D(); d.fiches = d.fiches.filter((x) => x.id !== id); save(); },
-    async resetResults() { const d = D(); d.progress = []; d.quiz = []; save(); },
+    async resetResults() { const d = D(); d.progress = []; d.quiz = []; d.act = []; save(); },
     async report(r) { (db.reports ||= []).unshift({ ...r, user: user?.id || null, created_at: new Date().toISOString() }); save(); },
   };
 }

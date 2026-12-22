@@ -90,4 +90,6 @@ export const SUBJECTS = [
     ] },
 ];
 
-export const subjectOf = (chapterId) => SUBJECTS.find((s) => s.chapitres.some((c) => c.id === chapterId));
+// La philosophie a sa propre page (#philo), commune aux deux voies.
+const PHILO = { id: 'philo', nom: 'Philosophie', couleur: 'corail', icon: 'brain', chapitres: [] };
+export const subjectOf = (chapterId) => (String(chapterId).startsWith('philo-') ? PHILO : null) || SUBJECTS.find((s) => s.chapitres.some((c) => c.id === chapterId));

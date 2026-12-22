@@ -637,3 +637,27 @@ u.cx-cause,u.cx-cons,u.cx-nuan,u.cx-illu{color:var(--c);text-decoration-thicknes
 .gd .card{margin-top:12px}.gd-red{font-family:'Kalam','Patrick Hand',cursive;background:#fffdf5;border-left:4px solid #1f8a4c;padding:8px 12px;border-radius:8px;line-height:1.6}
 .gd-fb .ok{color:#1f6f3c}.gd-fb .ko{color:#a32020}.gd .es-in{max-width:150px}
 pre{overflow-x:auto;max-width:100%}
+
+/* Suivi des élèves */
+[hidden]{display:none!important}
+.sv-tabs{margin:0 0 12px}.sv-f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sv-f label{font-size:13px;color:var(--muted)}.sv-f select{display:block;width:100%;min-height:44px;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 8px}
+.sv-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.sv-k .card{padding:12px;margin:0}.sv-k b{display:block;font-size:24px;line-height:1.2}.sv-k span{font-size:13px;color:var(--muted)}
+main>.card{margin-bottom:12px}
+.sv-bl{list-style:none;margin:0 0 10px;padding:0}.sv-bl>li{padding:12px 0;border-top:1px solid var(--line)}.sv-bl>li:first-child{border:0}.sv-bl .plus{display:none}.sv-bl p{margin:6px 0 0}.sv-bl .bar>span{background:var(--ko)}
+.sv-bt{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}.sv-bt span{white-space:nowrap;font-weight:600}
+.sv-bl summary{cursor:pointer;color:var(--accent);font-size:14px;padding:6px 0}
+.sv-e code,.sv-bl code,.sv-t code{background:var(--accent-soft);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.sv-e{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.sv-e>span>b,.sv-e>span>.muted{display:block}
+.sv-r{text-align:right;flex:none;display:grid;gap:4px;justify-items:end}
+.sv-b{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+.sv-aide{color:var(--ko)}.sv-absent,.sv-jamais{color:light-dark(#8a5a00,#f3c26b)}.sv-progres,.sv-up{color:var(--ok)}.sv-ok,.sv-debut{color:var(--muted)}.sv-down{color:var(--ko)}
+.sv-c{width:100%;height:auto}.sv-c line{stroke:var(--line)}.sv-c .mid{stroke-dasharray:5 5}.sv-c polyline{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}.sv-c circle{fill:var(--accent);stroke:var(--card);stroke-width:2}.sv-c text{fill:var(--muted);font-size:15px}.sv-c .fin{fill:var(--ink);font-weight:700}
+.sv-t{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-bottom:12px}.sv-t>div{border:1.5px dashed var(--line);border-radius:10px;padding:10px;font-size:14px;break-inside:avoid}
+@media(max-width:600px){.sv-c text{font-size:22px}.sv-e .row-btns{flex-direction:column;align-items:stretch}}
+/* Philosophie */
+.ph-alerte{border:2px solid var(--ko)}
+.ph-n{border-top:1px solid var(--line);padding:4px 0}.ph-n summary{cursor:pointer;padding:10px 0;display:block}.ph-n summary b{display:block;font-size:18px}.ph-n summary span{color:var(--muted);font-size:15px}.ph-n summary::-webkit-details-marker{display:none}
+.ph-m{color:#241c3d;font-weight:600;padding:1px 8px;border-radius:6px}.m1{background:#bcdcff}.m2{background:#ffc9c2}.m3{background:#c3efd9}.m4{background:#ffdcb8}
+.ph-txt{margin:0 0 8px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0}
+.es-opts .btn{white-space:normal;text-align:left}

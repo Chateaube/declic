@@ -151,7 +151,6 @@ chaque chapitre par l'enseignant de la matière avant de le publier.
   Il lit le texte collé et les fichiers .txt / .md ; pour un PDF ou un Word, copier-coller le texte.
 - Pas encore de vidéos propres à DÉCLIC : l'onglet « Vidéos » propose une recherche prête
   à l'emploi et les ressources officielles.
-- Pas d'espace enseignant (suivi d'une classe) : c'est la prochaine étape naturelle.
 - Supprimer complètement un compte se fait pour l'instant depuis Supabase
   (Authentication → Users) ; l'élève peut effacer lui-même ses résultats.
 
@@ -166,3 +165,9 @@ chaque chapitre par l'enseignant de la matière avant de le publier.
 - Quiz et mini-jeu réunis : banque de questions par chapitre (quiz + `js/content/banque.js` + exemples à classer), questions à une ou plusieurs réponses, chemin de progression, temps fixé par question (20 s, 30 s si longue ou à plusieurs réponses, +10 s avec la lecture audio).
 - Chapitre en trois étapes (Comprendre, Mémoriser, S'entraîner), barre « rubrique suivante / chapitre suivant », indice et « Revoir cette partie » dans le quiz.
 - Page « L'épreuve » par matière (`#epreuve-<matière>`) : règles, méthode de l'écrit, sujets récents, Grand oral.
+
+## Suivi des élèves et comptes (décembre 2026)
+- Rôles dans `profiles.role` : `eleve`, `prof` (voit ses `classes_suivies`), `direction` (voit tout, crée les comptes). Règles dans `supabase/schema.sql`.
+- Mise en route : 1) lancer `schema.sql` ; 2) déployer la fonction `supabase/functions/comptes` ; 3) ajouter une ligne `invitations` avec l'e-mail de la direction et le rôle `direction` ; 4) remplir `js/config.js` ; 5) créer ce compte sur `#inscription` (sans code) ; 6) créer les élèves dans `#comptes`.
+- Les élèves se connectent avec un identifiant (prenom.nom), sans e-mail. `INSCRIPTION_LIBRE = false` masque l'inscription.
+- Pages : `#suivi`, `#suivi--<id>`, `#comptes`. Calculs : `js/analyse-suivi.js`. Envoi hors connexion : `js/envoi.js`. Démo : `js/demo-suivi.js` (élèves fictifs).

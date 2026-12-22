@@ -33,3 +33,9 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Décembre 2026 : exercices guidés pour les 13 chapitres de maths (2 pour maths-plans dont un vrai/faux, 2 pour maths-binomiale dont probabilités conditionnelles) et « L'essentiel bac » pour les 13. VRAIS_SUJETS (maths-guides.js) : sujets officiels par thème, d'après le sommaire de l'Annabac 2026 (Hatier), à retrouver sur l'APMEP. QCM guidé : chaque erreur coûte des points.
 - Algorithmes Python : seuil (maths-suites), balayage et dichotomie (maths-derivation). Vidéos Annabac : liens hatier-clic.fr/bac_mat_01 à 10, imprimés dans le livre, non testés.
 - Grand oral (grand-oral.js) : GO.expose (plan de 10 min), GO.echange, GO.eviter, GO.exemple (séismes et logarithme, exemple original).
+
+## Suivi et philosophie (23 décembre 2026)
+- La directrice veut de vrais comptes, l'évolution de chaque élève et ses blocages. Code prêt (voir README, dernière partie), testé en démo et règles SQL testées sur Postgres local. RESTE : projet Supabase à créer (connecteur Supabase proposé), déployer la fonction `comptes`, remplir config.js, tester pour de vrai.
+- Dépôt et fichiers de cours publics : la connexion protège les données des élèves, pas les textes de cours.
+- Philo : page `#philo` (js/content/philo.js), 17 notions en générale, 7 en STMG, repères, méthode, 3 sujets guidés (GUIDES_PHILO, affichés par rGuide). Règle nouvelle session 2027 (NS du 11-9-2026) : copie défaillante sur la langue = pas la moyenne. Livres vus : Annabac 2027 (Hatier), Spécial Bac Fiches Bac 2026 (Magnard).
+- Exercices guidés : options des QCM mélangées à l'affichage.

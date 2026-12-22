@@ -18,6 +18,8 @@ export const SUPABASE_ANON_KEY = '';
 // ---------------------------------------------------------------------
 // true : sans connexion, on ne voit que l'accueil et les pages de connexion.
 export const RESERVE_ELEVES = true;
+// false : la direction crée les comptes (page « Comptes ») ; pas de bouton « Créer mon compte ».
+export const INSCRIPTION_LIBRE = false;
 // Nom de l'établissement affiché sur l'accueil (laisser vide pour ne pas l'afficher).
 export const ETABLISSEMENT = '';
 // Signature du site.
