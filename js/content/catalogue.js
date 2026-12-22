@@ -88,7 +88,7 @@ export const META = {
  "maths-suites": {
   "title": "Les suites : récurrence et limites",
   "duree": "Environ 3 h",
-  "nq": 8,
+  "nq": 10,
   "file": "maths-suites.js"
  },
  "maths-limites-fonctions": {

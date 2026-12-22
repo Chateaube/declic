@@ -29,12 +29,13 @@ const limites = {
       t: 'Limite en un réel a',
       html: `<p class="def">${fx} tend vers +∞ quand ${x} tend vers <i>a</i> si ${fx} devient aussi grand que l'on veut dès que ${x} est assez proche de <i>a</i>. La droite d'équation ${x} = <i>a</i> est alors <b>asymptote verticale</b> à la courbe.</p>
 <p>Souvent, il faut distinguer la <b>limite à gauche</b> (${x} &lt; <i>a</i>) et la <b>limite à droite</b> (${x} &gt; <i>a</i>). Exemple : 1/${x} tend vers −∞ quand ${x} tend vers 0 par valeurs négatives, et vers +∞ par valeurs positives.</p>
+<p>Exemples de référence : 1/${x} tend vers +∞ quand ${x} → 0 avec ${x} &gt; 0, et vers −∞ avec ${x} &lt; 0 ; 1/${x}<sup>2</sup> tend vers +∞ en 0 des deux côtés.</p>
 <p><b>Méthode pour un quotient « nombre / 0 »</b> : le numérateur tend vers un nombre non nul ; on étudie le <b>signe du dénominateur</b> près de <i>a</i>. Exemple : (2${x} + 1)/(${x} − 1) quand ${x} → 1 par valeurs supérieures : le numérateur tend vers 3, le dénominateur tend vers 0 en restant positif, donc la limite est +∞.</p>`,
       autrement: "Une asymptote verticale, c'est un mur : plus on s'en approche, plus la courbe s'envole vers le haut ou plonge vers le bas, sans jamais le toucher.",
     },
     {
       t: 'Opérations et formes indéterminées',
-      html: `<p>On additionne, multiplie et divise les limites comme pour les suites, sauf dans les quatre <b>formes indéterminées</b> : « ∞ − ∞ », « 0 × ∞ », « ∞/∞ » et « 0/0 ». Il faut alors transformer l'écriture.</p>
+      html: `<p>On additionne, multiplie et divise les limites avec les <b>mêmes tableaux que pour les suites</b> (en +∞, en −∞ ou en un réel <i>a</i>), sauf dans les quatre <b>formes indéterminées</b> : « ∞ − ∞ », « 0 × ∞ », « ∞/∞ » et « 0/0 ». Il faut alors transformer l'écriture.</p>
 <ul><li><b>Polynôme en ±∞</b> : il a la même limite que son terme de plus haut degré. Exemple : ${x}<sup>3</sup> − 5${x}<sup>2</sup> + 1 = ${x}<sup>3</sup>(1 − 5/${x} + 1/${x}<sup>3</sup>) tend vers +∞ en +∞.</li>
 <li><b>Quotient de polynômes en ±∞</b> : on factorise en haut et en bas par le terme de plus haut degré. Exemple : (2${x}<sup>2</sup> − 3)/(${x}<sup>2</sup> + 1) = (2 − 3/${x}<sup>2</sup>)/(1 + 1/${x}<sup>2</sup>) tend vers 2 : asymptote <i>y</i> = 2.</li>
 <li><b>Racines</b> : on multiplie par l'expression conjuguée. Exemple : √(${x} + 1) − √${x} = 1/(√(${x} + 1) + √${x}) tend vers 0.</li></ul>`,
@@ -44,6 +45,7 @@ const limites = {
       t: 'Composition, comparaison et croissances comparées',
       html: `<p><b>Composition</b> : pour trouver la limite de <i>g</i>(<i>u</i>(${x})), on cherche d'abord la limite de <i>u</i>(${x}), puis la limite de <i>g</i> en ce point. Exemple : ${ex('−x²')} en +∞ : −${x}<sup>2</sup> tend vers −∞ et ${ex('X')} tend vers 0 quand X → −∞, donc ${ex('−x²')} tend vers 0.</p>
 <p><b>Comparaison</b> : si ${fx} ≥ <i>g</i>(${x}) et <i>g</i> tend vers +∞, alors <i>f</i> tend vers +∞. <b>Gendarmes</b> : si <i>g</i> ≤ <i>f</i> ≤ <i>h</i> et si <i>g</i> et <i>h</i> ont la même limite ℓ, alors <i>f</i> tend vers ℓ. Exemple : −1/${x} ≤ sin(${x})/${x} ≤ 1/${x} pour ${x} &gt; 0, donc sin(${x})/${x} tend vers 0 en +∞.</p>
+<p><b>Fonctions et suites</b> : si <i>u</i><sub><i>n</i></sub> = <i>f</i>(<i>n</i>) et si <i>f</i> tend vers ℓ en +∞, alors (<i>u</i><sub><i>n</i></sub>) tend aussi vers ℓ. Et si <i>u</i><sub><i>n</i></sub> tend vers <i>a</i> et <i>f</i> tend vers <i>b</i> en <i>a</i>, alors <i>f</i>(<i>u</i><sub><i>n</i></sub>) tend vers <i>b</i>.</p>
 <p class="def"><b>Croissances comparées</b> : en +∞, l'exponentielle l'emporte sur toute puissance de ${x} : ${ex(x)}/${x}<sup><i>n</i></sup> tend vers +∞ ; en −∞, ${x}<sup><i>n</i></sup>${ex(x)} tend vers 0.</p>`,
       autrement: "Dans la course vers l'infini, l'exponentielle est toujours la plus rapide : elle finit par écraser n'importe quelle puissance de x.",
     },
@@ -167,6 +169,7 @@ const limites = {
     'Comment calcule-t-on la limite d\'une fonction composée ?',
     'Pourquoi faut-il parfois distinguer limite à gauche et limite à droite ?',
   ],
+  english: [['limit', 'limite'], ['to tend to / to approach', 'tendre vers'], ['asymptote', 'asymptote'], ['indeterminate form', 'forme indéterminée'], ['squeeze theorem', 'théorème des gendarmes'], ['composite function', 'fonction composée']],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 3 « Limites de fonctions » (p. 74-107)', ''],
     ['Programmes de mathématiques du lycée (Éduscol)', 'https://eduscol.education.gouv.fr/1723/programmes-et-ressources-en-mathematiques-voie-gt'],

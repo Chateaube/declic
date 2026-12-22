@@ -647,6 +647,7 @@ function rCours(c, el) {
     <p class="small xp-sec">⚠️ ${esc(x.securite)}</p></aside>`).join('')}
   ${c.chezNous ? `<aside class="chez"><h2>🌍 Et chez nous ?</h2><p>${c.chezNous}</p></aside>` : ''}
   <section class="card defs"><h2>${icon('book')} Les définitions à connaître</h2><dl>${c.defs.map((d) => `<div><dt>${esc(d[0])}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></section>
+  ${c.english ? `<aside class="card etlv-box"><h2>🇬🇧 In English</h2><p class="small muted">Le manuel propose des pages « No problem! » en anglais : voici les mots clés du chapitre.</p><p class="etlv-mots">${c.english.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p></aside>` : ''}
   ${ETLV_CHAPITRES[c.id] ? `<aside class="card etlv-box"><h2>🇬🇧 En anglais (ETLV)</h2><p class="etlv-mots">${ETLV_CHAPITRES[c.id].mots.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p>
     <p class="small"><b>Pour l'oral d'ETLV :</b> ${ETLV_CHAPITRES[c.id].axes.map((n) => { const A = ETLV.annees['1re'].find((x) => x.n === n), L = LECONS_1RE[n]; return `<a class="pill small" href="#etlv--1re-${n}">${esc(A.fr)}${L ? ' · ' + esc(L.org) : ''}</a>`; }).join(' ')}</p></aside>` : ''}
   <div class="end-row"><button class="btn big ${done(c.id, 'cours') ? 'ghost' : ''}" id="understood">${icon('check')} ${done(c.id, 'cours') ? 'Cours terminé' : 'J\'ai compris ce cours'}</button></div>`;

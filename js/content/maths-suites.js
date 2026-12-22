@@ -21,21 +21,47 @@ export default {
     },
     {
       t: 'Le raisonnement par récurrence',
-      html: `<p>Pour démontrer qu'une propriété <i>P</i>(<i>n</i>) est vraie pour tout entier <i>n</i> ≥ <i>n</i><sub>0</sub> :</p>
-<div class="steps three"><div>Initialisation<span>on vérifie que <i>P</i>(<i>n</i><sub>0</sub>) est vraie</span></div><div>Hérédité<span>on suppose <i>P</i>(<i>n</i>) vraie pour un entier <i>n</i> ≥ <i>n</i><sub>0</sub> et on montre <i>P</i>(<i>n</i>+1)</span></div><div>Conclusion<span><i>P</i>(<i>n</i>) est vraie pour tout <i>n</i> ≥ <i>n</i><sub>0</sub></span></div></div>
-<p><b>Exemple.</b> Soit la suite définie par ${u(0)} = 2 et ${u('n+1')} = 0,5 ${u('n')} + 3. Montrons que pour tout <i>n</i>, ${u('n')} ≤ ${u('n+1')} ≤ 6.</p>
-<ul><li><b>Initialisation</b> : ${u(0)} = 2 et ${u(1)} = 0,5 × 2 + 3 = 4, donc ${u(0)} ≤ ${u(1)} ≤ 6.</li>
-<li><b>Hérédité</b> : supposons ${u('n')} ≤ ${u('n+1')} ≤ 6 pour un entier <i>n</i>. En multipliant par 0,5 &gt; 0 : 0,5 ${u('n')} ≤ 0,5 ${u('n+1')} ≤ 3. En ajoutant 3 : ${u('n+1')} ≤ ${u('n+2')} ≤ 6.</li>
-<li><b>Conclusion</b> : pour tout entier <i>n</i>, ${u('n')} ≤ ${u('n+1')} ≤ 6. La suite est croissante et majorée par 6.</li></ul>
-<p>Autre résultat classique démontré par récurrence, l'<b>inégalité de Bernoulli</b> : pour tout réel <i>a</i> &gt; 0 et tout entier <i>n</i>, (1 + <i>a</i>)<sup><i>n</i></sup> ≥ 1 + <i>na</i>.</p>`,
+      html: `<p class="def">Une <b>propriété</b> <i>P</i>(<i>n</i>) est une phrase qui dépend d'un entier naturel <i>n</i> et qui est soit vraie, soit fausse : une égalité (1 + 2 + … + <i>n</i> = <i>n</i>(<i>n</i> + 1)/2), une inégalité ((1 + <i>a</i>)<sup><i>n</i></sup> ≥ 1 + <i>na</i>) ou une phrase (« <i>n</i><sup>3</sup> − <i>n</i> est un multiple de 3 »).</p>
+<p class="def"><b>Principe de récurrence</b> : si <i>P</i>(<i>n</i><sub>0</sub>) est vraie, et si, pour tout entier <i>k</i> ≥ <i>n</i><sub>0</sub>, « <i>P</i>(<i>k</i>) vraie » entraîne « <i>P</i>(<i>k</i> + 1) vraie », alors <i>P</i>(<i>n</i>) est vraie pour tout entier <i>n</i> ≥ <i>n</i><sub>0</sub>.</p>
+<div class="steps three"><div>Initialisation<span>on vérifie que <i>P</i>(<i>n</i><sub>0</sub>) est vraie (souvent <i>n</i><sub>0</sub> = 0 ou 1)</span></div><div>Hérédité<span>on considère un entier <i>k</i> ≥ <i>n</i><sub>0</sub>, on suppose <i>P</i>(<i>k</i>) vraie (c'est l'<b>hypothèse de récurrence</b>) et on démontre <i>P</i>(<i>k</i> + 1)</span></div><div>Conclusion<span><i>P</i>(<i>n</i>) est vraie pour tout entier <i>n</i> ≥ <i>n</i><sub>0</sub></span></div></div>
+<p><b>Exemple.</b> Soit la suite définie par ${u(0)} = 2 et ${u('n+1')} = 0,5 ${u('n')} + 3. Montrons que, pour tout entier <i>n</i>, <i>P</i>(<i>n</i>) : « ${u('n')} ≤ ${u('n+1')} ≤ 6 » est vraie.</p>
+<ul><li><b>Initialisation</b> : ${u(0)} = 2 et ${u(1)} = 0,5 × 2 + 3 = 4, donc ${u(0)} ≤ ${u(1)} ≤ 6 : <i>P</i>(0) est vraie.</li>
+<li><b>Hérédité</b> : soit <i>k</i> un entier naturel tel que ${u('k')} ≤ ${u('k+1')} ≤ 6 (hypothèse de récurrence). En multipliant par 0,5 &gt; 0 : 0,5 ${u('k')} ≤ 0,5 ${u('k+1')} ≤ 3. En ajoutant 3 : ${u('k+1')} ≤ ${u('k+2')} ≤ 6 : <i>P</i>(<i>k</i> + 1) est vraie.</li>
+<li><b>Conclusion</b> : la propriété est vraie au rang 0 et héréditaire ; d'après le principe de récurrence, pour tout entier <i>n</i>, ${u('n')} ≤ ${u('n+1')} ≤ 6.</li></ul>
+<p>Autre résultat classique démontré par récurrence, l'<b>inégalité de Bernoulli</b> : pour tout réel <i>a</i> &gt; 0 et tout entier <i>n</i>, (1 + <i>a</i>)<sup><i>n</i></sup> ≥ 1 + <i>na</i>.</p>
+<p class="note"><b>Au bac</b>, l'énoncé ne précise pas toujours « par récurrence » : dès qu'on te demande de démontrer une propriété qui dépend d'un entier <i>n</i>, pense à ce raisonnement, et rédige les trois étapes.</p>`,
       autrement: 'C\'est l\'effet domino : on vérifie que le premier domino tombe (initialisation), puis que chaque domino qui tombe fait tomber le suivant (hérédité). Alors tous tombent.',
+    },
+    {
+      t: 'Comportement global : monotonie et bornes',
+      html: `<p class="def">Une suite (${u('n')}) est <b>croissante</b> si ${u('n+1')} ≥ ${u('n')} pour tout entier <i>n</i>, <b>décroissante</b> si ${u('n+1')} ≤ ${u('n')} pour tout <i>n</i>. Elle est <b>monotone</b> si elle est croissante ou décroissante.</p>
+<div class="tbl"><table><thead><tr><th>Méthode</th><th>Quand l'utiliser</th><th>Comment</th></tr></thead><tbody>
+<tr><td><b>Algébrique</b></td><td>toujours possible</td><td>signe de ${u('n+1')} − ${u('n')} ; ou, si tous les termes sont strictement positifs, comparer ${u('n+1')}/${u('n')} à 1</td></tr>
+<tr><td><b>Fonctionnelle</b></td><td>${u('n')} = <i>f</i>(<i>n</i>)</td><td>étudier les variations de <i>f</i> sur [0 ; +∞[ : la suite a le même sens de variation</td></tr>
+<tr><td><b>Par récurrence</b></td><td>${u('n+1')} = <i>f</i>(${u('n')})</td><td>démontrer « ${u('n+1')} ≥ ${u('n')} » (ou ≤) pour tout <i>n</i></td></tr></tbody></table></div>
+<p class="def">(${u('n')}) est <b>majorée</b> s'il existe un réel <i>M</i> (un <b>majorant</b>) tel que ${u('n')} ≤ <i>M</i> pour tout <i>n</i> ; <b>minorée</b> s'il existe un réel <i>m</i> (un <b>minorant</b>) tel que ${u('n')} ≥ <i>m</i> pour tout <i>n</i> ; <b>bornée</b> si elle est à la fois majorée et minorée.</p>
+<ul><li>Un majorant n'est pas unique : tout réel plus grand que <i>M</i> est aussi un majorant.</li>
+<li>Une suite croissante est minorée par son premier terme ; une suite décroissante est majorée par son premier terme.</li></ul>
+<p><b>Exemple.</b> ${u('n')} = 3 + 1/(<i>n</i> + 1). Comme 0 &lt; 1/(<i>n</i> + 1) ≤ 1, on a 3 &lt; ${u('n')} ≤ 4 : la suite est bornée. Et ${u('n+1')} − ${u('n')} = 1/(<i>n</i> + 2) − 1/(<i>n</i> + 1) &lt; 0 : elle est décroissante.</p>`,
+      autrement: 'Monotone, c\'est une suite qui va toujours dans le même sens. Bornée, c\'est une suite enfermée entre un plancher et un plafond.',
     },
     {
       t: 'Limite d\'une suite',
       html: `<p class="def">La suite (${u('n')}) a pour <b>limite +∞</b> si tout intervalle ]<i>A</i> ; +∞[ contient tous les termes de la suite à partir d'un certain rang.</p>
-<p class="def">La suite (${u('n')}) <b>converge vers le réel ℓ</b> si tout intervalle ouvert contenant ℓ contient tous les termes de la suite à partir d'un certain rang. Une suite qui ne converge pas est dite <b>divergente</b>.</p>
-<p>Exemples : <i>n</i>², √<i>n</i> tendent vers +∞ ; 1/<i>n</i> tend vers 0 ; (−1)<sup><i>n</i></sup> n'a pas de limite.</p>
-<p><b>Opérations sur les limites</b> : on peut additionner, multiplier et diviser les limites, sauf dans quatre <b>formes indéterminées</b> : « ∞ − ∞ », « 0 × ∞ », « ∞ / ∞ » et « 0 / 0 ». Il faut alors transformer l'écriture, souvent en factorisant par le terme dominant.</p>
+<p class="def">La suite (${u('n')}) <b>converge vers le réel ℓ</b> si tout intervalle ouvert contenant ℓ contient tous les termes de la suite à partir d'un certain rang. Autrement dit : pour tout <i>r</i> &gt; 0, il existe un rang <i>N</i> tel que, pour tout <i>n</i> ≥ <i>N</i>, |${u('n')} − ℓ| &lt; <i>r</i> (|${u('n')} − ℓ| est la distance entre ${u('n')} et ℓ). Cette limite est <b>unique</b>.</p>
+<p class="def">Une suite qui ne converge pas est <b>divergente</b> : soit elle tend vers +∞ (pour tout réel <i>A</i>, il existe un rang <i>N</i> à partir duquel ${u('n')} ≥ <i>A</i>) ou vers −∞, soit elle n'a pas de limite, comme (−1)<sup><i>n</i></sup>.</p>
+<p><b>Limites usuelles</b> (<i>k</i> entier ≥ 1) : <i>n</i><sup><i>k</i></sup> et √<i>n</i> tendent vers +∞ ; 1/<i>n</i><sup><i>k</i></sup> et 1/√<i>n</i> tendent vers 0.</p>
+<div class="tbl"><table><thead><tr><th>lim ${u('n')}</th><th>ℓ</th><th>ℓ</th><th>+∞</th><th>−∞</th><th>+∞</th></tr></thead><tbody>
+<tr><td>lim <i>v</i><sub><i>n</i></sub></td><td>ℓ'</td><td>±∞</td><td>+∞</td><td>−∞</td><td>−∞</td></tr>
+<tr><td><b>somme</b></td><td>ℓ + ℓ'</td><td>±∞</td><td>+∞</td><td>−∞</td><td><b>FI</b></td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>lim ${u('n')}</th><th>ℓ</th><th>ℓ ≠ 0</th><th>∞</th><th>0</th></tr></thead><tbody>
+<tr><td>lim <i>v</i><sub><i>n</i></sub></td><td>ℓ'</td><td>∞</td><td>∞</td><td>∞</td></tr>
+<tr><td><b>produit</b></td><td>ℓ × ℓ'</td><td>∞</td><td>∞</td><td><b>FI</b></td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>lim ${u('n')}</th><th>ℓ</th><th>ℓ</th><th>∞</th><th>ℓ ≠ 0 ou ∞</th><th>0</th><th>∞</th></tr></thead><tbody>
+<tr><td>lim <i>v</i><sub><i>n</i></sub></td><td>ℓ' ≠ 0</td><td>∞</td><td>ℓ'</td><td>0, de signe constant</td><td>0</td><td>∞</td></tr>
+<tr><td><b>quotient</b> ${u('n')}/<i>v</i><sub><i>n</i></sub></td><td>ℓ/ℓ'</td><td>0</td><td>∞</td><td>∞</td><td><b>FI</b></td><td><b>FI</b></td></tr></tbody></table></div>
+<p class="small">Quand le tableau donne « ∞ », la règle des signes dit si c'est +∞ ou −∞. FI = forme indéterminée.</p>
+<p><b>En résumé</b> : on peut additionner, multiplier et diviser les limites, sauf dans quatre <b>formes indéterminées</b> : « ∞ − ∞ », « 0 × ∞ », « ∞ / ∞ » et « 0 / 0 ». Il faut alors transformer l'écriture, souvent en factorisant par le terme dominant.</p>
 <p>Exemple : ${u('n')} = (3<i>n</i>² + <i>n</i>) / (<i>n</i>² + 1) = (3 + 1/<i>n</i>) / (1 + 1/<i>n</i>²) après division par <i>n</i>² ; le numérateur tend vers 3 et le dénominateur vers 1, donc ${u('n')} tend vers 3.</p>`,
       autrement: 'Une suite converge vers ℓ si, à partir d\'un moment, tous ses termes restent aussi près de ℓ qu\'on le veut. Elle tend vers +∞ si, à partir d\'un moment, ses termes dépassent n\'importe quel nombre choisi.',
     },
@@ -43,7 +69,10 @@ export default {
       t: 'Les théorèmes pour trouver une limite',
       html: `<ul><li><b>Comparaison</b> : si ${u('n')} ≥ <i>v</i><sub><i>n</i></sub> à partir d'un certain rang et si <i>v</i><sub><i>n</i></sub> tend vers +∞, alors ${u('n')} tend vers +∞ (de même vers −∞ avec ≤).</li>
 <li><b>Théorème des gendarmes</b> : si <i>v</i><sub><i>n</i></sub> ≤ ${u('n')} ≤ <i>w</i><sub><i>n</i></sub> à partir d'un certain rang et si (<i>v</i><sub><i>n</i></sub>) et (<i>w</i><sub><i>n</i></sub>) convergent vers le même réel ℓ, alors (${u('n')}) converge vers ℓ.<br>Exemple : −1/<i>n</i> ≤ sin(<i>n</i>)/<i>n</i> ≤ 1/<i>n</i> pour <i>n</i> ≥ 1, donc sin(<i>n</i>)/<i>n</i> tend vers 0.</li>
-<li><b>Convergence monotone</b> : toute suite croissante et majorée converge ; toute suite décroissante et minorée converge. Une suite croissante non majorée tend vers +∞.</li></ul>
+<li><b>Passage à la limite dans une inégalité</b> : si ${u('n')} ≤ <i>v</i><sub><i>n</i></sub> à partir d'un certain rang, et si les deux suites convergent vers ℓ et ℓ', alors ℓ ≤ ℓ'.</li>
+<li><b>Convergence monotone</b> : toute suite croissante et majorée par <i>M</i> converge vers une limite ℓ ≤ <i>M</i> ; toute suite décroissante et minorée par <i>m</i> converge vers une limite ℓ ≥ <i>m</i>. Attention : le théorème dit que la limite existe, pas qu'elle vaut <i>M</i>.</li>
+<li>Une suite croissante qui converge vers ℓ reste en dessous de ℓ : ${u('n')} ≤ ℓ pour tout <i>n</i>. Une suite croissante <b>non majorée</b> tend vers +∞ (décroissante non minorée : vers −∞).</li></ul>
+<p class="note"><b>Conjecturer</b> : on te demande souvent de deviner (conjecturer) le comportement d'une suite avec un tableau de valeurs ou un graphique, avant de le démontrer. Une conjecture est un résultat que l'on pense vrai mais qui n'est pas encore prouvé.</p>
 <p>Dans l'exemple de la partie 2, la suite est croissante et majorée par 6 : elle converge vers un réel ℓ. Comme la fonction <i>x</i> ↦ 0,5<i>x</i> + 3 est continue, ℓ vérifie ℓ = 0,5ℓ + 3, d'où <b>ℓ = 6</b>.</p>`,
       autrement: 'Quand on ne sait pas calculer directement une limite, on coince la suite : sous une suite qui part à l\'infini, entre deux suites qui vont au même endroit, ou on utilise le fait qu\'elle monte sans pouvoir dépasser un plafond.',
     },
@@ -60,18 +89,23 @@ export default {
     ['Suite arithmétique', `Suite telle que ${u('n+1')} = ${u('n')} + r ; terme général ${u('n')} = ${u(0)} + nr.`],
     ['Suite géométrique', `Suite telle que ${u('n+1')} = q × ${u('n')} ; terme général ${u('n')} = ${u(0)} × qⁿ.`],
     ['Raisonnement par récurrence', 'Démonstration en trois temps : initialisation, hérédité, conclusion.'],
-    ['Hérédité', 'Étape où l\'on montre que si P(n) est vraie, alors P(n+1) est vraie.'],
+    ['Hérédité', 'Étape où l\'on montre, pour tout entier k ≥ n₀, que si P(k) est vraie, alors P(k+1) est vraie.'],
+    ['Hypothèse de récurrence', 'Dans l\'hérédité, on suppose P(k) vraie pour un entier k ≥ n₀ fixé.'],
+    ['Suite monotone', 'Suite croissante (uₙ₊₁ ≥ uₙ) ou décroissante (uₙ₊₁ ≤ uₙ).'],
+    ['Suite bornée', 'Suite à la fois majorée et minorée.'],
     ['Suite convergente', 'Suite qui admet une limite finie ℓ.'],
     ['Suite divergente', 'Suite qui ne converge pas : elle tend vers ±∞ ou n\'a pas de limite.'],
     ['Forme indéterminée', 'Situation où les règles d\'opération ne permettent pas de conclure : ∞ − ∞, 0 × ∞, ∞/∞, 0/0.'],
-    ['Suite majorée', `Il existe un réel M tel que ${u('n')} ≤ M pour tout n.`],
+    ['Suite majorée', `Il existe un réel M (un majorant) tel que ${u('n')} ≤ M pour tout n.`],
+    ['Suite minorée', `Il existe un réel m (un minorant) tel que ${u('n')} ≥ m pour tout n.`],
     ['Théorème des gendarmes', 'Une suite encadrée par deux suites de même limite ℓ converge vers ℓ.'],
     ['Convergence monotone', 'Une suite croissante et majorée (ou décroissante et minorée) converge.'],
   ],
   fiche: {
     essentiel: [
       `Arithmétique : ${u('n')} = ${u(0)} + nr. Géométrique : ${u('n')} = ${u(0)} × qⁿ.`,
-      'Récurrence : initialisation, hérédité (on suppose P(n), on montre P(n+1)), conclusion.',
+      'Récurrence : initialisation P(n₀) ; hérédité (on suppose P(k) pour un k ≥ n₀, on montre P(k+1)) ; conclusion.',
+      'Monotonie : signe de uₙ₊₁ − uₙ, quotient uₙ₊₁/uₙ comparé à 1 (termes > 0), variations de f si uₙ = f(n), ou récurrence.',
       'Converger vers ℓ : à partir d\'un rang, tous les termes sont dans n\'importe quel intervalle ouvert contenant ℓ.',
       'Formes indéterminées : ∞ − ∞, 0 × ∞, ∞/∞, 0/0 → factoriser par le terme dominant.',
       'Comparaison, gendarmes, convergence monotone : les trois théorèmes clés.',
@@ -79,22 +113,25 @@ export default {
     ],
     retenir: 'Pour une suite définie par récurrence : on montre par récurrence qu\'elle est monotone et bornée, on en déduit qu\'elle converge, puis on calcule sa limite.',
     pieges: [
-      'Dans l\'hérédité, on ne suppose pas « pour tout n » : on suppose P(n) pour UN entier n fixé.',
+      'Dans l\'hérédité, on ne suppose pas « pour tout n » : on suppose P(k) pour UN entier k fixé.',
+      'Le quotient uₙ₊₁/uₙ ne marche que si tous les termes sont strictement positifs.',
       'Croissante ne veut pas dire « tend vers +∞ » : une suite croissante majorée converge.',
       'Multiplier une inégalité par un nombre négatif change son sens.',
     ],
   },
   mind: [
-    { t: 'Définir une suite', items: ['Forme explicite', 'Par récurrence', 'Arithmétique', 'Géométrique'] },
-    { t: 'Récurrence', items: ['Initialisation', 'Hérédité', 'Conclusion', 'Inégalité de Bernoulli'] },
-    { t: 'Limites', items: ['Vers +∞', 'Convergence vers ℓ', 'Divergence', 'Formes indéterminées'] },
-    { t: 'Théorèmes', items: ['Comparaison', 'Gendarmes', 'Convergence monotone'] },
-    { t: 'Géométriques', items: ['q > 1 : +∞', '−1 < q < 1 : 0', 'q ≤ −1 : pas de limite', 'Suite auxiliaire vₙ = uₙ − ℓ'] },
+    { t: 'Démontrer par récurrence', items: ['Initialisation P(n₀)', 'Hérédité : P(k) ⇒ P(k+1)', 'Conclusion'] },
+    { t: 'Monotonie', items: ['Signe de uₙ₊₁ − uₙ', 'Quotient comparé à 1', 'uₙ = f(n) : variations de f', 'Par récurrence'] },
+    { t: 'Bornes', items: ['Majorée, minorée', 'Bornée', 'Majorant pas unique'] },
+    { t: 'Limites', items: ['Convergence vers ℓ', 'Vers ±∞', 'Formes indéterminées'] },
+    { t: 'Théorèmes', items: ['Comparaison', 'Gendarmes', 'Convergence monotone', 'qⁿ selon q'] },
   ],
   schema: { kind: 'suite', titre: 'Explorer une suite uₙ₊₁ = a·uₙ + b', consigne: 'Fais varier a, b et u₀ et observe les 20 premiers termes. Quand la suite converge-t-elle ? Vers quelle valeur ?' },
   quiz: [
     { q: 'La suite définie par uₙ = 3 + 2n est…', o: ['géométrique de raison 2', 'arithmétique de raison 2', 'arithmétique de raison 3'], a: 1, e: 'uₙ₊₁ − uₙ = 2 pour tout n : arithmétique de raison 2 et de premier terme 3.', n: 'Suites arithmétiques et géométriques' },
     { q: 'Dans un raisonnement par récurrence, l\'hérédité consiste à…', o: ['vérifier la propriété au premier rang', 'montrer que si P(n) est vraie alors P(n+1) est vraie', 'supposer la propriété vraie pour tout n'], a: 1, e: 'On suppose P(n) vraie pour un entier n fixé et on en déduit P(n+1). Supposer « pour tout n » reviendrait à supposer ce qu\'on veut démontrer.', n: 'Récurrence' },
+    { q: 'Pour étudier le sens de variation de uₙ = n² − 4n, la méthode la plus directe est…', o: ['étudier les variations de f(x) = x² − 4x sur [0 ; +∞[', 'une récurrence', 'comparer uₙ₊₁/uₙ à 1'], a: 0, e: 'Suite explicite uₙ = f(n) : méthode fonctionnelle. Attention, le quotient est interdit ici car certains termes sont nuls ou négatifs.', n: 'Monotonie' },
+    { q: 'La suite uₙ = 5 − 1/(n + 1) est…', o: ['bornée : 4 ≤ uₙ < 5', 'majorée mais pas minorée', 'ni majorée ni minorée'], a: 0, e: '0 < 1/(n + 1) ≤ 1, donc 4 ≤ uₙ < 5.', n: 'Bornes' },
     { q: 'Quelle est la limite de 0,7ⁿ ?', o: ['+∞', '0', '0,7'], a: 1, e: '−1 < 0,7 < 1, donc 0,7ⁿ tend vers 0.', n: 'Limite de qⁿ' },
     { q: 'Quelle est la limite de (2n² − n) / (n² + 5) ?', o: ['2', '+∞', '−1/5'], a: 0, e: 'Forme indéterminée ∞/∞. En divisant par n² : (2 − 1/n) / (1 + 5/n²), qui tend vers 2/1 = 2.', n: 'Formes indéterminées' },
     { q: 'Une suite croissante et majorée…', o: ['tend vers +∞', 'converge', 'n\'a pas de limite'], a: 1, e: 'C\'est le théorème de convergence monotone : elle converge (vers un réel inférieur ou égal au majorant).', n: 'Convergence monotone' },
@@ -127,14 +164,17 @@ export default {
   methode: {
     titre: 'Retenir et utiliser le chapitre',
     etapes: [
-      ['Le squelette d\'une récurrence', 'Écris toujours les trois titres « Initialisation », « Hérédité », « Conclusion » avant de commencer : ils rapportent des points et structurent ta pensée.'],
+      ['Le squelette d\'une récurrence', 'Écris toujours les trois titres « Initialisation », « Hérédité », « Conclusion » avant de commencer : ils rapportent des points et structurent ta pensée. Même si l\'énoncé ne le dit pas, une propriété qui dépend de n se démontre souvent par récurrence.'],
+      ['Choisir la méthode de monotonie', 'uₙ = f(n) → variations de f ; uₙ₊₁ = f(uₙ) → récurrence ; sinon → signe de uₙ₊₁ − uₙ.'],
       ['L\'arbre des limites', 'Suite géométrique ? → tableau des qⁿ. Fraction ou polynôme ? → terme dominant. Encadrement possible ? → gendarmes. Monotone et bornée ? → convergence monotone.'],
       ['La suite auxiliaire', 'Pour uₙ₊₁ = a·uₙ + b : calcule ℓ = b/(1 − a), pose vₙ = uₙ − ℓ, montre que vₙ₊₁ = a·vₙ.'],
       ['Visualise avant de démontrer', 'Utilise le schéma interactif pour deviner le comportement, puis démontre-le.'],
       ['Rejoue les erreurs', 'Refais le quiz deux jours plus tard : les questions ratées sont tes priorités.'],
     ],
   },
+  english: [['sequence', 'suite'], ['term', 'terme'], ['mathematical induction', 'raisonnement par récurrence'], ['base case / inductive step', 'initialisation / hérédité'], ['increasing / decreasing', 'croissante / décroissante'], ['bounded', 'bornée'], ['to converge / to diverge', 'converger / diverger'], ['limit', 'limite']],
   ressources: [
+    ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 1 « Suites numériques et récurrence » (p. 10-39) et chapitre 2 « Limites de suites » (p. 40-73)', ''],
     ['Programmes du lycée général et technologique (Éduscol)', 'https://eduscol.education.gouv.fr'],
   ],
 };
