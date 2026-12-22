@@ -16,6 +16,7 @@ import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
+import { MYTHES } from './content/mythes.js';
 import { BANQUE } from './content/banque.js';
 import { ficheHtml, legendeHtml } from './fiche.js';
 import { envoyer, vider } from './envoi.js';
@@ -210,6 +211,7 @@ function pageHome() {
     <div class="card"><h3>${icon('flame')} Quêtes du jour</h3><ul class="quests">${quests.map((q) => `<li class="${q[1] ? 'ok' : ''}">${icon(q[1] ? 'check' : 'clock')}<span>${q[0]}</span></li>`).join('')}</ul></div>
     ${(() => { const D = fcDue(), ids = Object.keys(D).filter((k) => META[k]); return ids.length ? `<div class="card"><h3>${icon('layers')} Flashcards à revoir aujourd'hui</h3><ul class="links">${ids.map((k) => `<li><a href="#chapitre-${k}--fiche">${esc(META[k].title)}</a><span class="muted small">${D[k]} carte${D[k] > 1 ? 's' : ''}</span></li>`).join('')}</ul></div>` : ''; })()}
     <div class="card"><h3>${icon('brain')} Notions à revoir</h3>${revoir.length ? `<ul class="links">${revoir.slice(0, 6).map(([c, n]) => `<li><a href="#chapitre-${c}--cours">${esc(n)}</a><span class="muted small">${esc(subjectOf(c).nom)}</span></li>`).join('')}</ul>` : '<p class="muted">Rien pour l\'instant. Fais un quiz : les notions ratées apparaîtront ici.</p>'}</div>
+    ${(() => { const o = lsGet(objKey(), null), j = o ? jourJ(o.d) : -1; return `<div class="card"><h3>${icon('target')} Mon objectif</h3>${j >= 0 ? `<p><b>${esc(o.m)} : ${String(o.b).replace('.', ',')}/20</b><br><span class="muted">${j ? `encore ${j} jour${j > 1 ? 's' : ''}` : 'c\'est aujourd\'hui'} · ${o.s} séances par semaine</span></p><a href="#sans-panique">Voir mon plan</a>` : '<p class="muted">Une matière, une note, une date.</p><a href="#sans-panique">Me fixer un objectif</a>'}</div>`; })()}
     <div class="card"><h3>${icon('star')} Badges</h3><div class="badges">${B.map((b) => `<span class="badge ${b[2] ? 'on' : ''}" title="${esc(b[1])}">${icon(b[3])}<small>${b[0]}</small></span>`).join('')}</div></div>
   </section>
   <section class="sec"><div class="sec-head"><h2>Mes chapitres · ${FILIERES[S.filiere].nom}</h2><a href="#matieres">Toutes les matières →</a></div>
@@ -1231,8 +1233,46 @@ function rMethode(c, el) {
 // ---------------------------------------------------------------------
 // Apprendre à réviser
 // ---------------------------------------------------------------------
+// « Le bac sans panique » : idées reçues à deviner, puis un objectif transformé en plan
+const objKey = () => 'objectif-' + (S.user?.id || 'anon');
+const jourJ = (v) => { const [y, m, d] = v.split('-').map(Number), n = new Date(); return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); };
+function pagePanique() {
+  const L = MYTHES.filter((m) => !m[3]?.[2] || (m[3][2] === 'tle' ? S.filiere !== 'stmg1' : m[3][2] === S.filiere));
+  let bons = 0, faits = 0;
+  main().innerHTML = `<section class="page-head"><h1>Le bac sans panique</h1><p class="lead">On t'a dit plein de choses sur le bac. Vrai ou faux ? Tamponne !</p></section>
+  <div class="my-l">${L.map((m, i) => `<section class="my" data-i="${i}" style="--r:${[-1, .8, -.6, 1][i % 4]}deg"><span class="my-n">${i + 1}</span><p class="my-t">« ${esc(m[0])} »</p><div class="row-btns center"><button class="btn sm ghost" data-v="1">Vrai</button><button class="btn sm ghost" data-v="0">Faux</button></div><div class="my-r" aria-live="polite"></div></section>`).join('')}</div>
+  <p class="center" id="myS" aria-live="polite"></p>
+  <section class="card" id="objectif"><h2>${icon('target')} Mon objectif, mon plan</h2><p>« Avoir de bonnes notes », c'est un souhait. Une matière, une note et une date, c'est un objectif.</p>
+    <form id="of" novalidate><label class="field"><span>Matière</span><input id="om" maxlength="40" placeholder="Ex. : maths"></label>
+    <div class="ob-g"><label class="field"><span>Ma note en ce moment</span><input id="oa" type="text" inputmode="decimal"></label><label class="field"><span>Celle que je vise</span><input id="ob" type="text" inputmode="decimal"></label></div>
+    <label class="field"><span>Pour quand ?</span><input id="od" type="date"></label>
+    <fieldset class="field"><legend>Séances de 30 minutes par semaine</legend><div class="radios">${[2, 3, 4, 5].map((n) => `<label><input type="radio" name="os" value="${n}" ${n === 3 ? 'checked' : ''}> ${n}</label>`).join('')}</div></fieldset>
+    <p class="err" id="oe" role="alert"></p><button class="btn">Faire mon plan</button></form><div id="op"></div></section>
+  <section class="card"><h2>Et si ça ne va vraiment pas ?</h2><p>Un peu de stress avant un examen, c'est normal. Mais si tu dors mal, si tu ne manges plus comme d'habitude ou si tout te paraît trop lourd depuis plusieurs jours, ne reste pas seul avec ça : parles-en à un parent, à un professeur ou à un autre adulte en qui tu as confiance. Aucune note ne vaut ta santé.</p></section>`;
+  $$('.my').forEach((el) => { const m = L[+el.dataset.i]; $$('[data-v]', el).forEach((b) => b.onclick = () => {
+    const ok = +b.dataset.v === m[1]; faits++; if (ok) bons++;
+    el.querySelector('.row-btns').remove();
+    el.insertAdjacentHTML('beforeend', `<span class="my-st ${m[1] ? 'v' : 'f'}">${m[1] ? 'VRAI' : 'FAUX'}</span>`);
+    $('.my-r', el).innerHTML = `<p><b>${ok ? 'Bien vu.' : 'Perdu !'}</b> ${esc(m[2])}</p>${m[3] ? `<a href="${m[3][1]}">${esc(m[3][0])} →</a>` : ''}`;
+    if (faits === L.length) $('#myS').innerHTML = `<b>${bons} sur ${L.length}.</b> ${bons >= L.length - 1 ? 'On ne te la fait pas !' : 'Tu en sais déjà plus que tout à l\'heure.'} Maintenant, passe à ton objectif.`;
+  }); });
+  const plan = (o) => {
+    const j = jourJ(o.d), sem = Math.max(1, Math.floor(j / 7)), tot = sem * o.s, ec = o.b - o.a;
+    const S4 = [['Retrouver les bases', 'quiz sans le cours, puis relire seulement ce qui est faux'], ['Refaire', 'un exercice déjà corrigé en classe, feuille cachée'], ['S\'entraîner', 'un exercice guidé ou type bac, au chrono'], ['Se tester', 'flashcards, puis expliquer la leçon à voix haute'], ['Demander', 'noter une question précise et la poser au professeur']];
+    $('#op').innerHTML = `<div class="ob-p"><p class="ob-t">${esc(o.m)} : de ${String(o.a).replace('.', ',')} à ${String(o.b).replace('.', ',')}</p><p><b>${j > 1 ? `Dans ${j} jours` : j === 1 ? 'Demain' : j === 0 ? 'C\'est aujourd\'hui' : 'La date est passée : choisis-en une nouvelle'}</b>${j > 0 ? `, soit environ ${tot} séance${tot > 1 ? 's' : ''} de 30 minutes.` : '.'}</p>
+      ${ec > 3 && j < 60 ? `<p class="small">${String(ec).replace('.', ',')} points d'un coup, c'est beaucoup. Vise d'abord ${String(o.a + 2).replace('.', ',')}, puis recommence : un objectif atteint donne envie du suivant.</p>` : ''}
+      <p><b>Chaque semaine :</b></p><ol>${S4.slice(0, o.s).map(([t, d]) => `<li><b>${t}</b> : ${d}.</li>`).join('')}</ol><p class="small">Séance manquée ? Ne la rattrape pas la nuit. Reprends à la suivante.</p></div>`;
+  };
+  const o = lsGet(objKey(), null); if (o) { $('#om').value = o.m; $('#oa').value = String(o.a).replace('.', ','); $('#ob').value = String(o.b).replace('.', ','); $('#od').value = o.d; const x = $(`[name=os][value="${o.s}"]`); if (x) x.checked = true; plan(o); }
+  $('#of').onsubmit = (e) => {
+    e.preventDefault(); const n = { m: $('#om').value.trim(), a: parseFloat($('#oa').value.replace(',', '.')), b: parseFloat($('#ob').value.replace(',', '.')), d: $('#od').value, s: +$('[name=os]:checked').value };
+    const ko = (x) => !(x >= 0 && x <= 20), err = !n.m ? 'Choisis une matière.' : ko(n.a) || ko(n.b) ? 'Indique deux notes entre 0 et 20.' : n.b <= n.a ? 'La note visée doit être plus haute que ta note actuelle.' : !n.d || jourJ(n.d) < 1 ? 'Choisis une date à venir.' : '';
+    $('#oe').textContent = err; if (err) return; lsSet(objKey(), n); plan(n); $('#op').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+}
 function pageMethode() {
   main().innerHTML = `<section class="page-head"><h1>Apprendre à réviser</h1><p class="lead">Réviser, ce n'est pas relire dix fois : c'est essayer de se rappeler, souvent, un peu à la fois. Voici la méthode DÉCLIC.</p></section>
+  <a class="card cta lav" href="#sans-panique" style="margin-bottom:14px">${icon('sparkle')}<div><b>Le bac sans panique</b><span>Vrai ou faux ? Les idées reçues sur le bac, puis ton objectif et ton plan.</span></div></a>
   <div class="grid3 steps3">${[['1', 'Comprendre', 'Lis le cours une fois, calmement. Si un passage bloque, ouvre « Autrement dit » ou regarde le schéma.', 'book'], ['2', 'Mémoriser', 'Fais ta fiche avec tes mots (ou avec le générateur), puis entraîne-toi avec les flashcards.', 'brain'], ['3', 'Vérifier', 'Fais le quiz sans le cours. Ce que tu rates devient ta liste de notions à revoir.', 'check']].map((s) => `<div class="card step"><span class="num big">${s[0]}</span>${icon(s[3])}<b>${s[1]}</b><p>${s[2]}</p></div>`).join('')}</div>
   <section class="sec grid2">
     <div class="card"><h2>${icon('clock')} Minuteur de concentration</h2><p class="muted">25 minutes de travail, téléphone retourné, puis 5 minutes de pause.</p><div class="clock" id="clk">25:00</div><p class="muted" id="ph">Travail</p><div class="row-btns"><button class="btn" id="tgo">Démarrer</button><button class="btn ghost" id="trs">Remettre à zéro</button></div></div>
@@ -1543,7 +1583,7 @@ function pageReserve() {
   <p class="small muted">${INSCRIPTION_LIBRE ? 'Pour créer ton compte, demande le code de ta classe à ton professeur ou à la vie scolaire.' : 'Ton identifiant et ton mot de passe te sont donnés par ton établissement.'}</p>${demoBtns()}`);
   bindEnt(); bindDemo();
 }
-const ROUTES = { suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   TIMERS.forEach(clearInterval); TIMERS = []; hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }
   let h = decodeURIComponent(location.hash.slice(1));
@@ -1567,7 +1607,7 @@ function route() {
   else if (h.startsWith('epreuve-')) { page = 'epreuve'; arg = h.slice(8); }
   else if (h === 'dossiers' || h.startsWith('dossiers-')) { page = 'dossiers'; arg = h.slice(9); }
   if (page !== 'chapitre' || (S.guided && arg[0] !== S.guided.id)) { if (page !== 'chapitre') S.guided = null; }
-  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' ? 'matieres' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
+  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' ? 'matieres' : page === 'sans-panique' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
   const OPEN = ['accueil', 'connexion', 'inscription', 'mdp-oublie', 'nouveau-mdp', 'qualite', 'sources'];
   if (RESERVE_ELEVES && !S.user && !OPEN.includes(page)) { pageReserve(); main().focus({ preventScroll: true }); return; }
   const need = page === 'chapitre' ? [arg[0]] : page === 'fiche' ? [arg] : page === 'recherche' ? Object.keys(META)

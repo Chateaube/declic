@@ -39,3 +39,4 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Dépôt et fichiers de cours publics : la connexion protège les données des élèves, pas les textes de cours.
 - Philo : page `#philo` (js/content/philo.js), 17 notions en générale, 7 en STMG, repères, méthode, 3 sujets guidés (GUIDES_PHILO, affichés par rGuide). Règle nouvelle session 2027 (NS du 11-9-2026) : copie défaillante sur la langue = pas la moyenne. Livres vus : Annabac 2027 (Hatier), Spécial Bac Fiches Bac 2026 (Magnard).
 - Exercices guidés : options des QCM mélangées à l'affichage.
+- Page `#sans-panique` (js/content/mythes.js, 23/12/2026) : idées reçues à tamponner vrai/faux + objectif transformé en plan (localStorage, rappelé sur l'accueil). Inspirée du ton du « Guide de survie au lycée » (Magnard), aimé par la directrice ; textes originaux.

@@ -661,3 +661,11 @@ main>.card{margin-bottom:12px}
 .ph-m{color:#241c3d;font-weight:600;padding:1px 8px;border-radius:6px}.m1{background:#bcdcff}.m2{background:#ffc9c2}.m3{background:#c3efd9}.m4{background:#ffdcb8}
 .ph-txt{margin:0 0 8px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0}
 .es-opts .btn{white-space:normal;text-align:left}
+/* Le bac sans panique */
+.my-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin:8px 0 18px}
+.my{position:relative;background:light-dark(#fff3c4,#3a3322);border-radius:6px;padding:40px 18px 18px;transform:rotate(var(--r));box-shadow:var(--shadow);text-align:center;overflow:hidden}
+.my-n{position:absolute;top:10px;left:12px;font:700 22px Caveat,cursive;color:var(--muted)}
+.my-t{font:400 24px/1.25 "Patrick Hand",cursive;margin:6px 14px 14px}.my-r p{margin:0 0 6px;text-align:left}.my-r a{display:block;text-align:left}
+.my-st{position:absolute;top:8px;right:8px;font:700 19px Lexend,sans-serif;letter-spacing:.06em;padding:0 8px;border:3px solid;border-radius:6px;transform:rotate(9deg);animation:tamp .25s ease-out}.my-st.f{color:light-dark(#c63b2b,#ff9e8a)}.my-st.v{color:light-dark(#11865a,#5fd9a5)}
+@keyframes tamp{from{transform:rotate(9deg) scale(2.4);opacity:0}}
+.ob-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.ob-p{margin-top:14px;background:light-dark(#ffe9d6,#3b2b22);border-radius:6px;padding:16px 18px}.ob-t{font:700 30px/1.1 Caveat,cursive;margin:0 0 8px}
