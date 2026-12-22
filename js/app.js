@@ -13,6 +13,7 @@ import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
 import { GO } from './content/grand-oral.js';
 import { ETLV } from './content/etlv-stmg.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
+import { GUIDES } from './content/maths-guides.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
 import { BANQUE } from './content/banque.js';
 import { ficheHtml, legendeHtml } from './fiche.js';
@@ -27,10 +28,10 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = () => $('#main');
 
 const RUB = {
-  essentiel: ['L\'essentiel bac', 'target'], cours: ['Cours expliqué', 'book'], fiche: ['Fiche & flashcards', 'file'], carte: ['Carte mentale', 'map'], schema: ['Schéma interactif', 'diagram'],
+  essentiel: ['L\'essentiel bac', 'target'], guide: ['Exercice guidé', 'compass'], cours: ['Cours expliqué', 'book'], fiche: ['Fiche & flashcards', 'file'], carte: ['Carte mentale', 'map'], schema: ['Schéma interactif', 'diagram'],
   quiz: ['Quiz', 'check'], oral: ['Khôlle', 'user'], videos: ['Vidéos', 'video'], bac: ['Type bac', 'pen'], methode: ['Méthode', 'brain'],
 };
-const TABS = ['essentiel', 'cours', 'schema', 'videos', 'fiche', 'carte', 'quiz', 'oral', 'bac', 'methode'];
+const TABS = ['essentiel', 'guide', 'cours', 'schema', 'videos', 'fiche', 'carte', 'quiz', 'oral', 'bac', 'methode'];
 const LEVELS = [[0, 'Curieux'], [100, 'Explorateur'], [250, 'Stratège'], [500, 'Expert'], [900, 'Virtuose']];
 
 const S = {
@@ -589,10 +590,10 @@ function pageCarte(sid) {
 const STEPS = [
   ['Comprendre', 'book', ['essentiel', 'cours', 'schema', 'videos']],
   ['Mémoriser', 'brain', ['fiche', 'carte']],
-  ['S\'entraîner', 'target', ['quiz', 'oral', 'bac', 'methode']],
+  ['S\'entraîner', 'target', ['guide', 'quiz', 'oral', 'bac', 'methode']],
 ];
 const ORDER = STEPS.flatMap((x) => x[2]);
-const hasTab = (id, t) => t !== 'essentiel' || !!ESSENTIEL[id];
+const hasTab = (id, t) => t === 'essentiel' ? !!ESSENTIEL[id] : t === 'guide' ? !!GUIDES[id] : true;
 const nextTodo = (id) => ORDER.find((t) => RUBRIQUES.includes(t) && !done(id, t));
 function nextChapter(id) {
   const s = subjectOf(id), k = s.chapitres.findIndex((x) => x.id === id);
@@ -621,7 +622,7 @@ function pageChapter(id, tab) {
   ${qualiteBlock(id)}`;
   refreshProgressUI(id);
   $('#favBtn').onclick = () => toggleFav(id);
-  ({ essentiel: rEssentiel, cours: rCours, fiche: rFiche, carte: rCarte, schema: rSchema, quiz: rQuiz, oral: rOral, videos: rVideos, bac: rBac, methode: rMethode })[tab](c, $('#panel'));
+  ({ essentiel: rEssentiel, guide: rGuide, cours: rCours, fiche: rFiche, carte: rCarte, schema: rSchema, quiz: rQuiz, oral: rOral, videos: rVideos, bac: rBac, methode: rMethode })[tab](c, $('#panel'));
   bindQualite(id, tab);
 }
 function refreshProgressUI(id) {
@@ -659,6 +660,50 @@ function rEssentiel(c, el) {
   $$('.es-q', el).forEach((box) => { const q = Q[+box.dataset.k];
     box.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => { box.querySelectorAll('[data-i]').forEach((x) => x.disabled = true); b.classList.add(+b.dataset.i === q.a ? 'on' : 'ko'); fb(box, +b.dataset.i === q.a, q); });
     const nb = box.querySelector('[data-num]'); if (nb) nb.onclick = () => { const v = parseFloat(box.querySelector('.es-in').value.replace(',', '.').replace('−', '-')); fb(box, Math.abs(v - q.rep) <= (q.tol || 0.01), q); };
+  });
+}
+// Exercice guidé type bac : question par question, indices payants, rédaction modèle, score
+function rGuide(c, el, k = 0) {
+  const all = GUIDES[c.id], G = all[k], key = `guide-${c.id}-${k}`;
+  const st = G.questions.map(() => ({ ind: 0, ok: false, vu: false }));
+  let t0 = null, timer = null;
+  const pts = (q, s) => s.ok && !s.vu ? q.points * [1, 0.75, 0.5][s.ind] : 0;
+  const total = () => G.questions.reduce((a, q, i) => a + pts(q, st[i]), 0);
+  el.innerHTML = `<div class="gd">
+  ${all.length > 1 ? `<div class="row-btns">${all.map((g, i) => `<button class="btn small ${i === k ? '' : 'ghost'}" data-ex="${i}">Exercice ${i + 1}</button>`).join('')}</div>` : ''}
+  <section class="card"><h2>${esc(G.titre)}</h2><p class="small muted">⏱ ${G.duree} min · ${G.points} points (comme au bac) · meilleur score : <b id="gdBest">${lsGet(key, '—')}</b></p>
+  ${G.enonce}<p class="small"><b>Notions en jeu :</b> ${G.notions.map(esc).join(' · ')}</p>
+  <p class="small">Mode d'emploi : cherche chaque question sur ton brouillon, tape ton résultat. Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. Puis compare ta rédaction avec le modèle.</p>
+  <div class="row-btns"><button class="btn" id="gdGo">▶ Lancer le chrono</button><span id="gdChrono" class="pill">0:00</span><span class="pill">Score : <b id="gdScore">0</b> / ${G.points}</span></div></section>
+  ${G.questions.map((q, i) => `<section class="card gd-q" data-i="${i}"><h3>Question ${i + 1} <small class="muted">· ${q.points} pt · ≈ ${q.temps} min</small></h3><p>${q.q}</p>
+    ${q.verif.type === 'qcm' ? `<div class="es-opts">${q.verif.o.map((o, j) => `<button class="btn ghost small" data-o="${j}">${esc(o)}</button>`).join('')}</div>` : `<div class="row-btns"><input type="text" inputmode="decimal" class="es-in" aria-label="Ton résultat"><button class="btn small" data-chk>Vérifier</button></div>`}
+    <div class="gd-fb" aria-live="polite"></div>
+    <div class="row-btns"><button class="btn ghost small" data-ind>💡 Indice</button><button class="btn ghost small" data-sol>Voir la rédaction modèle</button></div>
+    <div class="gd-ind"></div><div class="gd-sol" hidden><p class="small"><b>✍️ Rédaction modèle</b></p><div class="gd-red">${q.redaction}</div>${q.piege ? `<p class="es-rappel">⚠️ <b>Piège :</b> ${esc(q.piege)}</p>` : ''}</div></section>`).join('')}
+  <section class="card" id="gdFin" hidden></section></div>`;
+  $$('[data-ex]', el).forEach((b) => b.onclick = () => rGuide(c, el, +b.dataset.ex));
+  const upd = () => {
+    const s = Math.round(total() * 100) / 100; $('#gdScore', el).textContent = String(s).replace('.', ',');
+    if (st.every((x) => x.ok || x.vu)) {
+      clearInterval(timer); const best = parseFloat(String(lsGet(key, '0')).replace(',', '.')) || 0;
+      if (s > best) { lsSet(key, String(s).replace('.', ',')); $('#gdBest', el).textContent = String(s).replace('.', ','); }
+      const f = $('#gdFin', el); f.hidden = false;
+      f.innerHTML = `<h2>Bilan : ${String(s).replace('.', ',')} / ${G.points}</h2><p>${s >= G.points * 0.8 ? 'Très bien : tu es prêt pour ce type d\'exercice au bac.' : s >= G.points / 2 ? 'Bon début. Refais l\'exercice dans quelques jours sans indice.' : 'Revois « L\'essentiel bac » de ce chapitre, puis recommence : la 2e fois va beaucoup plus vite.'}</p><p class="small">Pour t'entraîner sur de vrais sujets : <a href="https://www.apmep.fr/Annales-Terminale-Generale" target="_blank" rel="noopener">annales corrigées de l'APMEP</a>.</p>`;
+    }
+  };
+  $('#gdGo', el).onclick = () => { if (timer) return; t0 = Date.now(); timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); const ch = $('#gdChrono', el); if (!ch) return clearInterval(timer); ch.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}${s > G.duree * 60 ? ' ⚠️' : ''}`; }, 1000); };
+  $$('.gd-q', el).forEach((box) => {
+    const i = +box.dataset.i, q = G.questions[i], s = st[i], fb = $('.gd-fb', box);
+    const good = () => { s.ok = true; fb.innerHTML = `<p class="ok">✅ Juste ! ${s.vu ? '' : `(+${String(pts(q, s)).replace('.', ',')} pt)`} Compare maintenant ta rédaction avec le modèle.</p>`; $('.gd-sol', box).hidden = false; box.querySelectorAll('input,[data-o],[data-chk],[data-ind]').forEach((x) => x.disabled = true); upd(); };
+    const bad = () => { fb.innerHTML = '<p class="ko">❌ Ce n\'est pas ça. Vérifie ton calcul ou prends un indice.</p>'; };
+    box.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { if (+b.dataset.o === q.verif.a) { b.classList.add('on'); good(); } else { b.classList.add('ko'); b.disabled = true; bad(); } });
+    const chk = $('[data-chk]', box); if (chk) chk.onclick = () => {
+      const raw = $('.es-in', box).value.trim().replace(/\s/g, '').replace(/,/g, '.').replace(/−/g, '-');
+      const m = raw.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/); const val = m ? parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(raw);
+      if (!isNaN(val) && Math.abs(val - q.verif.rep) <= q.verif.tol) good(); else bad();
+    };
+    $('[data-ind]', box).onclick = () => { if (s.ind >= q.indices.length) return; $('.gd-ind', box).insertAdjacentHTML('beforeend', `<p class="es-rappel">💡 ${esc(q.indices[s.ind])}</p>`); s.ind++; if (s.ind >= q.indices.length) $('[data-ind]', box).disabled = true; };
+    $('[data-sol]', box).onclick = () => { if (!s.ok) { s.vu = true; fb.innerHTML = '<p class="small muted">Correction affichée : 0 point pour cette question. Lis-la, puis refais la question seul(e) sur ton brouillon.</p>'; box.querySelectorAll('input,[data-o],[data-chk],[data-ind]').forEach((x) => x.disabled = true); } $('.gd-sol', box).hidden = false; upd(); };
   });
 }
 function rCours(c, el) {
