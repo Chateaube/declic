@@ -127,6 +127,18 @@ export const META = {
   "nq": 12,
   "file": "maths-analyse-2.js"
  },
+ "maths-denombrement": {
+  "title": "Combinatoire et dénombrement",
+  "duree": "Environ 3 h",
+  "nq": 10,
+  "file": "maths-geometrie.js"
+ },
+ "maths-espace": {
+  "title": "Vecteurs, droites et plans de l'espace",
+  "duree": "Environ 4 h",
+  "nq": 10,
+  "file": "maths-geometrie.js"
+ },
  "svt-genetique": {
   "title": "Génétique : méiose, fécondation et brassage",
   "duree": "Environ 3 h",
