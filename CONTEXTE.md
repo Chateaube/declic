@@ -41,3 +41,8 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Exercices guidés : options des QCM mélangées à l'affichage.
 - Page `#sans-panique` (js/content/mythes.js, 23/12/2026) : idées reçues à tamponner vrai/faux + objectif transformé en plan (localStorage, rappelé sur l'accueil). Inspirée du ton du « Guide de survie au lycée » (Magnard), aimé par la directrice ; textes originaux.
 - Page `#ia` (js/content/ia.js, 23/12/2026) : règles, bonne idée/mauvais plan, demandes à copier, trouver l'erreur. Déclencheur : « Réussis tes études avec l'IA » (Vuibert, à paraître le 21/01/2027). Ne pas reprendre son « étude du MIT, -30 % » (p. 8), non conforme à l'étude citée.
+
+## Réserve pour la mercatique Tle STMG (envoyé le 23/12/2026, à utiliser plus tard)
+- Source : Marketing 7.0, Kotler, Kartajaya, Setiawan, avec Vandercammen (édition française ; éditeur et année à vérifier avant de citer). Livre de niveau supérieur : enrichissement, pas base de cours. Rattacher au programme officiel et reformuler.
+- Idées exploitables : évolution produit → client → humain → social → personnalisé → expérientiel → cognitif ; parcours du client connecté « 5A » (prise de conscience, intérêt, questionnement, action, recommandation) ; preuve sociale (avis, files d'attente, influenceurs) ; données et personnalisation ; réalité augmentée / virtuelle, objets connectés ; débat éthique : personnaliser ou manipuler ? (aussi utile en philo : liberté, technique, et pour le Grand oral STMG).
+- Prudence : les neurones miroirs comme explication de l'influence sont très discutés, ne pas l'enseigner comme un fait. Les dates données pour les tomes sont celles des éditions françaises, pas des originaux.
