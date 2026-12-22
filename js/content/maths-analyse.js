@@ -158,6 +158,7 @@ const limites = {
       ['Le réflexe « remplacer d\'abord »', 'Commence toujours par tester les limites connues : souvent, il n\'y a rien à transformer.'],
       ['Reconnaître les 4 formes indéterminées', 'Apprends-les par cœur : ∞ − ∞, 0 × ∞, ∞/∞, 0/0.'],
       ['Terme dominant', 'Polynômes et fractions de polynômes : factorise par la plus haute puissance.'],
+      ['Tableau de variations complet', 'Mets toujours les limites aux bornes, et justifie-les même si l\'énoncé ne le demande pas.'],
       ['Toujours interpréter', 'Une limite finie en ±∞ ou infinie en a donne une asymptote : écris-le, cela rapporte des points.'],
     ],
   },
@@ -188,26 +189,30 @@ const derivation = {
     {
       t: 'Compléments de dérivation',
       html: `<p>Rappels de 1re : (<i>u</i> + <i>v</i>)' = <i>u</i>' + <i>v</i>' ; (<i>uv</i>)' = <i>u</i>'<i>v</i> + <i>uv</i>' ; (<i>u</i>/<i>v</i>)' = (<i>u</i>'<i>v</i> − <i>uv</i>')/<i>v</i><sup>2</sup> ; (${ex(x)})' = ${ex(x)}.</p>
-<p class="def"><b>Dérivée d'une composée</b> : (<i>g</i>(<i>u</i>(${x})))' = <i>u</i>'(${x}) × <i>g</i>'(<i>u</i>(${x})).</p>
+<p class="def">La <b>composée de <i>u</i> par <i>v</i></b>, notée <i>v</i> ∘ <i>u</i>, est la fonction ${x} ↦ <i>v</i>(<i>u</i>(${x})). Elle est définie pour les ${x} du domaine de <i>u</i> dont l'image <i>u</i>(${x}) est dans le domaine de <i>v</i>.</p>
+<p>Exemple : <i>u</i>(${x}) = 3${x} − 6 et <i>v</i>(${x}) = √${x}. Alors <i>v</i> ∘ <i>u</i>(${x}) = √(3${x} − 6), définie pour 3${x} − 6 ≥ 0, soit ${x} ≥ 2 ; et <i>u</i> ∘ <i>v</i>(${x}) = 3√${x} − 6, définie sur [0 ; +∞[. En général, <i>v</i> ∘ <i>u</i> ≠ <i>u</i> ∘ <i>v</i>.</p>
+<p class="def"><b>Dérivée d'une composée</b> : (<i>v</i> ∘ <i>u</i>)' = (<i>v</i>' ∘ <i>u</i>) × <i>u</i>', c'est-à-dire (<i>v</i>(<i>u</i>(${x})))' = <i>v</i>'(<i>u</i>(${x})) × <i>u</i>'(${x}).</p>
 <div class="tbl"><table><thead><tr><th>Fonction</th><th>Dérivée</th></tr></thead><tbody>
 <tr><td><i>g</i>(<i>ax</i> + <i>b</i>)</td><td><i>a</i> × <i>g</i>'(<i>ax</i> + <i>b</i>)</td></tr>
 <tr><td>${ex('u')}</td><td><i>u</i>' ${ex('u')}</td></tr>
-<tr><td><i>u</i><sup><i>n</i></sup></td><td><i>n</i> <i>u</i>' <i>u</i><sup><i>n</i>−1</sup></td></tr>
-<tr><td>√<i>u</i></td><td><i>u</i>' / (2√<i>u</i>)</td></tr></tbody></table></div>
-<p>Exemple : <i>f</i>(${x}) = ${ex('−2x')} : <i>f</i>'(${x}) = −2${ex('−2x')}. La <b>dérivée seconde</b> <i>f</i>'' est la dérivée de <i>f</i>' : ici <i>f</i>''(${x}) = 4${ex('−2x')}.</p>`,
+<tr><td><i>u</i><sup><i>n</i></sup> (<i>n</i> entier relatif non nul ; si <i>n</i> ≤ −1, <i>u</i> ne s'annule pas)</td><td><i>n</i> <i>u</i>' <i>u</i><sup><i>n</i>−1</sup></td></tr>
+<tr><td>√<i>u</i> (avec <i>u</i> &gt; 0)</td><td><i>u</i>' / (2√<i>u</i>)</td></tr></tbody></table></div>
+<p>Exemple : <i>f</i>(${x}) = ${ex('−2x')} : <i>f</i>'(${x}) = −2${ex('−2x')}. La fonction <i>f</i> est <b>deux fois dérivable</b> si <i>f</i>' est elle-même dérivable ; la <b>dérivée seconde</b> <i>f</i>'' est la dérivée de <i>f</i>' : ici <i>f</i>''(${x}) = 4${ex('−2x')}.</p>`,
       autrement: "Pour dériver une fonction « emboîtée », on dérive la boîte extérieure en gardant l'intérieur, puis on multiplie par la dérivée de l'intérieur.",
     },
     {
       t: 'Convexité : approche graphique',
-      html: `<p class="def">Une fonction est <b>convexe</b> sur un intervalle si sa courbe est <b>au-dessus de ses tangentes</b> (et en dessous de ses cordes). Elle est <b>concave</b> si sa courbe est en dessous de ses tangentes.</p>
-<p>Exemples : ${x}<sup>2</sup> et ${ex(x)} sont convexes sur ℝ ; √${x} est concave sur [0 ; +∞[ ; ${x}<sup>3</sup> est concave sur ]−∞ ; 0] et convexe sur [0 ; +∞[.</p>
-<p class="def">Un <b>point d'inflexion</b> est un point où la courbe traverse sa tangente : la fonction passe de concave à convexe, ou l'inverse. Exemple : l'origine pour ${x}<sup>3</sup>.</p>`,
+      html: `<p class="def">Une fonction est <b>convexe</b> sur un intervalle I si, pour tous points A et B de sa courbe d'abscisses dans I, la portion de courbe entre A et B est <b>en dessous de la sécante (AB)</b>. Elle est <b>concave</b> si cette portion est <b>au-dessus</b> de la sécante.</p>
+<p>Exemples : ${x}<sup>2</sup> et ${ex(x)} sont convexes sur ℝ ; √${x} est concave sur [0 ; +∞[ ; 1/${x} est concave sur ]−∞ ; 0[ et convexe sur ]0 ; +∞[ ; ${x}<sup>3</sup> est concave sur ]−∞ ; 0] et convexe sur [0 ; +∞[. Étudier la convexité, c'est trouver les intervalles où la fonction est convexe et ceux où elle est concave.</p>
+<p class="def">Un <b>point d'inflexion</b> est un point A où la courbe admet une tangente et <b>traverse</b> cette tangente : la fonction passe de concave à convexe, ou l'inverse. Exemple : l'origine pour ${x}<sup>3</sup>.</p>`,
       autrement: "Convexe, c'est une courbe en forme de bol qui retient l'eau ; concave, c'est un parapluie qui la laisse couler. Le point d'inflexion, c'est là où le bol se retourne.",
     },
     {
       t: 'Convexité et dérivées',
-      html: `<p class="def">Si <i>f</i> est deux fois dérivable : <i>f</i> convexe ⇔ <i>f</i>' croissante ⇔ <i>f</i>'' ≥ 0. Et <i>f</i> concave ⇔ <i>f</i>' décroissante ⇔ <i>f</i>'' ≤ 0.</p>
-<p>La courbe a un point d'inflexion là où <b><i>f</i>'' s'annule en changeant de signe</b>.</p>
+      html: `<p class="def">Si <i>f</i> est deux fois dérivable sur I : <i>f</i> convexe ⇔ <i>f</i>' croissante ⇔ <i>f</i>'' ≥ 0 sur I. Et <i>f</i> concave ⇔ <i>f</i>' décroissante ⇔ <i>f</i>'' ≤ 0 sur I.</p>
+<p class="def"><b>Convexité et tangentes</b> : <i>f</i> est convexe sur I si et seulement si sa courbe est <b>au-dessus de toutes ses tangentes</b> ; concave si et seulement si elle est en dessous.</p>
+<p>La courbe a un point d'inflexion d'abscisse <i>a</i> si <b><i>f</i>' change de sens de variation en <i>a</i></b>, ou, ce qui revient au même, si <b><i>f</i>'' s'annule en changeant de signe en <i>a</i></b>.</p>
+<p>Interprétation : une fonction croissante et convexe croît « de plus en plus vite » (les pentes des tangentes augmentent) ; croissante et concave, elle croît « de moins en moins vite ».</p>
 <p><b>Application : prouver une inégalité.</b> ${ex(x)} est convexe, donc sa courbe est au-dessus de sa tangente en 0, d'équation <i>y</i> = ${x} + 1. Ainsi, pour tout réel ${x}, ${ex(x)} ≥ ${x} + 1.</p>
 <p>Exemple : <i>f</i>(${x}) = ${x}<sup>3</sup> − 3${x}<sup>2</sup> : <i>f</i>''(${x}) = 6${x} − 6, négatif avant 1 et positif après : <i>f</i> est concave sur ]−∞ ; 1], convexe sur [1 ; +∞[, et la courbe a un point d'inflexion d'abscisse 1.</p>`,
       autrement: "f' dit si on monte ou on descend ; f'' dit si on accélère ou on freine. Quand f'' est positive, la pente augmente : la courbe se relève, elle est convexe.",
@@ -215,10 +220,11 @@ const derivation = {
     {
       t: 'Continuité',
       html: `<p class="def">Une fonction <i>f</i> est <b>continue en <i>a</i></b> si ${lim('x→a')} ${fx} = <i>f</i>(<i>a</i>). Elle est continue sur un intervalle si on peut tracer sa courbe <b>sans lever le crayon</b>.</p>
-<ul><li>Les fonctions usuelles (polynômes, exponentielle, racine carrée, fonctions rationnelles sur leur domaine) sont continues.</li>
+<ul><li>Les fonctions usuelles (affines, polynômes, exponentielle, racine carrée) sont continues sur leur ensemble de définition ; les sommes, produits, quotients et composées de fonctions continues sont continues sur chaque intervalle où elles sont définies. Exemple : (${x}<sup>2</sup> + 1)/(${x} − 2) est continue sur ]−∞ ; 2[ et sur ]2 ; +∞[.</li>
+<li>Une fonction définie « par morceaux » peut faire un saut à la jonction : elle n'y est alors pas continue.</li>
 <li>Toute fonction <b>dérivable</b> est continue (la réciproque est fausse : |${x}| est continue mais pas dérivable en 0).</li>
 <li>Contre-exemple : la fonction « partie entière » fait des sauts à chaque entier.</li></ul>
-<p><b>Lien avec les suites</b> : si <i>u</i><sub><i>n</i>+1</sub> = <i>f</i>(<i>u</i><sub><i>n</i></sub>), si la suite converge vers ℓ et si <i>f</i> est continue en ℓ, alors ℓ = <i>f</i>(ℓ).</p>`,
+<p><b>Continuité et suites</b> : si <i>f</i> est continue en <i>a</i> et si (<i>u</i><sub><i>n</i></sub>) converge vers <i>a</i>, alors (<i>f</i>(<i>u</i><sub><i>n</i></sub>)) converge vers <i>f</i>(<i>a</i>). Conséquence : si <i>u</i><sub><i>n</i>+1</sub> = <i>f</i>(<i>u</i><sub><i>n</i></sub>) converge vers ℓ et si <i>f</i> est continue en ℓ, alors ℓ = <i>f</i>(ℓ).</p>`,
       autrement: "Une fonction continue, c'est un chemin sans trou ni marche : on peut le parcourir du doigt sans jamais décoller.",
     },
     {
@@ -226,6 +232,8 @@ const derivation = {
       html: `<p class="def"><b>TVI</b> : si <i>f</i> est continue sur [<i>a</i> ; <i>b</i>], alors pour tout réel <i>k</i> compris entre <i>f</i>(<i>a</i>) et <i>f</i>(<i>b</i>), l'équation <i>f</i>(${x}) = <i>k</i> a <b>au moins une solution</b> dans [<i>a</i> ; <i>b</i>].</p>
 <p class="def"><b>Corollaire</b> : si de plus <i>f</i> est <b>strictement monotone</b>, cette solution est <b>unique</b>.</p>
 <p>Exemple : <i>f</i>(${x}) = ${x}<sup>3</sup> + ${x} − 1 est continue et strictement croissante (<i>f</i>'(${x}) = 3${x}<sup>2</sup> + 1 &gt; 0), avec <i>f</i>(0) = −1 et <i>f</i>(1) = 1. Donc <i>f</i>(${x}) = 0 a une unique solution α dans [0 ; 1].</p>
+<p><b>Convention</b> : dans un tableau de variations, une flèche oblique signifie que la fonction est continue et strictement monotone sur l'intervalle.</p>
+<p><b>Intervalles ouverts</b> : si <i>f</i> est continue et strictement monotone sur ]<i>a</i> ; <i>b</i>[ (<i>a</i> et <i>b</i> réels ou infinis), tout <i>k</i> strictement compris entre les limites de <i>f</i> en <i>a</i> et en <i>b</i> a un unique antécédent dans ]<i>a</i> ; <i>b</i>[.</p>
 <p>Pour l'encadrer, on utilise la calculatrice (tableau de valeurs) ou la <b>dichotomie</b> : on coupe l'intervalle en deux et on garde la moitié où <i>f</i> change de signe. On trouve 0,68 &lt; α &lt; 0,69.</p>`,
       autrement: "Si tu montes de 0 m à 100 m sans sauter, tu passes forcément par 50 m. Et si tu ne fais que monter, tu y passes une seule fois.",
     },
@@ -260,11 +268,11 @@ const derivation = {
     ],
   },
   mind: [
-    { t: 'Dériver', items: ['Rappels de 1re', 'Composée g(u)', 'eᵘ, uⁿ, √u', 'Dérivée seconde'] },
-    { t: 'Convexité', items: ['Au-dessus des tangentes', 'f\' croissante', 'f\'\' ≥ 0'] },
-    { t: 'Inflexion', items: ['f\'\' change de signe', 'Courbe traverse sa tangente'] },
-    { t: 'Continuité', items: ['Sans lever le crayon', 'Dérivable ⇒ continue', 'Suites : f(ℓ) = ℓ'] },
-    { t: 'TVI', items: ['Au moins une solution', 'Unique si monotone', 'Dichotomie'] },
+    { t: 'Dérivée d\'une composée', items: ['v ∘ u(x) = v(u(x))', '(v ∘ u)\' = (v\' ∘ u) × u\'', 'eᵘ, √u, uⁿ'] },
+    { t: 'Convexité', items: ['Sous les sécantes', 'Au-dessus des tangentes', 'f\' croissante ⇔ f\'\' ≥ 0'] },
+    { t: 'Point d\'inflexion', items: ['Courbe traverse sa tangente', 'f\'\' change de signe'] },
+    { t: 'Continuité', items: ['lim en a = f(a)', 'Dérivable ⇒ continue', 'f(uₙ) → f(a)'] },
+    { t: 'TVI', items: ['Au moins une solution', 'Unique si strictement monotone', 'Intervalles ouverts'] },
   ],
   schema: { kind: 'flow', titre: 'Étudier une fonction de A à Z', consigne: 'Touche chaque étape : c\'est le plan de la plupart des exercices de bac.', steps: [
     { t: 'Domaine et limites', sub: 'aux bords', d: 'On calcule les limites aux bornes du domaine et on repère les asymptotes.' },
@@ -339,6 +347,7 @@ const derivation = {
       ['Factoriser avant d\'étudier un signe', 'Avec une exponentielle, mets-la en facteur : elle est toujours positive.'],
       ['La phrase type du TVI', '« f est continue et strictement monotone sur [a ; b], k est compris entre f(a) et f(b), donc d\'après le corollaire du TVI, l\'équation f(x) = k a une unique solution. »'],
       ['Tangente et convexité', 'Convexe : courbe au-dessus de ses tangentes ; c\'est la clé de beaucoup d\'inégalités.'],
+      ['Lectures graphiques', 'Au bac, on te donne souvent la courbe de f, de f\' ou de f\'\' : repère d\'abord laquelle. Sur la courbe de f\', là où elle monte, f est convexe ; là où elle change de sens, il y a un point d\'inflexion.'],
     ],
   },
   kholle: [
@@ -349,6 +358,7 @@ const derivation = {
     'Pourquoi une fonction dérivable est-elle continue ? Donne une fonction continue non dérivable.',
     'Montre que eˣ ≥ x + 1 pour tout réel x.',
   ],
+  english: [['composite function', 'fonction composée'], ['domain / range', 'ensemble de définition / ensemble des images'], ['second derivative', 'dérivée seconde'], ['concave up / concave down', 'convexe / concave'], ['point of inflection', 'point d\'inflexion'], ['continuous', 'continue'], ['intermediate value theorem', 'théorème des valeurs intermédiaires']],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 4 « Dérivation, convexité et continuité » (p. 108-143)', ''],
     ['Programmes de mathématiques du lycée (Éduscol)', 'https://eduscol.education.gouv.fr/1723/programmes-et-ressources-en-mathematiques-voie-gt'],
