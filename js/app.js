@@ -12,6 +12,7 @@ import { INTERACTIFS } from './interactifs.js';
 import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
 import { GO } from './content/grand-oral.js';
 import { ETLV } from './content/etlv-stmg.js';
+import { ESSENTIEL } from './content/maths-essentiel.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
 import { BANQUE } from './content/banque.js';
 import { ficheHtml, legendeHtml } from './fiche.js';
@@ -26,10 +27,10 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = () => $('#main');
 
 const RUB = {
-  cours: ['Cours expliqué', 'book'], fiche: ['Fiche & flashcards', 'file'], carte: ['Carte mentale', 'map'], schema: ['Schéma interactif', 'diagram'],
+  essentiel: ['L\'essentiel bac', 'target'], cours: ['Cours expliqué', 'book'], fiche: ['Fiche & flashcards', 'file'], carte: ['Carte mentale', 'map'], schema: ['Schéma interactif', 'diagram'],
   quiz: ['Quiz', 'check'], oral: ['Khôlle', 'user'], videos: ['Vidéos', 'video'], bac: ['Type bac', 'pen'], methode: ['Méthode', 'brain'],
 };
-const TABS = ['cours', 'schema', 'videos', 'fiche', 'carte', 'quiz', 'oral', 'bac', 'methode'];
+const TABS = ['essentiel', 'cours', 'schema', 'videos', 'fiche', 'carte', 'quiz', 'oral', 'bac', 'methode'];
 const LEVELS = [[0, 'Curieux'], [100, 'Explorateur'], [250, 'Stratège'], [500, 'Expert'], [900, 'Virtuose']];
 
 const S = {
@@ -586,11 +587,12 @@ function pageCarte(sid) {
 // ---------------------------------------------------------------------
 // Les rubriques sont rangées en trois étapes
 const STEPS = [
-  ['Comprendre', 'book', ['cours', 'schema', 'videos']],
+  ['Comprendre', 'book', ['essentiel', 'cours', 'schema', 'videos']],
   ['Mémoriser', 'brain', ['fiche', 'carte']],
   ['S\'entraîner', 'target', ['quiz', 'oral', 'bac', 'methode']],
 ];
 const ORDER = STEPS.flatMap((x) => x[2]);
+const hasTab = (id, t) => t !== 'essentiel' || !!ESSENTIEL[id];
 const nextTodo = (id) => ORDER.find((t) => RUBRIQUES.includes(t) && !done(id, t));
 function nextChapter(id) {
   const s = subjectOf(id), k = s.chapitres.findIndex((x) => x.id === id);
@@ -598,10 +600,10 @@ function nextChapter(id) {
 }
 function pageChapter(id, tab) {
   const c = CHAPTERS[id]; if (!c) return notFound();
-  const s = subjectOf(id); tab = tab === 'defi' || tab === 'jeu' ? 'quiz' : TABS.includes(tab) ? tab : 'cours';
+  const s = subjectOf(id); tab = tab === 'defi' || tab === 'jeu' ? 'quiz' : TABS.includes(tab) && hasTab(id, tab) ? tab : ESSENTIEL[id] ? 'essentiel' : 'cours';
   const fav = S.fav.has(id), pi = s.chapitres.findIndex((x) => x.id === id && x.prog);
   const step = STEPS.findIndex((x) => x[2].includes(tab));
-  const todo = nextTodo(id), k = ORDER.indexOf(tab), nxt = ORDER[k + 1], prev = ORDER[k - 1], nc = nextChapter(id);
+  const ORD = ORDER.filter((t) => hasTab(id, t)), todo = nextTodo(id), k = ORD.indexOf(tab), nxt = ORD[k + 1], prev = ORD[k - 1], nc = nextChapter(id);
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › <a href="#matiere-${s.id}">${esc(s.nom)}</a> › ${esc(c.title)}</nav>
   <section class="chap-head" style="--c:${subjColor(s)}">
     <span class="pill">${icon(s.icon)} ${esc(s.nom)} · ${FILIERES[s.filiere].court}</span>
@@ -611,15 +613,15 @@ function pageChapter(id, tab) {
       <button class="btn ghost icon-only ${fav ? 'on' : ''}" id="favBtn" aria-pressed="${fav}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${icon('star')}</button>
       <details class="ch-info"><summary class="btn ghost small">${icon('compass')} Programme</summary><div class="card"><p class="small">${esc(c.programme)}</p>${pi >= 0 ? `<a href="#programme-${s.id}-${pi + 1}">Ce que je dois savoir, liens avec les autres chapitres, sujets d'annales →</a>` : ''}</div></details></div>
   </section>
-  <div class="steps" role="tablist" aria-label="Étapes du chapitre">${STEPS.map(([n, ic, ts], i) => `<a role="tab" aria-selected="${i === step}" href="#chapitre-${id}--${ts[0]}" data-step="${i}"><span class="st-n">${i + 1}</span>${esc(n)}<small data-cnt="${i}"></small></a>`).join('')}</div>
-  <div class="tabs" aria-label="Rubriques">${STEPS[step][2].map((t) => `<a href="#chapitre-${id}--${t}" aria-current="${t === tab ? 'page' : 'false'}" aria-selected="${t === tab}" class="${done(id, t) ? 'done' : ''}">${icon(RUB[t][1])}<span>${RUB[t][0]}</span></a>`).join('')}</div>
+  <div class="steps" role="tablist" aria-label="Étapes du chapitre">${STEPS.map(([n, ic, ts], i) => `<a role="tab" aria-selected="${i === step}" href="#chapitre-${id}--${ts.find((t) => hasTab(id, t))}" data-step="${i}"><span class="st-n">${i + 1}</span>${esc(n)}<small data-cnt="${i}"></small></a>`).join('')}</div>
+  <div class="tabs" aria-label="Rubriques">${STEPS[step][2].filter((t) => hasTab(id, t)).map((t) => `<a href="#chapitre-${id}--${t}" aria-current="${t === tab ? 'page' : 'false'}" aria-selected="${t === tab}" class="${done(id, t) ? 'done' : ''}">${icon(RUB[t][1])}<span>${RUB[t][0]}</span></a>`).join('')}</div>
   <section id="panel" class="panel"></section>
   <nav class="next-bar" aria-label="Suite">${prev ? `<a class="btn ghost" href="#chapitre-${id}--${prev}">← ${RUB[prev][0]}</a>` : '<span></span>'}
     ${nxt ? `<a class="btn" href="#chapitre-${id}--${nxt}">${RUB[nxt][0]} →</a>` : nc ? `<a class="btn" href="#chapitre-${nc.id}">Chapitre suivant : ${esc(nc.t)} →</a>` : `<a class="btn" href="#matiere-${s.id}">Retour aux chapitres →</a>`}</nav>
   ${qualiteBlock(id)}`;
   refreshProgressUI(id);
   $('#favBtn').onclick = () => toggleFav(id);
-  ({ cours: rCours, fiche: rFiche, carte: rCarte, schema: rSchema, quiz: rQuiz, oral: rOral, videos: rVideos, bac: rBac, methode: rMethode })[tab](c, $('#panel'));
+  ({ essentiel: rEssentiel, cours: rCours, fiche: rFiche, carte: rCarte, schema: rSchema, quiz: rQuiz, oral: rOral, videos: rVideos, bac: rBac, methode: rMethode })[tab](c, $('#panel'));
   bindQualite(id, tab);
 }
 function refreshProgressUI(id) {
@@ -636,6 +638,29 @@ async function toggleFav(id) {
   catch (e) { toast(e.message, 'error'); }
 }
 
+// L'essentiel pour le bac : bases, méthodes-recettes, exemple pas à pas, autre façon de faire, exercice
+function rEssentiel(c, el) {
+  const E = ESSENTIEL[c.id];
+  const qHtml = (q, k) => `<div class="es-q" data-k="${k}"><p><b>${esc(q.q)}</b></p>${q.o ? `<div class="es-opts">${q.o.map((o, i) => `<button class="btn ghost small" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : `<div class="row-btns"><input type="text" inputmode="decimal" class="es-in" size="8" aria-label="Ta réponse"><button class="btn small" data-num>Vérifier</button></div>`}<div class="es-fb" aria-live="polite"></div></div>`;
+  const Q = [];
+  const reg = (q) => { Q.push(q); return Q.length - 1; };
+  el.innerHTML = `<div class="es">
+  <p class="lead">${esc(E.intro)} Fais-les dans l'ordre. Le cours complet reste dans « Cours expliqué » si tu veux aller plus loin.</p>
+  <section class="card es-pre"><h2>${icon('check')} Avant de commencer : vérifie tes bases de 1re</h2><p class="small muted">Si tu te trompes, lis le rappel : c'est souvent là que se cache le blocage.</p>${E.prerequis.map((q) => qHtml(q, reg({ ...q, pre: true }))).join('')}</section>
+  ${E.methodes.map((m, i) => `<section class="card es-m"><h2><span class="es-n">${i + 1}</span> ${esc(m.titre)}</h2>
+    <p class="es-quand"><b>Quand ?</b> ${esc(m.quand)}</p>
+    <ol class="es-steps">${m.etapes.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+    <div class="es-ex"><p><b>Exemple corrigé.</b> ${esc(m.exemple.enonce)}</p><ol class="es-sol">${m.exemple.solution.map((s, j) => `<li ${j ? 'hidden' : ''}>${esc(s)}</li>`).join('')}</ol><button class="btn ghost small" data-next>Étape suivante</button></div>
+    <details class="es-autre"><summary><b>🔀 Autre façon de faire</b> (ton prof ou ton cours de soutien fait peut-être comme ça)</summary><p>${esc(m.autre)}</p></details>
+    <div class="es-atoi"><p class="pill">✏️ À toi</p>${qHtml(m.atoi, reg(m.atoi))}</div></section>`).join('')}
+  <p class="small muted">Ton professeur, ton manuel ou ton cours de soutien n'utilisent pas toujours la même méthode : c'est normal. Au bac, toute méthode correcte et bien justifiée rapporte les points. Garde celle que tu comprends le mieux.</p></div>`;
+  $$('[data-next]', el).forEach((b) => b.onclick = () => { const h = b.previousElementSibling.querySelector('li[hidden]'); if (h) h.hidden = false; if (!b.previousElementSibling.querySelector('li[hidden]')) b.remove(); });
+  const fb = (box, ok, q) => { box.querySelector('.es-fb').innerHTML = `<p class="${ok ? 'ok' : 'ko'}">${ok ? '✅ Bravo !' : '❌ Pas tout à fait.'} ${esc(q.e)}</p>${!ok && q.rappel ? `<p class="es-rappel">📌 <b>Rappel :</b> ${esc(q.rappel)}</p>` : ''}`; };
+  $$('.es-q', el).forEach((box) => { const q = Q[+box.dataset.k];
+    box.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => { box.querySelectorAll('[data-i]').forEach((x) => x.disabled = true); b.classList.add(+b.dataset.i === q.a ? 'on' : 'ko'); fb(box, +b.dataset.i === q.a, q); });
+    const nb = box.querySelector('[data-num]'); if (nb) nb.onclick = () => { const v = parseFloat(box.querySelector('.es-in').value.replace(',', '.').replace('−', '-')); fb(box, Math.abs(v - q.rep) <= (q.tol || 0.01), q); };
+  });
+}
 function rCours(c, el) {
   el.innerHTML = `<div class="why card">${mascot(70)}<div><h3>Pourquoi c'est important</h3>${c.intro}</div></div>
   <div class="toc">${c.sections.map((s, i) => `<a href="#s${i}" data-s="${i}">${i + 1}. ${esc(s.t)}</a>`).join('')}</div>

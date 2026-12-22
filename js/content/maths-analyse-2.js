@@ -354,13 +354,16 @@ const integrale = {
     {
       t: 'Intégrale d\'une fonction continue et positive',
       html: `<p class="def">Soit <i>f</i> continue et positive sur [<i>a</i> ; <i>b</i>]. L'<b>intégrale</b> de <i>a</i> à <i>b</i> de <i>f</i>, notée ${int('<i>a</i>', '<i>b</i>')} <i>f</i>(${x}) d${x}, est l'<b>aire</b> du domaine compris entre la courbe, l'axe des abscisses et les droites ${x} = <i>a</i> et ${x} = <i>b</i>, en <b>unités d'aire</b> (u.a.).</p>
-<p>L'unité d'aire est l'aire du rectangle construit sur les unités des axes. Exemple : si 1 unité vaut 2 cm sur chaque axe, 1 u.a. = 4 cm².</p>
-<p>Exemple : ${int(0, 1)} ${x} d${x} est l'aire d'un triangle rectangle de côtés 1 et 1 : elle vaut 1/2.</p>`,
+<p>L'unité d'aire est l'aire du rectangle construit sur les unités des axes (le rectangle OIKJ). Les unités ne sont pas forcément les mêmes sur les deux axes : si OI = 3 cm et OJ = 2 cm, alors <b>1 u.a. = 3 × 2 = 6 cm²</b>.</p>
+<p>Exemple : ${int(0, 1)} ${x} d${x} est l'aire d'un triangle rectangle de côtés 1 et 1 : elle vaut 1/2.</p>
+<p><b>Variable muette</b> : la lettre ${x} n'a aucune importance, ${int('<i>a</i>', '<i>b</i>')} <i>f</i>(${x}) d${x} = ${int('<i>a</i>', '<i>b</i>')} <i>f</i>(<i>t</i>) d<i>t</i>. Et ${int('<i>a</i>', '<i>a</i>')} <i>f</i>(${x}) d${x} = 0 (le domaine est un simple segment).</p>
+<p><b>Méthode des rectangles</b> : on découpe [<i>a</i> ; <i>b</i>] en <i>n</i> morceaux de largeur (<i>b</i> − <i>a</i>)/<i>n</i>. Si <i>f</i> est croissante, les rectangles « sous » la courbe donnent une somme <i>s</i><sub><i>n</i></sub> et ceux « au-dessus » une somme <i>S</i><sub><i>n</i></sub>, avec <i>s</i><sub><i>n</i></sub> ≤ ${int('<i>a</i>', '<i>b</i>')} <i>f</i> ≤ <i>S</i><sub><i>n</i></sub>. Plus <i>n</i> est grand, plus l'encadrement est précis : les deux sommes tendent vers l'intégrale.</p>`,
       autrement: "L'intégrale, c'est la surface « coloriée » sous la courbe. On peut l'imaginer découpée en une infinité de bandes très fines, dont on additionne les aires.",
     },
     {
       t: 'Intégrale et primitive',
-      html: `<p class="def">Si <i>f</i> est continue et positive sur [<i>a</i> ; <i>b</i>], la fonction ${x} ↦ ${int('<i>a</i>', x)} <i>f</i>(<i>t</i>) d<i>t</i> est la primitive de <i>f</i> qui s'annule en <i>a</i>.</p>
+      html: `<p class="def"><b>Théorème fondamental.</b> Si <i>f</i> est continue et positive sur [<i>a</i> ; <i>b</i>], la fonction <i>F</i> : ${x} ↦ ${int('<i>a</i>', x)} <i>f</i>(<i>t</i>) d<i>t</i> est dérivable sur [<i>a</i> ; <i>b</i>] et <i>F</i>' = <i>f</i> : c'est la primitive de <i>f</i> qui s'annule en <i>a</i>.</p>
+<p>Conséquence importante : <b>toute fonction continue sur un intervalle admet des primitives</b>, même quand on ne sait pas les écrire avec les fonctions usuelles.</p>
 <p class="def">Conséquence : pour toute primitive <i>F</i> de <i>f</i>, <b>${int('<i>a</i>', '<i>b</i>')} <i>f</i>(${x}) d${x} = <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>)</b>, que l'on note [<i>F</i>(${x})]<sub><i>a</i></sub><sup><i>b</i></sup>.</p>
 <ul><li>${int(0, 2)} ${x}<sup>2</sup> d${x} = [${x}<sup>3</sup>/3]<sub>0</sub><sup>2</sup> = 8/3 − 0 = 8/3.</li>
 <li>${int(0, 1)} ${ex(x)} d${x} = [${ex(x)}]<sub>0</sub><sup>1</sup> = e − 1.</li></ul>
@@ -369,7 +372,9 @@ const integrale = {
     },
     {
       t: 'Fonctions de signe quelconque et propriétés',
-      html: `<p>Si <i>f</i> est négative, l'intégrale est l'<b>opposé de l'aire</b> : ${int(0, 'π')} sin ${x} d${x} = 2, mais ${int('π', '2π')} sin ${x} d${x} = −2. L'intégrale est une « aire algébrique ».</p>
+      html: `<p>Si <i>f</i> est <b>négative</b> sur [<i>a</i> ; <i>b</i>], l'aire du domaine vaut ${int('<i>a</i>', '<i>b</i>')} (−<i>f</i>(${x})) d${x} : l'intégrale de <i>f</i> est l'<b>opposé de l'aire</b>. Exemple : ${int(0, 'π')} sin ${x} d${x} = 2, mais ${int('π', '2π')} sin ${x} d${x} = −2. L'intégrale est une « aire algébrique ».</p>
+<p>Si <i>f</i> <b>change de signe</b>, l'intégrale n'est plus l'aire : on découpe aux points où <i>f</i> s'annule. Sur [0 ; 2π], ${int(0, '2π')} sin ${x} d${x} = 2 − 2 = 0, alors que l'aire coloriée vaut 2 + 2 = 4 u.a.</p>
+<p><b>Symétries</b> (sur [−<i>a</i> ; <i>a</i>]) : si <i>f</i> est <b>paire</b> (courbe symétrique par rapport à l'axe des ordonnées), ${int('−<i>a</i>', '<i>a</i>')} <i>f</i> = 2${int(0, '<i>a</i>')} <i>f</i> ; si <i>f</i> est <b>impaire</b> (symétrique par rapport à l'origine), ${int('−<i>a</i>', '<i>a</i>')} <i>f</i> = 0. Exemple : ${int(-1, 1)} ${x}<sup>3</sup> d${x} = 0 sans aucun calcul.</p>
 <ul><li><b>Linéarité</b> : ∫(<i>f</i> + <i>g</i>) = ∫<i>f</i> + ∫<i>g</i> et ∫<i>kf</i> = <i>k</i>∫<i>f</i>.</li>
 <li><b>Relation de Chasles</b> : ${int('<i>a</i>', '<i>b</i>')} <i>f</i> + ${int('<i>b</i>', '<i>c</i>')} <i>f</i> = ${int('<i>a</i>', '<i>c</i>')} <i>f</i>.</li>
 <li><b>Positivité</b> : si <i>f</i> ≥ 0 et <i>a</i> ≤ <i>b</i>, alors ${int('<i>a</i>', '<i>b</i>')} <i>f</i> ≥ 0. <b>Comparaison</b> : si <i>f</i> ≤ <i>g</i>, alors ∫<i>f</i> ≤ ∫<i>g</i>.</li>
@@ -379,7 +384,7 @@ const integrale = {
     {
       t: 'Applications : aires, valeur moyenne, intégration par parties',
       html: `<p class="def"><b>Aire entre deux courbes</b> : si <i>f</i> ≥ <i>g</i> sur [<i>a</i> ; <i>b</i>], l'aire entre les courbes vaut ${int('<i>a</i>', '<i>b</i>')} (<i>f</i>(${x}) − <i>g</i>(${x})) d${x}.</p>
-<p class="def"><b>Valeur moyenne</b> de <i>f</i> sur [<i>a</i> ; <i>b</i>] : μ = 1/(<i>b</i> − <i>a</i>) × ${int('<i>a</i>', '<i>b</i>')} <i>f</i>(${x}) d${x}. C'est la hauteur du rectangle de même aire.</p>
+<p class="def"><b>Valeur moyenne</b> de <i>f</i> sur [<i>a</i> ; <i>b</i>] : μ = 1/(<i>b</i> − <i>a</i>) × ${int('<i>a</i>', '<i>b</i>')} <i>f</i>(${x}) d${x}. C'est la hauteur du rectangle de même aire.<br>Exemple : pour <i>f</i>(${x}) = 2${x}<sup>2</sup> − 5 sur [3 ; 5], μ = (1/2) × [2${x}<sup>3</sup>/3 − 5${x}]<sub>3</sub><sup>5</sup> = (1/2) × (175/3 − 3) = 83/3 ≈ 27,7.</p>
 <p class="def"><b>Intégration par parties</b> : ${int('<i>a</i>', '<i>b</i>')} <i>u</i>(${x})<i>v</i>'(${x}) d${x} = [<i>u</i>(${x})<i>v</i>(${x})]<sub><i>a</i></sub><sup><i>b</i></sup> − ${int('<i>a</i>', '<i>b</i>')} <i>u</i>'(${x})<i>v</i>(${x}) d${x}.</p>
 <p>Exemple : ${int(0, 1)} ${x}${ex(x)} d${x}. On pose <i>u</i> = ${x} (<i>u</i>' = 1) et <i>v</i>' = ${ex(x)} (<i>v</i> = ${ex(x)}) : [${x}${ex(x)}]<sub>0</sub><sup>1</sup> − ${int(0, 1)} ${ex(x)} d${x} = e − (e − 1) = 1.</p>
 <p>Quand on ne trouve pas de primitive, on <b>encadre</b> l'intégrale par la <b>méthode des rectangles</b> (souvent avec un algorithme en Python).</p>`,
@@ -396,7 +401,9 @@ const integrale = {
     ['Linéarité', '∫(f + g) = ∫f + ∫g et ∫kf = k∫f.'],
     ['Valeur moyenne', 'μ = 1/(b − a) × ∫ de a à b de f.'],
     ['Intégration par parties', '∫uv\' = [uv] − ∫u\'v.'],
-    ['Méthode des rectangles', 'Encadrement d\'une aire par des sommes d\'aires de rectangles.'],
+    ['Méthode des rectangles', 'Encadrement d\'une aire par des sommes d\'aires de rectangles : sₙ ≤ I ≤ Sₙ.'],
+    ['Variable muette', 'La lettre utilisée dans l\'intégrale ne change rien : ∫f(x)dx = ∫f(t)dt.'],
+    ['Théorème fondamental', 'x ↦ ∫ de a à x de f(t) dt est la primitive de f qui s\'annule en a.'],
   ],
   fiche: {
     essentiel: [
@@ -411,6 +418,7 @@ const integrale = {
     pieges: [
       'Une intégrale peut être négative : ce n\'est une aire que si f ≥ 0.',
       'Pour l\'aire entre deux courbes, vérifie laquelle est au-dessus.',
+      'Si f change de signe, aire ≠ intégrale : découpe avec Chasles.',
       'N\'oublie pas de convertir les unités d\'aire en cm² si l\'énoncé le demande.',
     ],
   },
@@ -446,6 +454,8 @@ const integrale = {
     { q: '∫ de 0 à 1 de f + ∫ de 1 à 3 de f est égale à…', o: ['∫ de 0 à 3 de f', '∫ de 1 à 3 de f', '∫ de 0 à 4 de f'], a: 0, e: 'Relation de Chasles.', n: 'Propriétés' },
     { q: 'La valeur moyenne de f sur [0 ; 4] est…', o: ['(1/4)∫ de 0 à 4 de f', '4∫ de 0 à 4 de f', '(f(0) + f(4))/2'], a: 0, e: 'μ = 1/(b − a) × ∫ f.', n: 'Valeur moyenne' },
     { q: 'Pour calculer ∫ x·eˣ dx par parties, on pose en général…', o: ['u = x et v\' = eˣ', 'u = eˣ et v\' = x', 'u = x·eˣ et v\' = 1'], a: 0, e: 'On dérive x (qui devient 1) et on intègre eˣ.', n: 'Par parties' },
+    { q: 'Si OI = 3 cm et OJ = 2 cm, 1 u.a. vaut…', o: ['5 cm²', '6 cm²', '9 cm²'], a: 1, e: '3 cm × 2 cm = 6 cm².', n: 'Unités' },
+    { q: '∫ de −2 à 2 de x³ dx vaut…', o: ['0', '8', '16'], a: 0, e: 'x³ est impaire : sur un intervalle symétrique, l\'intégrale est nulle.', n: 'Symétries' },
     { q: 'Si 1 unité = 3 cm sur chaque axe, 1 u.a. vaut…', o: ['3 cm²', '6 cm²', '9 cm²'], a: 2, e: '3 cm × 3 cm = 9 cm².', n: 'Unités' },
   ],
   game: { kind: 'classify', titre: 'Positive ou négative ?', consigne: 'Sans tout calculer, décide du signe de chaque intégrale.', cats: ['Positive', 'Négative'], items: [
@@ -495,6 +505,7 @@ const integrale = {
       ['Le crochet', 'Écris [F(x)] de a à b avant de remplacer : moins d\'erreurs de signe.'],
       ['Aire ou intégrale ?', 'Si la fonction change de signe, découpe avec Chasles.'],
       ['Par parties', 'Pose u = le morceau qui se simplifie en le dérivant (souvent x), v\' = l\'autre.'],
+      ['QCM du bac', 'Lis la consigne : faut-il justifier ? Une mauvaise réponse enlève-t-elle des points ? Si non, réponds à toutes les questions. Teste les propositions (dériver une primitive proposée, calculer à la calculatrice) au lieu de tout refaire.'],
     ],
   },
   kholle: [

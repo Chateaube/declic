@@ -124,7 +124,7 @@ export const META = {
  "maths-integrale": {
   "title": "Calcul intégral",
   "duree": "Environ 4 h",
-  "nq": 10,
+  "nq": 12,
   "file": "maths-analyse-2.js"
  },
  "svt-genetique": {
