@@ -151,6 +151,18 @@ export const META = {
   "nq": 8,
   "file": "maths-geometrie.js"
  },
+ "maths-binomiale": {
+  "title": "Loi binomiale",
+  "duree": "Environ 3 h",
+  "nq": 8,
+  "file": "maths-probas.js"
+ },
+ "maths-lgn": {
+  "title": "Sommes de variables aléatoires et loi des grands nombres",
+  "duree": "Environ 4 h",
+  "nq": 8,
+  "file": "maths-probas.js"
+ },
  "svt-genetique": {
   "title": "Génétique : méiose, fécondation et brassage",
   "duree": "Environ 3 h",

@@ -316,4 +316,70 @@ export const ESSENTIEL = {
       },
     ],
   },
+  'maths-binomiale': {
+    intro: 'La loi binomiale tombe presque à chaque bac. Ces 3 méthodes rapportent l\'essentiel des points de l\'exercice de probabilités.',
+    prerequis: [
+      { q: 'Dans un arbre, P(A) = 0,4 puis P(B) = 0,5 sur la branche suivante. Probabilité du chemin A puis B ?', rep: 0.2, tol: 0.001, e: '0,4 × 0,5.', rappel: 'On multiplie les probabilités le long d\'un chemin, on additionne les chemins.' },
+      { q: 'P(A) = 0,3. P(Ā) = ?', rep: 0.7, tol: 0.001, e: '1 − 0,3.', rappel: 'Événement contraire : P(Ā) = 1 − P(A).' },
+    ],
+    methodes: [
+      {
+        titre: 'Justifier une loi binomiale',
+        quand: '« Justifier que X suit une loi binomiale dont on précisera les paramètres ».',
+        etapes: ['Nommer le succès et donner p.', 'Dire que l\'épreuve n\'a que deux issues.', 'Dire qu\'elle est répétée n fois de façon identique et indépendante (avec remise, ou population très grande).', 'X compte les succès : X ~ ℬ(n ; p).'],
+        exemple: { enonce: 'On interroge 40 élèves au hasard ; 15 % font du sport en club. X = nombre de sportifs.', solution: ['Succès : « l\'élève fait du sport en club », p = 0,15.', 'Deux issues : oui ou non.', '40 répétitions identiques et indépendantes (choix au hasard dans une grande population).', 'X compte les succès : X ~ ℬ(40 ; 0,15).'] },
+        autre: 'Certains profs font écrire « schéma de Bernoulli de paramètres n et p » puis « X suit la loi binomiale associée ». C\'est la même justification, en deux phrases.',
+        atoi: { q: 'Pour X ~ ℬ(40 ; 0,15), E(X) = ?', rep: 6, tol: 0.01, e: '40 × 0,15 = 6.' },
+      },
+      {
+        titre: 'Calculer P(X = k), P(X ≤ k), P(X ≥ k)',
+        quand: '« Calculer la probabilité qu\'exactement / au plus / au moins… ».',
+        etapes: ['Traduire en X : exactement 3 → X = 3, au plus 3 → X ≤ 3, au moins 3 → X ≥ 3.', 'X = k : formule (n k)pᵏ(1 − p)ⁿ⁻ᵏ ou binomFdp.', 'X ≤ k : fonction cumulée (binomFRép, binomcdf).', 'X ≥ k : 1 − P(X ≤ k − 1).'],
+        exemple: { enonce: 'X ~ ℬ(30 ; 0,2). P(X ≥ 9) ?', solution: ['Au moins 9 : X ≥ 9.', 'X ≥ 9 est le contraire de X ≤ 8.', 'P(X ≤ 8) ≈ 0,871 (calculatrice).', 'P(X ≥ 9) ≈ 1 − 0,871 = 0,129.'] },
+        autre: 'Pour P(X = k), la formule à la main est attendue si n est petit ; sinon, la calculatrice suffit, à condition d\'écrire ce qu\'on calcule.',
+        atoi: { q: 'X ~ ℬ(3 ; 0,5). P(X = 3) = ?', rep: 0.125, tol: 0.001, e: '0,5³ = 0,125.' },
+      },
+      {
+        titre: 'Au moins un succès et seuil',
+        quand: '« Combien faut-il de répétitions pour que la probabilité d\'au moins un succès dépasse 0,99 ? ».',
+        etapes: ['P(X ≥ 1) = 1 − (1 − p)ⁿ.', 'Écrire l\'inégalité 1 − (1 − p)ⁿ ≥ seuil.', 'Isoler (1 − p)ⁿ puis appliquer ln.', 'Diviser par ln(1 − p) < 0 : on change le sens. Arrondir à l\'entier supérieur.'],
+        exemple: { enonce: 'p = 0,1. Plus petit n tel que P(X ≥ 1) ≥ 0,9 ?', solution: ['1 − 0,9ⁿ ≥ 0,9.', '0,9ⁿ ≤ 0,1.', 'n ln 0,9 ≤ ln 0,1, donc n ≥ ln 0,1 / ln 0,9 ≈ 21,9.', 'n = 22.'] },
+        autre: 'Sans ln : tableau de valeurs de 1 − 0,9ⁿ à la calculatrice (n = 21 : 0,891 ; n = 22 : 0,902).',
+        atoi: { q: 'p = 0,5. Plus petit n tel que P(X ≥ 1) ≥ 0,99 ?', rep: 7, tol: 0.01, e: '0,5ⁿ ≤ 0,01 : n ≥ 6,64, donc 7.' },
+      },
+    ],
+  },
+  'maths-lgn': {
+    intro: 'Les questions les plus fréquentes : espérance et variance de aX + b et de sommes, puis une taille d\'échantillon avec l\'inégalité de concentration.',
+    prerequis: [
+      { q: 'Si V(X) = 3, que vaut (−2)² × 3 ?', rep: 12, tol: 0.01, e: '4 × 3.', rappel: 'Un carré est toujours positif : (−2)² = 4.' },
+      { q: 'Résous 0,25 / (0,01n) ≤ 0,05. Plus petit n ?', rep: 500, tol: 0.5, e: '25/n ≤ 0,05, donc n ≥ 500.', rappel: 'Avec n > 0, on peut multiplier par n sans changer le sens.' },
+    ],
+    methodes: [
+      {
+        titre: 'Espérance et variance de aX + b',
+        quand: '« Le gain est G = aX + b. Calculer E(G) et V(G) ».',
+        etapes: ['Écrire G en fonction de X.', 'E(G) = aE(X) + b.', 'V(G) = a²V(X) (le b disparaît).', 'Interpréter (jeu favorable si E(G) > 0).'],
+        exemple: { enonce: 'X ~ ℬ(10 ; 0,4), G = 3X − 10.', solution: ['E(X) = 4, V(X) = 2,4.', 'E(G) = 3 × 4 − 10 = 2.', 'V(G) = 9 × 2,4 = 21,6.', 'Gain moyen de 2 : jeu favorable.'] },
+        autre: 'On peut aussi faire le tableau de la loi de G et calculer E(G) directement : plus long, même résultat.',
+        atoi: { q: 'E(X) = 5. E(−2X + 1) = ?', rep: -9, tol: 0.01, e: '−10 + 1.' },
+      },
+      {
+        titre: 'Somme de variables et échantillon',
+        quand: '« Calculer l\'espérance et la variance de S = X₁ + … + Xₙ ou de la moyenne Mₙ ».',
+        etapes: ['E(S) = somme des espérances (toujours).', 'V(S) = somme des variances si les variables sont indépendantes (le dire !).', 'Échantillon : E(Sₙ) = nE(X), V(Sₙ) = nV(X).', 'Moyenne : E(Mₙ) = E(X), V(Mₙ) = V(X)/n.'],
+        exemple: { enonce: '50 variables indépendantes, chacune d\'espérance 2 et de variance 0,5.', solution: ['E(S) = 50 × 2 = 100.', 'Indépendantes : V(S) = 50 × 0,5 = 25.', 'M = S/50 : E(M) = 2.', 'V(M) = 0,5/50 = 0,01.'] },
+        autre: 'Pour la loi binomiale, on retrouve np et np(1 − p) en voyant X comme une somme de n variables de Bernoulli.',
+        atoi: { q: 'V(X) = 4, échantillon de taille 100. V(Mₙ) = ?', rep: 0.04, tol: 0.001, e: '4/100.' },
+      },
+      {
+        titre: 'Taille d\'échantillon (inégalité de concentration)',
+        quand: '« Déterminer n pour que P(|Mₙ − μ| ≥ t) ≤ α ».',
+        etapes: ['Écrire P(|Mₙ − μ| ≥ t) ≤ V/(nt²).', 'Imposer V/(nt²) ≤ α.', 'Résoudre : n ≥ V/(αt²).', 'Prendre le premier entier qui convient.'],
+        exemple: { enonce: 'V = 0,25, t = 0,1, α = 0,05.', solution: ['P(|Mₙ − μ| ≥ 0,1) ≤ 0,25/(0,01n) = 25/n.', '25/n ≤ 0,05.', 'n ≥ 500.', 'Au moins 500 répétitions.'] },
+        autre: 'Si p est inconnu dans un cas binomial, on utilise p(1 − p) ≤ 1/4 : c\'est le cas le plus défavorable.',
+        atoi: { q: 'V = 1, t = 0,5, α = 0,1 : n minimal ?', rep: 40, tol: 0.01, e: '1/(0,1 × 0,25) = 40.' },
+      },
+    ],
+  },
 };

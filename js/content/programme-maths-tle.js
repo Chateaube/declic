@@ -12,7 +12,7 @@ export const SOURCE_MATHS = {
   url: "https://eduscol.education.gouv.fr/1723/programmes-et-ressources-en-mathematiques-voie-gt",
   epreuve: "Bac 2027 : écrit de 4 heures sur le programme de Terminale (les notions de 1re peuvent servir), noté sur 20, coefficient 16. Le sujet dit si la calculatrice est autorisée. Le nouveau programme de Terminale ne s'applique qu'à partir de la rentrée 2027 : ton manuel de 2020 suit bien ton programme.",
   livres: "Ton manuel : Barbazo Terminale spécialité mathématiques (Hachette, 2020). Pour t'entraîner sur de vrais sujets : les annales corrigées de l'APMEP (apmep.fr, rubrique Annales Terminale Générale), aussi classées par thème sur coopmaths.fr.",
-  avertissement: "Les pages « Grand oral » du manuel recopient le texte de 2020 (exposé de 5 minutes, temps sur l'orientation, coefficient 10). Depuis, le format a changé : 10 minutes de présentation, 10 minutes d'échange, coefficient 8. Suis la page Grand oral du site.",
+  avertissement: "Les pages « Grand oral » du manuel recopient le texte de 2020 (exposé de 5 minutes, temps sur l'orientation, coefficient 10). Depuis, le format a changé : 10 minutes de présentation, 10 minutes d'échange, coefficient 8. Suis la page Grand oral du site. Autre page périmée : l'extrait du BO du 13 février 2020 (fin du manuel) excluait de l'écrit les fonctions sinus et cosinus, le calcul intégral, la concentration et la loi des grands nombres. Ce n'est plus vrai : depuis la note de service du 11 septembre 2026, l'écrit du bac 2027 porte sur tout le programme de Terminale.",
 };
 
 const AN = 'Analyse', GE = 'Algèbre et géométrie', PR = 'Probabilités';
@@ -108,7 +108,7 @@ export const PROGRAMME_MATHS_TLE = [
     avant: 'Chapitres 10 et 11.',
     precisions: 'Les systèmes se limitent à des cas simples.',
     liens: [[11, 'Le vecteur normal donne l\'équation du plan.'], [10, 'Positions relatives.']] },
-  { n: 13, t: 'Loi binomiale', page: 404, theme: PR, partie: 'Chapitre 13 du manuel',
+  { n: 13, t: 'Loi binomiale', page: 404, theme: PR, partie: 'Chapitre 13 du manuel', id: 'maths-binomiale',
     sections: [['Succession d\'épreuves indépendantes'], ['Schéma de Bernoulli et loi binomiale'], ...fin()],
     notions: ['Épreuve de Bernoulli : deux issues, succès de probabilité p.', 'Schéma de Bernoulli : n épreuves identiques et indépendantes.', 'X suit B(n ; p) : P(X = k) = (n k) pᵏ(1−p)ⁿ⁻ᵏ ; E(X) = np, V(X) = np(1−p).'],
     capacites: ['Reconnaître une loi binomiale et en donner les paramètres.', 'Calculer P(X = k), P(X ≤ k) à la calculatrice.', 'Trouver un seuil (plus petit n tel que…).'],
@@ -116,7 +116,7 @@ export const PROGRAMME_MATHS_TLE = [
     precisions: 'Les calculs de probabilités cumulées se font à la calculatrice.',
     liens: [[9, 'Les combinaisons comptent les chemins.'], [14, 'La loi binomiale est une somme de variables de Bernoulli.']],
     ext: ['SVT : probabilité qu\'un enfant hérite d\'un allèle ; tests de dépistage.'] },
-  { n: 14, t: 'Loi des grands nombres', page: 434, theme: PR, partie: 'Chapitre 14 du manuel',
+  { n: 14, t: 'Loi des grands nombres', page: 434, theme: PR, partie: 'Chapitre 14 du manuel', id: 'maths-lgn',
     sections: [['Transformations de variables aléatoires'], ['Inégalités de concentration'], ['Loi des grands nombres'], ['Démonstrations et raisonnements', 'demo'], ['Travaux pratiques (algorithmique, tableur, logiciel)', 'tp'], ['Se préparer à l\'oral', 'go'], ['Exercices de synthèse (probabilités)']],
     notions: ['E(aX + b) = aE(X) + b ; V(aX + b) = a²V(X).', 'Espérance d\'une somme ; variance d\'une somme de variables indépendantes.', 'Inégalités de Bienaymé-Tchebychev et de concentration.', 'Loi des grands nombres : la moyenne d\'un échantillon se rapproche de l\'espérance quand sa taille augmente.'],
     capacites: ['Calculer l\'espérance et la variance d\'une somme ou d\'une moyenne.', 'Appliquer l\'inégalité de Bienaymé-Tchebychev.', 'Déterminer une taille d\'échantillon pour une précision donnée.'],
