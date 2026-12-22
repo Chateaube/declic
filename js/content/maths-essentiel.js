@@ -250,4 +250,70 @@ export const ESSENTIEL = {
       },
     ],
   },
+  'maths-orthogonalite': {
+    intro: 'Dans l\'exercice de géométrie du bac, presque tout passe par le produit scalaire en coordonnées. Ces 3 méthodes reviennent chaque année.',
+    prerequis: [
+      { q: '√(4 + 4 + 1) = ?', rep: 3, tol: 0.01, e: '√9 = 3.', rappel: 'Une longueur : on additionne les carrés des écarts, puis on prend la racine.' },
+      { q: '2 × (−1) + 3 × 2 = ?', rep: 4, tol: 0.01, e: '−2 + 6 = 4.', rappel: 'Attention aux signes : moins par plus donne moins.' },
+    ],
+    methodes: [
+      {
+        titre: 'Montrer que deux vecteurs (ou droites) sont orthogonaux',
+        quand: '« Montrer que (AB) et (CD) sont orthogonales », « le triangle est-il rectangle ? ».',
+        etapes: ['Calculer les coordonnées des deux vecteurs.', 'Calculer xx\' + yy\' + zz\' (repère orthonormé).', 'Résultat 0 : orthogonaux.', 'Conclure avec les bons mots (orthogonales ; perpendiculaires seulement si sécantes).'],
+        exemple: { enonce: 'A(1;0;0), B(0;1;0), C(0;0;1), D(1;1;1). (AB) et (CD) orthogonales ?', solution: ['AB(−1 ; 1 ; 0), CD(1 ; 1 ; 0).', 'AB · CD = −1 + 1 + 0.', '= 0.', 'Les droites (AB) et (CD) sont orthogonales.'] },
+        autre: 'Sans coordonnées : on peut utiliser une figure (cube) et le théorème « orthogonale à un plan ⇒ orthogonale à toutes ses droites ».',
+        atoi: { q: 'u(2 ; −1 ; 3) et v(1 ; 5 ; k) sont orthogonaux pour k = ?', rep: 1, tol: 0.01, e: '2 − 5 + 3k = 0, donc k = 1.' },
+      },
+      {
+        titre: 'Montrer qu\'un vecteur est normal à un plan',
+        quand: '« Montrer que n est un vecteur normal au plan (ABC) ».',
+        etapes: ['Calculer AB et AC.', 'Vérifier qu\'ils ne sont pas colinéaires.', 'Calculer n · AB et n · AC : les deux doivent être nuls.', 'Conclure : n non nul, orthogonal à deux vecteurs non colinéaires du plan.'],
+        exemple: { enonce: 'A(1;0;0), B(0;2;0), C(0;0;2), n(2;1;1).', solution: ['AB(−1 ; 2 ; 0), AC(−1 ; 0 ; 2).', 'Non colinéaires (2 face à 0).', 'n · AB = −2 + 2 = 0 ; n · AC = −2 + 2 = 0.', 'n est normal au plan (ABC).'] },
+        autre: 'Si le vecteur normal n\'est pas donné, on pose n(a ; b ; c), on écrit les deux produits scalaires nuls et on fixe une valeur (par exemple c = 1).',
+        atoi: { q: 'n(1 ; 1 ; c) est orthogonal à AB(1 ; −2 ; 1). Que vaut c ?', rep: 1, tol: 0.01, e: '1 − 2 + c = 0.' },
+      },
+      {
+        titre: 'Distance d\'un point à un plan',
+        quand: '« Calculer la distance du point D au plan 𝒫 ».',
+        etapes: ['Prendre un point B du plan et un vecteur normal n.', 'Calculer DB · n.', 'Calculer ||n||.', 'Distance = |DB · n| / ||n||.'],
+        exemple: { enonce: 'Distance de O(0;0;0) au plan (ABC) ci-dessus.', solution: ['B = A(1 ; 0 ; 0), n(2 ; 1 ; 1).', 'OA · n = 2.', '||n|| = √6.', 'Distance = 2/√6 = √6/3 ≈ 0,82.'] },
+        autre: 'Méthode souvent demandée au bac : trouver le projeté H (chapitre 12 : droite passant par le point et dirigée par n, intersection avec le plan), puis calculer la longueur DH. Les deux donnent le même résultat.',
+        atoi: { q: 'DB · n = −12 et ||n|| = 4 : distance ?', rep: 3, tol: 0.01, e: '|−12| / 4 = 3.' },
+      },
+    ],
+  },
+  'maths-plans': {
+    intro: 'C\'est la suite de questions la plus fréquente en géométrie au bac : équation de plan, droite paramétrique, intersection, distance.',
+    prerequis: [
+      { q: 'Résous 22 + 11t = 0. t = ?', rep: -2, tol: 0.01, e: '11t = −22.', rappel: 'Équation du 1er degré : on isole t.' },
+      { q: 'Si x = 4 + t et t = −2, x = ?', rep: 2, tol: 0.01, e: '4 − 2 = 2.', rappel: 'On remplace t par sa valeur, avec des parenthèses si t est négatif.' },
+    ],
+    methodes: [
+      {
+        titre: 'Équation cartésienne d\'un plan',
+        quand: '« En déduire une équation cartésienne du plan ».',
+        etapes: ['Prendre le vecteur normal n(a ; b ; c).', 'Écrire ax + by + cz + d = 0.', 'Remplacer par un point du plan pour trouver d.', 'Vérifier avec un autre point du plan.'],
+        exemple: { enonce: 'Plan par A(1;2;0) de vecteur normal n(1;1;3).', solution: ['x + y + 3z + d = 0.', 'A : 1 + 2 + 0 + d = 0.', 'd = −3.', 'x + y + 3z − 3 = 0 ; avec C(0;0;1) : 0 + 0 + 3 − 3 = 0, ça marche.'] },
+        autre: 'Autre façon : écrire AM · n = 0 avec M(x ; y ; z) : (x − 1) + (y − 2) + 3z = 0, puis développer. Même résultat.',
+        atoi: { q: 'Plan de normal n(2 ; −1 ; 1) passant par (1 ; 1 ; 1) : d = ?', rep: -2, tol: 0.01, e: '2 − 1 + 1 + d = 0.' },
+      },
+      {
+        titre: 'Représentation paramétrique d\'une droite',
+        quand: '« Donner une représentation paramétrique de la droite passant par D et orthogonale au plan ».',
+        etapes: ['Un point : D(xD ; yD ; zD).', 'Un vecteur directeur : ici le vecteur normal n du plan.', 'Écrire x = xD + at, y = yD + bt, z = zD + ct.', 'Préciser « t réel ».'],
+        exemple: { enonce: 'Droite par D(4;3;6) orthogonale au plan x + y + 3z − 3 = 0.', solution: ['Point D(4 ; 3 ; 6).', 'Vecteur directeur n(1 ; 1 ; 3).', 'x = 4 + t, y = 3 + t, z = 6 + 3t.', 't réel.'] },
+        autre: 'Pour la droite (AB), le vecteur directeur est AB et le point est A (ou B : on obtient une autre représentation, tout aussi juste).',
+        atoi: { q: 'Droite par (1 ; 0 ; 2) dirigée par (3 ; −1 ; 1) : pour t = 1, z = ?', rep: 3, tol: 0.01, e: 'z = 2 + t = 3.' },
+      },
+      {
+        titre: 'Intersection d\'une droite et d\'un plan (projeté orthogonal)',
+        quand: '« Déterminer les coordonnées du point d\'intersection », « du projeté orthogonal H ».',
+        etapes: ['Remplacer x, y, z de la droite dans l\'équation du plan.', 'Résoudre l\'équation en t.', 'Remplacer t dans la représentation paramétrique.', 'Vérifier que le point vérifie l\'équation du plan.'],
+        exemple: { enonce: 'x = 4 + t, y = 3 + t, z = 6 + 3t et x + y + 3z − 3 = 0.', solution: ['(4 + t) + (3 + t) + 3(6 + 3t) − 3 = 0.', '22 + 11t = 0, t = −2.', 'H(2 ; 1 ; 0).', '2 + 1 + 0 − 3 = 0 : H est bien dans le plan.'] },
+        autre: 'On peut vérifier à la calculatrice ou avec GeoGebra 3D (commande Intersection). Au bac, seul le calcul compte, mais la vérification évite les erreurs de signe.',
+        atoi: { q: 'x = t, y = t, z = t et x + y + z − 6 = 0 : t = ?', rep: 2, tol: 0.01, e: '3t = 6.' },
+      },
+    ],
+  },
 };

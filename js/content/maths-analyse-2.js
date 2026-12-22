@@ -166,6 +166,8 @@ const trigo = {
   ],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 5 « Fonctions trigonométriques » (p. 144-177)', ''],
+    ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
+    ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
     EDUSCOL,
   ],
 };
@@ -338,6 +340,8 @@ const primitives = {
   ],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 7 « Primitives, équations différentielles » (p. 208-239)', ''],
+    ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
+    ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
     EDUSCOL,
   ],
 };
@@ -518,6 +522,8 @@ const integrale = {
   ],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 8 « Calcul intégral » (p. 240-271)', ''],
+    ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
+    ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
     EDUSCOL,
   ],
 };

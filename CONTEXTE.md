@@ -27,4 +27,5 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Fichier js/content/maths-essentiel.js (ESSENTIEL[id]) ; onglet « L'essentiel bac » affiché en premier seulement pour les chapitres qui en ont un.
 - Pour chaque chapitre : 3-4 questions de bases de 1re avec rappel en cas d'erreur, puis 4-5 méthodes-recettes (quand ? / étapes / exemple corrigé pas à pas / « Autre façon de faire » / exercice « À toi »).
 - Choix de la directrice : une méthode principale + une seule alternative (prof, manuel, cours de soutien n'ont pas les mêmes) ; rappeler que toute méthode juste et justifiée est acceptée au bac.
-- Fait : maths-suites. Ch. 8 intégrale aligné sur Barbazo.
+- Fait : suites, ln, dérivation, intégrale, dénombrement, espace, orthogonalité, plans. Chapitres 1-12 rédigés et alignés sur Barbazo (js/content/maths-geometrie.js pour 9-12). Reste : ch. 13-14 (probabilités).
+- Le prof de maths utilise beaucoup les documents APMEP : lien vers apmep.fr/Annales-Terminale-Generale et coopmaths.fr/alea (exercices d'annales par thème) dans chaque chapitre de maths.

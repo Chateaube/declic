@@ -139,6 +139,18 @@ export const META = {
   "nq": 10,
   "file": "maths-geometrie.js"
  },
+ "maths-orthogonalite": {
+  "title": "Orthogonalité et distances dans l'espace",
+  "duree": "Environ 4 h",
+  "nq": 9,
+  "file": "maths-geometrie.js"
+ },
+ "maths-plans": {
+  "title": "Représentations paramétriques et équations cartésiennes",
+  "duree": "Environ 3 h",
+  "nq": 8,
+  "file": "maths-geometrie.js"
+ },
  "svt-genetique": {
   "title": "Génétique : méiose, fécondation et brassage",
   "duree": "Environ 3 h",

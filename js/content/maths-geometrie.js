@@ -187,6 +187,8 @@ n=6 : 1  6 15 20 15  6  1</pre>
   ],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 9 « Combinatoire et dénombrement » (p. 272-305)', ''],
+    ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
+    ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
     EDUSCOL,
   ],
 };
@@ -358,8 +360,343 @@ const espace = {
   ],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 10 « Vecteurs, droites et plans de l\'espace » (p. 306-339)', ''],
+    ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
+    ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
     EDUSCOL,
   ],
 };
 
-export default [denombrement, espace];
+const ps = (a, b) => `${v(a)} · ${v(b)}`;
+const orthogonalite = {
+  id: 'maths-orthogonalite',
+  subject: 'maths',
+  title: 'Orthogonalité et distances dans l\'espace',
+  programme: 'Programme de spécialité mathématiques de Terminale générale, partie « Géométrie dans l\'espace » : produit scalaire dans l\'espace, orthogonalité de droites et de plans, vecteur normal, projeté orthogonal, distances.',
+  duree: 'Environ 4 h',
+  intro: `<p>Le <b>produit scalaire</b> de 1re reste ton meilleur outil : dans l'espace, il sert à reconnaître des angles droits et à calculer des distances.</p>
+<p>La notion clé du chapitre est le <b>vecteur normal</b> : une flèche « plantée » perpendiculairement dans un plan. Elle permet de décrire le plan, de calculer la distance d'un point au plan… et elle sera au cœur du chapitre suivant.</p>`,
+  sections: [
+    {
+      t: 'Produit scalaire dans l\'espace',
+      html: `<p class="def">Pour ${v('u')} = ${v('AB')} et ${v('v')} = ${v('AC')}, les points A, B, C sont toujours dans un même plan : le <b>produit scalaire</b> ${ps('u', 'v')} est celui de ${v('AB')} et ${v('AC')} calculé dans ce plan, comme en 1re. Il ne dépend pas des représentants choisis.</p>
+<ul><li>Avec un angle : ${ps('u', 'v')} = ||${v('u')}|| × ||${v('v')}|| × cos(BAC) = AB × AC × cos(BAC).</li>
+<li>Avec un projeté : si H est le projeté orthogonal de C sur (AB), ${ps('AB', 'AC')} = AB × AH si ${v('AB')} et ${v('AH')} ont le même sens, −AB × AH sinon.</li>
+<li><b>Carré scalaire</b> : ${ps('u', 'u')} = ${v('u')}<sup>2</sup> = ||${v('u')}||<sup>2</sup>.</li></ul>
+<p class="def">Mêmes règles de calcul qu'en 1re : symétrie ${ps('u', 'v')} = ${ps('v', 'u')}, bilinéarité ${v('u')} · (${v('v')} + ${v('w')}) = ${ps('u', 'v')} + ${ps('u', 'w')}, ${v('u')} · (<i>k</i>${v('v')}) = <i>k</i>(${ps('u', 'v')}), et ||${v('u')} + ${v('v')}||<sup>2</sup> = ||${v('u')}||<sup>2</sup> + 2${ps('u', 'v')} + ||${v('v')}||<sup>2</sup>.</p>
+<p>Formule de polarisation (utile quand on connaît des longueurs) : ${ps('u', 'v')} = ½(||${v('u')} + ${v('v')}||<sup>2</sup> − ||${v('u')}||<sup>2</sup> − ||${v('v')}||<sup>2</sup>).</p>
+<p class="def"><b>Repère orthonormé</b> (vecteurs de base orthogonaux deux à deux et de norme 1) : si ${v('u')}(<i>x</i> ; <i>y</i> ; <i>z</i>) et ${v('v')}(<i>x</i>' ; <i>y</i>' ; <i>z</i>'), alors <b>${ps('u', 'v')} = <i>xx</i>' + <i>yy</i>' + <i>zz</i>'</b>, ||${v('u')}|| = √(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup>) et AB = √((<i>x</i><sub>B</sub> − <i>x</i><sub>A</sub>)<sup>2</sup> + (<i>y</i><sub>B</sub> − <i>y</i><sub>A</sub>)<sup>2</sup> + (<i>z</i><sub>B</sub> − <i>z</i><sub>A</sub>)<sup>2</sup>).</p>
+<p>Exemple : ${v('u')}(1 ; 2 ; −2) et ${v('v')}(4 ; 0 ; 3). ${ps('u', 'v')} = 4 + 0 − 6 = −2 ; ||${v('u')}|| = √9 = 3 ; ||${v('v')}|| = √25 = 5. Donc cos(angle) = −2/15.</p>`,
+      autrement: "Le produit scalaire mesure à quel point deux vecteurs « vont dans le même sens » : grand et positif s'ils sont presque alignés, nul s'ils sont perpendiculaires, négatif s'ils s'opposent.",
+    },
+    {
+      t: 'Orthogonalité dans l\'espace',
+      html: `<p class="def">${v('u')} et ${v('v')} sont <b>orthogonaux</b> si ${ps('u', 'v')} = 0. Le vecteur nul est orthogonal à tout vecteur.</p>
+<p class="def"><b>Deux droites</b> sont <b>orthogonales</b> si un vecteur directeur de l'une est orthogonal à un vecteur directeur de l'autre. Elles sont <b>perpendiculaires</b> si, en plus, elles sont sécantes.</p>
+<p>⚠️ Deux droites orthogonales ne se coupent pas forcément. Dans le cube ABCDEFGH, (AB) et (CG) sont orthogonales, mais non coplanaires. Perpendiculaires ⇒ orthogonales, mais pas l'inverse.</p>
+<ul><li>Si deux droites sont parallèles, toute droite orthogonale à l'une est orthogonale à l'autre.</li>
+<li>Si deux droites sont orthogonales, toute droite parallèle à l'une est orthogonale à l'autre.</li></ul>
+<p class="def"><b>Droite et plan</b> : une droite d (vecteur directeur ${v('w')}) est <b>orthogonale</b> au plan 𝒫 de base (${v('u')}, ${v('v')}) si ${v('w')} est orthogonal à ${v('u')} <b>et</b> à ${v('v')}.</p>
+<ul><li><b>Théorème clé</b> : une droite est orthogonale à un plan si et seulement si elle est orthogonale à <b>deux droites sécantes</b> de ce plan.</li>
+<li>Elle est alors orthogonale à <b>toutes</b> les droites du plan.</li>
+<li>Deux droites parallèles : tout plan orthogonal à l'une l'est à l'autre. Deux plans parallèles : toute droite orthogonale à l'un l'est à l'autre. Deux plans orthogonaux à une même droite sont parallèles.</li></ul>
+<p>Exemple : dans le cube, (AE) est orthogonale à (AB) et à (AD), deux droites sécantes du plan (ABC) : (AE) est orthogonale au plan (ABC), donc aussi à (AC) et à (BD).</p>`,
+      autrement: "Un mât planté bien droit dans le sol fait un angle droit avec deux directions du sol (nord et est, par exemple). Il fait alors un angle droit avec toutes les directions du sol.",
+    },
+    {
+      t: 'Vecteur normal et projeté orthogonal',
+      html: `<p class="def">Un vecteur <b>normal</b> au plan 𝒫 de base (${v('u')}, ${v('v')}) est un vecteur ${v('n')} <b>non nul</b>, orthogonal à ${v('u')} et à ${v('v')}. Pour un point A et un vecteur non nul ${v('n')}, il existe un <b>unique plan</b> passant par A et de vecteur normal ${v('n')}.</p>
+<ul><li>Tout vecteur non nul colinéaire à ${v('n')} est aussi normal à 𝒫 ; deux vecteurs normaux au même plan sont colinéaires.</li>
+<li>${v('n')} est normal à 𝒫 si et seulement s'il est orthogonal à tout vecteur directeur de 𝒫.</li>
+<li>Une droite est <b>orthogonale</b> au plan ⇔ son vecteur directeur est <b>colinéaire</b> à ${v('n')}.</li>
+<li>Une droite est <b>parallèle</b> au plan ⇔ son vecteur directeur est <b>orthogonal</b> à ${v('n')}.</li>
+<li>Deux plans sont <b>parallèles</b> ⇔ leurs vecteurs normaux sont colinéaires ; <b>perpendiculaires</b> ⇔ leurs vecteurs normaux sont orthogonaux.</li></ul>
+<p class="def"><b>Projeté orthogonal</b> d'un point A :</p>
+<ul><li>sur une droite d : le point H où d coupe le plan passant par A et orthogonal à d ;</li>
+<li>sur un plan 𝒫 : le point H où 𝒫 coupe la droite passant par A et orthogonale à 𝒫.</li></ul>
+<p>Pour trouver un vecteur normal ${v('n')}(<i>a</i> ; <i>b</i> ; <i>c</i>), on écrit ${ps('n', 'u')} = 0 et ${ps('n', 'v')} = 0, puis on <b>choisit</b> une valeur (par exemple <i>c</i> = 1) pour résoudre.</p>`,
+      autrement: "Le vecteur normal, c'est le mât planté dans le plan. Une droite parallèle au mât traverse le plan à angle droit ; une droite perpendiculaire au mât glisse le long du plan sans le percer.",
+    },
+    {
+      t: 'Calculs de distances',
+      html: `<p class="def">Le projeté orthogonal H de A sur un plan 𝒫 (ou une droite d) est le point de 𝒫 (ou de d) <b>le plus proche</b> de A. La distance AH est la <b>distance de A à 𝒫</b> (ou à d).</p>
+<ul><li><b>Distance d'un point à un plan</b> : si B ∈ 𝒫 et ${v('n')} est normal à 𝒫, AH = |${ps('AB', 'n')}| / ||${v('n')}||.</li>
+<li><b>Distance d'un point à une droite</b> : si B ∈ d et ${v('u')} dirige d, AH = || ${v('AB')} − ((${ps('AB', 'u')}) / ||${v('u')}||<sup>2</sup>) ${v('u')} ||.</li></ul>
+<p>Exemple : 𝒫 passe par B(1 ; 0 ; 0) et a pour vecteur normal ${v('n')}(2 ; −1 ; 2). Distance de A(3 ; 1 ; 4) à 𝒫 : ${v('AB')}(−2 ; −1 ; −4), ${ps('AB', 'n')} = −4 + 1 − 8 = −11, ||${v('n')}|| = 3, donc AH = 11/3.</p>
+<p>Au bac, on demande souvent de <b>calculer d'abord les coordonnées de H</b> (intersection d'une droite et d'un plan, chapitre 12), puis la distance AH avec la formule de la longueur.</p>
+<p>Application classique : <b>volume d'un tétraèdre</b> = ⅓ × aire de la base × hauteur, la hauteur étant la distance du sommet au plan de la base.</p>`,
+      autrement: "La distance d'une mouche au sol, c'est la longueur du fil à plomb qu'elle laisserait tomber : le chemin le plus court, toujours à angle droit.",
+    },
+  ],
+  chezNous: "Pour le futur bâtiment de l'école, un poteau doit être orthogonal au plancher. Le maçon vérifie qu'il fait un angle droit avec deux directions différentes du sol (deux règles posées en croix) : c'est exactement le théorème « orthogonale à deux droites sécantes du plan ». Une seule direction ne suffit pas.",
+  defs: [
+    ['Produit scalaire (repère orthonormé)', 'u · v = xx\' + yy\' + zz\'.'],
+    ['Norme', '||u|| = √(x² + y² + z²).'],
+    ['Vecteurs orthogonaux', 'u · v = 0.'],
+    ['Droites orthogonales', 'Vecteurs directeurs orthogonaux (pas forcément sécantes).'],
+    ['Droites perpendiculaires', 'Orthogonales et sécantes.'],
+    ['Droite orthogonale à un plan', 'Orthogonale à deux droites sécantes du plan.'],
+    ['Vecteur normal', 'Vecteur non nul orthogonal à deux vecteurs directeurs non colinéaires du plan.'],
+    ['Projeté orthogonal', 'Point H du plan (ou de la droite) le plus proche de A.'],
+    ['Distance point-plan', 'AH = |AB · n| / ||n||, avec B dans le plan.'],
+    ['Base orthonormée', 'Trois vecteurs orthogonaux deux à deux, de norme 1.'],
+  ],
+  fiche: {
+    essentiel: [
+      'Repère orthonormé : u · v = xx\' + yy\' + zz\' ; ||u|| = √(x² + y² + z²).',
+      'Orthogonaux ⇔ u · v = 0.',
+      'Droite ⊥ plan ⇔ orthogonale à deux droites sécantes du plan ⇔ vecteur directeur colinéaire à n.',
+      'Droite ∥ plan ⇔ vecteur directeur orthogonal à n.',
+      'Plans parallèles ⇔ n₁, n₂ colinéaires ; perpendiculaires ⇔ n₁ · n₂ = 0.',
+      'Projeté orthogonal H : point le plus proche ; distance de A au plan = AH = |AB · n| / ||n||.',
+    ],
+    retenir: 'Le produit scalaire détecte les angles droits (u · v = 0). Le vecteur normal n résume la direction d\'un plan : avec lui, on teste le parallélisme et l\'orthogonalité, et on calcule la distance d\'un point au plan.',
+    pieges: [
+      'Orthogonales ne veut pas dire sécantes : perpendiculaires = orthogonales + sécantes.',
+      'Une seule droite du plan ne suffit pas pour prouver qu\'une droite est orthogonale au plan : il en faut deux sécantes.',
+      'La formule xx\' + yy\' + zz\' n\'est valable que dans un repère orthonormé.',
+      'Un vecteur normal doit être non nul.',
+    ],
+  },
+  mind: [
+    { t: 'Produit scalaire', items: ['xx\' + yy\' + zz\'', 'Norme', 'cos de l\'angle'] },
+    { t: 'Orthogonalité', items: ['Droites', 'Droite et plan', '2 droites sécantes'] },
+    { t: 'Vecteur normal', items: ['n · u = n · v = 0', 'Plans ∥ ou ⊥', 'Droite ∥ ou ⊥ plan'] },
+    { t: 'Distances', items: ['Projeté H', '|AB · n| / ||n||', 'Volume tétraèdre'] },
+  ],
+  schema: { kind: 'flow', titre: 'Montrer qu\'un vecteur est normal à un plan', consigne: 'Touche chaque étape.', steps: [
+    { t: 'Deux vecteurs du plan', sub: 'non colinéaires', d: 'Plan (ABC) : on calcule AB(1 ; −1 ; 0) et AC(1 ; 0 ; −1).' },
+    { t: 'Vérifier non colinéaires', sub: 'coordonnées', d: 'Les coordonnées ne sont pas proportionnelles (0 face à −1).' },
+    { t: 'Produit scalaire n · AB', sub: '= 0 ?', d: 'n(1 ; 1 ; 1) : 1 − 1 + 0 = 0.' },
+    { t: 'Produit scalaire n · AC', sub: '= 0 ?', d: '1 + 0 − 1 = 0.' },
+    { t: 'Conclure', sub: 'n non nul', d: 'n est orthogonal à deux vecteurs non colinéaires du plan : n est normal à (ABC).' },
+  ] },
+  quiz: [
+    { q: 'u(1 ; 2 ; 3) · v(3 ; 0 ; −1) = ?', o: ['0', '6', '−3'], a: 0, e: '3 + 0 − 3 = 0 : orthogonaux.', n: 'Produit scalaire' },
+    { q: 'Norme de u(2 ; −1 ; 2) ?', o: ['3', '9', '√3'], a: 0, e: '√(4 + 1 + 4) = 3.', n: 'Produit scalaire' },
+    { q: 'Deux droites orthogonales sont…', o: ['pas forcément sécantes', 'toujours sécantes', 'toujours parallèles'], a: 0, e: 'Elles peuvent être non coplanaires.', n: 'Orthogonalité' },
+    { q: 'Pour montrer que d ⊥ 𝒫, il suffit que d soit orthogonale à…', o: ['deux droites sécantes de 𝒫', 'une droite de 𝒫', 'deux droites parallèles de 𝒫'], a: 0, e: 'Théorème du cours.', n: 'Orthogonalité' },
+    { q: 'd dirigée par u est parallèle à 𝒫 (normal n) si…', o: ['u · n = 0', 'u = n', 'u et n colinéaires'], a: 0, e: 'u colinéaire à n donnerait d ⊥ 𝒫.', n: 'Vecteur normal' },
+    { q: 'n₁(1 ; 2 ; −1), n₂(−2 ; −4 ; 2). Les plans sont…', o: ['parallèles', 'perpendiculaires', 'sécants non perpendiculaires'], a: 0, e: 'n₂ = −2n₁.', n: 'Vecteur normal' },
+    { q: 'Distance de A au plan si AB · n = 6 et ||n|| = 3 ?', o: ['2', '18', '3'], a: 0, e: '|6| / 3 = 2.', n: 'Distances' },
+    { q: 'Le projeté orthogonal de A sur 𝒫 est…', o: ['le point de 𝒫 le plus proche de A', 'n\'importe quel point de 𝒫', 'A lui-même'], a: 0, e: 'Sauf si A ∈ 𝒫 : alors H = A.', n: 'Distances' },
+    { q: 'A(1;0;2), B(3;2;3). AB = ?', o: ['3', '9', '√5'], a: 0, e: '√(4 + 4 + 1) = 3.', n: 'Produit scalaire' },
+  ],
+  game: { kind: 'classify', titre: 'Avec le vecteur normal n', consigne: 'Que peut-on conclure ?', cats: ['Droite ⊥ plan', 'Droite ∥ plan', 'Plans ∥', 'Plans ⊥'], items: [
+    ['u(2 ; 4 ; −2) et n(1 ; 2 ; −1)', 0, 'u = 2n : colinéaires.'],
+    ['u(1 ; 1 ; 3) et n(1 ; 2 ; −1)', 1, 'u · n = 1 + 2 − 3 = 0.'],
+    ['n₁(1 ; 0 ; 1) et n₂(3 ; 0 ; 3)', 2, 'Colinéaires.'],
+    ['n₁(1 ; 0 ; 1) et n₂(1 ; 5 ; −1)', 3, 'n₁ · n₂ = 1 + 0 − 1 = 0.'],
+    ['u(0 ; 0 ; 5) et n(0 ; 0 ; 1)', 0, 'u = 5n.'],
+    ['u(2 ; −1 ; 0) et n(1 ; 2 ; 7)', 1, '2 − 2 + 0 = 0.'],
+    ['n₁(2 ; −1 ; 1) et n₂(1 ; 1 ; −1)', 3, '2 − 1 − 1 = 0.'],
+    ['n₁(1 ; −1 ; 2) et n₂(−1 ; 1 ; −2)', 2, 'n₂ = −n₁.'],
+  ] },
+  bac: {
+    titre: 'Exercice type bac : un tétraèdre',
+    duree: '40 minutes',
+    contexte: '<p>Dans un repère orthonormé, on considère A(1 ; 0 ; 0), B(0 ; 2 ; 0), C(0 ; 0 ; 2) et O(0 ; 0 ; 0).</p>',
+    questions: [
+      'Calculer les coordonnées de AB et AC. Justifier que A, B, C définissent un plan.',
+      'Montrer que n(2 ; 1 ; 1) est normal au plan (ABC).',
+      'Calculer la distance du point O au plan (ABC).',
+      'Calculer le volume du tétraèdre OABC (base OAB, hauteur OC).',
+      'En déduire l\'aire du triangle ABC.',
+    ],
+    corrige: [
+      'AB(−1 ; 2 ; 0), AC(−1 ; 0 ; 2) : non colinéaires (0 face à 2), donc A, B, C ne sont pas alignés.',
+      'n · AB = −2 + 2 + 0 = 0 et n · AC = −2 + 0 + 2 = 0 ; n non nul : normal à (ABC).',
+      'OA(1 ; 0 ; 0), OA · n = 2, ||n|| = √6. Distance = 2/√6 = √6/3 ≈ 0,82.',
+      'Aire OAB = (1 × 2)/2 = 1, hauteur OC = 2 : V = ⅓ × 1 × 2 = 2/3.',
+      'V = ⅓ × aire(ABC) × distance(O ; ABC), donc aire(ABC) = 3V / (√6/3) = 2 / (√6/3) = 6/√6 = √6 ≈ 2,45.',
+    ],
+  },
+  pasapas: {
+    titre: 'Exercice pas à pas : trouver un vecteur normal',
+    duree: '15 minutes',
+    sujet: '<p>Le plan 𝒫 est dirigé par u(1 ; 1 ; 0) et v(0 ; 2 ; 1). Trouver un vecteur normal à 𝒫.</p>',
+    etapes: [
+      ['Poser n(a ; b ; c)', '2 min', 'On cherche n non nul tel que n · u = 0 et n · v = 0.'],
+      ['Écrire les équations', '4 min', 'a + b = 0 et 2b + c = 0.'],
+      ['Choisir une valeur', '4 min', 'On prend b = 1 : a = −1 et c = −2.'],
+      ['Vérifier', '3 min', 'n(−1 ; 1 ; −2) : n · u = −1 + 1 + 0 = 0 ; n · v = 0 + 2 − 2 = 0. n est normal à 𝒫.'],
+    ],
+  },
+  methode: {
+    titre: 'Retenir et utiliser le chapitre',
+    etapes: [
+      ['Repère orthonormé ?', 'Vérifie-le avant d\'utiliser xx\' + yy\' + zz\'.'],
+      ['Deux sécantes', 'Pour une droite orthogonale à un plan, montre l\'orthogonalité à deux vecteurs non colinéaires du plan.'],
+      ['Choisir une valeur', 'Pour un vecteur normal, deux équations et trois inconnues : fixe une coordonnée.'],
+      ['Vrai ou faux', 'Au bac, chaque réponse se justifie : démonstration si c\'est vrai, contre-exemple si c\'est faux.'],
+    ],
+  },
+  kholle: [
+    'Comment calcule-t-on un produit scalaire dans un repère orthonormé ?',
+    'Quelle différence entre droites orthogonales et droites perpendiculaires ?',
+    'Comment montre-t-on qu\'une droite est orthogonale à un plan ?',
+    'Qu\'est-ce qu\'un vecteur normal ? Comment en trouve-t-on un ?',
+    'Comment calcule-t-on la distance d\'un point à un plan ?',
+  ],
+  ressources: [
+    ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 11 « Orthogonalité et distances dans l\'espace » (p. 340-373)', ''],
+    ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
+    ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
+    EDUSCOL,
+  ],
+};
+
+const sys = (a, b, c) => `<span style="display:inline-block;border-left:1px solid currentColor;padding-left:6px;vertical-align:middle;line-height:1.3">${a}<br>${b}<br>${c}</span>`;
+const plans = {
+  id: 'maths-plans',
+  subject: 'maths',
+  title: 'Représentations paramétriques et équations cartésiennes',
+  programme: 'Programme de spécialité mathématiques de Terminale générale, partie « Géométrie dans l\'espace » : représentation paramétrique d\'une droite, équation cartésienne d\'un plan, intersections.',
+  duree: 'Environ 3 h',
+  intro: `<p>Dans ce chapitre, on décrit droites et plans par des <b>équations</b>. Une droite se décrit avec un paramètre <i>t</i> (on « avance » le long de la droite), un plan avec une seule équation <i>ax</i> + <i>by</i> + <i>cz</i> + <i>d</i> = 0.</p>
+<p>C'est le cœur de l'exercice de géométrie du bac : trouver une équation de plan, une représentation paramétrique, puis un point d'intersection. Dans tout le chapitre, le repère est <b>orthonormé</b>.</p>`,
+  sections: [
+    {
+      t: 'Représentation paramétrique d\'une droite',
+      html: `<p class="def">La droite 𝒟 passant par A(<i>x</i><sub>A</sub> ; <i>y</i><sub>A</sub> ; <i>z</i><sub>A</sub>) et dirigée par ${v('u')}(<i>a</i> ; <i>b</i> ; <i>c</i>) non nul est l'ensemble des points M(<i>x</i> ; <i>y</i> ; <i>z</i>) tels qu'il existe un réel <i>t</i> avec ${sys('<i>x</i> = <i>x</i><sub>A</sub> + <i>at</i>', '<i>y</i> = <i>y</i><sub>A</sub> + <i>bt</i>', '<i>z</i> = <i>z</i><sub>A</sub> + <i>ct</i>')} (<i>t</i> ∈ ℝ).</p>
+<p>C'est une <b>représentation paramétrique</b> de 𝒟. Elle vient de ${v('AM')} = <i>t</i>${v('u')}. Réciproquement, un tel système (avec <i>a</i>, <i>b</i>, <i>c</i> non tous nuls) décrit une droite : on lit le point (pour <i>t</i> = 0) et le vecteur directeur (les coefficients de <i>t</i>).</p>
+<ul><li>Chaque valeur de <i>t</i> donne un point de la droite, et chaque point correspond à une valeur de <i>t</i>.</li>
+<li>Une droite a une infinité de représentations paramétriques (autre point, autre vecteur directeur colinéaire).</li></ul>
+<p>Exemple : 𝒟 passe par A(1 ; −2 ; 3) et est dirigée par ${v('u')}(2 ; 1 ; −1) : ${sys('<i>x</i> = 1 + 2<i>t</i>', '<i>y</i> = −2 + <i>t</i>', '<i>z</i> = 3 − <i>t</i>')}. Pour <i>t</i> = 2 : le point (5 ; 0 ; 1) est sur 𝒟.</p>
+<p><b>Le point E(3 ; 0 ; 2) est-il sur 𝒟 ?</b> On cherche <i>t</i> : 3 = 1 + 2<i>t</i> donne <i>t</i> = 1 ; −2 + 1 = −1 ≠ 0. Pas de <i>t</i> commun : E ∉ 𝒟.</p>`,
+      autrement: "Le paramètre t, c'est le temps : à t = 0 tu es au point A, et à chaque seconde tu avances du vecteur u. La droite est l'ensemble des positions possibles.",
+    },
+    {
+      t: 'Équation cartésienne d\'un plan',
+      html: `<p class="def">Si A ∈ 𝒫 et ${v('n')} est normal à 𝒫 : M ∈ 𝒫 ⇔ <b>${ps('AM', 'n')} = 0</b>.</p>
+<p class="def">Le plan passant par A et de vecteur normal ${v('n')}(<i>a</i> ; <i>b</i> ; <i>c</i>) a une équation de la forme <b><i>ax</i> + <i>by</i> + <i>cz</i> + <i>d</i> = 0</b>, avec <i>d</i> = −<i>ax</i><sub>A</sub> − <i>by</i><sub>A</sub> − <i>cz</i><sub>A</sub>. Réciproquement, l'ensemble des points vérifiant <i>ax</i> + <i>by</i> + <i>cz</i> + <i>d</i> = 0 (<i>a</i>, <i>b</i>, <i>c</i> non tous nuls) est un plan de vecteur normal ${v('n')}(<i>a</i> ; <i>b</i> ; <i>c</i>).</p>
+<p>Exemple : le plan 3<i>x</i> − 2<i>y</i> + 4<i>z</i> + 1 = 0 a pour vecteur normal ${v('n')}(3 ; −2 ; 4) : on lit les coefficients directement.</p>
+<p><b>Méthode pour trouver l'équation</b> : plan passant par B(1 ; −1 ; 5) de vecteur normal ${v('n')}(2 ; 1 ; −3).</p>
+<ul><li>L'équation commence par 2<i>x</i> + <i>y</i> − 3<i>z</i> + <i>d</i> = 0.</li>
+<li>B est dans le plan : 2 − 1 − 15 + <i>d</i> = 0, donc <i>d</i> = 14.</li>
+<li>Équation : 2<i>x</i> + <i>y</i> − 3<i>z</i> + 14 = 0.</li></ul>
+<p>Pour tester si un point est dans le plan, on remplace ses coordonnées : D(3 ; 0 ; 3) donne 6 + 0 − 9 + 14 = 11 ≠ 0, donc D ∉ 𝒫.</p>
+<p>Un plan a une infinité d'équations cartésiennes (on peut tout multiplier par un même réel non nul).</p>`,
+      autrement: "Les trois premiers nombres de l'équation (a, b, c) donnent l'orientation du plan (le vecteur normal) ; le dernier (d) le place au bon endroit, comme on glisse une feuille parallèlement à elle-même.",
+    },
+    {
+      t: 'Intersections et projeté orthogonal',
+      html: `<p class="def"><b>Droite et plan</b> : on remplace <i>x</i>, <i>y</i>, <i>z</i> de la représentation paramétrique dans l'équation du plan, on obtient une équation en <i>t</i>.</p>
+<ul><li>Une seule solution <i>t</i> : la droite coupe le plan en un point (on remplace <i>t</i> pour ses coordonnées).</li>
+<li>Pas de solution (ex. 0 = 5) : droite strictement parallèle au plan.</li>
+<li>Toujours vraie (0 = 0) : droite incluse dans le plan.</li></ul>
+<p>Exemple : 𝒟 : <i>x</i> = 1 + <i>t</i>, <i>y</i> = 2<i>t</i>, <i>z</i> = 3 − <i>t</i> et 𝒫 : <i>x</i> + <i>y</i> + <i>z</i> − 6 = 0. On remplace : (1 + <i>t</i>) + 2<i>t</i> + (3 − <i>t</i>) − 6 = 0, donc 2<i>t</i> − 2 = 0 et <i>t</i> = 1. Point d'intersection (2 ; 2 ; 2).</p>
+<p class="def"><b>Projeté orthogonal de A sur 𝒫</b> (classique du bac) : on écrit la droite passant par A et dirigée par le vecteur normal ${v('n')}, puis on calcule son intersection avec 𝒫. La distance de A à 𝒫 est la longueur AH.</p>
+<p><b>Deux plans</b> : vecteurs normaux colinéaires → parallèles (confondus si les équations sont proportionnelles) ; sinon sécants selon une droite, qu'on obtient en résolvant le système des deux équations avec un paramètre.</p>`,
+      autrement: "La représentation paramétrique dit « où on est à l'instant t », l'équation du plan dit « est-on sur le plan ? ». En combinant les deux, on trouve l'instant t où la droite traverse le plan.",
+    },
+  ],
+  chezNous: "Un drone de livraison part du toit de l'école et vole en ligne droite : sa position à l'instant t est une représentation paramétrique. Le sol en pente d'un terrain est un plan. Savoir où la trajectoire « touche » le terrain, c'est calculer l'intersection d'une droite et d'un plan (situation imaginée pour l'exemple).",
+  defs: [
+    ['Représentation paramétrique', 'x = xA + at, y = yA + bt, z = zA + ct, t réel.'],
+    ['Paramètre', 'Le réel t : chaque valeur donne un point de la droite.'],
+    ['Équation cartésienne', 'ax + by + cz + d = 0 ; n(a ; b ; c) est normal au plan.'],
+    ['Caractérisation d\'un plan', 'M ∈ 𝒫 ⇔ AM · n = 0.'],
+    ['Intersection droite-plan', 'On remplace x, y, z en fonction de t dans l\'équation du plan.'],
+    ['Projeté orthogonal sur un plan', 'Intersection du plan et de la droite passant par A dirigée par n.'],
+  ],
+  fiche: {
+    essentiel: [
+      'Droite par A dirigée par u(a ; b ; c) : x = xA + at, y = yA + bt, z = zA + ct.',
+      'On lit le point avec t = 0 et le vecteur directeur dans les coefficients de t.',
+      'Plan de vecteur normal n(a ; b ; c) : ax + by + cz + d = 0 ; on trouve d avec un point du plan.',
+      'Un point est dans le plan si ses coordonnées vérifient l\'équation.',
+      'Intersection droite-plan : on remplace, on résout en t, on remplace t.',
+      'Projeté de A sur 𝒫 : droite (A, n) ∩ 𝒫 ; distance = AH.',
+    ],
+    retenir: 'Une droite se décrit par trois équations avec un paramètre t, un plan par une seule équation ax + by + cz + d = 0 dont les coefficients donnent un vecteur normal. Pour croiser les deux, on remplace et on résout en t.',
+    pieges: [
+      'Ne pas confondre : dans une représentation paramétrique, les coefficients de t donnent un vecteur DIRECTEUR ; dans une équation de plan, a, b, c donnent un vecteur NORMAL.',
+      'Pour tester si un point est sur une droite, il faut le MÊME t pour les trois coordonnées.',
+      'Oublier de calculer d avec un point du plan.',
+    ],
+  },
+  mind: [
+    { t: 'Droite', items: ['Point + vecteur directeur', 'Paramètre t', 'Point ∈ droite ?'] },
+    { t: 'Plan', items: ['ax + by + cz + d = 0', 'n(a ; b ; c)', 'AM · n = 0'] },
+    { t: 'Intersections', items: ['Droite ∩ plan', 'Deux plans', 'Projeté orthogonal'] },
+  ],
+  schema: { kind: 'flow', titre: 'Projeté orthogonal d\'un point sur un plan', consigne: 'Touche chaque étape.', steps: [
+    { t: 'Lire n', sub: 'coefficients', d: '𝒫 : x + y + z − 6 = 0, donc n(1 ; 1 ; 1). Point A(0 ; 0 ; 0).' },
+    { t: 'Droite (A, n)', sub: 'paramétrique', d: 'x = t, y = t, z = t.' },
+    { t: 'Remplacer', sub: 'équation en t', d: 't + t + t − 6 = 0, donc t = 2.' },
+    { t: 'Coordonnées de H', sub: 'remplacer t', d: 'H(2 ; 2 ; 2).' },
+    { t: 'Distance', sub: 'AH', d: 'AH = √(4 + 4 + 4) = √12 = 2√3 ≈ 3,46.' },
+  ] },
+  quiz: [
+    { q: 'x = 1 + 2t, y = −t, z = 4. Un vecteur directeur est…', o: ['(2 ; −1 ; 0)', '(1 ; 0 ; 4)', '(2 ; −1 ; 4)'], a: 0, e: 'Coefficients de t (0 pour z).', n: 'Paramétrique' },
+    { q: 'Même droite : quel point obtient-on pour t = 1 ?', o: ['(3 ; −1 ; 4)', '(2 ; −1 ; 0)', '(1 ; 0 ; 4)'], a: 0, e: 'x = 3, y = −1, z = 4.', n: 'Paramétrique' },
+    { q: 'Vecteur normal au plan 2x − y + 5z − 3 = 0 ?', o: ['(2 ; −1 ; 5)', '(2 ; −1 ; −3)', '(−1 ; 5 ; −3)'], a: 0, e: 'Coefficients de x, y, z.', n: 'Équation' },
+    { q: 'Le point (1 ; 1 ; 0) est-il sur le plan x + y + z − 2 = 0 ?', o: ['oui', 'non'], a: 0, e: '1 + 1 + 0 − 2 = 0.', n: 'Équation' },
+    { q: 'Plan par A(1 ; 0 ; 2) de normal n(1 ; 1 ; 1) : d = ?', o: ['−3', '3', '0'], a: 0, e: '1 + 0 + 2 + d = 0.', n: 'Équation' },
+    { q: 'En remplaçant, on trouve 0 = 4. La droite est…', o: ['strictement parallèle au plan', 'sécante au plan', 'incluse dans le plan'], a: 0, e: 'Aucune valeur de t ne convient.', n: 'Intersection' },
+    { q: 'En remplaçant, on trouve 0 = 0. La droite est…', o: ['incluse dans le plan', 'strictement parallèle', 'sécante'], a: 0, e: 'Tout t convient.', n: 'Intersection' },
+    { q: 'Les plans x + 2y − z = 1 et 2x + 4y − 2z = 7 sont…', o: ['strictement parallèles', 'sécants', 'confondus'], a: 0, e: 'Normaux colinéaires, équations non proportionnelles (2 ≠ 7).', n: 'Intersection' },
+  ],
+  game: { kind: 'classify', titre: 'Directeur ou normal ?', consigne: 'Le vecteur lu est-il un vecteur directeur de droite ou un vecteur normal de plan ?', cats: ['Directeur (droite)', 'Normal (plan)'], items: [
+    ['(2 ; 1 ; −3) lu dans x = 1 + 2t, y = t, z = −3t', 0, 'Coefficients de t.'],
+    ['(1 ; −1 ; 4) lu dans x − y + 4z + 2 = 0', 1, 'Coefficients de l\'équation cartésienne.'],
+    ['(0 ; 0 ; 1) lu dans z = 3', 1, 'z − 3 = 0 : plan horizontal.'],
+    ['(1 ; 1 ; 1) lu dans x = t, y = 2 + t, z = t', 0, 'Coefficients de t.'],
+    ['(3 ; −2 ; 4) lu dans 3x − 2y + 4z + 1 = 0', 1, 'Équation de plan.'],
+    ['(−1 ; 4 ; 3) lu dans x = 5 − t, y = −2 + 4t, z = −1 + 3t', 0, 'Représentation paramétrique.'],
+  ] },
+  bac: {
+    titre: 'Exercice type bac : droite, plan et distance',
+    duree: '45 minutes',
+    contexte: '<p>Dans un repère orthonormé, A(1 ; 2 ; 0), B(2 ; −2 ; 1), C(0 ; 0 ; 1) et D(4 ; 3 ; 6).</p>',
+    questions: [
+      'Montrer que A, B, C définissent un plan, puis que n(1 ; 1 ; 3) est normal au plan (ABC).',
+      'En déduire une équation cartésienne du plan (ABC).',
+      'Donner une représentation paramétrique de la droite Δ passant par D et orthogonale à (ABC).',
+      'Déterminer les coordonnées du projeté orthogonal H de D sur (ABC).',
+      'Calculer la distance du point D au plan (ABC).',
+    ],
+    corrige: [
+      'AB(1 ; −4 ; 1), AC(−1 ; −2 ; 1) : non colinéaires (1/−1 ≠ −4/−2). n · AB = 1 − 4 + 3 = 0 et n · AC = −1 − 2 + 3 = 0 : n est normal à (ABC).',
+      'x + y + 3z + d = 0 ; A dans le plan : 1 + 2 + 0 + d = 0, d = −3. Équation : x + y + 3z − 3 = 0.',
+      'Δ est dirigée par n : x = 4 + t, y = 3 + t, z = 6 + 3t (t réel).',
+      '(4 + t) + (3 + t) + 3(6 + 3t) − 3 = 0, soit 22 + 11t = 0, t = −2. H(2 ; 1 ; 0).',
+      'DH = √(2² + 2² + 6²) = √44 = 2√11 ≈ 6,63. (Vérification : |DA · n| / ||n|| = 22/√11 = 2√11.)',
+    ],
+  },
+  pasapas: {
+    titre: 'Exercice pas à pas : intersection d\'une droite et d\'un plan',
+    duree: '15 minutes',
+    sujet: '<p>𝒟 : x = 2 + t, y = 1 − t, z = 3t, et 𝒫 : 2x + y − z − 1 = 0. Déterminer l\'intersection.</p>',
+    etapes: [
+      ['Remplacer', '4 min', '2(2 + t) + (1 − t) − 3t − 1 = 0.'],
+      ['Résoudre en t', '4 min', '4 + 2t + 1 − t − 3t − 1 = 0, soit 4 − 2t = 0, donc t = 2.'],
+      ['Coordonnées', '4 min', 'x = 4, y = −1, z = 6 : le point I(4 ; −1 ; 6).'],
+      ['Vérifier', '3 min', '2 × 4 − 1 − 6 − 1 = 0 : I est bien dans 𝒫.'],
+    ],
+  },
+  methode: {
+    titre: 'Retenir et utiliser le chapitre',
+    etapes: [
+      ['Lire la figure', 'Repère les points, droites et plans en jeu avant de calculer : quelles positions relatives sont plausibles ?'],
+      ['Directeur ≠ normal', 'Paramétrique → directeur ; cartésienne → normal.'],
+      ['Toujours vérifier', 'Remplace le point trouvé dans l\'équation : erreur de signe repérée tout de suite.'],
+      ['Projeté', 'Droite (A, n) puis intersection avec le plan : c\'est presque toujours la même suite de questions.'],
+    ],
+  },
+  kholle: [
+    'Comment écrit-on une représentation paramétrique d\'une droite ? Que lit-on dedans ?',
+    'Comment trouve-t-on une équation cartésienne d\'un plan avec un point et un vecteur normal ?',
+    'Comment savoir si un point appartient à une droite ? à un plan ?',
+    'Explique comment calculer l\'intersection d\'une droite et d\'un plan, et les trois cas possibles.',
+    'Comment trouve-t-on le projeté orthogonal d\'un point sur un plan ?',
+  ],
+  ressources: [
+    ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 12 « Représentations paramétriques et équations cartésiennes » (p. 374-403)', ''],
+    ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
+    ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
+    EDUSCOL,
+  ],
+};
+
+export default [denombrement, espace, orthogonalite, plans];

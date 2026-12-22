@@ -172,6 +172,8 @@ const limites = {
   ],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 3 « Limites de fonctions » (p. 74-107)', ''],
+    ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
+    ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
     ['Programmes de mathématiques du lycée (Éduscol)', 'https://eduscol.education.gouv.fr/1723/programmes-et-ressources-en-mathematiques-voie-gt'],
   ],
 };
@@ -359,6 +361,8 @@ const derivation = {
   ],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 4 « Dérivation, convexité et continuité » (p. 108-143)', ''],
+    ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
+    ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
     ['Programmes de mathématiques du lycée (Éduscol)', 'https://eduscol.education.gouv.fr/1723/programmes-et-ressources-en-mathematiques-voie-gt'],
   ],
 };
@@ -539,6 +543,8 @@ const ln = {
   ],
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 6 « Fonction logarithme » (p. 178-207)', ''],
+    ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
+    ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
     ['Programmes de mathématiques du lycée (Éduscol)', 'https://eduscol.education.gouv.fr/1723/programmes-et-ressources-en-mathematiques-voie-gt'],
   ],
 };

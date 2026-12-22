@@ -174,6 +174,8 @@ export default {
   },
   ressources: [
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 1 « Suites numériques et récurrence » (p. 10-39) et chapitre 2 « Limites de suites » (p. 40-73)', ''],
+    ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
+    ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
     ['Programmes du lycée général et technologique (Éduscol)', 'https://eduscol.education.gouv.fr'],
   ],
 };
