@@ -85,3 +85,42 @@ GO.grilleEntrainement = [
   ['Fond', 'Précision : vocabulaire scientifique adapté'],
   ['Fond', 'Complétude : toutes les informations utiles sont données'],
 ];
+
+// Bâtir l'exposé de 10 minutes et tenir l'échange
+GO.expose = [
+  ['Accroche', '1 min', 'Une scène, un chiffre, une question qui donne envie. Dis aussi pourquoi TU as choisi ce sujet.', 'Je me suis posé cette question le jour où…'],
+  ['Question et plan', '1 min', 'Pose la question mot pour mot, explique ses termes, annonce 2 ou 3 parties.', 'Je répondrai en deux temps : d\'abord…, ensuite…'],
+  ['Partie 1', '3 min', 'Une idée, une explication, un exemple vérifié. Termine par une mini-conclusion.', 'Retenons que… Cela m\'amène à une autre question :'],
+  ['Partie 2', '3 min', 'Va plus loin : une limite, un cas concret, une comparaison.', 'On pourrait croire que… En réalité,'],
+  ['Réponse et ouverture', '2 min', 'Réponds clairement à la question. Apprends cette fin presque par cœur : c\'est ce que le jury retient.', 'Pour répondre à ma question : … Reste à savoir si…'],
+];
+GO.echange = [
+  ['Je n\'ai pas compris la question', 'Si je comprends bien, vous me demandez si… ?'],
+  ['J\'ai besoin de réfléchir', 'Laissez-moi quelques secondes pour y penser.'],
+  ['Je ne connais pas la réponse', 'Je ne le sais pas avec certitude. Ce que je peux dire, c\'est que…'],
+  ['Je me suis trompé', 'Je me corrige : je voulais dire que…'],
+  ['On me demande ma source', 'Ce chiffre vient de… , publié en…'],
+];
+GO.eviter = [
+  'Lire son support ou réciter sans regarder le jury.',
+  'Remplir les silences avec « euh », « du coup », « en fait », « genre ».',
+  'Avaler la fin des phrases ou parler de plus en plus vite.',
+  'Jouer avec un bijou, ses manches ou ses cheveux.',
+  'Répondre seulement « oui » ou « non » : ajoute toujours un « parce que » ou un exemple.',
+];
+GO.exemple = {
+  question: 'Pourquoi un séisme de magnitude 7 est-il bien plus fort qu\'un séisme de magnitude 6 ?',
+  spe: 'Mathématiques (logarithme), lien avec la SVT',
+  plan: [
+    ['Accroche', 'De 6 à 7, il n\'y a qu\'un point d\'écart. Pourtant les dégâts peuvent n\'avoir rien à voir. Notre intuition nous trompe : pourquoi ?'],
+    ['Partie 1 : une échelle qui multiplie', 'Une échelle ordinaire additionne ; une échelle logarithmique multiplie. Avec le logarithme décimal, log(10ⁿ) = n : ajouter 1 à la magnitude, c\'est multiplier par 10 l\'amplitude des ondes enregistrées.'],
+    ['Partie 2 : l\'énergie libérée', 'L\'énergie libérée est multipliée par 10¹·⁵, soit environ 32, à chaque point. Entre une magnitude 5 et une magnitude 7, elle est donc multipliée par 1 000.'],
+    ['Réponse', 'Un point de magnitude n\'est pas « un peu plus » : c\'est environ 32 fois plus d\'énergie. Le logarithme permet de faire tenir des phénomènes minuscules et gigantesques sur une même échelle.'],
+    ['Ouverture', 'On retrouve la même idée pour le pH et les décibels. Mais les dégâts dépendent aussi de la profondeur, de la distance et des constructions.'],
+  ],
+  jury: [
+    ['Quel lien entre log et ln ?', 'log x = ln x / ln 10, pour x > 0. Les deux transforment les produits en sommes.'],
+    ['Quelle propriété du logarithme utilisez-vous ?', 'log(10a) = log 10 + log a = 1 + log a : multiplier par 10, c\'est ajouter 1.'],
+    ['Pourquoi ne pas utiliser une échelle normale ?', 'Les valeurs vont de très petites à des milliards de fois plus grandes : sur un axe normal, les petites seraient invisibles.'],
+  ],
+};

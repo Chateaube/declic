@@ -171,6 +171,7 @@ const limites = {
     'Pourquoi faut-il parfois distinguer limite à gauche et limite à droite ?',
   ],
   ressources: [
+    ['Vidéo Annabac : asymptotes (Hatier, 2026)', 'https://hatier-clic.fr/bac_mat_06'],
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 3 « Limites de fonctions » (p. 74-107)', ''],
     ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
     ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
@@ -237,6 +238,29 @@ const derivation = {
 <p><b>Intervalles ouverts</b> : si <i>f</i> est continue et strictement monotone sur ]<i>a</i> ; <i>b</i>[ (<i>a</i> et <i>b</i> réels ou infinis), tout <i>k</i> strictement compris entre les limites de <i>f</i> en <i>a</i> et en <i>b</i> a un unique antécédent dans ]<i>a</i> ; <i>b</i>[.</p>
 <p>Pour l'encadrer, on utilise la calculatrice (tableau de valeurs) ou la <b>dichotomie</b> : on coupe l'intervalle en deux et on garde la moitié où <i>f</i> change de signe. On trouve 0,68 &lt; α &lt; 0,69.</p>`,
       autrement: "Si tu montes de 0 m à 100 m sans sauter, tu passes forcément par 50 m. Et si tu ne fais que monter, tu y passes une seule fois.",
+    },
+    {
+      t: 'Balayage et dichotomie (Python)',
+      html: `<p>Le corollaire du TVI prouve que la solution α existe ; ces deux algorithmes en donnent un encadrement. Exemple : f(x) = x³ + x − 1, strictement croissante, avec f(0) < 0 < f(1).</p>
+<p><b>Balayage</b> : on avance pas à pas jusqu'au changement de signe.</p>
+<pre class="small">def f(x):
+    return x**3 + x - 1
+
+k = 0
+while f(k/100) < 0:
+    k = k + 1
+print((k-1)/100, k/100)     # 0.68 0.69</pre>
+<p><b>Dichotomie</b> : on coupe l'intervalle en deux et on garde la moitié où f change de signe.</p>
+<pre class="small">a, b = 0, 1
+while b - a > 0.01:
+    m = (a + b)/2
+    if f(a)*f(m) <= 0:
+        b = m
+    else:
+        a = m
+print(a, b)                 # 0.6796875 0.6875</pre>
+<p>La dichotomie est bien plus rapide : 7 étapes ici, contre 69 pour le balayage.</p>`,
+      autrement: "Balayage : tu cherches une page en tournant les feuilles une par une. Dichotomie : tu ouvres le livre au milieu, tu choisis la bonne moitié, et tu recommences.",
     },
   ],
   chezNous: "Le nombre d'utilisateurs d'un nouveau service, comme le paiement par mobile à Madagascar, suit souvent une courbe en S : d'abord la croissance accélère (courbe convexe), puis elle ralentit quand presque tout le monde est équipé (courbe concave). Le point d'inflexion marque le moment où la croissance est la plus rapide : après lui, chaque mois apporte moins de nouveaux utilisateurs que le précédent.",
@@ -360,6 +384,8 @@ const derivation = {
     'Montre que eˣ ≥ x + 1 pour tout réel x.',
   ],
   ressources: [
+    ['Vidéo Annabac : composée de deux fonctions (Hatier, 2026)', 'https://hatier-clic.fr/bac_mat_05'],
+    ['Vidéo Annabac : solutions de f(x) = k (Hatier, 2026)', 'https://hatier-clic.fr/bac_mat_07'],
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 4 « Dérivation, convexité et continuité » (p. 108-143)', ''],
     ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
     ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
@@ -542,6 +568,7 @@ const ln = {
     'Pourquoi le pH et les décibels utilisent-ils un logarithme ?',
   ],
   ressources: [
+    ['Vidéo Annabac : propriétés du logarithme (Hatier, 2026)', 'https://hatier-clic.fr/bac_mat_08'],
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 6 « Fonction logarithme » (p. 178-207)', ''],
     ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
     ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],

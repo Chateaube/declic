@@ -130,12 +130,12 @@ export const PROGRAMME_MATHS_TLE = [
 export const GO_MATHS = {
   methode: GO_SVT.methode,
   pistes: {
-    1: ['Pourquoi un crédit à 5 % coûte-t-il si cher sur 20 ans ?', 'Peut-on prévoir l\'évolution d\'une population d\'animaux ?'],
+    1: ['Pourquoi un crédit à 5 % coûte-t-il si cher sur 20 ans ?', 'Peut-on prévoir l\'évolution d\'une population d\'animaux ?', 'Au bout de combien d\'années une somme placée à 4 % double-t-elle ?'],
     2: ['Le paradoxe de Zénon : Achille rattrapera-t-il la tortue ?'],
-    4: ['Comment les entreprises trouvent-elles le prix qui rapporte le plus ?'],
+    4: ['Comment les entreprises trouvent-elles le prix qui rapporte le plus ?', 'Comment une courbe peut-elle mesurer les inégalités de revenus ? (courbe de Lorenz)'],
     5: ['Pourquoi les maths permettent-elles de décrire les sons et la musique ?'],
-    6: ['Pourquoi le séisme de magnitude 7 est-il bien plus fort que celui de magnitude 6 ?', 'Comment dater un fossile au carbone 14 ?'],
-    7: ['Comment la police estime-t-elle l\'heure d\'un décès avec la température du corps ?', 'Peut-on modéliser la propagation d\'une épidémie ?'],
+    6: ['Pourquoi le séisme de magnitude 7 est-il bien plus fort que celui de magnitude 6 ?', 'Comment dater un fossile au carbone 14 ?', 'Comment les logarithmes ont-ils fait gagner du temps aux astronomes et aux marins ?'],
+    7: ['Comment la police estime-t-elle l\'heure d\'un décès avec la température du corps ?', 'Peut-on modéliser la propagation d\'une épidémie ?', 'Une population peut-elle grandir sans limite ? (équation logistique)'],
     8: ['Comment calculer l\'aire d\'une forme qui n\'est pas géométrique ?'],
     9: ['Mon mot de passe est-il vraiment sûr ?', 'A-t-on vraiment une chance de gagner au loto ?'],
     11: ['Comment un GPS calcule-t-il notre position ?'],

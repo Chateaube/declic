@@ -636,3 +636,4 @@ u.cx-cause,u.cx-cons,u.cx-nuan,u.cx-illu{color:var(--c);text-decoration-thicknes
 /* Exercice guidé */
 .gd .card{margin-top:12px}.gd-red{font-family:'Kalam','Patrick Hand',cursive;background:#fffdf5;border-left:4px solid #1f8a4c;padding:8px 12px;border-radius:8px;line-height:1.6}
 .gd-fb .ok{color:#1f6f3c}.gd-fb .ko{color:#a32020}.gd .es-in{max-width:150px}
+pre{overflow-x:auto;max-width:100%}

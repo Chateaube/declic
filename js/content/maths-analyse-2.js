@@ -339,6 +339,7 @@ const primitives = {
     'Pourquoi un plat chaud finit-il à la température de la pièce ? Explique avec une équation différentielle.',
   ],
   ressources: [
+    ['Vidéo Annabac : déterminer une primitive (Hatier, 2026)', 'https://hatier-clic.fr/bac_mat_09'],
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 7 « Primitives, équations différentielles » (p. 208-239)', ''],
     ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
     ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],

@@ -359,6 +359,7 @@ const espace = {
     'Comment calcule-t-on les coordonnées d\'un vecteur et d\'un milieu ?',
   ],
   ressources: [
+    ['Vidéo Annabac : positions relatives de droites et de plans (Hatier, 2026)', 'https://hatier-clic.fr/bac_mat_01'],
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 10 « Vecteurs, droites et plans de l\'espace » (p. 306-339)', ''],
     ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
     ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],
@@ -692,6 +693,8 @@ const plans = {
     'Comment trouve-t-on le projeté orthogonal d\'un point sur un plan ?',
   ],
   ressources: [
+    ['Vidéo Annabac : représentation paramétrique d\'une droite (Hatier, 2026)', 'https://hatier-clic.fr/bac_mat_02'],
+    ['Vidéo Annabac : équation cartésienne d\'un plan (Hatier, 2026)', 'https://hatier-clic.fr/bac_mat_03'],
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 12 « Représentations paramétriques et équations cartésiennes » (p. 374-403)', ''],
     ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
     ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],

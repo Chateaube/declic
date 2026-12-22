@@ -154,7 +154,7 @@ export const META = {
  "maths-binomiale": {
   "title": "Loi binomiale",
   "duree": "Environ 3 h",
-  "nq": 8,
+  "nq": 10,
   "file": "maths-probas.js"
  },
  "maths-lgn": {

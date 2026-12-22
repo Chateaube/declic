@@ -13,7 +13,7 @@ import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
 import { GO } from './content/grand-oral.js';
 import { ETLV } from './content/etlv-stmg.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
-import { GUIDES } from './content/maths-guides.js';
+import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
 import { BANQUE } from './content/banque.js';
 import { ficheHtml, legendeHtml } from './fiche.js';
@@ -489,6 +489,9 @@ function pageGrandOral() {
     <h3>Ma question est-elle une bonne question ?</h3><ul class="go-fia">${GO.bonneQuestion.map((x, i) => `<li><label><input type="checkbox" data-bq="${i}" ${bq['c' + i] ? 'checked' : ''}> ${esc(x)}</label></li>`).join('')}</ul><p id="bqr" class="small"></p></section>
   <section class="card" style="margin-top:12px"><h2>${icon('flame')} Exercice : du thème à la bonne question</h2><p class="small muted">Pour chaque thème, choisis la formulation qui ferait la meilleure question de Grand oral.</p>
     ${GO.formulations.map((f, i) => `<div class="go-form" data-f="${i}"><p><b>Thème : ${esc(f.theme)}</b></p><div class="go-opts">${f.options.map((o, k) => `<button class="btn ghost small" data-k="${k}">${esc(o[0])}</button>`).join('')}</div><p class="go-fb small"></p></div>`).join('')}</section>
+  <section class="card" style="margin-top:12px" id="goExpose"><h2>${icon('clock')} Bâtir mon exposé de 10 minutes</h2><ol class="go-steps">${GO.expose.map(([t, d, x, p]) => `<li><b>${esc(t)}<br><span class="pill small">${esc(d)}</span></b><span>${esc(x)}<br><i class="small">« ${esc(p)} »</i></span></li>`).join('')}</ol>
+    <details class="es-autre"><summary><b>Voir un exemple complet</b> : ${esc(GO.exemple.question)}</summary><p class="small muted">${esc(GO.exemple.spe)}. Un modèle pour comprendre la construction : ta question doit rester la tienne.</p>${GO.exemple.plan.map(([a, b]) => `<p><b>${esc(a)}.</b> ${esc(b)}</p>`).join('')}<h3>Questions possibles du jury</h3>${GO.exemple.jury.map(([a, b]) => `<p><b>${esc(a)}</b><br>${esc(b)}</p>`).join('')}</details></section>
+  <div class="grid2" style="margin-top:12px"><section class="card"><h2>L'échange : quoi dire si…</h2>${GO.echange.map(([a, b]) => `<p><b>${esc(a)}</b><br><i>« ${esc(b)} »</i></p>`).join('')}</section><section class="card"><h2>À éviter</h2><ul>${GO.eviter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section></div>
   <section class="card" style="margin-top:12px"><h2>${icon('check')} M'auto-évaluer après un entraînement</h2>
     <p class="small muted">Les cinq critères de la grille indicative officielle. Entraîne-toi devant quelqu'un (ou filme-toi), puis place-toi honnêtement sur chaque critère.</p>
     <div class="go-grid">${GO.criteres.map(([c, lv], i) => `<div class="go-c"><b>${esc(c)}</b><div class="go-lv">${lv.map((d, k) => `<label class="${auto[i] === k ? 'on' : ''}"><input type="radio" name="gc${i}" value="${k}" ${auto[i] === k ? 'checked' : ''}><span class="go-n">${esc(GO.niveaux[k])}</span><span class="small">${esc(d)}</span></label>`).join('')}</div></div>`).join('')}</div>
@@ -665,22 +668,23 @@ function rEssentiel(c, el) {
 // Exercice guidé type bac : question par question, indices payants, rédaction modèle, score
 function rGuide(c, el, k = 0) {
   const all = GUIDES[c.id], G = all[k], key = `guide-${c.id}-${k}`;
-  const st = G.questions.map(() => ({ ind: 0, ok: false, vu: false }));
+  const st = G.questions.map(() => ({ ind: 0, err: 0, ok: false, vu: false }));
   let t0 = null, timer = null;
-  const pts = (q, s) => s.ok && !s.vu ? q.points * [1, 0.75, 0.5][s.ind] : 0;
+  const pts = (q, s) => s.ok && !s.vu ? q.points * [1, 0.75, 0.5][s.ind] * (q.verif.o ? Math.max(0, 1 - s.err / (q.verif.o.length - 1)) : 1) : 0;
   const total = () => G.questions.reduce((a, q, i) => a + pts(q, st[i]), 0);
   el.innerHTML = `<div class="gd">
   ${all.length > 1 ? `<div class="row-btns">${all.map((g, i) => `<button class="btn small ${i === k ? '' : 'ghost'}" data-ex="${i}">Exercice ${i + 1}</button>`).join('')}</div>` : ''}
   <section class="card"><h2>${esc(G.titre)}</h2><p class="small muted">⏱ ${G.duree} min · ${G.points} points (comme au bac) · meilleur score : <b id="gdBest">${lsGet(key, '—')}</b></p>
   ${G.enonce}<p class="small"><b>Notions en jeu :</b> ${G.notions.map(esc).join(' · ')}</p>
-  <p class="small">Mode d'emploi : cherche chaque question sur ton brouillon, tape ton résultat. Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. Puis compare ta rédaction avec le modèle.</p>
+  <p class="small">Mode d'emploi : cherche chaque question sur ton brouillon, tape ton résultat. Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. Dans les questions à choix, une mauvaise réponse coûte aussi des points. Puis compare ta rédaction avec le modèle.</p>
   <div class="row-btns"><button class="btn" id="gdGo">▶ Lancer le chrono</button><span id="gdChrono" class="pill">0:00</span><span class="pill">Score : <b id="gdScore">0</b> / ${G.points}</span></div></section>
   ${G.questions.map((q, i) => `<section class="card gd-q" data-i="${i}"><h3>Question ${i + 1} <small class="muted">· ${q.points} pt · ≈ ${q.temps} min</small></h3><p>${q.q}</p>
     ${q.verif.type === 'qcm' ? `<div class="es-opts">${q.verif.o.map((o, j) => `<button class="btn ghost small" data-o="${j}">${esc(o)}</button>`).join('')}</div>` : `<div class="row-btns"><input type="text" inputmode="decimal" class="es-in" aria-label="Ton résultat"><button class="btn small" data-chk>Vérifier</button></div>`}
     <div class="gd-fb" aria-live="polite"></div>
     <div class="row-btns"><button class="btn ghost small" data-ind>💡 Indice</button><button class="btn ghost small" data-sol>Voir la rédaction modèle</button></div>
     <div class="gd-ind"></div><div class="gd-sol" hidden><p class="small"><b>✍️ Rédaction modèle</b></p><div class="gd-red">${q.redaction}</div>${q.piege ? `<p class="es-rappel">⚠️ <b>Piège :</b> ${esc(q.piege)}</p>` : ''}</div></section>`).join('')}
-  <section class="card" id="gdFin" hidden></section></div>`;
+  <section class="card" id="gdFin" hidden></section>
+  ${VRAIS_SUJETS[c.id] ? `<section class="card"><h2>${icon('pen')} De vrais sujets de bac sur ce thème</h2><ul>${VRAIS_SUJETS[c.id].map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">Cherche la date dans les <a href="https://www.apmep.fr/Annales-Terminale-Generale" target="_blank" rel="noopener">annales de l'APMEP</a> : énoncés et corrigés gratuits.</p></section>` : ''}</div>`;
   $$('[data-ex]', el).forEach((b) => b.onclick = () => rGuide(c, el, +b.dataset.ex));
   const upd = () => {
     const s = Math.round(total() * 100) / 100; $('#gdScore', el).textContent = String(s).replace('.', ',');
@@ -696,7 +700,7 @@ function rGuide(c, el, k = 0) {
     const i = +box.dataset.i, q = G.questions[i], s = st[i], fb = $('.gd-fb', box);
     const good = () => { s.ok = true; fb.innerHTML = `<p class="ok">✅ Juste ! ${s.vu ? '' : `(+${String(pts(q, s)).replace('.', ',')} pt)`} Compare maintenant ta rédaction avec le modèle.</p>`; $('.gd-sol', box).hidden = false; box.querySelectorAll('input,[data-o],[data-chk],[data-ind]').forEach((x) => x.disabled = true); upd(); };
     const bad = () => { fb.innerHTML = '<p class="ko">❌ Ce n\'est pas ça. Vérifie ton calcul ou prends un indice.</p>'; };
-    box.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { if (+b.dataset.o === q.verif.a) { b.classList.add('on'); good(); } else { b.classList.add('ko'); b.disabled = true; bad(); } });
+    box.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { if (+b.dataset.o === q.verif.a) { b.classList.add('on'); good(); } else { b.classList.add('ko'); b.disabled = true; s.err++; bad(); } });
     const chk = $('[data-chk]', box); if (chk) chk.onclick = () => {
       const raw = $('.es-in', box).value.trim().replace(/\s/g, '').replace(/,/g, '.').replace(/−/g, '-');
       const m = raw.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/); const val = m ? parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(raw);

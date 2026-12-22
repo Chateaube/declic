@@ -84,6 +84,18 @@ export default {
 <p>Dans l'exemple : ℓ = 3 / (1 − 0,5) = 6, <i>v</i><sub><i>n</i></sub> = ${u('n')} − 6 est géométrique de raison 0,5 et de premier terme −4, donc ${u('n')} = 6 − 4 × 0,5<sup><i>n</i></sup>, qui tend vers 6 car 0,5<sup><i>n</i></sup> tend vers 0.</p>`,
       autrement: 'Multiplier encore et encore par un nombre plus grand que 1 fait exploser la suite ; par un nombre entre −1 et 1, elle s\'écrase vers 0.',
     },
+    {
+      t: 'Algorithme de seuil (Python)',
+      html: `<p>Le programme cherche le premier rang <i>n</i> où la suite dépasse une valeur. Exemple : u<sub>0</sub> = 2 et u<sub>n+1</sub> = 0,6u<sub>n</sub> + 4 ; à partir de quel rang a-t-on u<sub>n</sub> ≥ 9,9 ?</p>
+<pre class="small">u = 2
+n = 0
+while u < 9.9:
+    u = 0.6*u + 4
+    n = n + 1
+print(n)          # affiche 9</pre>
+<p>Au bac, on te demande souvent de <b>compléter</b> un tel programme ou de dire <b>ce qu'il affiche</b>. Trois repères : les valeurs de départ, la condition du <code>while</code> (le <b>contraire</b> de ce qu'on cherche), et les deux lignes de mise à jour.</p>`,
+      autrement: "« while » veut dire « tant que ». Tant que l'objectif n'est pas atteint, on calcule le terme suivant et on compte un rang de plus. Quand la boucle s'arrête, n est la réponse.",
+    },
   ],
   defs: [
     ['Suite arithmétique', `Suite telle que ${u('n+1')} = ${u('n')} + r ; terme général ${u('n')} = ${u(0)} + nr.`],
@@ -173,6 +185,7 @@ export default {
     ],
   },
   ressources: [
+    ['Vidéo Annabac : théorèmes sur les limites de suites (Hatier, 2026)', 'https://hatier-clic.fr/bac_mat_04'],
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 1 « Suites numériques et récurrence » (p. 10-39) et chapitre 2 « Limites de suites » (p. 40-73)', ''],
     ['Annales du bac de spécialité avec corrigés (APMEP, depuis 2021)', 'https://www.apmep.fr/Annales-Terminale-Generale'],
     ['Exercices d\'annales classés par thème, avec corrigés (CoopMaths, partenaire de l\'APMEP)', 'https://coopmaths.fr/alea/'],

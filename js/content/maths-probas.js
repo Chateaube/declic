@@ -19,6 +19,16 @@ const binomiale = {
 <p>La <b>loi binomiale</b> donne directement la probabilité d'obtenir <i>k</i> succès, sans dessiner un arbre gigantesque. C'est un exercice presque assuré au bac.</p>`,
   sections: [
     {
+      t: 'Rappel de 1re indispensable : probabilités conditionnelles',
+      html: `<p>L'exercice de probabilités du bac commence très souvent par un <b>arbre pondéré</b>, avant la loi binomiale. Ces formules de 1re sont donc à savoir par cœur.</p>
+<p class="def"><b>Probabilité de B sachant A</b> (avec P(A) ≠ 0) : <b>P<sub>A</sub>(B) = P(A ∩ B) / P(A)</b>. Donc P(A ∩ B) = P(A) × P<sub>A</sub>(B) : on multiplie le long du chemin.</p>
+<p class="def"><b>Formule des probabilités totales</b> : si A et Ā sont les deux premières branches, <b>P(B) = P(A ∩ B) + P(Ā ∩ B)</b> : on additionne tous les chemins qui mènent à B.</p>
+<p class="def"><b>Indépendance</b> : A et B sont indépendants si et seulement si <b>P(A ∩ B) = P(A) × P(B)</b>.</p>
+<p>Exemple : 30 % des élèves viennent en bus, et parmi eux 10 % arrivent en retard ; parmi les autres, 4 %. P(R) = 0,3 × 0,1 + 0,7 × 0,04 = 0,03 + 0,028 = <b>0,058</b>. Un élève est en retard : la probabilité qu'il soit venu en bus est P<sub>R</sub>(Bus) = 0,03/0,058 ≈ <b>0,52</b>.</p>
+<p>⚠️ P<sub>A</sub>(B) et P<sub>B</sub>(A) sont deux nombres différents. Repère le mot « sachant », « parmi » ou « il est… » : il donne ce qu'on sait déjà, donc l'indice.</p>`,
+      autrement: "« Parmi les élèves du bus, combien sont en retard ? » et « Parmi les retardataires, combien viennent en bus ? » : ce n'est pas la même question. Tout dépend du groupe qu'on regarde au départ.",
+    },
+    {
       t: 'Succession d\'épreuves indépendantes',
       html: `<p class="def">Quand une expérience enchaîne <i>n</i> épreuves <b>indépendantes</b> E<sub>1</sub>, …, E<sub><i>n</i></sub> d'univers Ω<sub>1</sub>, …, Ω<sub><i>n</i></sub>, l'univers est le produit cartésien Ω<sub>1</sub> × … × Ω<sub><i>n</i></sub> : une issue est un <i>n</i>-uplet (<i>i</i><sub>1</sub> ; … ; <i>i</i><sub><i>n</i></sub>). On la représente par un <b>arbre</b> : un chemin = une issue.</p>
 <p>Exemple : on lance un dé à 6 faces puis une pièce. Ω = {1 ; … ; 6} × {P ; F} a 6 × 2 = 12 issues, comme (3 ; F).</p>
@@ -62,6 +72,8 @@ const binomiale = {
   ],
   chezNous: "Dans une classe de 30 élèves, chaque élève a, disons, une probabilité de 0,1 d'être absent un jour donné, indépendamment des autres (hypothèse simplifiée). Le nombre d'absents X suit ℬ(30 ; 0,1) : en moyenne 3 absents, et P(X = 0) = 0,9³⁰ ≈ 0,04. Une journée sans aucun absent est donc rare : environ 1 jour sur 25 (chiffres hypothétiques).",
   defs: [
+    ['Probabilité conditionnelle', 'P_A(B) = P(A ∩ B) / P(A) : probabilité de B sachant A.'],
+    ['Probabilités totales', 'P(B) = P(A ∩ B) + P(Ā ∩ B) : on additionne les chemins.'],
     ['Épreuves indépendantes', 'Le résultat de l\'une n\'influence pas les autres.'],
     ['Épreuve de Bernoulli', 'Deux issues : succès (p) et échec (1 − p).'],
     ['Schéma de Bernoulli', 'n répétitions identiques et indépendantes d\'une épreuve de Bernoulli.'],
@@ -102,6 +114,8 @@ const binomiale = {
     { t: 'Interpréter', sub: 'phrase', d: 'Dans environ 64 % des lots de 20, il y a au moins une ampoule défectueuse.' },
   ] },
   quiz: [
+    { q: 'P(A ∩ B) = 0,12 et P(A) = 0,4. P_A(B) = ?', o: ['0,3', '0,048', '0,52'], a: 0, e: '0,12 / 0,4 = 0,3.', n: 'Conditionnelle' },
+    { q: 'P(A) = 0,5, P(B) = 0,2, P(A ∩ B) = 0,1. A et B sont…', o: ['indépendants', 'incompatibles', 'ni l\'un ni l\'autre'], a: 0, e: '0,5 × 0,2 = 0,1 = P(A ∩ B).', n: 'Indépendance' },
     { q: 'X ~ ℬ(20 ; 0,4). E(X) = ?', o: ['8', '0,4', '4,8'], a: 0, e: 'np = 20 × 0,4.', n: 'Espérance' },
     { q: 'X ~ ℬ(20 ; 0,4). V(X) = ?', o: ['4,8', '8', '12'], a: 0, e: '20 × 0,4 × 0,6 = 4,8.', n: 'Variance' },
     { q: 'X ~ ℬ(5 ; 0,5). P(X = 5) = ?', o: ['1/32', '1/5', '5/32'], a: 0, e: '0,5⁵ = 1/32.', n: 'Formule' },
@@ -166,6 +180,7 @@ const binomiale = {
     'Comment calcule-t-on la probabilité d\'au moins un succès ?',
   ],
   ressources: [
+    ['Vidéo Annabac : montrer qu\'une variable suit une loi binomiale (Hatier, 2026)', 'https://hatier-clic.fr/bac_mat_10'],
     ['Barbazo Terminale spécialité (Hachette, 2020), chapitre 13 « Loi binomiale » (p. 404-433)', ''],
     APMEP, COOP, EDUSCOL,
   ],
