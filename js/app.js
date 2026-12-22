@@ -16,6 +16,7 @@ import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
+import { IA_TRI, IA_BESOINS, IA_ERREURS, IA_VERIF } from './content/ia.js';
 import { MYTHES } from './content/mythes.js';
 import { BANQUE } from './content/banque.js';
 import { ficheHtml, legendeHtml } from './fiche.js';
@@ -1270,9 +1271,31 @@ function pagePanique() {
     $('#oe').textContent = err; if (err) return; lsSet(objKey(), n); plan(n); $('#op').scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 }
+// « Réviser avec l'IA sans se faire avoir »
+function pageIA() {
+  const E = IA_ERREURS.filter((x) => !x.pour || x.pour === S.filiere); let bes = 0;
+  main().innerHTML = `<section class="page-head"><h1>Réviser avec l'IA sans se faire avoir</h1><p class="lead">Elle peut t'aider à apprendre, ou apprendre à ta place. La différence, c'est ce que tu lui demandes.</p></section>
+  <section class="card ph-alerte"><h2>Les 3 règles</h2><ol><li><b>Ton professeur décide.</b> Un devoir fait par une IA sans son accord, c'est une fraude.</li><li><b>Rien de personnel.</b> Ni nom, ni photo, ni adresse, ni note.</li><li><b>Tu vérifies.</b> Une IA peut se tromper avec beaucoup d'assurance.</li></ol><p class="small"><a href="https://www.education.gouv.fr/cadre-ia" target="_blank" rel="noopener">Cadre d'usage du ministère ↗</a></p></section>
+  <h2>Bonne idée ou mauvais plan ?</h2>
+  <div class="my-l">${IA_TRI.map((m, i) => `<section class="my" data-i="${i}" style="--r:${[-.8, .9, -1, .6][i % 4]}deg"><span class="my-n">${i + 1}</span><p class="my-t">${esc(m[0])}</p><div class="row-btns center"><button class="btn sm ghost" data-v="1">Bonne idée</button><button class="btn sm ghost" data-v="0">Mauvais plan</button></div><div class="my-r" aria-live="polite"></div></section>`).join('')}</div>
+  <section class="card"><h2>${icon('sparkle')} Fabrique ta demande</h2><p>Choisis ce dont tu as besoin, écris ton chapitre, puis copie la phrase dans l'IA que tu as le droit d'utiliser.</p>
+    <div class="es-opts" id="iaB">${IA_BESOINS.map((b, i) => `<button class="btn sm ${i ? 'ghost' : ''}" data-b="${i}" aria-pressed="${!i}">${esc(b[1])}</button>`).join('')}</div>
+    <label class="field" style="margin-top:12px"><span>Mon chapitre ou mon sujet</span><input id="iaC" maxlength="120" placeholder="Ex. : les suites géométriques"></label>
+    <label class="field"><span>Ma demande</span><textarea id="iaT" rows="12" readonly></textarea></label><button class="btn" id="iaK">Copier</button></section>
+  <section class="card"><h2>${icon('eye')} Trouve l'erreur</h2><p class="small muted">Des réponses comme une IA pourrait t'en donner, inventées pour l'exercice. Dans chacune, une phrase est fausse. Touche-la.</p>
+    ${E.map((x, i) => `<div class="ia-e" data-e="${i}"><p><b>${esc(x.q)}</b></p><div class="es-opts">${x.p.map((t, k) => `<button class="btn ghost small" data-k="${k}">${esc(t)}</button>`).join('')}</div><div aria-live="polite"></div></div>`).join('')}</section>
+  <section class="card"><h2>${icon('check')} Avant de la croire</h2><ul>${IA_VERIF.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
+  $$('.my').forEach((el) => { const m = IA_TRI[+el.dataset.i]; $$('[data-v]', el).forEach((b) => b.onclick = () => { const ok = +b.dataset.v === m[1]; el.querySelector('.row-btns').remove(); el.insertAdjacentHTML('beforeend', `<span class="my-st ${m[1] ? 'v' : 'f'}">${m[1] ? 'OUI' : 'NON'}</span>`); $('.my-r', el).innerHTML = `<p><b>${ok ? 'Bien vu.' : 'Perdu !'}</b> ${esc(m[2])}</p>`; }); });
+  const maj = () => { const c = $('#iaC').value.trim() || '[mon chapitre]'; $('#iaT').value = `Je suis élève en ${FILIERES[S.filiere].nom} et je révise le bac. ${IA_BESOINS[bes][2](c)} Si tu n'es pas sûr d'une information, dis-le.`; };
+  $$('[data-b]').forEach((b) => b.onclick = () => { bes = +b.dataset.b; $$('[data-b]').forEach((x) => { x.classList.toggle('ghost', x !== b); x.setAttribute('aria-pressed', x === b); }); maj(); });
+  $('#iaC').oninput = maj; maj();
+  $('#iaK').onclick = async () => { if (!$('#iaC').value.trim()) { toast('Écris d\'abord ton chapitre.', 'info'); $('#iaC').focus(); return; } try { await navigator.clipboard.writeText($('#iaT').value); toast('Copié !', 'success'); } catch (e) { $('#iaT').select(); toast('Sélectionne le texte et copie-le.', 'info'); } };
+  $$('.ia-e').forEach((el) => { const x = E[+el.dataset.e]; $$('[data-k]', el).forEach((b) => b.onclick = () => { const ok = +b.dataset.k === x.f; $$('[data-k]', el).forEach((y) => { y.disabled = true; if (+y.dataset.k === x.f) y.classList.add('ko'); }); el.lastElementChild.innerHTML = `<p><b>${ok ? 'Trouvée !' : 'Raté : l\'erreur est la phrase en rouge.'}</b> ${esc(x.e)}</p>`; }); });
+}
 function pageMethode() {
   main().innerHTML = `<section class="page-head"><h1>Apprendre à réviser</h1><p class="lead">Réviser, ce n'est pas relire dix fois : c'est essayer de se rappeler, souvent, un peu à la fois. Voici la méthode DÉCLIC.</p></section>
   <a class="card cta lav" href="#sans-panique" style="margin-bottom:14px">${icon('sparkle')}<div><b>Le bac sans panique</b><span>Vrai ou faux ? Les idées reçues sur le bac, puis ton objectif et ton plan.</span></div></a>
+  <a class="card cta lav" href="#ia" style="margin-bottom:14px">${icon('brain')}<div><b>Réviser avec l'IA sans se faire avoir</b><span>Ce qui aide, ce qui piège, et des demandes prêtes à copier.</span></div></a>
   <div class="grid3 steps3">${[['1', 'Comprendre', 'Lis le cours une fois, calmement. Si un passage bloque, ouvre « Autrement dit » ou regarde le schéma.', 'book'], ['2', 'Mémoriser', 'Fais ta fiche avec tes mots (ou avec le générateur), puis entraîne-toi avec les flashcards.', 'brain'], ['3', 'Vérifier', 'Fais le quiz sans le cours. Ce que tu rates devient ta liste de notions à revoir.', 'check']].map((s) => `<div class="card step"><span class="num big">${s[0]}</span>${icon(s[3])}<b>${s[1]}</b><p>${s[2]}</p></div>`).join('')}</div>
   <section class="sec grid2">
     <div class="card"><h2>${icon('clock')} Minuteur de concentration</h2><p class="muted">25 minutes de travail, téléphone retourné, puis 5 minutes de pause.</p><div class="clock" id="clk">25:00</div><p class="muted" id="ph">Travail</p><div class="row-btns"><button class="btn" id="tgo">Démarrer</button><button class="btn ghost" id="trs">Remettre à zéro</button></div></div>
@@ -1583,7 +1606,7 @@ function pageReserve() {
   <p class="small muted">${INSCRIPTION_LIBRE ? 'Pour créer ton compte, demande le code de ta classe à ton professeur ou à la vie scolaire.' : 'Ton identifiant et ton mot de passe te sont donnés par ton établissement.'}</p>${demoBtns()}`);
   bindEnt(); bindDemo();
 }
-const ROUTES = { 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   TIMERS.forEach(clearInterval); TIMERS = []; hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }
   let h = decodeURIComponent(location.hash.slice(1));
@@ -1607,7 +1630,7 @@ function route() {
   else if (h.startsWith('epreuve-')) { page = 'epreuve'; arg = h.slice(8); }
   else if (h === 'dossiers' || h.startsWith('dossiers-')) { page = 'dossiers'; arg = h.slice(9); }
   if (page !== 'chapitre' || (S.guided && arg[0] !== S.guided.id)) { if (page !== 'chapitre') S.guided = null; }
-  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' ? 'matieres' : page === 'sans-panique' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
+  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' ? 'matieres' : page === 'sans-panique' || page === 'ia' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
   const OPEN = ['accueil', 'connexion', 'inscription', 'mdp-oublie', 'nouveau-mdp', 'qualite', 'sources'];
   if (RESERVE_ELEVES && !S.user && !OPEN.includes(page)) { pageReserve(); main().focus({ preventScroll: true }); return; }
   const need = page === 'chapitre' ? [arg[0]] : page === 'fiche' ? [arg] : page === 'recherche' ? Object.keys(META)

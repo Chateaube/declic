@@ -669,3 +669,4 @@ main>.card{margin-bottom:12px}
 .my-st{position:absolute;top:8px;right:8px;font:700 19px Lexend,sans-serif;letter-spacing:.06em;padding:0 8px;border:3px solid;border-radius:6px;transform:rotate(9deg);animation:tamp .25s ease-out}.my-st.f{color:light-dark(#c63b2b,#ff9e8a)}.my-st.v{color:light-dark(#11865a,#5fd9a5)}
 @keyframes tamp{from{transform:rotate(9deg) scale(2.4);opacity:0}}
 .ob-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.ob-p{margin-top:14px;background:light-dark(#ffe9d6,#3b2b22);border-radius:6px;padding:16px 18px}.ob-t{font:700 30px/1.1 Caveat,cursive;margin:0 0 8px}
+.ia-e{border-top:1px solid var(--line);padding:14px 0}.ia-e .es-opts{display:grid;gap:8px}.ia-e .btn{justify-content:flex-start}.ia-e .btn.ko{opacity:1;border-color:var(--ko);color:var(--ko)}#iaT{width:100%}
