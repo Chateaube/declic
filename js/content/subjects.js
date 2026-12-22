@@ -8,6 +8,7 @@
 // à faire valider par les enseignants avant ajout du contenu.
 // =====================================================================
 import { META } from './catalogue.js';
+import { PROGRAMME_MERCATIQUE_TLE } from './programme-mercatique-tle.js';
 import { PROGRAMME_MATHS_TLE, SOURCE_MATHS, GO_MATHS } from './programme-maths-tle.js';
 import { PROGRAMME_SVT_TLE, SOURCE_SVT, ANNABAC_SVT, METHODE_ECRIT_SVT, GO_SVT, SUJETS_BAC_SVT, ARGUMENTER_SVT } from './programme-svt-tle.js';
 
@@ -49,7 +50,7 @@ export const SUBJECTS = [
   { id: 'economie', filiere: 'stmg', nom: 'Économie', couleur: 'bleu', icon: 'chart', manuel: 'Réflexe Économie Tle STMG, Nathan, pochette éd. 2026 (plan du programme officiel en attendant le sommaire)',
     chapitres: L(["L'intervention de l'État dans l'économie", "Défaillances du marché et de l'État", "Les politiques économiques et sociales", "Activité, emploi et chômage", "Les politiques de l'emploi", "Le commerce international", "Croissance soutenable et développement"]) },
   { id: 'mercatique', filiere: 'stmg', nom: 'Mercatique', couleur: 'corail', icon: 'target', manuel: 'manuel à préciser',
-    chapitres: L([["La segmentation, le ciblage et le positionnement", 'mercatique-segmentation'], "Autres chapitres : à compléter avec l'enseignant d'après le programme"]) },
+    chapitres: PROGRAMME_MERCATIQUE_TLE.map((c) => ({ t: c.t, id: c.id, prog: c })) },
   { id: 'maths', filiere: 'generale', nom: 'Mathématiques', couleur: 'bleu', icon: 'sigma', manuel: 'Barbazo Terminale spécialité mathématiques, Hachette, éd. 2020',
     source: SOURCE_MATHS, grandOral: GO_MATHS,
     chapitres: PROGRAMME_MATHS_TLE.map((c) => ({ t: c.t, id: c.id, prog: c })) },

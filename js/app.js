@@ -355,7 +355,7 @@ function pageProgramme(arg) {
   ${s.grandOral?.pistes[n] ? `<section class="card pg-go"><h2>${icon('target')} Idées de Grand oral</h2><ul>${s.grandOral.pistes[n].map((q) => `<li>${esc(q)}</li>`).join('')}</ul><p class="small muted">Des pistes à reformuler à ta façon : ta question doit poser un problème et te parler. <a href="#matiere-${s.id}">Méthode du Grand oral →</a></p></section>` : ''}
   <div class="pg-wrap">
     <section class="card pg-lien"><h3>${icon('compass')} À réviser avant</h3><p>${esc(P.avant || '')}</p></section>
-    <section class="card pg-lim"><h3>${icon('target')} Limites du programme</h3><p>${esc(P.precisions)}</p><p class="muted small">Ce qui est indiqué ici n'est pas exigé au bac.</p></section>
+    ${P.savoir ? `<section class="card pg-lim"><h3>${icon('sparkle')} Pour bien démarrer</h3><p>${esc(P.savoir)}</p></section>` : `<section class="card pg-lim"><h3>${icon('target')} Limites du programme</h3><p>${esc(P.precisions)}</p><p class="muted small">Ce qui est indiqué ici n'est pas exigé au bac.</p></section>`}
   </div>
   ${c.id ? `<a class="btn" href="#chapitre-${c.id}" style="margin-top:16px">${icon('play')} Ouvrir le chapitre complet</a>` : `<p class="muted small" style="margin-top:16px">Le cours, la fiche, les quiz et les sujets de ce chapitre arrivent bientôt. En attendant, travaille avec ton manuel et coche ce que tu maîtrises.</p>`}
   <nav class="pg-nav">${n > 1 ? `<a class="btn ghost" href="${chapLink(s, n - 1)}">← Chapitre ${n - 1}</a>` : '<span></span>'}${n < tot ? `<a class="btn ghost" href="${chapLink(s, n + 1)}">Chapitre ${n + 1} →</a>` : ''}</nav>`;

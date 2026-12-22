@@ -3,7 +3,7 @@ export default {
   id: 'mercatique-segmentation',
   subject: 'mercatique',
   title: 'La segmentation, le ciblage et le positionnement',
-  programme: 'Programme de mercatique de Terminale STMG (enseignement spécifique) : la démarche de segmentation, de ciblage et de positionnement d\'une offre. Intitulé exact de la question à vérifier dans le programme officiel.',
+  programme: 'Mercatique, Terminale STMG, thème 1 (la définition de l\'offre), question 1.1 : « La personnalisation de l\'offre est-elle incontournable ? »',
   duree: 'Environ 1 h 30',
   intro: `<p>Une marque de baskets ne vend pas de la même façon à un ado qui suit les tendances, à un coureur de marathon et à un parent qui cherche des chaussures solides pour l'école. Aucune entreprise ne peut satisfaire tout le monde avec une seule offre.</p>
 <p>La <b>segmentation</b> aide à découper un marché en groupes de clients proches, le <b>ciblage</b> à choisir ceux qu'on veut servir, et le <b>positionnement</b> à décider de l'image à leur donner. Ces trois étapes sont la base de toute démarche mercatique : au bac, on te demandera souvent de les repérer dans le cas d'une entreprise réelle ou fictive.</p>`,
