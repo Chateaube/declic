@@ -82,7 +82,7 @@ export const META = {
  "msgn-besoins": {
   "title": "Quels produits ou quels services pour quels besoins ?",
   "duree": "Environ 1 h 15",
-  "nq": 10,
+  "nq": 11,
   "file": "msgn-tle-1.js"
  },
  "msgn-valeur": {
