@@ -15,6 +15,7 @@ import { ETLV } from './content/etlv-stmg.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
+import { GUIDES_MATHS_TECHNO } from './content/maths-techno-guides.js';
 import { GUIDES_MSGN } from './content/msgn-guides.js';
 import { GUIDES_MERCATIQUE } from './content/mercatique-guides.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
@@ -29,7 +30,7 @@ import { icon, mascot } from './icons.js';
 import { esc, strip, norm, lsGet, lsSet, dateFr } from './util.js';
 import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, ENT_PROVIDER, ENT_NOM, INSCRIPTION_LIBRE } from './config.js';
 
-Object.assign(GUIDES, GUIDES_MERCATIQUE, GUIDES_MSGN);
+Object.assign(GUIDES, GUIDES_MERCATIQUE, GUIDES_MSGN, GUIDES_MATHS_TECHNO);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = () => $('#main');
@@ -311,7 +312,7 @@ function pageMatiere(id) {
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › ${esc(s.nom)}</nav>
   <section class="subj-head" style="--c:${subjColor(s)}"><span class="sicon big">${icon(s.icon)}</span><div><span class="pill">${FILIERES[s.filiere].nom}</span><h1>${esc(s.nom)}</h1></div></section>
   <div class="row-btns" style="margin:12px 0">${s.chapitres.some((c) => c.id && META[c.id]?.nq) ? `<a class="btn" href="#examen-${s.id}">${icon('target')} Examen blanc chronométré</a>` : ''}${s.chapitres.some((c) => c.prog?.liens) ? `<a class="btn ghost" href="#carte-${s.id}">${icon('compass')} Carte des liens entre chapitres</a>` : ''}${s.filiere.startsWith('stmg') ? `<a class="btn ghost" href="#etlv">${icon('compass')} ETLV : la gestion en anglais</a>` : ''}${s.source || s.methodeEcrit ? `<a class="btn ghost" href="#epreuve-${s.id}">${icon('pen')} L'épreuve : méthode et sujets</a>` : ''}</div>
-  ${s.auBac ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>Au bac 2027 :</b> ${esc(s.auBac)}</p><p class="small" style="margin:6px 0 0"><a href="${s.auBacUrl}" target="_blank" rel="noopener">Texte officiel du 29 octobre 2026 ↗</a> · <a href="#grand-oral">Grand oral</a></p></div>` : ''}
+  ${s.auBac ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>${esc(s.auBacTitre || 'Au bac 2027 :')}</b> ${esc(s.auBac)}</p><p class="small" style="margin:6px 0 0"><a href="${s.auBacUrl}" target="_blank" rel="noopener">${esc(s.auBacLien || 'Texte officiel du 29 octobre 2026')} ↗</a>${s.auBacLien ? '' : ' · <a href="#grand-oral">Grand oral</a>'}</p></div>` : ''}
   <ol class="chap-list">${s.chapitres.map((c, i) => c.id ? `<li><a href="#chapitre-${c.id}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${RUBRIQUES.length} rubriques · ${esc(META[c.id].duree)}</span></span>${ring(chapPct(c.id), 46)}</a></li>`
     : c.prog ? `<li><a href="#programme-${s.id}-${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${esc(c.prog.partie)}${c.prog.page ? ` · manuel p. ${c.prog.page}` : ''} · ${c.id ? 'chapitre complet' : 'programme et « Je sais… »'}</span></span>${ring(progPct(s.id, i + 1, c.prog), 46)}</a></li>`
     : `<li class="soon"><span><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">Bientôt disponible</span></span></span></li>`).join('')}</ol>
@@ -733,7 +734,7 @@ function rGuide(c, el, k = 0) {
   <p class="small">Mode d'emploi : ${G.philo || G.redige ? 'écris d\'abord ta réponse au brouillon, puis choisis.' : 'cherche chaque question sur ton brouillon, tape ton résultat.'} Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. Dans les questions à choix, une mauvaise réponse coûte aussi des points. Puis compare ta rédaction avec le modèle.</p>
   <div class="row-btns"><button class="btn" id="gdGo">▶ Lancer le chrono</button><span id="gdChrono" class="pill">0:00</span><span class="pill">Score : <b id="gdScore">0</b> / ${G.points}</span></div></section>
   ${G.questions.map((q, i) => `<section class="card gd-q" data-i="${i}"><h3>Question ${i + 1} <small class="muted">· ${q.points} pt · ≈ ${q.temps} min</small></h3><p>${q.q}</p>
-    ${q.verif.type === 'qcm' ? `<div class="es-opts">${q.verif.o.map((o, j) => [o, j]).sort(() => (q.verif.o.length > 2 ? Math.random() - .5 : 0)).map(([o, j]) => `<button class="btn ghost small" data-o="${j}">${esc(o)}</button>`).join('')}</div>` : `<div class="row-btns"><input type="text" inputmode="decimal" class="es-in" aria-label="Ton résultat"><button class="btn small" data-chk>Vérifier</button></div>`}
+    ${q.verif.type === 'qcm' ? `<div class="es-opts">${q.verif.o.map((o, j) => [o, j]).sort(() => (q.verif.o.length > 2 ? Math.random() - .5 : 0)).map(([o, j]) => `<button class="btn ghost small" data-o="${j}">${esc(o)}</button>`).join('')}</div>` : `<div class="row-btns"><input type="text" inputmode="decimal" class="es-in" aria-label="Ton résultat"><button class="btn ghost small" data-sgn aria-label="Changer le signe">±</button><button class="btn small" data-chk>Vérifier</button></div>`}
     <div class="gd-fb" aria-live="polite"></div>
     <div class="row-btns"><button class="btn ghost small" data-ind>💡 Indice</button><button class="btn ghost small" data-sol>Voir la rédaction modèle</button></div>
     <div class="gd-ind"></div><div class="gd-sol" hidden><p class="small"><b>✍️ Rédaction modèle</b></p><div class="gd-red">${q.redaction}</div>${q.piege ? `<p class="es-rappel">⚠️ <b>Piège :</b> ${esc(q.piege)}</p>` : ''}</div></section>`).join('')}
@@ -757,6 +758,7 @@ function rGuide(c, el, k = 0) {
     const good = () => { s.ok = true; fb.innerHTML = `<p class="ok">✅ Juste ! ${s.vu ? '' : `(+${String(pts(q, s)).replace('.', ',')} pt)`} Compare maintenant ta rédaction avec le modèle.</p>`; $('.gd-sol', box).hidden = false; box.querySelectorAll('input,[data-o],[data-chk],[data-ind]').forEach((x) => x.disabled = true); upd(); };
     const bad = (rep) => { s.fx.push(String(rep).slice(0, 60)); trace(); fb.innerHTML = `<p class="ko">❌ Ce n'est pas ça. ${G.philo || G.redige ? 'Relis la question' : 'Vérifie ton calcul'} ou prends un indice.</p>`; };
     box.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { if (+b.dataset.o === q.verif.a) { b.classList.add('on'); good(); } else { b.classList.add('ko'); b.disabled = true; s.err++; bad(q.verif.o[+b.dataset.o]); } });
+    const sg = $('[data-sgn]', box); if (sg) sg.onclick = () => { const i = $('.es-in', box); if (!i.disabled) i.value = /^[-−]/.test(i.value) ? i.value.slice(1) : '-' + i.value; };
     const chk = $('[data-chk]', box); if (chk) chk.onclick = () => {
       const raw = $('.es-in', box).value.trim().replace(/\s/g, '').replace(/,/g, '.').replace(/−/g, '-');
       const m = raw.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/); const val = m ? parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(raw);
@@ -789,7 +791,7 @@ function rCours(c, el) {
 
 function ficheOpts(c) {
   const s = subjectOf(c.id), num = s.chapitres.findIndex((x) => x.id === c.id) + 1;
-  return { matiere: s.nom, niveau: FILIERES[s.filiere].nom, num, source: s.manuel || '', maths: s.id === 'maths' };
+  return { matiere: s.nom, niveau: FILIERES[s.filiere].nom, num, source: s.manuel || '', maths: s.id === 'maths' || s.id === 'mathst' };
 }
 function rFiche(c, el) {
   const F = c.fiche;

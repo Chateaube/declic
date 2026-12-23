@@ -144,7 +144,7 @@ const couts = {
     { q: "La farine d'une boulangerie est une charge…", o: ["variable", "fixe", "commune fixe"], a: 0, e: "Plus on produit de pain, plus on utilise de farine.", n: "Types de charges" },
     { q: "Une machine louée 2 millions par mois, réservée à un seul produit, est une charge…", o: ["directe et fixe", "indirecte et fixe", "directe et variable"], a: 0, e: "Elle concerne un seul produit, et son loyer ne dépend pas de la quantité.", n: "Types de charges" },
     { q: "Charges directes : 40. Part des charges communes : 15. Coût complet ?", o: ["25", "55", "40"], a: 1, e: "40 + 15 = 55.", n: "Coût complet" },
-    { q: "Charges communes : 20, réparties selon les heures. Le produit A utilise 300 heures sur 1 000. Sa part ?", o: ["6", "3", "20"], a: 0, e: "20 × 300 ÷ 1 000 = 6.", n: "Coût complet" },
+    { q: "Charges communes : 20, réparties selon les heures. Le produit A utilise 300 heures sur 1 000. Sa part ?", o: ["6", "3", "20"], a: 0, e: "20 × 300 ÷ 1 000 = 6.", n: "Coût complet" },
     { q: "La principale limite du coût complet est…", o: ["qu'il oublie les charges directes", "qu'il dépend de la clé de répartition choisie", "qu'il ne sert jamais à fixer un prix"], a: 1, e: "Une autre clé donnerait un autre résultat par produit.", n: "Coût complet" },
     { q: "Chiffre d'affaires : 50. Coût spécifique : 42. Marge sur coût spécifique ?", o: ["92", "−8", "8"], a: 2, e: "50 − 42 = 8.", n: "Coût spécifique" },
     { q: "Un produit a un résultat de −2 en coût complet et une marge sur coût spécifique de +5. L'arrêter…", o: ["améliorerait le résultat total de 2", "ferait baisser le résultat total de 5", "ne changerait rien"], a: 1, e: "On perdrait sa marge de 5, alors que les charges communes resteraient.", n: "Décision" },

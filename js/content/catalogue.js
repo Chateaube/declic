@@ -109,6 +109,30 @@ export const META = {
   "nq": 10,
   "file": "msgn-tle-3.js"
  },
+ "msgn-rh": {
+  "title": "Quelles ressources humaines pour produire ?",
+  "duree": "Environ 1 h 15",
+  "nq": 10,
+  "file": "msgn-tle-4.js"
+ },
+ "msgn-production": {
+  "title": "Quels choix d'organisation de la production ?",
+  "duree": "Environ 1 h 30",
+  "nq": 10,
+  "file": "msgn-tle-4.js"
+ },
+ "msgn-numerique": {
+  "title": "Quel est le rôle du numérique dans la production ?",
+  "duree": "Environ 1 h 15",
+  "nq": 10,
+  "file": "msgn-tle-4.js"
+ },
+ "matht-suites": {
+  "title": "Les suites arithmétiques et géométriques",
+  "duree": "Environ 1 h 30",
+  "nq": 10,
+  "file": "maths-techno.js"
+ },
  "mercatique-segmentation": {
   "title": "La segmentation, le ciblage et le positionnement",
   "duree": "Environ 1 h 30",
