@@ -79,6 +79,48 @@ export const META = {
   "nq": 8,
   "file": "droit-contrat.js"
  },
+ "droit-responsabilite": {
+  "title": "La responsabilité : dommage réparable, régimes, exonération",
+  "duree": "Environ 2 h",
+  "nq": 8,
+  "file": "droit-tle.js"
+ },
+ "droit-contrat-travail": {
+  "title": "Le contrat de travail",
+  "duree": "Environ 1 h 30",
+  "nq": 8,
+  "file": "droit-tle.js"
+ },
+ "droit-rupture": {
+  "title": "La rupture du contrat de travail",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "droit-tle.js"
+ },
+ "droit-libertes": {
+  "title": "Les libertés individuelles et collectives du salarié",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "droit-tle.js"
+ },
+ "droit-concurrence": {
+  "title": "Le droit de la concurrence",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "droit-tle.js"
+ },
+ "droit-entreprise": {
+  "title": "L'entreprise individuelle et la société",
+  "duree": "Environ 1 h 30",
+  "nq": 8,
+  "file": "droit-tle.js"
+ },
+ "droit-partenariats": {
+  "title": "Les partenariats contractuels",
+  "duree": "Environ 45 minutes",
+  "nq": 8,
+  "file": "droit-tle.js"
+ },
  "msgn-besoins": {
   "title": "Quels produits ou quels services pour quels besoins ?",
   "duree": "Environ 1 h 15",
