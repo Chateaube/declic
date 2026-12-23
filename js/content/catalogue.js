@@ -468,5 +468,17 @@ export const META = {
   "duree": "Environ 1 h 30",
   "nq": 8,
   "file": "hg-tle.js"
+ },
+ "pc-cinetique": {
+  "title": "Modélisation macroscopique de l'évolution d'un système",
+  "duree": "Environ 2 h",
+  "nq": 9,
+  "file": "pc-tle.js"
+ },
+ "pc-rc": {
+  "title": "Dynamique du dipôle RC",
+  "duree": "Environ 2 h",
+  "nq": 9,
+  "file": "pc-tle.js"
  }
 };

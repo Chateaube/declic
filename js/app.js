@@ -21,6 +21,7 @@ import { CURIOSITES, CARNET, SOURCES_ACTU, PETIT_PAS } from './content/culture.j
 import { AB_DATES, AB_CAS, AB_PISTES, AB_DOSSIER, AB_LETTRE, AB_CLICHES, AB_SOURCES } from './content/apres-bac.js';
 import { GUIDES_MATHS_TECHNO } from './content/maths-techno-guides.js';
 import { GUIDES_MSGN } from './content/msgn-guides.js';
+import { GUIDES_PC } from './content/pc-guides.js';
 import { GUIDES_MERCATIQUE } from './content/mercatique-guides.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
 import { IA_TRI, IA_BESOINS, IA_ERREURS, IA_VERIF } from './content/ia.js';
@@ -34,7 +35,7 @@ import { icon, mascot } from './icons.js';
 import { esc, strip, norm, lsGet, lsSet, dateFr } from './util.js';
 import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, ENT_PROVIDER, ENT_NOM, INSCRIPTION_LIBRE } from './config.js';
 
-Object.assign(GUIDES, GUIDES_MERCATIQUE, GUIDES_MSGN, GUIDES_MATHS_TECHNO);
+Object.assign(GUIDES, GUIDES_MERCATIQUE, GUIDES_MSGN, GUIDES_MATHS_TECHNO, GUIDES_PC);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = () => $('#main');
@@ -319,6 +320,7 @@ function pageMatiere(id) {
   <section class="subj-head" style="--c:${subjColor(s)}"><span class="sicon big">${icon(s.icon)}</span><div><span class="pill">${FILIERES[s.filiere].nom}</span><h1>${esc(s.nom)}</h1></div></section>
   <div class="row-btns" style="margin:12px 0">${s.chapitres.some((c) => c.id && META[c.id]?.nq) ? `<a class="btn" href="#examen-${s.id}">${icon('target')} Examen blanc chronométré</a>` : ''}${s.chapitres.some((c) => c.prog?.liens) ? `<a class="btn ghost" href="#carte-${s.id}">${icon('compass')} Carte des liens entre chapitres</a>` : ''}${s.filiere.startsWith('stmg') && s.id !== 'hgt' ? `<a class="btn ghost" href="#etlv">${icon('compass')} ETLV : la gestion en anglais</a>` : ''}${s.source || s.methodeEcrit ? `<a class="btn ghost" href="#epreuve-${s.id}">${icon('pen')} L'épreuve : méthode et sujets</a>` : ''}</div>
   ${s.auBac ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>${esc(s.auBacTitre || 'Au bac 2027 :')}</b> ${esc(s.auBac)}</p><p class="small" style="margin:6px 0 0"><a href="${s.auBacUrl}" target="_blank" rel="noopener">${esc(s.auBacLien || 'Texte officiel du 29 octobre 2026')} ↗</a>${s.auBacLien ? '' : ' · <a href="#grand-oral">Grand oral</a>'}</p></div>` : ''}
+  ${s.fiches ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>Les bases à avoir :</b> ${s.fiches.map(([k, t]) => `<a href="#fiches-methode--${k}">${esc(t)}</a>`).join(' · ')}</p></div>` : ''}
   <ol class="chap-list">${s.chapitres.map((c, i) => c.id ? `<li><a href="#chapitre-${c.id}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${RUBRIQUES.length} rubriques · ${esc(META[c.id].duree)}</span></span>${ring(chapPct(c.id), 46)}</a></li>`
     : c.prog ? `<li><a href="#programme-${s.id}-${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${esc(c.prog.partie)}${c.prog.page ? ` · manuel p. ${c.prog.page}` : ''} · ${c.id ? 'chapitre complet' : 'programme et « Je sais… »'}</span></span>${ring(progPct(s.id, i + 1, c.prog), 46)}</a></li>`
     : `<li class="soon"><span><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">Bientôt disponible</span></span></span></li>`).join('')}</ol>
@@ -1343,7 +1345,7 @@ function pageApresBac() {
 function pageFichesMethode(id) {
   const f = FM.find((x) => x.id === id), l1 = S.filiere === 'stmg1';
   if (!f) {
-    const gs = l1 ? ['francais', 'tout', 'gestion', 'droit'] : ['tout', 'gestion', 'droit', 'francais'];
+    const gs = l1 ? ['francais', 'tout', 'gestion', 'droit', 'sciences'] : S.filiere === 'generale' ? ['tout', 'sciences', 'francais', 'gestion', 'droit'] : ['tout', 'gestion', 'droit', 'francais', 'sciences'];
     main().innerHTML = `<section class="page-head"><h1>Les fiches méthode</h1><p class="lead">Savoir son cours ne suffit pas : il faut savoir répondre. Chaque fiche montre une copie faible, une copie solide, et pourquoi.</p></section>
     ${gs.map((g) => `<section class="sec"><h2>${esc(FM_GROUPES[g])}</h2>${FM.filter((x) => x.g === g).map((x) => `<a class="card cta lav" href="#fiches-methode--${x.id}" style="margin-bottom:10px">${icon('pen')}<div><b>${esc(x.t)}</b><span>${x.voie ? `${esc(x.voie)}. ` : ''}${esc(x.but)}</span></div></a>`).join('')}</section>`).join('')}
     <p class="small muted">Français : règles des épreuves anticipées passées en juin 2027. <a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622658N" target="_blank" rel="noopener">Texte officiel ↗</a></p>`;
@@ -1352,7 +1354,7 @@ function pageFichesMethode(id) {
   const i = FM.indexOf(f), nx = FM[(i + 1) % FM.length];
   main().innerHTML = `<p class="small noprint"><a href="#fiches-methode">← Les fiches méthode</a></p><section class="page-head"><h1>${esc(f.t)}</h1><p class="lead">${esc(f.but)}</p>${f.voie ? `<span class="pill">${esc(f.voie)}</span>` : ''}</section>
   <section class="card"><h2>${icon('target')} Les étapes</h2><ol class="go-steps">${f.etapes.map(([t, d], k) => `<li><b>${k + 1}. ${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></section>
-  ${f.table ? `<section class="card"><h2>${icon('book')} À garder sous les yeux</h2><div class="tbl"><table><thead><tr>${f.table.h.map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${f.table.l.map((l) => `<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+  ${f.table ? `<section class="card"><h2>${icon('book')} À garder sous les yeux</h2><div class="tbl"><table><thead><tr>${f.table.h.map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${f.table.l.map((r) => `<tr>${r.map((x, j) => (j ? `<td>${esc(x)}</td>` : `<td><b>${esc(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
   <section class="card"><h2>${icon('pen')} Un exemple corrigé</h2><p>${esc(f.texte ? f.ex.replace('@TEXTE', f.texte) : f.ex)}</p>
     <p class="small" style="margin:12px 0 4px"><b>Copie faible</b></p><p class="fm-ko">${esc(f.faible)}</p><p class="small" style="margin:12px 0 4px"><b>Copie solide</b></p><p class="gd-red">${esc(f.solide)}</p><p><b>Pourquoi ?</b> ${esc(f.pourquoi)}</p></section>
   <section class="card"><h2>${icon('file')} Des débuts de phrase</h2><ul>${f.phrases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="es-rappel">⚠️ <b>Le piège :</b> ${esc(f.piege)}</p></section>
