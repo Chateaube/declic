@@ -15,6 +15,7 @@ import { ETLV } from './content/etlv-stmg.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
+import { PLUS } from './content/plus.js';
 import { FM, FM_GROUPES } from './content/fiches-methode.js';
 import { CURIOSITES, CARNET, SOURCES_ACTU, PETIT_PAS } from './content/culture.js';
 import { AB_DATES, AB_CAS, AB_PISTES, AB_DOSSIER, AB_LETTRE, AB_CLICHES, AB_SOURCES } from './content/apres-bac.js';
@@ -40,9 +41,9 @@ const main = () => $('#main');
 
 const RUB = {
   essentiel: ['L\'essentiel bac', 'target'], guide: ['Exercice guidé', 'compass'], cours: ['Cours expliqué', 'book'], fiche: ['Fiche & flashcards', 'file'], carte: ['Carte mentale', 'map'], schema: ['Schéma interactif', 'diagram'],
-  quiz: ['Quiz', 'check'], oral: ['Khôlle', 'user'], videos: ['Vidéos', 'video'], bac: ['Type bac', 'pen'], methode: ['Méthode', 'brain'],
+  quiz: ['Quiz', 'check'], oral: ['Khôlle', 'user'], videos: ['Vidéos', 'video'], bac: ['Type bac', 'pen'], methode: ['Méthode', 'brain'], plus: ['Déclic +', 'sparkle'],
 };
-const TABS = ['essentiel', 'guide', 'cours', 'schema', 'videos', 'fiche', 'carte', 'quiz', 'oral', 'bac', 'methode'];
+const TABS = ['essentiel', 'guide', 'cours', 'schema', 'videos', 'fiche', 'carte', 'quiz', 'oral', 'bac', 'methode', 'plus'];
 const LEVELS = [[0, 'Curieux'], [100, 'Explorateur'], [250, 'Stratège'], [500, 'Expert'], [900, 'Virtuose']];
 
 const S = {
@@ -650,10 +651,10 @@ function pageCarte(sid) {
 const STEPS = [
   ['Comprendre', 'book', ['essentiel', 'cours', 'schema', 'videos']],
   ['Mémoriser', 'brain', ['fiche', 'carte']],
-  ['S\'entraîner', 'target', ['guide', 'quiz', 'oral', 'bac', 'methode']],
+  ['S\'entraîner', 'target', ['guide', 'quiz', 'oral', 'bac', 'methode', 'plus']],
 ];
 const ORDER = STEPS.flatMap((x) => x[2]);
-const hasTab = (id, t) => t === 'essentiel' ? !!ESSENTIEL[id] : t === 'guide' ? !!GUIDES[id] : true;
+const hasTab = (id, t) => t === 'essentiel' ? !!ESSENTIEL[id] : t === 'guide' ? !!GUIDES[id] : t === 'plus' ? !!PLUS[id] : true;
 const nextTodo = (id) => ORDER.find((t) => RUBRIQUES.includes(t) && !done(id, t));
 function nextChapter(id) {
   const s = subjectOf(id), k = s.chapitres.findIndex((x) => x.id === id);
@@ -682,7 +683,7 @@ function pageChapter(id, tab) {
   ${qualiteBlock(id)}`;
   refreshProgressUI(id);
   $('#favBtn').onclick = () => toggleFav(id);
-  ({ essentiel: rEssentiel, guide: rGuide, cours: rCours, fiche: rFiche, carte: rCarte, schema: rSchema, quiz: rQuiz, oral: rOral, videos: rVideos, bac: rBac, methode: rMethode })[tab](c, $('#panel'));
+  ({ essentiel: rEssentiel, guide: rGuide, cours: rCours, fiche: rFiche, carte: rCarte, schema: rSchema, quiz: rQuiz, oral: rOral, videos: rVideos, bac: rBac, methode: rMethode, plus: rPlus })[tab](c, $('#panel'));
   bindQualite(id, tab);
 }
 function refreshProgressUI(id) {
@@ -783,6 +784,7 @@ function rCours(c, el) {
     <details><summary><b>Ce que tu vas observer, et pourquoi</b></summary><p>${esc(x.observe)}</p><p>${esc(x.explication)}</p></details>
     <p class="small xp-sec">⚠️ ${esc(x.securite)}</p></aside>`).join('')}
   ${c.chezNous ? `<aside class="chez"><h2>🌍 Et chez nous ?</h2><p>${c.chezNous}</p></aside>` : ''}
+  ${PLUS[c.id] ? `<a class="card cta lav" href="#chapitre-${c.id}--plus" style="margin-top:14px">${icon('eye')}<div><b>Déclic + : ${esc(PLUS[c.id].cu[0])}</b><span>Une histoire vraie, deux défis de cinq minutes et des idées d'études.</span></div></a>` : ''}
   <section class="card defs"><h2>${icon('book')} Les définitions à connaître</h2><dl>${c.defs.map((d) => `<div><dt>${esc(d[0])}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></section>
   ${c.english ? `<aside class="card etlv-box"><h2>🇬🇧 In English</h2><p class="small muted">Le manuel propose des pages « No problem! » en anglais : voici les mots clés du chapitre.</p><p class="etlv-mots">${c.english.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p></aside>` : ''}
   ${ETLV_CHAPITRES[c.id] ? `<aside class="card etlv-box"><h2>🇬🇧 En anglais (ETLV)</h2><p class="etlv-mots">${ETLV_CHAPITRES[c.id].mots.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p>
@@ -1235,6 +1237,14 @@ function rBac(c, el) {
   $$('details', el).forEach((d) => d.addEventListener('toggle', () => { if (d.open) markDone(c.id, 'bac'); }));
 }
 
+// Déclic + : une histoire vraie, deux mini-cas, une ouverture vers les études
+function rPlus(c, el) {
+  const P = PLUS[c.id];
+  el.innerHTML = `<section class="card pl-cu"><h2>${icon('eye')} Une histoire vraie</h2><h3>${esc(P.cu[0])}</h3><p>${esc(P.cu[1])}</p><p class="es-rappel"><b>À discuter :</b> ${esc(P.cu[2])}</p></section>
+  <section class="card pl-cas"><h2>${icon('target')} Deux défis de cinq minutes</h2>${P.cas.map((x, i) => `<div class="pl-c"><p><b>Défi ${i + 1}.</b> ${esc(x[0])}</p><p><b>${esc(x[1])}</b></p><button class="btn ghost small" data-pl="${i}">Voir la réponse</button><div aria-live="polite"></div></div>`).join('')}<p class="small muted">Réponds d'abord dans ta tête ou à voix haute. Situations inventées.</p></section>
+  <section class="card pl-sup"><h2>${icon('compass')} Si ce chapitre t'a plu…</h2><ul>${P.sup.map(([f, w]) => `<li><b>${esc(f)}</b> : ${esc(w)}.</li>`).join('')}</ul><p class="small"><a href="#apres-bac">Voir la page « Après le bac » →</a></p></section>`;
+  $$('[data-pl]', el).forEach((b) => b.onclick = () => { b.nextElementSibling.innerHTML = `<p class="gd-red">${esc(P.cas[+b.dataset.pl][2])}</p>`; b.remove(); });
+}
 function rMethode(c, el) {
   el.innerHTML = `<h2>${esc(c.methode.titre)}</h2><ol class="method">${c.methode.etapes.map((e, i) => `<li class="card"><span class="num">${i + 1}</span><div><b>${esc(e[0])}</b><p>${esc(e[1])}</p></div></li>`).join('')}</ol>
   ${subjectOf(c.id)?.argumenter ? `<a class="card cta" href="#epreuve-${subjectOf(c.id).id}">${icon('pen')}<div><b>Argumenter en ${esc(subjectOf(c.id).nom)}</b><span>Les 4 types d'arguments, les connecteurs logiques, exercice 1 et exercice 2.</span></div></a>` : ''}

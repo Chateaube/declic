@@ -60,6 +60,7 @@ ${T(["Mode de coopération", "À quoi ça sert"], [["<b>Groupe de projet</b>", "
 ${T(["Facteurs internes", "Facteurs externes"], [["Intérêt du travail, autonomie, fierté, envie d'apprendre", "Salaire, prime, conditions de travail, récompense, sanction"]])}
 <p>Pour Frederick Herzberg, un mauvais salaire ou de mauvaises conditions <b>créent l'insatisfaction</b>. Les corriger évite le mécontentement, mais ne suffit pas : c'est l'intérêt du travail et la <b>reconnaissance</b> qui motivent vraiment.</p>`, autrement: "Une chaise cassée te démotive. Une chaise neuve ne te passionne pas pour autant." },
     { t: "La qualité de vie au travail", html: `<p class="def"><b>La qualité de vie au travail (QVT)</b> réunit les actions qui améliorent à la fois les conditions de travail et l'efficacité de l'organisation.</p>
+<p class="small">En France, on dit aussi <b>QVCT</b> : qualité de vie <b>et des conditions</b> de travail. Les deux sigles désignent la même démarche.</p>
 <ul><li>santé et sécurité, prévention du stress ;</li><li>relations et climat social ;</li><li>équilibre entre vie privée et vie professionnelle ;</li><li>égalité, formation, possibilité de s'exprimer.</li></ul>
 <p>Effets attendus : moins d'absences et de départs, plus de qualité. Un baby-foot dans une salle de pause ne remplace pas un planning raisonnable.</p>
 <p class="formule"><b>Taux d'absentéisme = heures d'absence ÷ heures de travail prévues × 100</b></p>
