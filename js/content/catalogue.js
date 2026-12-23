@@ -480,5 +480,17 @@ export const META = {
   "duree": "Environ 2 h",
   "nq": 9,
   "file": "pc-tle.js"
+ },
+ "pc-acide-base": {
+  "title": "Transformations acide-base",
+  "duree": "Environ 1 h 30",
+  "nq": 9,
+  "file": "pc-tle-2.js"
+ },
+ "pc-equilibre": {
+  "title": "Sens d'évolution spontanée d'un système chimique",
+  "duree": "Environ 2 h",
+  "nq": 9,
+  "file": "pc-tle-2.js"
  }
 };
