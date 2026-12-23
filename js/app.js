@@ -15,6 +15,8 @@ import { ETLV } from './content/etlv-stmg.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
+import { FM, FM_GROUPES } from './content/fiches-methode.js';
+import { CURIOSITES, CARNET, SOURCES_ACTU, PETIT_PAS } from './content/culture.js';
 import { AB_DATES, AB_CAS, AB_PISTES, AB_DOSSIER, AB_LETTRE, AB_CLICHES, AB_SOURCES } from './content/apres-bac.js';
 import { GUIDES_MATHS_TECHNO } from './content/maths-techno-guides.js';
 import { GUIDES_MSGN } from './content/msgn-guides.js';
@@ -225,6 +227,8 @@ function pageHome() {
   <section class="sec grid2">
     <a class="card cta lav" href="#fiches">${icon('file')}<div><b>Les fiches de révision</b><span>Une fiche illustrée par chapitre (carte mentale, schémas, exemples), 2 pages maximum.</span></div></a>
     <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Apprendre à réviser</b><span>La méthode DÉCLIC en 3 étapes, un minuteur et un plan de révision.</span></div></a>
+    <a class="card cta mint" href="#fiches-methode">${icon('pen')}<div><b>Les fiches méthode</b><span>Copie faible, copie solide : comment répondre pour gagner des points.</span></div></a>
+    <a class="card cta lav" href="#culture">${icon('eye')}<div><b>La curiosité de la semaine</b><span>${esc(CURIOSITES[curioIdx()][0])}</span></div></a>
   </section>`;
 }
 
@@ -1325,8 +1329,51 @@ function pageApresBac() {
   $$('[data-l]').forEach((x) => x.oninput = () => { D.l[x.dataset.l] = x.value; save(); maj(); }); maj();
   $('#abK').onclick = async () => { if (!txt()) { toast('Écris d\'abord un paragraphe.', 'info'); return; } try { await navigator.clipboard.writeText(txt()); toast('Copié !', 'success'); } catch (e) { toast('La copie n\'a pas marché sur cet appareil.', 'info'); } };
 }
+// Fiches méthode : liste, puis une page imprimable par fiche
+function pageFichesMethode(id) {
+  const f = FM.find((x) => x.id === id), l1 = S.filiere === 'stmg1';
+  if (!f) {
+    const gs = l1 ? ['francais', 'tout', 'gestion'] : ['tout', 'gestion', 'francais'];
+    main().innerHTML = `<section class="page-head"><h1>Les fiches méthode</h1><p class="lead">Savoir son cours ne suffit pas : il faut savoir répondre. Chaque fiche montre une copie faible, une copie solide, et pourquoi.</p></section>
+    ${gs.map((g) => `<section class="sec"><h2>${esc(FM_GROUPES[g])}</h2>${FM.filter((x) => x.g === g).map((x) => `<a class="card cta lav" href="#fiches-methode--${x.id}" style="margin-bottom:10px">${icon('pen')}<div><b>${esc(x.t)}</b><span>${x.voie ? `${esc(x.voie)}. ` : ''}${esc(x.but)}</span></div></a>`).join('')}</section>`).join('')}
+    <p class="small muted">Français : règles des épreuves anticipées passées en juin 2027. <a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622658N" target="_blank" rel="noopener">Texte officiel ↗</a></p>`;
+    return;
+  }
+  const i = FM.indexOf(f), nx = FM[(i + 1) % FM.length];
+  main().innerHTML = `<p class="small noprint"><a href="#fiches-methode">← Les fiches méthode</a></p><section class="page-head"><h1>${esc(f.t)}</h1><p class="lead">${esc(f.but)}</p>${f.voie ? `<span class="pill">${esc(f.voie)}</span>` : ''}</section>
+  <section class="card"><h2>${icon('target')} Les étapes</h2><ol class="go-steps">${f.etapes.map(([t, d], k) => `<li><b>${k + 1}. ${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></section>
+  ${f.table ? `<section class="card"><h2>${icon('book')} À garder sous les yeux</h2><div class="tbl"><table><thead><tr>${f.table.h.map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${f.table.l.map((l) => `<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+  <section class="card"><h2>${icon('pen')} Un exemple corrigé</h2><p>${esc(f.texte ? f.ex.replace('@TEXTE', f.texte) : f.ex)}</p>
+    <p class="small" style="margin:12px 0 4px"><b>Copie faible</b></p><p class="fm-ko">${esc(f.faible)}</p><p class="small" style="margin:12px 0 4px"><b>Copie solide</b></p><p class="gd-red">${esc(f.solide)}</p><p><b>Pourquoi ?</b> ${esc(f.pourquoi)}</p></section>
+  <section class="card"><h2>${icon('file')} Des débuts de phrase</h2><ul>${f.phrases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="es-rappel">⚠️ <b>Le piège :</b> ${esc(f.piege)}</p></section>
+  <section class="card"><h2>${icon('check')} À toi</h2><p>${esc(f.essai.q)}</p><label class="field noprint"><span class="small muted">Écris d'abord ta réponse</span><textarea rows="3" id="fmT"></textarea></label><button class="btn noprint" id="fmB">Comparer avec une réponse possible</button><div id="fmR" aria-live="polite"></div></section>
+  <div class="row-btns noprint"><button class="btn ghost" id="fmP">${icon('file')} Imprimer</button><a class="btn ghost" href="#fiches-methode--${nx.id}">Fiche suivante : ${esc(nx.t)}</a></div>`;
+  $('#fmB').onclick = () => { $('#fmR').innerHTML = `<p class="gd-red" style="margin-top:12px">${esc(f.essai.r)}</p>`; };
+  $('#fmP').onclick = () => { try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } };
+}
+// Ouvrir les yeux : une curiosité par semaine, un carnet d'actualité, des sources gratuites
+const curioIdx = () => { const d = new Date(), n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 11, 21)) / 6048e5), L = CURIOSITES.length; return ((n % L) + L) % L; };
+function pageCulture() {
+  const k = 'culture-' + (S.user?.id || 'anon'), D = lsGet(k, {}) || {}; D.n ||= []; D.p ||= {}; const save = () => lsSet(k, D), w = curioIdx();
+  const cu = (c) => `<p>${esc(c[1])}</p><p class="es-rappel"><b>À discuter :</b> ${esc(c[2])}</p><p class="small muted">Utile pour : ${esc(c[3])}. <a href="#${c[4]}">Voir le cours lié</a></p>`;
+  main().innerHTML = `<section class="page-head"><h1>Ouvrir les yeux</h1><p class="lead">Pas besoin de prendre l'avion pour découvrir le monde. Dix minutes par semaine et un peu de curiosité suffisent pour commencer.</p></section>
+  <section class="card ph-alerte"><p class="small muted" style="margin:0">La curiosité de la semaine</p><h2 style="margin:4px 0 8px">${esc(CURIOSITES[w][0])}</h2>${cu(CURIOSITES[w])}</section>
+  <section class="card"><h2>${icon('pen')} Mon carnet d'actualité</h2><p>Une nouvelle par semaine, cinq réponses courtes. En juin, tu auras des dizaines d'exemples pour tes copies et pour le Grand oral.</p>
+    ${CARNET.map(([id, t, h]) => `<label class="field"><span><b>${esc(t)}</b> <span class="small muted">${esc(h)}</span></span><textarea rows="2" data-n="${id}" maxlength="400"></textarea></label>`).join('')}
+    <div class="row-btns"><button class="btn" id="cuA">Ajouter à mon carnet</button><button class="btn ghost" id="cuC">Tout copier</button></div><div id="cuL"></div><p class="small muted">Ton carnet reste sur cet appareil : copie-le de temps en temps.</p></section>
+  <section class="card"><h2>${icon('compass')} Où regarder, écouter, lire ?</h2>${SOURCES_ACTU.map(([t, u, d]) => `<p><a href="${u}" target="_blank" rel="noopener"><b>${esc(t)} ↗</b></a><br>${esc(d)}</p>`).join('')}<p class="small muted">Peu de connexion ? Télécharge l'audio à l'école ou avec un Wi-Fi, puis écoute-le hors ligne. La radio fonctionne aussi très bien.</p></section>
+  <section class="card"><h2>${icon('check')} Six petits pas</h2><ul class="pg-list">${PETIT_PAS.map((t, i) => `<li><label class="pg-item"><input type="checkbox" data-p="${i}" ${D.p[i] ? 'checked' : ''}><span>${esc(t)}</span></label></li>`).join('')}</ul></section>
+  <section class="card"><h2>${icon('layers')} Toutes les curiosités</h2>${CURIOSITES.map((c) => `<details class="ph-n"><summary><b>${esc(c[0])}</b></summary>${cu(c)}</details>`).join('')}</section>
+  <section class="card"><h2>${icon('user')} En classe : le rituel de dix minutes</h2><ol><li><b>2 min :</b> un élève lit la curiosité de la semaine ou présente une nouvelle.</li><li><b>1 min :</b> on situe le lieu sur une carte.</li><li><b>5 min :</b> on discute la question. Chacun doit reprendre l'idée du précédent avant de donner la sienne.</li><li><b>2 min :</b> on note un mot nouveau et le cours auquel on peut relier l'histoire.</li></ol><p class="small muted">L'enseignant n'a pas besoin de connaître la réponse : chercher ensemble fait partie de l'exercice.</p></section>`;
+  const liste = () => { $('#cuL').innerHTML = D.n.length ? `<h3 style="margin-top:16px">${D.n.length} nouvelle${D.n.length > 1 ? 's' : ''}</h3>` + D.n.map((x, i) => `<details class="ph-n"><summary><b>${esc((x.quoi || 'Sans titre').slice(0, 70))}</b> <span class="small muted">${esc(x.d)}</span></summary>${CARNET.map(([id, t]) => x[id] ? `<p><b>${esc(t)}</b><br>${esc(x[id])}</p>` : '').join('')}<button class="btn sm ghost" data-x="${i}">Supprimer</button></details>`).join('') : ''; $$('[data-x]').forEach((b) => b.onclick = () => { D.n.splice(+b.dataset.x, 1); save(); liste(); }); };
+  $('#cuA').onclick = () => { const x = { d: new Date().toLocaleDateString('fr-FR') }; $$('[data-n]').forEach((t) => { x[t.dataset.n] = t.value.trim(); }); if (!x.quoi) { toast('Écris au moins ce qui s\'est passé.', 'info'); return; } D.n.unshift(x); save(); $$('[data-n]').forEach((t) => { t.value = ''; }); liste(); toast('Ajouté à ton carnet !', 'success'); };
+  $('#cuC').onclick = async () => { if (!D.n.length) { toast('Ton carnet est vide pour l\'instant.', 'info'); return; } try { await navigator.clipboard.writeText(D.n.map((x) => x.d + '\n' + CARNET.filter(([id]) => x[id]).map(([id, t]) => `${t} ${x[id]}`).join('\n')).join('\n\n')); toast('Copié !', 'success'); } catch (e) { toast('La copie n\'a pas marché sur cet appareil.', 'info'); } };
+  $$('[data-p]').forEach((b) => b.onchange = () => { D.p[b.dataset.p] = b.checked; save(); }); liste();
+}
 function pageMethode() {
   main().innerHTML = `<section class="page-head"><h1>Apprendre à réviser</h1><p class="lead">Réviser, ce n'est pas relire dix fois : c'est essayer de se rappeler, souvent, un peu à la fois. Voici la méthode DÉCLIC.</p></section>
+  <a class="card cta lav" href="#fiches-methode" style="margin-bottom:14px">${icon('pen')}<div><b>Les fiches méthode</b><span>Consigne, rédaction, documents, calculs, français : copie faible, copie solide, et pourquoi.</span></div></a>
+  <a class="card cta lav" href="#culture" style="margin-bottom:14px">${icon('eye')}<div><b>Ouvrir les yeux</b><span>Une curiosité par semaine et ton carnet d'actualité.</span></div></a>
   <a class="card cta lav" href="#sans-panique" style="margin-bottom:14px">${icon('sparkle')}<div><b>Le bac sans panique</b><span>Vrai ou faux ? Les idées reçues sur le bac, puis ton objectif et ton plan.</span></div></a>
   <a class="card cta lav" href="#apres-bac" style="margin-bottom:14px">${icon('compass')}<div><b>Après le bac</b><span>Le calendrier Parcoursup 2027, les démarches depuis Madagascar, les pistes et ta lettre.</span></div></a>
   <a class="card cta lav" href="#ia" style="margin-bottom:14px">${icon('brain')}<div><b>Réviser avec l'IA sans se faire avoir</b><span>Ce qui aide, ce qui piège, et des demandes prêtes à copier.</span></div></a>
@@ -1360,6 +1407,8 @@ function buildIndex() {
     c.sections.forEach((x, i) => INDEX.push({ href: `#chapitre-${c.id}--cours`, title: `${c.title} · ${x.t}`, sub: s.nom, text: strip(x.html) + ' ' + x.autrement, w: 2 }));
     c.defs.forEach((d) => INDEX.push({ href: `#chapitre-${c.id}--cours`, title: d[0], sub: `Définition · ${s.nom}`, text: strip(d[1]), w: 4 }));
   });
+  FM.forEach((f) => INDEX.push({ href: `#fiches-methode--${f.id}`, title: f.t, sub: 'Fiche méthode', text: f.but + ' ' + f.etapes.flat().join(' '), w: 3 }));
+  CURIOSITES.forEach((c) => INDEX.push({ href: '#culture', title: c[0], sub: 'Curiosité', text: c[1], w: 2 }));
   NOTIONS.forEach((n) => INDEX.push({ href: `#philo--${n.k}`, title: n.nom, sub: 'Philosophie · Terminale', text: [n.q, n.def, ...n.dist, ...n.auteurs.flat(), ...n.sujets].join(' '), w: 3 }));
   SUBJECTS.forEach((s) => { INDEX.push({ href: `#matiere-${s.id}`, title: s.nom, sub: FILIERES[s.filiere].nom, text: s.chapitres.map((c) => c.t).join(' '), w: 3 }); s.chapitres.filter((c) => !c.id).forEach((c) => INDEX.push({ href: `#matiere-${s.id}`, title: c.t, sub: `${s.nom} · bientôt`, text: '', w: 1 })); });
 }
@@ -1640,7 +1689,7 @@ function pageReserve() {
   <p class="small muted">${INSCRIPTION_LIBRE ? 'Pour créer ton compte, demande le code de ta classe à ton professeur ou à la vie scolaire.' : 'Ton identifiant et ton mot de passe te sont donnés par ton établissement.'}</p>${demoBtns()}`);
   bindEnt(); bindDemo();
 }
-const ROUTES = { 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   TIMERS.forEach(clearInterval); TIMERS = []; hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }
   let h = decodeURIComponent(location.hash.slice(1));
@@ -1656,6 +1705,7 @@ function route() {
   else if (h.startsWith('matiere-')) { page = 'matiere'; arg = h.slice(8); }
   else if (h.startsWith('fiche-')) { page = 'fiche'; arg = h.slice(6); }
   else if (h.startsWith('suivi--')) { page = 'suivi-eleve'; arg = h.slice(7); }
+  else if (h.startsWith('fiches-methode--')) { page = 'fiches-methode'; arg = h.slice(16); }
   else if (h === 'philo' || h.startsWith('philo--')) { page = 'philo'; arg = h.slice(7); }
   else if (h.startsWith('etlv--')) { page = 'etlv'; arg = h.slice(6); }
   else if (h.startsWith('programme-')) { page = 'programme'; arg = h.slice(10); }
@@ -1664,7 +1714,7 @@ function route() {
   else if (h.startsWith('epreuve-')) { page = 'epreuve'; arg = h.slice(8); }
   else if (h === 'dossiers' || h.startsWith('dossiers-')) { page = 'dossiers'; arg = h.slice(9); }
   if (page !== 'chapitre' || (S.guided && arg[0] !== S.guided.id)) { if (page !== 'chapitre') S.guided = null; }
-  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' ? 'matieres' : page === 'sans-panique' || page === 'apres-bac' || page === 'ia' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
+  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' ? 'matieres' : page === 'sans-panique' || page === 'apres-bac' || page === 'culture' || page === 'fiches-methode' || page === 'ia' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
   const OPEN = ['accueil', 'connexion', 'inscription', 'mdp-oublie', 'nouveau-mdp', 'qualite', 'sources'];
   if (RESERVE_ELEVES && !S.user && !OPEN.includes(page)) { pageReserve(); main().focus({ preventScroll: true }); return; }
   const need = page === 'chapitre' ? [arg[0]] : page === 'fiche' ? [arg] : page === 'recherche' ? Object.keys(META)
@@ -1688,7 +1738,7 @@ function route() {
   else if (page === 'suivi-eleve') pageEquipe('pageEleve', arg);
   else if (page === 'philo') pagePhilo(arg);
   else if (page === 'etlv') pageEtlv(arg);
-  else (ROUTES[page] || notFound)();
+  else (ROUTES[page] || notFound)(page === 'fiches-methode' ? arg : undefined);
   if (!h.includes('--') || !h.startsWith('chapitre-')) window.scrollTo(0, 0);
   else { const p = $('.tabs'); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView(); }
   main().focus({ preventScroll: true });

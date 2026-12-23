@@ -670,3 +670,6 @@ main>.card{margin-bottom:12px}
 @keyframes tamp{from{transform:rotate(9deg) scale(2.4);opacity:0}}
 .ob-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.ob-p{margin-top:14px;background:light-dark(#ffe9d6,#3b2b22);border-radius:6px;padding:16px 18px}.ob-t{font:700 30px/1.1 Caveat,cursive;margin:0 0 8px}
 .ia-e{border-top:1px solid var(--line);padding:14px 0}.ia-e .es-opts{display:grid;gap:8px}.ia-e .btn{justify-content:flex-start}.ia-e .btn.ko{opacity:1;border-color:var(--ko);color:var(--ko)}#iaT{width:100%}
+.fm-ko{background:#fdf0f0;border-left:4px solid #b3261e;color:#3a1a1a;padding:8px 12px;border-radius:8px;line-height:1.6;margin:0}
+.gd-red{color:#1d2b22}
+@media print{.noprint{display:none!important}}
