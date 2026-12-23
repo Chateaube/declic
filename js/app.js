@@ -15,6 +15,7 @@ import { ETLV } from './content/etlv-stmg.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
+import { AB_DATES, AB_CAS, AB_PISTES, AB_DOSSIER, AB_LETTRE, AB_CLICHES, AB_SOURCES } from './content/apres-bac.js';
 import { GUIDES_MATHS_TECHNO } from './content/maths-techno-guides.js';
 import { GUIDES_MSGN } from './content/msgn-guides.js';
 import { GUIDES_MERCATIQUE } from './content/mercatique-guides.js';
@@ -1298,9 +1299,36 @@ function pageIA() {
   $('#iaK').onclick = async () => { if (!$('#iaC').value.trim()) { toast('Écris d\'abord ton chapitre.', 'info'); $('#iaC').focus(); return; } try { await navigator.clipboard.writeText($('#iaT').value); toast('Copié !', 'success'); } catch (e) { $('#iaT').select(); toast('Sélectionne le texte et copie-le.', 'info'); } };
   $$('.ia-e').forEach((el) => { const x = E[+el.dataset.e]; $$('[data-k]', el).forEach((b) => b.onclick = () => { const ok = +b.dataset.k === x.f; $$('[data-k]', el).forEach((y) => { y.disabled = true; if (+y.dataset.k === x.f) y.classList.add('ko'); }); el.lastElementChild.innerHTML = `<p><b>${ok ? 'Trouvée !' : 'Raté : l\'erreur est la phrase en rouge.'}</b> ${esc(x.e)}</p>`; }); });
 }
+// Après le bac : calendrier Parcoursup, démarches depuis Madagascar, pistes, dossier, lettre
+function pageApresBac() {
+  const k = 'apresbac-' + (S.user?.id || 'anon'), D = lsGet(k, {}) || {}; D.c ||= {}; D.l ||= {};
+  const save = () => lsSet(k, D), jour = new Date(); jour.setHours(0, 0, 0, 0);
+  const J = (d) => Math.round((new Date(d + 'T00:00:00') - jour) / 864e5), nx = AB_DATES.findIndex((x) => J(x[0]) >= 0);
+  const pr = S.filiere === 'stmg1', P = AB_PISTES[S.filiere === 'generale' ? 'generale' : 'stmg'];
+  main().innerHTML = `<section class="page-head"><h1>Après le bac</h1><p class="lead">Choisir, préparer son dossier, ne rater aucune date : tout ce qu'il faut pour Parcoursup, même depuis Madagascar.</p></section>
+  ${pr ? `<section class="card pg-lien"><p><b>Tu es en première :</b> tu n'as rien à remplir cette année. Mais tes bulletins de première compteront dans ton dossier. Profites-en pour découvrir les formations.</p></section>` : nx >= 0 ? `<section class="card ph-alerte"><p class="small muted" style="margin:0">Prochaine étape</p><h2 style="margin:4px 0">${esc(AB_DATES[nx][2])}</h2><p style="margin:0"><b>${esc(AB_DATES[nx][1])}</b> · ${J(AB_DATES[nx][0]) ? `dans ${J(AB_DATES[nx][0])} jour${J(AB_DATES[nx][0]) > 1 ? 's' : ''}` : 'c\'est aujourd\'hui'}</p></section>` : `<section class="card pg-lien"><p>Le calendrier 2027 est terminé. Les nouvelles dates paraissent chaque automne sur Parcoursup.</p></section>`}
+  <section class="card"><h2>${icon('clock')} Le calendrier 2027</h2><ol class="go-steps">${AB_DATES.map((x, i) => `<li${J(x[0]) < 0 ? ' style="opacity:.6"' : ''}><b>${esc(x[1])} : ${esc(x[2])}${i === nx && !pr ? ' <span class="pill">la prochaine</span>' : ''}</b><span>${esc(x[3])}</span></li>`).join('')}</ol><p class="small muted">Les limites tombent à 23 h 59, heure de Paris.</p></section>
+  <section class="card"><h2>${icon('compass')} Quelles démarches pour toi ?</h2><p>Tu passes le bac français. Ensuite, tout dépend de ta nationalité. Touche ta situation : ton choix n'est pas enregistré.</p>
+    <div class="es-opts" id="abC">${AB_CAS.map((x) => `<button class="btn sm ghost" data-c="${x[0]}" aria-pressed="false">${esc(x[1])}</button>`).join('')}</div><div id="abR" aria-live="polite"></div>
+    <p class="small muted">Ton cas est particulier (double nationalité, candidat individuel, changement de pays) ? Pose la question par écrit à Campus France Madagascar et garde la réponse.</p></section>
+  <section class="card"><h2>${icon('target')} ${esc(P.titre)}</h2>${P.l.map((x) => `<details class="etlv-mod" style="margin:8px 0"><summary><b>${esc(x[0])}</b> · ${esc(x[1])}</summary><p>${esc(x[2])}</p><p class="small"><b>Exemples :</b> ${esc(x[3])}</p></details>`).join('')}<p class="small muted">Quelques pistes parmi d'autres. Les noms, les places et les frais changent : la fiche Parcoursup de la formation fait foi.</p></section>
+  <section class="card"><h2>${icon('check')} Mon dossier</h2><ul class="pg-list">${AB_DOSSIER.map((t, i) => `<li><label class="pg-item"><input type="checkbox" data-d="${i}" ${D.c[i] ? 'checked' : ''}><span>${esc(t)}</span></label></li>`).join('')}</ul></section>
+  <section class="card"><h2>${icon('pen')} Écrire ma lettre de motivation</h2><p>Certaines formations la demandent. Tu as <b>1 500 caractères</b> au maximum dans la plupart des cas : quatre petits paragraphes suffisent. N'écris ni ton nom ni ton prénom.</p>
+    ${AB_LETTRE.map(([id, t, h, ph]) => `<label class="field"><span><b>${esc(t)}</b><br><span class="small muted">${esc(h)}</span></span><textarea rows="3" data-l="${id}" maxlength="900" placeholder="${esc(ph)}">${esc(D.l[id] || '')}</textarea></label>`).join('')}
+    <p><b id="abN">0</b> / 1 500 caractères</p><div id="abA" aria-live="polite"></div><button class="btn" id="abK">Copier ma lettre</button>
+    <p class="small muted">Une lettre par formation : change au moins le premier paragraphe. Fais-la relire par quelqu'un, mais garde tes mots. Le brouillon reste sur cet appareil.</p></section>
+  <p class="small muted">Sources vérifiées en décembre 2026 : ${AB_SOURCES.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</p>`;
+  $$('[data-c]').forEach((b) => b.onclick = () => { $$('[data-c]').forEach((x) => { x.classList.toggle('ghost', x !== b); x.setAttribute('aria-pressed', x === b); }); $('#abR').innerHTML = `<ol>${AB_CAS.find((x) => x[0] === b.dataset.c)[2].map((t) => `<li>${esc(t)}</li>`).join('')}</ol>`; });
+  $$('[data-d]').forEach((b) => b.onchange = () => { D.c[b.dataset.d] = b.checked; save(); });
+  const txt = () => AB_LETTRE.map(([id]) => (D.l[id] || '').trim()).filter(Boolean).join('\n\n');
+  const maj = () => { const t = txt(), n = t.length, a = AB_CLICHES.filter(([m]) => t.toLowerCase().includes(m)); $('#abN').textContent = n; $('#abN').style.color = n > 1500 ? '#b3261e' : ''; $('#abA').innerHTML = (n > 1500 ? `<p class="es-rappel">⚠️ Il y a ${n - 1500} caractère${n > 1501 ? 's' : ''} de trop.</p>` : '') + a.map(([m, c]) => `<p class="es-rappel">« ${esc(m)} » : ${esc(c)}</p>`).join(''); };
+  $$('[data-l]').forEach((x) => x.oninput = () => { D.l[x.dataset.l] = x.value; save(); maj(); }); maj();
+  $('#abK').onclick = async () => { if (!txt()) { toast('Écris d\'abord un paragraphe.', 'info'); return; } try { await navigator.clipboard.writeText(txt()); toast('Copié !', 'success'); } catch (e) { toast('La copie n\'a pas marché sur cet appareil.', 'info'); } };
+}
 function pageMethode() {
   main().innerHTML = `<section class="page-head"><h1>Apprendre à réviser</h1><p class="lead">Réviser, ce n'est pas relire dix fois : c'est essayer de se rappeler, souvent, un peu à la fois. Voici la méthode DÉCLIC.</p></section>
   <a class="card cta lav" href="#sans-panique" style="margin-bottom:14px">${icon('sparkle')}<div><b>Le bac sans panique</b><span>Vrai ou faux ? Les idées reçues sur le bac, puis ton objectif et ton plan.</span></div></a>
+  <a class="card cta lav" href="#apres-bac" style="margin-bottom:14px">${icon('compass')}<div><b>Après le bac</b><span>Le calendrier Parcoursup 2027, les démarches depuis Madagascar, les pistes et ta lettre.</span></div></a>
   <a class="card cta lav" href="#ia" style="margin-bottom:14px">${icon('brain')}<div><b>Réviser avec l'IA sans se faire avoir</b><span>Ce qui aide, ce qui piège, et des demandes prêtes à copier.</span></div></a>
   <div class="grid3 steps3">${[['1', 'Comprendre', 'Lis le cours une fois, calmement. Si un passage bloque, ouvre « Autrement dit » ou regarde le schéma.', 'book'], ['2', 'Mémoriser', 'Fais ta fiche avec tes mots (ou avec le générateur), puis entraîne-toi avec les flashcards.', 'brain'], ['3', 'Vérifier', 'Fais le quiz sans le cours. Ce que tu rates devient ta liste de notions à revoir.', 'check']].map((s) => `<div class="card step"><span class="num big">${s[0]}</span>${icon(s[3])}<b>${s[1]}</b><p>${s[2]}</p></div>`).join('')}</div>
   <section class="sec grid2">
@@ -1612,7 +1640,7 @@ function pageReserve() {
   <p class="small muted">${INSCRIPTION_LIBRE ? 'Pour créer ton compte, demande le code de ta classe à ton professeur ou à la vie scolaire.' : 'Ton identifiant et ton mot de passe te sont donnés par ton établissement.'}</p>${demoBtns()}`);
   bindEnt(); bindDemo();
 }
-const ROUTES = { ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   TIMERS.forEach(clearInterval); TIMERS = []; hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }
   let h = decodeURIComponent(location.hash.slice(1));
@@ -1636,7 +1664,7 @@ function route() {
   else if (h.startsWith('epreuve-')) { page = 'epreuve'; arg = h.slice(8); }
   else if (h === 'dossiers' || h.startsWith('dossiers-')) { page = 'dossiers'; arg = h.slice(9); }
   if (page !== 'chapitre' || (S.guided && arg[0] !== S.guided.id)) { if (page !== 'chapitre') S.guided = null; }
-  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' ? 'matieres' : page === 'sans-panique' || page === 'ia' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
+  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' ? 'matieres' : page === 'sans-panique' || page === 'apres-bac' || page === 'ia' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
   const OPEN = ['accueil', 'connexion', 'inscription', 'mdp-oublie', 'nouveau-mdp', 'qualite', 'sources'];
   if (RESERVE_ELEVES && !S.user && !OPEN.includes(page)) { pageReserve(); main().focus({ preventScroll: true }); return; }
   const need = page === 'chapitre' ? [arg[0]] : page === 'fiche' ? [arg] : page === 'recherche' ? Object.keys(META)
