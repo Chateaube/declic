@@ -121,6 +121,48 @@ export const META = {
   "nq": 8,
   "file": "droit-tle.js"
  },
+ "eco-etat": {
+  "title": "L'intervention de l'État dans l'économie",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "economie-tle.js"
+ },
+ "eco-defaillances": {
+  "title": "Défaillances du marché et de l'État",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "economie-tle.js"
+ },
+ "eco-politiques": {
+  "title": "Les politiques économiques et sociales",
+  "duree": "Environ 1 h 30",
+  "nq": 8,
+  "file": "economie-tle.js"
+ },
+ "eco-chomage": {
+  "title": "Activité, emploi et chômage",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "economie-tle.js"
+ },
+ "eco-emploi": {
+  "title": "Les politiques de l'emploi",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "economie-tle.js"
+ },
+ "eco-commerce": {
+  "title": "Le commerce international",
+  "duree": "Environ 1 h 30",
+  "nq": 8,
+  "file": "economie-tle.js"
+ },
+ "eco-croissance": {
+  "title": "Croissance soutenable et développement",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "economie-tle.js"
+ },
  "msgn-besoins": {
   "title": "Quels produits ou quels services pour quels besoins ?",
   "duree": "Environ 1 h 15",
