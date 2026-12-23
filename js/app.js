@@ -15,6 +15,7 @@ import { ETLV } from './content/etlv-stmg.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
+import { GUIDES_MSGN } from './content/msgn-guides.js';
 import { GUIDES_MERCATIQUE } from './content/mercatique-guides.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
 import { IA_TRI, IA_BESOINS, IA_ERREURS, IA_VERIF } from './content/ia.js';
@@ -28,7 +29,7 @@ import { icon, mascot } from './icons.js';
 import { esc, strip, norm, lsGet, lsSet, dateFr } from './util.js';
 import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, ENT_PROVIDER, ENT_NOM, INSCRIPTION_LIBRE } from './config.js';
 
-Object.assign(GUIDES, GUIDES_MERCATIQUE);
+Object.assign(GUIDES, GUIDES_MERCATIQUE, GUIDES_MSGN);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = () => $('#main');

@@ -79,6 +79,24 @@ export const META = {
   "nq": 8,
   "file": "droit-contrat.js"
  },
+ "msgn-besoins": {
+  "title": "Quels produits ou quels services pour quels besoins ?",
+  "duree": "Environ 1 h 15",
+  "nq": 10,
+  "file": "msgn-tle-1.js"
+ },
+ "msgn-valeur": {
+  "title": "Comment créer de la valeur et la mesurer ?",
+  "duree": "Environ 1 h 30",
+  "nq": 10,
+  "file": "msgn-tle-1.js"
+ },
+ "msgn-travail": {
+  "title": "Comment organiser et coordonner le travail ?",
+  "duree": "Environ 1 h 30",
+  "nq": 10,
+  "file": "msgn-tle-2.js"
+ },
  "mercatique-segmentation": {
   "title": "La segmentation, le ciblage et le positionnement",
   "duree": "Environ 1 h 30",

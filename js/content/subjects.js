@@ -8,6 +8,7 @@
 // à faire valider par les enseignants avant ajout du contenu.
 // =====================================================================
 import { META } from './catalogue.js';
+import { PROGRAMME_MSGN_TLE } from './programme-msgn-tle.js';
 import { PROGRAMME_MERCATIQUE_TLE } from './programme-mercatique-tle.js';
 import { PROGRAMME_MATHS_TLE, SOURCE_MATHS, GO_MATHS } from './programme-maths-tle.js';
 import { PROGRAMME_SVT_TLE, SOURCE_SVT, ANNABAC_SVT, METHODE_ECRIT_SVT, GO_SVT, SUJETS_BAC_SVT, ARGUMENTER_SVT } from './programme-svt-tle.js';
@@ -43,9 +44,9 @@ export const SUBJECTS = [
     chapitres: L(["L'économie, c'est pas sorcier !", "Les décisions du consommateur", "Les décisions du producteur", "Les échanges économiques à la loupe", "La combinaison des facteurs de production", "La mesure de la production", "Les revenus", "L'arbitrage entre consommation et épargne", "Le pouvoir d'achat et la consommation des ménages", "Le financement de l'activité économique", "Le rôle des banques et des marchés financiers", "Le degré de concurrence selon les marchés", "Les stratégies pour dépasser l'intensité concurrentielle"]) },
 
   // ---------------- Terminale STMG (pochettes Nathan « Réflexe », éd. 2026)
-  { id: 'msgn', filiere: 'stmg', nom: 'Management, sciences de gestion et numérique', couleur: 'menthe', icon: 'compass', manuel: 'Réflexe MSGN Tle STMG, Nathan, pochette éd. 2026 (liste des chapitres de l\'éd. 2024, à vérifier)',
+  { id: 'msgn', filiere: 'stmg', nom: 'Management, sciences de gestion et numérique', couleur: 'menthe', icon: 'compass', manuel: 'Réflexe MSGN Tle STMG, Nathan, éd. 2026',
     auBac: 'L\'écrit dure 4 heures : plusieurs dossiers avec des documents et des questions. Il porte sur ce programme commun ; les notions de 1re peuvent servir. L\'orthographe et la syntaxe comptent pour 2 points sur 20. La mercatique n\'est pas au programme de l\'écrit.', auBacUrl: 'https://www.education.gouv.fr/bo/2026/Hebdo44/MENE2627404N',
-    chapitres: L(["Quels produits ou quels services pour quels besoins ?", "Comment créer de la valeur et la mesurer ?", "Quelles ressources financières pour produire ?", "Quelles ressources humaines pour produire ?", "Quels choix d'organisation de la production ?", "Pourquoi contrôler les coûts ?", "Quel est le rôle des technologies numériques dans la production ?", "Comment organiser et coordonner le travail ?", "Comment le management prend-il en compte les attentes des acteurs ?", "Comment fédérer les acteurs de l'organisation ?", "Le numérique améliore-t-il la relation avec les clients et les usagers ?", "Comment une organisation communique-t-elle avec ses acteurs ?", "Quels enjeux éthiques dans l'activité des organisations ?", "Comment les organisations prennent-elles en compte les changements de modes de vie ?", "Quelles responsabilités le numérique crée-t-il ?", "Quelles relations des organisations avec leur écosystème ?"]) },
+    chapitres: PROGRAMME_MSGN_TLE.map((c) => ({ t: c.t, id: c.id, prog: c })) },
   { id: 'droit', filiere: 'stmg', nom: 'Droit', couleur: 'lavande', icon: 'scale', manuel: 'Réflexe Droit Tle STMG, Nathan, pochette éd. 2026 (plan du programme officiel en attendant le sommaire)',
     chapitres: L([["Le contrat : formation et exécution", 'droit-contrat'], "La responsabilité : dommage réparable, régimes, exonération", "Le contrat de travail", "La rupture du contrat de travail", "Les libertés individuelles et collectives du salarié", "Le droit de la concurrence", "L'entreprise individuelle et la société", "Les partenariats contractuels"]) },
   { id: 'economie', filiere: 'stmg', nom: 'Économie', couleur: 'bleu', icon: 'chart', manuel: 'Réflexe Économie Tle STMG, Nathan, pochette éd. 2026 (plan du programme officiel en attendant le sommaire)',
