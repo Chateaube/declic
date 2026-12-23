@@ -408,5 +408,23 @@ export const META = {
   "duree": "Environ 2 h 30",
   "nq": 8,
   "file": "es-climat.js"
+ },
+ "es-electricite": {
+  "title": "Conversion et transport de l'énergie électrique",
+  "duree": "Environ 1 h 30",
+  "nq": 8,
+  "file": "es-electricite.js"
+ },
+ "hist-crise-1929": {
+  "title": "L'impact de la crise de 1929",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "hg-tle.js"
+ },
+ "hist-nouvel-ordre": {
+  "title": "1945 : la fin de la guerre et un nouvel ordre mondial",
+  "duree": "Environ 1 h 30",
+  "nq": 8,
+  "file": "hg-tle.js"
  }
 };

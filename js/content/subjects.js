@@ -59,6 +59,9 @@ export const SUBJECTS = [
   { id: 'mathst', filiere: 'stmg', nom: 'Mathématiques', couleur: 'bleu', icon: 'sigma', manuel: 'Calao Mathématiques Tle tronc commun (STMG, STHR, ST2S), éd. 2020',
     auBacTitre: 'Pour les candidats individuels :', auBac: 'les maths comptent pour un coefficient 6, avec une évaluation écrite de 2 heures. D\'abord 20 minutes d\'automatismes, sans calculatrice, puis des exercices. L\'épreuve anticipée de fin de 1re (coefficient 2) est à part.', auBacUrl: 'https://www.education.gouv.fr/bo/21/Hebdo31/MENE2121387N.htm', auBacLien: 'Texte officiel des évaluations ponctuelles de maths',
     chapitres: PROGRAMME_MATHS_TECHNO.map((c) => ({ t: c.t, id: c.id, prog: c })) },
+  { id: 'hgt', filiere: 'stmg', nom: 'Histoire-géographie', couleur: 'peche', icon: 'compass',
+    auBacTitre: 'Pour toi, candidat individuel :', auBac: "un écrit de 2 heures en Terminale. Partie 1 : des questions de cours sur tout le programme : définir, dater, localiser, justifier (10 points). Partie 2 : une analyse de document(s) sur un sujet d'étude à choisir (10 points). L'EMC est évalué à part, par une question écrite : un exemple, les valeurs en jeu, ton avis argumenté.", auBacUrl: 'https://www.education.gouv.fr/bo/21/Hebdo31/MENE2121383N.htm', auBacLien: 'Format officiel de l\'évaluation',
+    chapitres: L(["Histoire : totalitarismes et Seconde Guerre mondiale", "Histoire : du monde bipolaire au monde multipolaire", "Histoire : la France de 1945 à nos jours", "Géographie : mers et océans", "Géographie : des territoires inégalement intégrés", "Géographie : la France et ses régions"]) },
   { id: 'maths', filiere: 'generale', nom: 'Mathématiques', couleur: 'bleu', icon: 'sigma', manuel: 'Barbazo Terminale spécialité mathématiques, Hachette, éd. 2020',
     source: SOURCE_MATHS, grandOral: GO_MATHS,
     chapitres: PROGRAMME_MATHS_TLE.map((c) => ({ t: c.t, id: c.id, prog: c })) },
@@ -89,7 +92,7 @@ export const SUBJECTS = [
       { t: 'La complexité du système climatique', id: 'es-climat' },
       { t: 'Le climat du futur' },
       { t: 'Deux siècles d\'énergie électrique' },
-      { t: 'Conversion et transport de l\'énergie électrique' },
+      { t: 'Conversion et transport de l\'énergie électrique', id: 'es-electricite' },
       { t: 'Énergie, choix de développement et futur climatique' },
       { t: 'La biodiversité et son évolution', id: 'es-biodiversite' },
       { t: 'L\'évolution comme grille de lecture du monde' },
@@ -97,6 +100,9 @@ export const SUBJECTS = [
       { t: 'Les modèles démographiques' },
       { t: 'De la machine de Turing à l\'intelligence artificielle' },
     ] },
+  { id: 'hg', filiere: 'generale', nom: 'Histoire-géographie', couleur: 'peche', icon: 'compass',
+    auBacTitre: 'Pour toi, candidat individuel :', auBac: "un écrit de 2 heures en Terminale. Partie 1 : une question problématisée, réponse rédigée (10 points). Partie 2 : une analyse de document(s) ou un croquis (10 points). Si l'une est en histoire, l'autre est en géographie : révise les deux. L'EMC est évalué à part, par une question écrite : un exemple, les valeurs en jeu, ton avis argumenté.", auBacUrl: 'https://www.education.gouv.fr/bo/21/Hebdo31/MENE2121383N.htm', auBacLien: 'Format officiel de l\'évaluation',
+    chapitres: L([["Histoire : l'impact de la crise de 1929", "hist-crise-1929"], "Histoire : les régimes totalitaires", "Histoire : la Seconde Guerre mondiale", ["Histoire : 1945, un nouvel ordre mondial", "hist-nouvel-ordre"], "Histoire : bipolarisation et émergence du tiers-monde", "Histoire : la France, une nouvelle place dans le monde", "Histoire : les changements économiques des années 1970 et 1980", "Histoire : la modification des grands équilibres politiques", "Histoire : la France de 1974 à 1988", "Histoire : nouveaux rapports de puissance depuis 1990", "Histoire : la construction européenne", "Histoire : les évolutions de la République française", "Géographie : mers et océans, au cœur de la mondialisation", "Géographie : coopérations et tensions dans la mondialisation", "Géographie : l'Union européenne dans la mondialisation", "Géographie : la France et ses régions"]) },
 ];
 
 // La philosophie a sa propre page (#philo), commune aux deux voies.
