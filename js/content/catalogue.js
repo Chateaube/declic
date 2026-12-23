@@ -492,5 +492,17 @@ export const META = {
   "duree": "Environ 2 h",
   "nq": 9,
   "file": "pc-tle-2.js"
+ },
+ "pc-methodes-physiques": {
+  "title": "Méthodes physiques d'analyse",
+  "duree": "Environ 2 h",
+  "nq": 10,
+  "file": "pc-tle-3.js"
+ },
+ "pc-titrages": {
+  "title": "Méthodes chimiques d'analyse",
+  "duree": "Environ 2 h",
+  "nq": 9,
+  "file": "pc-tle-3.js"
  }
 };
