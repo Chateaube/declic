@@ -1,5 +1,5 @@
 // Mathématiques, tronc commun de Terminale technologique (STMG). Programme 2019, encore en vigueur en 2026-2027.
-// Plan : 7 chapitres, dans l'ordre d'un manuel de tronc commun (Calao Maths Tle techno, éd. 2020), sans pages tant que le livre des élèves n'est pas confirmé.
+// Plan : 7 chapitres, dans l'ordre d'un manuel de tronc commun (Calao Maths Tle techno, éd. 2020), manuel des élèves confirmé le 23/12/2026.
 const A = 'Analyse', S = 'Statistique et probabilités';
 const c = (t, theme, partie, notions, capacites, avant, savoir, liens, plus = {}) => ({ t, theme, partie, notions, capacites, avant, savoir, liens, ...plus });
 export const PROGRAMME_MATHS_TECHNO = [
@@ -11,3 +11,14 @@ export const PROGRAMME_MATHS_TECHNO = [
   c('Les probabilités conditionnelles', S, 'Probabilités conditionnelles', ['Probabilité de B sachant A.', 'Arbre pondéré.', 'Formule des probabilités totales.', 'Indépendance de deux événements.'], ['Construire et lire un arbre.', 'Calculer une probabilité totale.', 'Tester l\'indépendance.'], 'Tableau croisé et fréquences conditionnelles (1re).', 'Sur un arbre : on multiplie le long d\'un chemin, on additionne les chemins.', [[7, 'La loi binomiale répète une épreuve de façon indépendante.']], { ext: ['MSGN : contrôle qualité'] }),
   c('Les variables aléatoires et la loi binomiale', S, 'Variables aléatoires discrètes finies', ['Loi et espérance d\'une variable aléatoire.', 'Épreuve et schéma de Bernoulli.', 'Loi binomiale B(n ; p).', 'Coefficients binomiaux et triangle de Pascal.'], ['Calculer et interpréter une espérance.', 'Justifier que l\'on a une loi binomiale.', 'Calculer P(X = k).'], 'Chapitre 6 : arbres et indépendance.', 'Pour justifier une loi binomiale, il faut quatre arguments : on répète n fois, de façon identique, de façon indépendante, avec deux issues seulement.', [[6, 'Les répétitions doivent être indépendantes.']]),
 ];
+// Pages du manuel des élèves : Calao Mathématiques Tle tronc commun STMG, STHR, ST2S, éd. 2020.
+const PAGES = [
+  [16, [['Suites arithmétiques (p. 18)'], ['Suites géométriques (p. 20)'], ['L\'essentiel du chapitre (p. 22)'], ['Exercices (p. 24)'], ['Être prêt pour le bac (p. 38)']]],
+  [40, [['Fonction exponentielle de base a (p. 42)'], ['Sens de variation et courbe (p. 42)'], ['Propriétés algébriques (p. 44)'], ['Calcul du taux moyen (p. 44)'], ['L\'essentiel du chapitre (p. 46)'], ['Exercices (p. 48)'], ['Être prêt pour le bac (p. 60)']]],
+  [62, [['Définition du logarithme décimal (p. 64)'], ['Sens de variation (p. 64)'], ['Propriétés algébriques (p. 66)'], ['L\'essentiel du chapitre (p. 68)'], ['Exercices (p. 70)'], ['Être prêt pour le bac (p. 84)']]],
+  [86, [['Dérivée et variations (p. 88)'], ['Comportement aux bornes (p. 90)'], ['L\'essentiel du chapitre (p. 92)'], ['Exercices (p. 94)'], ['Être prêt pour le bac (p. 106)']]],
+  [108, [['Nuage de points (p. 110)'], ['Ajustement affine (p. 110)'], ['L\'essentiel du chapitre (p. 112)'], ['Exercices (p. 114)'], ['Être prêt pour le bac (p. 128)']]],
+  [130, [['Formule des probabilités totales (p. 132)'], ['Indépendance de deux événements (p. 134)'], ['L\'essentiel du chapitre (p. 136)'], ['Exercices (p. 138)'], ['Être prêt pour le bac (p. 150)']]],
+  [152, [['Espérance (p. 154)'], ['Loi binomiale (p. 154)'], ['Coefficients binomiaux (p. 156)'], ['Triangle de Pascal (p. 156)'], ['L\'essentiel du chapitre (p. 158)'], ['Exercices (p. 160)'], ['Être prêt pour le bac (p. 174)']]],
+];
+PROGRAMME_MATHS_TECHNO.forEach((x, i) => { [x.page, x.sections] = PAGES[i]; });

@@ -25,7 +25,8 @@ export default [{
 <div class="tbl"><table><thead><tr><th>Suite</th><th>Le nombre du milieu doit être</th><th>Exemple</th></tr></thead><tbody>
 <tr><td><b>Arithmétique</b></td><td>la moyenne arithmétique (<i>x</i> + <i>z</i>) ÷ 2</td><td>7, 11, 15 : (7 + 15) ÷ 2 = 11 ✓</td></tr>
 <tr><td><b>Géométrique</b> (nombres positifs)</td><td>la moyenne géométrique √(<i>x</i> × <i>z</i>)</td><td>4, 6, 9 : √(4 × 9) = 6 ✓</td></tr></tbody></table></div>
-<p><b>Autre façon de faire :</b> comparer les écarts (11 − 7 = 4 et 15 − 11 = 4) ou les quotients (6 ÷ 4 = 1,5 et 9 ÷ 6 = 1,5). Tu trouves la raison en même temps.</p>`, autrement: 'Même écart des deux côtés : arithmétique. Même quotient des deux côtés : géométrique.' },
+<p><b>Autre façon de faire :</b> comparer les écarts (11 − 7 = 4 et 15 − 11 = 4) ou les quotients (6 ÷ 4 = 1,5 et 9 ÷ 6 = 1,5). Tu trouves la raison en même temps.</p>
+<p class="small"><b>Dans ton manuel, p. 19 :</b> pour 23, 35 et 47, la raison est 12 (35 − 23 = 12), et non 8 comme c'est imprimé.</p>`, autrement: 'Même écart des deux côtés : arithmétique. Même quotient des deux côtés : géométrique.' },
     { t: 'Additionner les termes', html: `<p>Le symbole <b>Σ</b> veut simplement dire « fais la somme ». Par exemple, Σ ${u('k')} pour <i>k</i> allant de 0 à 5 signifie ${u(0)} + ${u(1)} + … + ${u(5)} : il y a <b>six</b> termes.</p>
 <div class="tbl"><table><thead><tr><th>Suite</th><th>Somme</th></tr></thead><tbody>
 <tr><td><b>Arithmétique</b></td><td>nombre de termes × (premier + dernier) ÷ 2</td></tr>
