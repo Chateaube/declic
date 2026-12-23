@@ -2,7 +2,7 @@
 // À lancer après chaque ajout ou modification de chapitre : node tools/catalogue.mjs
 import { writeFileSync } from 'node:fs';
 const DIR = new URL('../js/content/', import.meta.url);
-const FILES = ['management-1re.js', 'sgn-1re.js', 'droit-contrat.js', 'droit-tle.js', 'economie-tle.js', 'msgn-tle-1.js', 'msgn-tle-2.js', 'msgn-tle-3.js', 'msgn-tle-4.js', 'msgn-tle-5.js', 'msgn-tle-6.js', 'maths-techno.js', 'mercatique-segmentation.js', 'maths-suites.js', 'maths-analyse.js', 'maths-analyse-2.js', 'maths-geometrie.js', 'maths-probas.js', 'svt-genetique.js', 'svt-climat.js', 'svt-corps.js', 'svt-vivant.js', 'svt-fin.js', 'es-evolution-humaine.js', 'es-biodiversite.js', 'es-atmosphere.js', 'es-climat.js', 'es-electricite.js', 'hg-tle.js', 'pc-tle.js', 'pc-tle-2.js', 'pc-tle-3.js'];
+const FILES = ['management-1re.js', 'sgn-1re.js', 'sgn-1re-2.js', 'droit-contrat.js', 'droit-tle.js', 'economie-tle.js', 'msgn-tle-1.js', 'msgn-tle-2.js', 'msgn-tle-3.js', 'msgn-tle-4.js', 'msgn-tle-5.js', 'msgn-tle-6.js', 'maths-techno.js', 'mercatique-segmentation.js', 'maths-suites.js', 'maths-analyse.js', 'maths-analyse-2.js', 'maths-geometrie.js', 'maths-probas.js', 'svt-genetique.js', 'svt-climat.js', 'svt-corps.js', 'svt-vivant.js', 'svt-fin.js', 'es-evolution-humaine.js', 'es-biodiversite.js', 'es-atmosphere.js', 'es-climat.js', 'es-electricite.js', 'hg-tle.js', 'pc-tle.js', 'pc-tle-2.js', 'pc-tle-3.js'];
 const META = {};
 for (const f of FILES) {
   const m = await import(new URL(f, DIR));

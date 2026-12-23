@@ -109,6 +109,72 @@ export const META = {
   "nq": 7,
   "file": "sgn-1re.js"
  },
+ "sgn1-information": {
+  "title": "Transformer l'information en ressource stratégique grâce au numérique",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "sgn-1re-2.js"
+ },
+ "sgn1-collectif": {
+  "title": "Le numérique, facilitateur de l'intelligence collective",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "sgn-1re-2.js"
+ },
+ "sgn1-processus": {
+  "title": "Le système numérique pour améliorer les processus",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "sgn-1re-2.js"
+ },
+ "sgn1-ajoutee": {
+  "title": "Les valeurs ajoutée et partenariale",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "sgn-1re-2.js"
+ },
+ "sgn1-financiere": {
+  "title": "Les valeurs financière, actionnariale et boursière",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "sgn-1re-2.js"
+ },
+ "sgn1-percue": {
+  "title": "La valeur perçue",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "sgn-1re-2.js"
+ },
+ "sgn1-marge": {
+  "title": "Relation coût, marge, prix et qualité",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "sgn-1re-2.js"
+ },
+ "sgn1-performance": {
+  "title": "La performance globale de l'organisation",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "sgn-1re-2.js"
+ },
+ "sgn1-temps": {
+  "title": "Le temps, paramètre des décisions de gestion",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "sgn-1re-2.js"
+ },
+ "sgn1-outils": {
+  "title": "Les outils d'aide à la décision et à la gestion du temps",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "sgn-1re-2.js"
+ },
+ "sgn1-risques": {
+  "title": "La gestion des risques",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "sgn-1re-2.js"
+ },
  "droit-contrat": {
   "title": "Le contrat : formation et exécution",
   "duree": "Environ 2 h",
