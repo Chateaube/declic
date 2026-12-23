@@ -13,6 +13,7 @@ import { PROGRAMME_MSGN_TLE } from './programme-msgn-tle.js';
 import { PROGRAMME_MERCATIQUE_TLE } from './programme-mercatique-tle.js';
 import { PROGRAMME_MATHS_TLE, SOURCE_MATHS, GO_MATHS } from './programme-maths-tle.js';
 import { PROGRAMME_SVT_TLE, SOURCE_SVT, ANNABAC_SVT, METHODE_ECRIT_SVT, GO_SVT, SUJETS_BAC_SVT, ARGUMENTER_SVT } from './programme-svt-tle.js';
+import { PROGRAMME_PC_TLE, SOURCE_PC, METHODE_ECRIT_PC, GO_PC } from './programme-pc-tle.js';
 
 export { META };
 // Contenu complet des chapitres, téléchargé à la demande (un fichier par groupe de chapitres).
@@ -67,12 +68,8 @@ export const SUBJECTS = [
     source: SOURCE_MATHS, grandOral: GO_MATHS,
     chapitres: PROGRAMME_MATHS_TLE.map((c) => ({ t: c.t, id: c.id, prog: c })) },
   { id: 'pc', filiere: 'generale', nom: 'Physique-chimie', couleur: 'peche', icon: 'flask',
-    chapitres: [
-      { t: 'Constitution et transformations de la matière' },
-      { t: 'Mouvement et interactions' },
-      { t: 'L\'énergie : conversions et transferts' },
-      { t: 'Ondes et signaux' },
-    ] },
+    source: SOURCE_PC, methodeEcrit: METHODE_ECRIT_PC, grandOral: GO_PC,
+    chapitres: PROGRAMME_PC_TLE.map((c) => ({ t: c.t, id: c.id, prog: c })) },
   { id: 'svt', filiere: 'generale', nom: 'SVT', couleur: 'menthe', icon: 'dna', manuelUrl: 'https://www.calameo.com/read/004822953b4f06feb3fa3', manuel: 'Planète SVT Terminale spécialité, Hachette, éd. 2020',
     source: SOURCE_SVT,
     annabac: ANNABAC_SVT,
