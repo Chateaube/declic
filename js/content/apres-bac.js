@@ -14,7 +14,7 @@ export const AB_DATES = [
 export const AB_CAS = [
   ['fr', 'Je suis français(e)', ['Tu passes par Parcoursup, comme les élèves de France.', 'Tu n\'es pas concerné(e) par la procédure Études en France, ni par le visa étudiant.', 'Pense tôt au logement et aux aides : demande-les dès l\'ouverture des dossiers.']],
   ['ue', 'J\'ai une autre nationalité européenne', ['Tu passes par Parcoursup.', 'Vérifie avec Campus France Madagascar que tu n\'as aucune autre démarche à faire.']],
-  ['autre', 'Je suis malgache ou d\'une autre nationalité', ['Tu prépares le bac français : tu fais tes vœux sur Parcoursup.', 'Dès que tu reçois une admission, tu ouvres un dossier « Études en France » et tu y déposes ton attestation. C\'est obligatoire pour demander le visa.', 'Prépare tôt le passeport et le budget : la famille devra prouver qu\'elle peut payer. À l\'université, les étudiants venus de pays hors Union européenne peuvent payer des frais plus élevés (2 902 € en licence en 2026-2027), sauf exonération.']],
+  ['autre', 'Je suis malgache ou d\'une autre nationalité', ['Tu prépares le bac français : tu fais tes vœux sur Parcoursup.', 'Dès que tu reçois une admission, tu ouvres un dossier « Études en France » et tu y déposes ton attestation. C\'est obligatoire pour demander le visa.', 'Prépare tôt le passeport et le budget : la famille devra prouver qu\'elle peut payer. À l\'université, les étudiants venus de pays hors Union européenne peuvent payer des frais plus élevés (2 902 € en licence en 2026-2027), sauf exonération.']],
 ];
 export const AB_PISTES = {
   stmg: { titre: 'Après un bac STMG', l: [

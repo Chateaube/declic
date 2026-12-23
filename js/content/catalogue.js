@@ -127,6 +127,54 @@ export const META = {
   "nq": 10,
   "file": "msgn-tle-4.js"
  },
+ "msgn-acteurs": {
+  "title": "Comment prendre en compte les attentes des acteurs ?",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "msgn-tle-5.js"
+ },
+ "msgn-federer": {
+  "title": "Comment fédérer les acteurs de l'organisation ?",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "msgn-tle-5.js"
+ },
+ "msgn-relation": {
+  "title": "Le numérique et la relation avec les clients et les usagers",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "msgn-tle-5.js"
+ },
+ "msgn-communication": {
+  "title": "Comment communiquer avec les différents acteurs ?",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "msgn-tle-5.js"
+ },
+ "msgn-ethique": {
+  "title": "Quels enjeux éthiques dans l'activité des organisations ?",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "msgn-tle-6.js"
+ },
+ "msgn-modes-de-vie": {
+  "title": "Comment prendre en compte les changements de modes de vie ?",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "msgn-tle-6.js"
+ },
+ "msgn-donnees": {
+  "title": "Quelles responsabilités le numérique crée-t-il ?",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "msgn-tle-6.js"
+ },
+ "msgn-ecosysteme": {
+  "title": "Quelles relations avec l'écosystème ?",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "msgn-tle-6.js"
+ },
  "matht-suites": {
   "title": "Les suites arithmétiques et géométriques",
   "duree": "Environ 1 h 30",
