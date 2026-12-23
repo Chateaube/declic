@@ -68,4 +68,59 @@ export const GUIDES_SGN = {
       num("Le stand vend 1 000 verres. Calcule le résultat. <b>En ariary.</b>", 300000, 0, ["Marge totale - charges fixes.", "1 000 × 1 200 - 900 000."], "1 000 × 1 200 - 900 000 = <b>300 000 Ar</b> de bénéfice.", "Astuce : 250 verres au-dessus du seuil × 1 200 = 300 000."),
       num("Et si le prix passe à 1 700 Ar, <b>quel est le nouveau seuil, en verres ?</b>", 1000, 0, ["Refais le calcul de la marge.", "1 700 - 800 = 900."], "Marge : 900 Ar. Seuil : 900 000 ÷ 900 = <b>1 000 verres</b>. Une baisse de prix de 15 % oblige à vendre un tiers de verres en plus pour ne rien perdre.", "Une petite baisse de prix peut changer beaucoup le seuil."),
     ] }],
+  'ec1-producteur': [{
+    titre: "Combien de paniers-repas ?", duree: 25, points: 5,
+    enonce: "<p>Une cuisinière (cas inventé) vend chaque panier-repas 6 €. Coût total par jour : 10 paniers, 60 € ; 11 paniers, 63 € ; 20 paniers, 90 € ; 21 paniers, 98 €.</p>",
+    notions: ['coût moyen', 'coût marginal', 'profit'],
+    questions: [
+      num("Calcule le coût moyen pour 20 paniers. <b>En euros.</b>", 4.5, 0.01, ["Coût total ÷ quantité.", "90 ÷ 20."], "90 ÷ 20 = <b>4,50 €</b> par panier.", "Ne prends pas le coût d'une seule journée comme un coût moyen."),
+      num("Calcule le coût marginal du 11e panier. <b>En euros.</b>", 3, 0.01, ["Différence entre deux coûts totaux.", "63 - 60."], "63 - 60 = <b>3 €</b>.", "Marginal : on soustrait, on ne divise pas par la quantité."),
+      num("Calcule le coût marginal du 21e panier. <b>En euros.</b>", 8, 0.01, ["Même méthode.", "98 - 90."], "98 - 90 = <b>8 €</b>. Il faut sans doute payer une heure supplémentaire.", "Le coût marginal peut remonter quand on est saturé.", 3),
+      qcm("<b>Doit-elle produire le 21e panier ?</b>", ["Non : il rapporte 6 € et coûte 8 €", "Oui : plus on vend, plus on gagne", "Oui : le coût moyen est inférieur à 6 €"], ["Compare recette marginale et coût marginal.", "6 € contre 8 €."], "Il rapporterait 6 € et coûterait 8 € : <b>le profit baisserait de 2 €</b>.", "Le coût moyen ne suffit pas pour décider d'une unité de plus."),
+      num("Calcule le profit pour 20 paniers vendus. <b>En euros.</b>", 30, 0.01, ["Recettes - coût total.", "20 × 6 - 90."], "120 - 90 = <b>30 €</b> par jour.", "N'oublie pas de multiplier le prix par la quantité."),
+    ] }],
+  'ec1-production': [{
+    titre: "Du raphia au chapeau", duree: 25, points: 5,
+    enonce: "<p>Un cueilleur vend 20 000 € de raphia, sans rien acheter. Un atelier l'achète et vend 50 000 € de chapeaux à une boutique. La boutique les revend 80 000 €. Dans ce petit pays imaginaire, les impôts sur les produits sont de 8 000 €, les subventions de 2 000 €, et il y a 40 habitants.</p>",
+    notions: ['valeur ajoutée', 'PIB', 'PIB par habitant'],
+    questions: [
+      num("Calcule la valeur ajoutée de l'atelier. <b>En euros.</b>", 30000, 0, ["Ventes - achats.", "50 000 - 20 000."], "50 000 - 20 000 = <b>30 000 €</b>.", "Le raphia est la consommation intermédiaire."),
+      num("Calcule la somme des trois valeurs ajoutées. <b>En euros.</b>", 80000, 0, ["Cueilleur : 20 000. Boutique : 80 000 - 50 000.", "20 000 + 30 000 + 30 000."], "20 000 + 30 000 + 30 000 = <b>80 000 €</b>, le prix de vente final.", "Additionner les ventes (150 000) compterait le raphia trois fois."),
+      num("Calcule le PIB. <b>En euros.</b>", 86000, 0, ["VA + impôts - subventions.", "80 000 + 8 000 - 2 000."], "80 000 + 8 000 - 2 000 = <b>86 000 €</b>.", "Les subventions se retirent."),
+      num("Calcule le PIB par habitant. <b>En euros.</b>", 2150, 0, ["PIB ÷ population.", "86 000 ÷ 40."], "86 000 ÷ 40 = <b>2 150 €</b>.", "C'est une moyenne : elle ne dit pas qui reçoit quoi.", 3),
+      qcm("Les habitants gardent aussi les enfants des voisins, gratuitement. <b>Que devient le PIB ?</b>", ["Il ne change pas : ce service n'est pas compté", "Il augmente", "Il diminue"], ["Ce service a-t-il un prix ?", "Est-il produit par une administration ?"], "Un service gratuit entre voisins <b>n'entre pas dans le PIB</b>, même s'il est très utile. C'est une limite de cet indicateur.", "Ne confonds pas avec l'école publique, comptée à son coût.", 3),
+    ] }],
+  'ec1-epargne': [{
+    titre: "La promotion de Faly", duree: 25, points: 5,
+    enonce: "<p>Faly (cas inventé) a un revenu disponible de 1 500 € et consomme 1 320 €. Après une promotion, son revenu passe à 1 900 € et sa consommation à 1 600 €.</p>",
+    notions: ['propension moyenne', 'propension marginale', "taux d'épargne"],
+    questions: [
+      num("Calcule la propension moyenne à consommer avant la promotion. <b>Nombre décimal.</b>", 0.88, 0.001, ["Consommation ÷ revenu.", "1 320 ÷ 1 500."], "1 320 ÷ 1 500 = <b>0,88</b> : il consomme 88 % de son revenu.", "Moyenne : des totaux."),
+      num("Calcule son taux d'épargne avant la promotion. <b>En %.</b>", 12, 0.05, ["Épargne = 1 500 - 1 320.", "180 ÷ 1 500 × 100."], "180 ÷ 1 500 = <b>12 %</b>.", "Vérifie : 88 + 12 = 100.", 3),
+      num("Calcule la propension marginale à consommer. <b>Nombre décimal.</b>", 0.7, 0.001, ["Hausse de la consommation ÷ hausse du revenu.", "280 ÷ 400."], "(1 600 - 1 320) ÷ (1 900 - 1 500) = 280 ÷ 400 = <b>0,70</b>.", "Marginale : des écarts, pas des totaux."),
+      num("Calcule la propension marginale à épargner. <b>Nombre décimal.</b>", 0.3, 0.001, ["Les deux font 1.", "1 - 0,70."], "1 - 0,70 = <b>0,30</b>. Vérification : l'épargne passe de 180 à 300 €, soit + 120 € ; 120 ÷ 400 = 0,30.", "La somme des deux propensions marginales vaut toujours 1.", 3),
+      num("Une prime de 200 € arrive. S'il se comporte de la même façon, <b>combien va-t-il consommer en plus, en euros ?</b>", 140, 0.5, ["Utilise la propension marginale.", "200 × 0,70."], "200 × 0,70 = <b>140 €</b> consommés, 60 € épargnés.", "Pour un revenu en plus, on utilise la marginale, pas la moyenne."),
+    ] }],
+  'ec1-pouvoir': [{
+    titre: "Le budget de Soa", duree: 25, points: 5,
+    enonce: "<p>Soa (cas inventé) dépense 1 600 € par mois : logement 480 €, alimentation 400 €, transports 240 €, autres 480 €. Son salaire passe de 1 800 € à 1 872 €. L'indice des prix passe de 120 à 126.</p>",
+    notions: ['coefficient budgétaire', 'indice des prix', "pouvoir d'achat"],
+    questions: [
+      num("Calcule le coefficient budgétaire de l'alimentation. <b>En %.</b>", 25, 0.05, ["Dépense du poste ÷ dépense totale.", "400 ÷ 1 600 × 100."], "400 ÷ 1 600 × 100 = <b>25 %</b>.", "On divise par la dépense totale, pas par le salaire."),
+      num("Calcule la hausse du salaire. <b>En %.</b>", 4, 0.05, ["(Arrivée - départ) ÷ départ.", "72 ÷ 1 800."], "72 ÷ 1 800 × 100 = <b>4 %</b>.", "On divise par la valeur de départ."),
+      num("Calcule la hausse des prix. <b>En %.</b>", 5, 0.05, ["L'indice passe de 120 à 126.", "6 ÷ 120 × 100."], "6 ÷ 120 × 100 = <b>5 %</b>.", "La réponse n'est pas 6 % : ce sont 6 points d'indice."),
+      qcm("<b>Que devient le pouvoir d'achat de Soa ?</b>", ["Il baisse d'environ 1 %", "Il augmente de 4 %", "Il augmente de 9 %"], ["Compare 4 % et 5 %.", "Les prix ont couru plus vite."], "4 - 5 : <b>environ - 1 %</b>. Son salaire monte, mais elle peut acheter un peu moins.", "Un salaire en hausse ne garantit pas plus de pouvoir d'achat.", 3),
+      num("Quel salaire aurait gardé le même pouvoir d'achat ? <b>En euros.</b>", 1890, 0.5, ["Il doit monter de 5 %.", "1 800 × 1,05."], "1 800 × 1,05 = <b>1 890 €</b>. Il manque donc 18 €.", "Applique la hausse au salaire de départ."),
+    ] }],
+  'ec1-concurrence': [{
+    titre: "Le marché des jus en bouteille", duree: 25, points: 5,
+    enonce: "<p>Quatre marques (inventées) se partagent un marché : 40 %, 30 %, 20 % et 10 %. La première augmente son prix de 2 € à 2,20 €. Ses ventes passent de 5 000 à 4 000 bouteilles. Celles de la deuxième augmentent de 15 %.</p>",
+    notions: ['indice de concentration', 'élasticité-prix', 'élasticité croisée'],
+    questions: [
+      num("Calcule l'indice de Herfindahl-Hirschman (IHH).", 3000, 0, ["Additionne les carrés.", "1 600 + 900 + 400 + 100."], "40² + 30² + 20² + 10² = <b>3 000</b> : marché très concentré, un oligopole.", "On met au carré avant d'additionner."),
+      num("Calcule l'évolution du prix. <b>En %.</b>", 10, 0.05, ["(2,20 - 2) ÷ 2.", "0,20 ÷ 2 × 100."], "0,20 ÷ 2 × 100 = <b>+ 10 %</b>.", "On divise par l'ancien prix.", 3),
+      num("Calcule l'élasticité-prix de la demande. <b>Avec le signe.</b>", -2, 0.01, ["Demande : (4 000 - 5 000) ÷ 5 000.", "- 20 ÷ 10."], "Demande : - 20 %. - 20 ÷ 10 = <b>- 2</b>. La demande est élastique.", "Demande en haut, prix en bas, et n'oublie pas le signe."),
+      num("Calcule la variation de la recette de la première marque. <b>En euros, avec le signe.</b>", -1200, 0.5, ["Avant : 5 000 × 2.", "Après : 4 000 × 2,20 = 8 800."], "8 800 - 10 000 = <b>- 1 200 €</b>. Quand la demande est élastique, augmenter le prix fait baisser la recette.", "Prix plus haut ne veut pas dire recette plus haute."),
+      num("Calcule l'élasticité croisée entre les deux marques.", 1.5, 0.01, ["Demande de la deuxième ÷ prix de la première.", "15 ÷ 10."], "15 ÷ 10 = <b>+ 1,5</b>. Positive : les deux jus sont substituables.", "Demande de l'une, prix de l'autre.", 4),
+    ] }],
 };

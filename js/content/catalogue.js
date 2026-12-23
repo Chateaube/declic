@@ -175,6 +175,144 @@ export const META = {
   "nq": 6,
   "file": "sgn-1re-2.js"
  },
+ "dr1-regle": {
+  "title": "Le droit, ses fonctions et la règle de droit",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "droit-1re.js"
+ },
+ "dr1-sources": {
+  "title": "Les sources du droit",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "droit-1re.js"
+ },
+ "dr1-litige": {
+  "title": "Le litige",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "droit-1re.js"
+ },
+ "dr1-preuve": {
+  "title": "La preuve",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "droit-1re.js"
+ },
+ "dr1-juge": {
+  "title": "Le recours au juge",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "droit-1re.js"
+ },
+ "dr1-personne": {
+  "title": "La personne juridique",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "droit-1re.js"
+ },
+ "dr1-capacite": {
+  "title": "La capacité et l'incapacité",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "droit-1re.js"
+ },
+ "dr1-patrimoine": {
+  "title": "Le patrimoine",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "droit-1re.js"
+ },
+ "dr1-extrapatrimoniaux": {
+  "title": "Les droits extrapatrimoniaux",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "droit-1re.js"
+ },
+ "dr1-propriete": {
+  "title": "Le droit de propriété",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "droit-1re.js"
+ },
+ "ec1-intro": {
+  "title": "L'économie, c'est pas sorcier !",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-consommateur": {
+  "title": "Les décisions du consommateur",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-producteur": {
+  "title": "Les décisions du producteur",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-echanges": {
+  "title": "Les échanges économiques à la loupe",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-facteurs": {
+  "title": "La combinaison des facteurs de production",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-production": {
+  "title": "La mesure de la production",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-revenus": {
+  "title": "Les revenus",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-epargne": {
+  "title": "L'arbitrage entre consommation et épargne",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-pouvoir": {
+  "title": "Le pouvoir d'achat et la consommation des ménages",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-financement": {
+  "title": "Le financement de l'activité économique",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-banques": {
+  "title": "Le rôle des banques et des marchés financiers",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-concurrence": {
+  "title": "Le degré de concurrence selon les marchés",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
+ "ec1-strategies": {
+  "title": "Les stratégies pour dépasser l'intensité concurrentielle",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "economie-1re.js"
+ },
  "droit-contrat": {
   "title": "Le contrat : formation et exécution",
   "duree": "Environ 2 h",
