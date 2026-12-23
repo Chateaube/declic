@@ -278,7 +278,7 @@ function pageMatieres() {
   <div class="grid3">${SUBJECTS.filter((s) => s.filiere === S.filiere).map((s) => {
     const ready = s.chapitres.filter((c) => c.id).length;
     return `<a class="scard" href="#matiere-${s.id}" style="--c:${subjColor(s)}"><span class="sicon">${icon(s.icon)}</span><b>${esc(s.nom)}</b><span class="muted small">${s.chapitres.length} chapitres · ${ready} disponible${ready > 1 ? 's' : ''}</span></a>`;
-  }).join('')}${S.filiere !== 'stmg1' ? `<a class="scard" href="#philo" style="--c:var(--corail)"><span class="sicon">${icon('brain')}</span><b>Philosophie</b><span class="muted small">${S.filiere === 'stmg' ? 7 : 17} notions · méthode · sujets guidés</span></a>` : ''}${S.filiere.startsWith('stmg') ? `<a class="scard" href="#etlv" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>ETLV (anglais)</b><span class="muted small">Les axes reliés aux chapitres de STMG</span></a>` : ''}</div>`;
+  }).join('')}${S.filiere !== 'stmg1' ? `<a class="scard" href="#philo" style="--c:var(--corail)"><span class="sicon">${icon('brain')}</span><b>Philosophie</b><span class="muted small">${S.filiere === 'stmg' ? 7 : 17} notions · méthode · sujets guidés</span></a>` : ''}${S.filiere === 'generale' ? `<a class="scard" href="#fiches-methode--anglais-oral" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>Anglais</b><span class="muted small">L'épreuve, l'oral, ton niveau</span></a>` : ''}${S.filiere.startsWith('stmg') ? `<a class="scard" href="#etlv" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>ETLV (anglais)</b><span class="muted small">Les axes reliés aux chapitres de STMG</span></a>` : ''}</div>`;
   $$('.seg button').forEach((b) => b.onclick = async () => { S.filiere = b.dataset.f; lsSet('filiere', S.filiere); if (S.user && S.profile) { S.profile.filiere = S.filiere; try { await S.store.updateProfile({ filiere: S.filiere }); } catch (e) { /* non bloquant */ } } pageMatieres(); });
 }
 
@@ -1345,10 +1345,10 @@ function pageApresBac() {
 function pageFichesMethode(id) {
   const f = FM.find((x) => x.id === id), l1 = S.filiere === 'stmg1';
   if (!f) {
-    const gs = l1 ? ['francais', 'tout', 'gestion', 'droit', 'sciences'] : S.filiere === 'generale' ? ['tout', 'sciences', 'francais', 'gestion', 'droit'] : ['tout', 'gestion', 'droit', 'francais', 'sciences'];
+    const gs = l1 ? ['francais', 'tout', 'gestion', 'droit', 'anglais', 'sciences'] : S.filiere === 'generale' ? ['tout', 'sciences', 'anglais', 'francais', 'gestion', 'droit'] : ['tout', 'gestion', 'droit', 'anglais', 'francais', 'sciences'];
     main().innerHTML = `<section class="page-head"><h1>Les fiches méthode</h1><p class="lead">Savoir son cours ne suffit pas : il faut savoir répondre. Chaque fiche montre une copie faible, une copie solide, et pourquoi.</p></section>
     ${gs.map((g) => `<section class="sec"><h2>${esc(FM_GROUPES[g])}</h2>${FM.filter((x) => x.g === g).map((x) => `<a class="card cta lav" href="#fiches-methode--${x.id}" style="margin-bottom:10px">${icon('pen')}<div><b>${esc(x.t)}</b><span>${x.voie ? `${esc(x.voie)}. ` : ''}${esc(x.but)}</span></div></a>`).join('')}</section>`).join('')}
-    <p class="small muted">Français : règles des épreuves anticipées passées en juin 2027. <a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622658N" target="_blank" rel="noopener">Texte officiel ↗</a></p>`;
+    <p class="small muted">Français : règles des épreuves anticipées passées en juin 2027. <a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622658N" target="_blank" rel="noopener">Texte officiel ↗</a><br>Anglais : évaluation des candidats individuels, session 2027 (année de terminale ou fin de cycle). <a href="https://www.education.gouv.fr/bo/2026/Hebdo30/MENE2618195N" target="_blank" rel="noopener">Texte officiel ↗</a></p>`;
     return;
   }
   const i = FM.indexOf(f), nx = FM[(i + 1) % FM.length];
