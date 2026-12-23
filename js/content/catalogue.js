@@ -73,6 +73,42 @@ export const META = {
   "nq": 4,
   "file": "management-1re.js"
  },
+ "sgn1-types": {
+  "title": "Les différents types d'organisation",
+  "duree": "Environ 1 h",
+  "nq": 6,
+  "file": "sgn-1re.js"
+ },
+ "sgn1-individu": {
+  "title": "L'identité et le comportement de l'individu dans l'organisation",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "sgn-1re.js"
+ },
+ "sgn1-communication": {
+  "title": "La communication interpersonnelle et les phénomènes relationnels",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "sgn-1re.js"
+ },
+ "sgn1-groupe": {
+  "title": "Les interactions de l'individu au sein d'un groupe",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "sgn-1re.js"
+ },
+ "sgn1-activite": {
+  "title": "La gestion efficace de l'activité de travail",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "sgn-1re.js"
+ },
+ "sgn1-retribution": {
+  "title": "L'évaluation et la rétribution des Hommes au travail",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "sgn-1re.js"
+ },
  "droit-contrat": {
   "title": "Le contrat : formation et exécution",
   "duree": "Environ 2 h",

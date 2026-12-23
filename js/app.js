@@ -22,6 +22,7 @@ import { AB_DATES, AB_CAS, AB_PISTES, AB_DOSSIER, AB_LETTRE, AB_CLICHES, AB_SOUR
 import { GUIDES_MATHS_TECHNO } from './content/maths-techno-guides.js';
 import { GUIDES_MSGN } from './content/msgn-guides.js';
 import { GUIDES_PC } from './content/pc-guides.js';
+import { GUIDES_SGN } from './content/sgn-guides.js';
 import { GUIDES_MERCATIQUE } from './content/mercatique-guides.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
 import { IA_TRI, IA_BESOINS, IA_ERREURS, IA_VERIF } from './content/ia.js';
@@ -35,7 +36,7 @@ import { icon, mascot } from './icons.js';
 import { esc, strip, norm, lsGet, lsSet, dateFr } from './util.js';
 import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, ENT_PROVIDER, ENT_NOM, INSCRIPTION_LIBRE } from './config.js';
 
-Object.assign(GUIDES, GUIDES_MERCATIQUE, GUIDES_MSGN, GUIDES_MATHS_TECHNO, GUIDES_PC);
+Object.assign(GUIDES, GUIDES_MERCATIQUE, GUIDES_MSGN, GUIDES_MATHS_TECHNO, GUIDES_PC, GUIDES_SGN);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = () => $('#main');
