@@ -484,7 +484,7 @@ export const META = {
  "pc-acide-base": {
   "title": "Transformations acide-base",
   "duree": "Environ 1 h 30",
-  "nq": 9,
+  "nq": 10,
   "file": "pc-tle-2.js"
  },
  "pc-equilibre": {
