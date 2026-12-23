@@ -1,5 +1,5 @@
 // Terminale STMG, MSGN (enseignement commun) : chapitres 1 et 2.
-// Vocabulaire vérifié avec Objectif Bac MSGN Tle STMG, Hachette, éd. 2023, p. 30-31, et Enjeux et Repères MSGN Tle STMG, éd. 2020, p. 32-34. Plan : Réflexe MSGN Tle STMG, Nathan, éd. 2026 (sommaire). Notions : programme officiel (2019).
+// Vocabulaire vérifié avec Objectif Bac MSGN Tle STMG, Hachette, éd. 2023, p. 30-31, Enjeux et Repères MSGN Tle STMG, éd. 2020, p. 32-34, et En situation MSGN Tle STMG, Hachette, éd. 2020, p. 10-13 et 32. Plan : Réflexe MSGN Tle STMG, Nathan, éd. 2026 (sommaire). Notions : programme officiel (2019).
 // Textes, exemples, chiffres et cas rédigés pour DÉCLIC ; entreprises inventées. À faire relire par l'enseignant.
 const PROG = ["Programme de MSGN, Terminale STMG (ministère de l'Éducation nationale)", "https://education.gouv.fr/media/11618/download"];
 const EDUS = ["Programmes et ressources en série STMG (Éduscol)", "https://eduscol.education.gouv.fr/5862/programmes-et-ressources-en-serie-stmg"];
@@ -30,7 +30,7 @@ const besoins = {
 <tr><td><b>Réactive</b></td><td>Répondre à une demande déjà exprimée</td><td>Des clients réclament la livraison, le restaurant la met en place</td></tr>
 <tr><td><b>Anticipatrice</b></td><td>Devancer un besoin latent</td><td>Un magasin prépare des lampes solaires avant la saison des cyclones</td></tr>
 <tr><td><b>Créatrice</b> (ou créative)</td><td>Faire naître une envie que personne n'exprimait</td><td>Une start-up imagine un sac à dos qui recharge un téléphone</td></tr>
-<tr><td><b>Médiatrice</b></td><td>Construire l'offre avec les clients et les partenaires</td><td>Une marque fait voter ses abonnés pour choisir un parfum</td></tr></tbody></table></div>
+<tr><td><b>Médiatrice</b> (co-création)</td><td>Construire l'offre avec les clients et les partenaires</td><td>Une marque fait voter ses abonnés pour choisir un parfum</td></tr></tbody></table></div>
 <p class="small">Certains livres disent <b>proactive</b> pour réunir les approches anticipatrice et créatrice : dans les deux cas, l'entreprise prend de l'avance sur ses clients.</p>`, autrement: "Réactive : on m'a demandé. Anticipatrice : je l'ai vu venir. Créatrice : personne n'y avait pensé. Médiatrice : on l'a fait ensemble." },
     { t: "La veille marketing", html: `<p class="def"><b>La veille marketing</b> est la surveillance continue du marché : clients, concurrents, technologies, lois et tendances.</p>
 <p>Elle sert à repérer tôt une <b>opportunité</b> ou une <b>menace</b>. On utilise les avis en ligne, les réseaux sociaux, les salons, la presse, les statistiques publiques ou les remarques des vendeurs.</p>
@@ -102,7 +102,7 @@ const valeur = {
 <tr><td><b>Financière</b></td><td>L'entreprise et ses propriétaires</td><td>Un bénéfice, des dividendes</td></tr>
 <tr><td><b>Partenariale</b></td><td>Toutes les parties prenantes</td><td>Salaires corrects, fournisseurs payés à temps</td></tr>
 <tr><td><b>Sociale et environnementale</b></td><td>La société</td><td>Emplois locaux, déchets réduits</td></tr></tbody></table></div>
-<p>Une association peut donc créer beaucoup de valeur sans chercher de bénéfice.</p>`, autrement: "Pose toujours la question « de la valeur pour qui ? ». Le client, le patron, le salarié et le quartier ne donnent pas la même réponse." },
+<p>Une association ou un service public peut donc créer beaucoup de valeur sans chercher de bénéfice. Son défi est de répondre au besoin <b>dans la durée</b>, en couvrant ses coûts, même si cette valeur est difficile à chiffrer.</p>`, autrement: "Pose toujours la question « de la valeur pour qui ? ». Le client, le patron, le salarié et le quartier ne donnent pas la même réponse." },
     { t: "La valeur ajoutée", html: `<p class="def"><b>La valeur ajoutée (VA)</b> mesure la richesse créée par l'entreprise elle-même.</p>
 <p class="formule"><b>VA = chiffre d'affaires − consommations intermédiaires</b></p>
 <p>Les <b>consommations intermédiaires</b> sont les biens et services achetés à d'autres et utilisés pour produire : matières, électricité, transport, publicité. Les salaires <b>n'en font pas partie</b>.</p>

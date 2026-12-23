@@ -97,6 +97,18 @@ export const META = {
   "nq": 10,
   "file": "msgn-tle-2.js"
  },
+ "msgn-financement": {
+  "title": "Quelles ressources financières pour produire ?",
+  "duree": "Environ 1 h 30",
+  "nq": 10,
+  "file": "msgn-tle-3.js"
+ },
+ "msgn-couts": {
+  "title": "Pourquoi contrôler les coûts ?",
+  "duree": "Environ 1 h 30",
+  "nq": 10,
+  "file": "msgn-tle-3.js"
+ },
  "mercatique-segmentation": {
   "title": "La segmentation, le ciblage et le positionnement",
   "duree": "Environ 1 h 30",
