@@ -744,5 +744,95 @@ export const META = {
   "duree": "Environ 2 h",
   "nq": 9,
   "file": "pc-tle-3.js"
+ },
+ "pc-mecanismes": {
+  "title": "Modélisation microscopique de l'évolution d'un système",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-4.js"
+ },
+ "pc-nucleaire": {
+  "title": "Évolution d'un système, siège d'une transformation nucléaire",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-4.js"
+ },
+ "pc-ka": {
+  "title": "Force des acides et des bases",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-4.js"
+ },
+ "pc-electrolyse": {
+  "title": "Forcer l'évolution d'un système",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-4.js"
+ },
+ "pc-synthese": {
+  "title": "Synthèses organiques",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-4.js"
+ },
+ "pc-newton": {
+  "title": "Mouvement et deuxième loi de Newton",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-5.js"
+ },
+ "pc-champ-uniforme": {
+  "title": "Mouvement dans un champ uniforme",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-5.js"
+ },
+ "pc-gravitation": {
+  "title": "Mouvement dans un champ de gravitation",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-5.js"
+ },
+ "pc-fluides": {
+  "title": "Modélisation de l'écoulement d'un fluide",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-5.js"
+ },
+ "pc-thermo": {
+  "title": "Premier principe de la thermodynamique et bilan énergétique",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-5.js"
+ },
+ "pc-thermique": {
+  "title": "Transferts thermiques",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-5.js"
+ },
+ "pc-sons": {
+  "title": "Sons et effet Doppler",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-6.js"
+ },
+ "pc-ondes": {
+  "title": "Diffraction et interférences",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-6.js"
+ },
+ "pc-lunette": {
+  "title": "Lunette astronomique",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-6.js"
+ },
+ "pc-photons": {
+  "title": "La lumière : un flux de photons",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-tle-6.js"
  }
 };
