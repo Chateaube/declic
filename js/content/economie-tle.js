@@ -13,7 +13,7 @@ const etat = {
   sections: [
     { t: "Deux visions de l'État", html: `${T(["", "État-gendarme", "État-providence"], [["<b>Idée</b>", "Libéralisme : le marché s'organise bien seul", "Interventionnisme : le marché a besoin d'être corrigé"], ["<b>Missions</b>", "Police, justice, défense, impôt", "Les mêmes, plus la santé, l'éducation, la protection sociale, la régulation"], ["<b>Critique possible</b>", "Les plus fragiles sont peu protégés", "Coût élevé, risque de lourdeur"]])}
 <p>Presque tous les pays se trouvent entre les deux. C'est un <b>choix de société</b>.</p>`, autrement: "Le gendarme veille à l'ordre. L'État-providence te rattrape aussi quand tu tombes." },
-    { t: "Trois fonctions", html: `<ul><li><b>Allouer</b> : produire ou financer ce que le marché fournit mal (routes, écoles) ;</li><li><b>Redistribuer</b> : réduire les inégalités par les impôts et les prestations ;</li><li><b>Stabiliser</b> : limiter le chômage et l'inflation quand l'économie va mal.</li></ul>
+    { t: "Trois fonctions", html: `<ul><li><b>Allouer</b> : produire ou financer ce que le marché fournit mal (routes, écoles) ;</li><li><b>Redistribuer</b> : réduire les inégalités par les impôts et les prestations ;</li><li><b>Stabiliser</b>, ou <b>réguler</b> : limiter le chômage et l'inflation quand l'économie va mal.</li></ul>
 <p>L'État agit aussi par des entreprises : <b>publiques</b> (il en contrôle le capital), <b>semi-publiques</b> (capital partagé) ou en réglementant les entreprises <b>privées</b>.</p>`, autrement: "A, R, S : allouer, redistribuer, stabiliser." },
     { t: "Mesurer sa place", html: `<p>Les <b>prélèvements obligatoires</b> sont les impôts et les cotisations sociales versés aux administrations publiques, sans contrepartie directe.</p>
 <p class="formule"><b>Taux de prélèvements obligatoires = prélèvements ÷ PIB × 100</b></p>
@@ -26,6 +26,7 @@ ${T(["", "Nationaliser", "Privatiser"], [["<b>C'est quoi ?</b>", "L'État prend 
 <p class="small">Source : Insee, 2026.</p>`, autrement: "L'État peut être l'arbitre du match. Parfois, il a aussi son équipe sur le terrain." },
     { t: "Déficit et dette", html: `${T(["", "Déficit public", "Dette publique"], [["<b>C'est quoi ?</b>", "Dépenses supérieures aux recettes", "Total de ce qui reste à rembourser"], ["<b>Quand ?</b>", "Sur <b>une année</b>", "À <b>une date</b> donnée, après des années d'emprunts"], ["<b>France</b>", "5,1 % du PIB en 2025", "119,6 % du PIB fin septembre 2026"]])}
 <p class="small">Source : Insee.</p>
+<p>Si les recettes dépassent les dépenses, il y a au contraire un <b>excédent public</b>.</p>
 <p>Pour couvrir un déficit, l'État <b>emprunte</b> : la dette augmente et il faut payer des intérêts. Une dette n'est pas toujours mauvaise : elle peut financer un hôpital utile pendant quarante ans. Tout dépend de son usage, de son coût et de la capacité à rembourser.</p>
 <p><b>À retenir.</b> L'État se finance par les impôts, les cotisations, d'autres recettes et l'emprunt.</p>`, autrement: "Le déficit est l'eau qui coule du robinet cette année. La dette est le niveau de la baignoire." },
   ],
