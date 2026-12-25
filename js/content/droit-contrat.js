@@ -4,7 +4,7 @@ export default {
   id: 'droit-contrat',
   subject: 'droit',
   title: 'Le contrat : formation et exécution',
-  programme: 'Programme de droit de Terminale STMG, thème 5 « Quel est le rôle du contrat ? » : la formation du contrat ; l\'exécution du contrat.',
+  programme: 'Programme de droit de Terminale STMG, thème 5 « Quel est le rôle du contrat ? » : la formation du contrat ; l\'exécution du contrat. Dans ton livre : chapitres 1 et 2.',
   duree: 'Environ 2 h',
   intro: `<p>Acheter un ticket de bus, s'abonner à une plateforme de musique, signer un forfait téléphonique ou un contrat de travail d'été : tu conclus des contrats presque tous les jours, souvent sans t'en rendre compte. Le contrat est l'outil qui organise les échanges entre les personnes et les entreprises.</p>
 <p>Comprendre <b>quand un contrat est valable</b> et <b>ce qu'on peut faire s'il n'est pas respecté</b>, c'est savoir se défendre comme consommateur, comme salarié et plus tard comme professionnel. Au bac, ce thème revient très souvent dans l'épreuve de droit et économie.</p>`,
@@ -50,6 +50,17 @@ export default {
 <p>L'action en nullité se prescrit en principe par <b>5 ans</b> (art. 2224) ; en cas d'erreur ou de dol, le délai court du jour où ils ont été découverts (art. 1144).</p>
 <p>Dans un <b>contrat d'adhésion</b>, une clause qui crée un déséquilibre significatif entre les droits et obligations des parties est <b>réputée non écrite</b> (art. 1171) : elle disparaît, mais le reste du contrat continue de s'appliquer.</p>`,
       autrement: 'Si une condition manque, le juge peut effacer le contrat comme s\'il n\'avait jamais existé : chacun rend ce qu\'il a reçu. Nullité relative quand on protège une personne, absolue quand on protège la société.',
+    },
+    {
+      t: 'Lire un contrat : les clauses à repérer',
+      html: `<p>Un <b>contrat type</b> est un modèle rédigé d'avance, prêt à être rempli : bail d'habitation, contrat de location de voiture. C'est souvent un contrat d'adhésion : lis les clauses avant de signer.</p>
+<div class="tbl"><table><thead><tr><th>Clause</th><th>À quoi sert-elle ?</th><th>Quelle limite ?</th></tr></thead><tbody>
+<tr><td><b>Clause pénale</b></td><td>Fixer d'avance la somme due si le contrat n'est pas exécuté. Ex. : 50 € par jour de retard.</td><td>Le juge peut la réduire si elle est manifestement excessive, ou l'augmenter si elle est dérisoire (art. 1231-5).</td></tr>
+<tr><td><b>Clause résolutoire</b></td><td>Prévoir que le contrat prendra fin si une obligation précise n'est pas respectée.</td><td>Elle doit nommer ces obligations ; une mise en demeure est en principe nécessaire (art. 1225).</td></tr>
+<tr><td><b>Clause limitative de responsabilité</b></td><td>Plafonner la somme due en cas de problème.</td><td>Elle est écartée si elle vide de son sens l'obligation essentielle (art. 1170).</td></tr>
+<tr><td><b>Clause de réserve de propriété</b></td><td>Le vendeur reste propriétaire jusqu'au paiement complet.</td><td>Elle doit être convenue par écrit (art. 2368).</td></tr></tbody></table></div>
+<p>Entre un professionnel et un consommateur, une clause qui crée un déséquilibre significatif au détriment du consommateur est <b>abusive</b> et réputée non écrite (Code de la consommation, art. L212-1 et L241-1).</p>`,
+      autrement: 'Les clauses sont les petites règles du jeu. Avant de signer, pose trois questions : que se passe-t-il si je suis en retard ? comment en sortir ? qui paie en cas de problème ?',
     },
     {
       t: 'L\'exécution du contrat',

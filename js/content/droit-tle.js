@@ -8,7 +8,7 @@ const METH = (plus) => ({ titre: "Résoudre un cas de droit", etapes: [["Les fai
 
 const resp = {
   id: "droit-responsabilite", subject: "droit", title: "La responsabilité : dommage réparable, régimes, exonération",
-  programme: "Droit, Terminale STMG, thème 6 « Qu'est-ce qu'être responsable ? » : le dommage réparable, les régimes de responsabilité, les moyens d'exonération.", duree: "Environ 2 h",
+  programme: "Droit, Terminale STMG, thème 6 « Qu'est-ce qu'être responsable ? » : le dommage réparable, les régimes de responsabilité, les moyens d'exonération. Dans ton livre : chapitres 3 et 4.", duree: "Environ 2 h",
   intro: `<p>Un ballon casse une vitre. Une moto renverse un passant. Un four explose. À chaque fois, deux questions : <b>qui doit payer ?</b> et <b>faut-il punir ?</b> Le droit les sépare, car réparer et punir ne sont pas la même chose.</p>`,
   sections: [
     { t: "Réparer ou punir ?", html: `${T(["", "Responsabilité civile", "Responsabilité pénale"], [["<b>But</b>", "Réparer le dommage de la victime", "Punir une infraction, au nom de la société"], ["<b>Condition</b>", "Un dommage", "Une infraction prévue par la loi"], ["<b>Résultat</b>", "Dommages-intérêts, remise en état", "Amende, prison, travail d'intérêt général"]])}
@@ -44,7 +44,7 @@ ${T(["Régime", "L'idée"], [["<b>Accident de la circulation</b> (loi du 5 juill
 
 const contrat = {
   id: "droit-contrat-travail", subject: "droit", title: "Le contrat de travail",
-  programme: "Droit, Terminale STMG, thème 7 « Comment le droit encadre-t-il le travail salarié ? » : le contrat de travail (CDI et autres formes).", duree: "Environ 1 h 30",
+  programme: "Droit, Terminale STMG, thème 7 « Comment le droit encadre-t-il le travail salarié ? » : le contrat de travail (CDI et autres formes). Dans ton livre : chapitres 5 et 6.", duree: "Environ 1 h 30",
   intro: `<p>Tous les matins, Fara prend son scooter, met le blouson de la plateforme et suit les ordres de l'application. On lui dit : « Tu es ton propre patron. » Est-ce vrai ? Le juge ne regarde pas le nom écrit sur le papier, mais <b>la réalité du travail</b>.</p>`,
   sections: [
     { t: "Reconnaître un contrat de travail", html: `<p class="formule"><b>Contrat de travail = un travail + une rémunération + un lien de subordination</b></p>
@@ -53,10 +53,13 @@ ${T(["", "Contrat de travail", "Contrat d'entreprise"], [["<b>Qui ?</b>", "Un sa
 <p>Si le contrat dit « indépendant » mais que la personne est en réalité subordonnée, le juge peut <b>requalifier</b> la relation en contrat de travail.</p>`, autrement: "Demande : peut-il refuser une mission, choisir ses horaires, travailler pour un concurrent ? Trois non, et tu tiens un salarié." },
     { t: "Les pouvoirs de l'employeur", html: `<ul><li><b>Pouvoir de direction</b> : organiser le travail, donner des consignes ;</li><li><b>Pouvoir réglementaire</b> : écrire le <b>règlement intérieur</b> (obligatoire à partir de 50 salariés) ;</li><li><b>Pouvoir disciplinaire</b> : sanctionner une faute, de l'avertissement au licenciement. Les amendes sont interdites.</li></ul>
 <p>Ces pouvoirs sont limités par la loi, par les <b>conventions collectives</b> négociées entre les <b>partenaires sociaux</b> (syndicats de salariés et d'employeurs), et par les libertés des salariés.</p>`, autrement: "L'employeur est le capitaine, mais il navigue avec une carte : la loi." },
+    { t: "D'où viennent les règles du travail ?", html: `${T(["Source", "Exemple"], [["<b>Code du travail</b> (loi)", "Durée légale : 35 heures par semaine"], ["<b>Convention de branche</b>", "Prime dans tous les hôtels et restaurants"], ["<b>Accord d'entreprise</b>", "Organisation du temps de travail d'une usine"], ["<b>Contrat de travail</b>", "Le salaire et les missions de Fara"]])}
+<p><b>Comment s'articulent-elles ?</b> La loi fixe un <b>ordre public</b> auquel personne ne peut renoncer (par exemple, le salaire minimum). Pour beaucoup d'autres sujets, l'accord d'entreprise l'emporte aujourd'hui sur l'accord de branche. Entre le contrat et un accord collectif, on applique en principe la règle la plus <b>favorable</b> au salarié.</p>
+<p><b>À l'embauche</b>, l'employeur choisit librement, mais sans <b>discrimination</b> : origine, sexe, âge, religion, handicap, grossesse, apparence, activité syndicale… Les questions doivent avoir un lien direct avec l'emploi.</p>`, autrement: "La loi est le plancher : on peut souvent construire mieux au-dessus, jamais creuser dessous." },
     { t: "Le CDI et ses clauses", html: `<p>Le <b>contrat à durée indéterminée</b> est la forme normale de la relation de travail : aucune date de fin n'est prévue.</p>
 <p><b>Clauses générales</b> : missions, qualification, lieu, horaires, rémunération, période d'essai (deux mois au plus pour un ouvrier ou un employé, quatre pour un cadre, avant renouvellement éventuel).</p>
 ${T(["Clause particulière", "Pour être valable"], [["<b>Mobilité</b>", "Une zone géographique précise, et un usage de bonne foi"], ["<b>Non-concurrence</b>", "Protéger un intérêt légitime de l'entreprise, être limitée dans le temps et dans l'espace, tenir compte de l'emploi, et prévoir une contrepartie financière"], ["<b>Télétravail</b>", "Un cadre fixé par accord collectif, charte ou accord avec le salarié"]])}`, autrement: "Non-concurrence : si l'on t'empêche de travailler ailleurs, on doit te payer pour cela." },
-    { t: "Les autres contrats", html: `${T(["Contrat", "Particularité"], [["<b>CDD</b>", "Seulement dans les cas prévus : remplacer un absent, faire face à un surcroît temporaire, travail saisonnier… Toujours écrit"], ["<b>Travail temporaire (intérim)</b>", "Trois acteurs : l'agence emploie le salarié et le met à disposition d'une entreprise utilisatrice"], ["<b>Contrat saisonnier</b>", "Un CDD pour des tâches qui reviennent chaque année à la même période"], ["<b>CDI de chantier</b>", "Un CDI conclu pour la durée d'un chantier ou d'une opération"]])}
+    { t: "Les autres contrats", html: `${T(["Contrat", "Particularité"], [["<b>CDD</b>", "Seulement dans les cas prévus : remplacer un absent, faire face à un surcroît temporaire, travail saisonnier… Toujours écrit"], ["<b>Travail temporaire (intérim)</b>", "Trois acteurs : l'agence emploie le salarié et le met à disposition d'une entreprise utilisatrice"], ["<b>Temps partiel</b>", "CDI ou CDD de moins de 35 heures, écrit, en principe au moins 24 heures par semaine ; mêmes droits qu'un temps plein, en proportion"], ["<b>Contrat saisonnier</b>", "Un CDD pour des tâches qui reviennent chaque année à la même période"], ["<b>CDI de chantier</b>", "Un CDI conclu pour la durée d'un chantier ou d'une opération"]])}
 <p>Un CDD ne peut ni occuper durablement un poste lié à l'activité normale, ni remplacer un gréviste. Sans écrit, ou sans motif valable, il peut être <b>requalifié en CDI</b>.</p>
 <p><b>À retenir pour le thème.</b> Le droit accepte la subordination, mais protège la partie la plus faible.</p>`, autrement: "« On te prend en CDD pour voir si tu fais l'affaire » : interdit. Pour cela, il y a la période d'essai." },
   ],
@@ -74,7 +77,7 @@ ${T(["Clause particulière", "Pour être valable"], [["<b>Mobilité</b>", "Une z
 
 const rupture = {
   id: "droit-rupture", subject: "droit", title: "La rupture du contrat de travail",
-  programme: "Droit, Terminale STMG, thème 7 : la rupture du contrat de travail (démission, licenciement, rupture conventionnelle).", duree: "Environ 1 h 15",
+  programme: "Droit, Terminale STMG, thème 7 : la rupture du contrat de travail (démission, licenciement, rupture conventionnelle). Dans ton livre : chapitre 7.", duree: "Environ 1 h 15",
   intro: `<p>« Vous êtes viré ! » Au cinéma, trois mots suffisent. En droit français, il faut une raison, une procédure et du temps. Pourquoi ? Parce que perdre son emploi peut bouleverser une vie.</p>`,
   sections: [
     { t: "Qui décide de partir ?", html: `${T(["Mode de rupture", "Qui décide ?", "Condition principale"], [["<b>Démission</b>", "Le salarié", "Une volonté claire et non équivoque, un préavis"], ["<b>Licenciement</b>", "L'employeur", "Une cause réelle et sérieuse, une procédure"], ["<b>Rupture conventionnelle individuelle</b>", "Les deux, d'un commun accord", "Un accord libre, homologué par l'administration"], ["<b>Rupture conventionnelle collective</b>", "Accord avec les syndicats, puis volontariat", "Aucun licenciement pour atteindre l'objectif"]])}
@@ -103,7 +106,7 @@ ${T(["Faute", "Conséquence"], [["<b>Légère</b>", "Une sanction, pas un licenc
 
 const libertes = {
   id: "droit-libertes", subject: "droit", title: "Les libertés individuelles et collectives du salarié",
-  programme: "Droit, Terminale STMG, thème 7 : les libertés individuelles et collectives.", duree: "Environ 1 h 15",
+  programme: "Droit, Terminale STMG, thème 7 : les libertés individuelles et collectives. Dans ton livre : chapitre 8.", duree: "Environ 1 h 15",
   intro: `<p>Ton patron peut-il lire tes messages ? Interdire les tatouages ? Te renvoyer parce que tu as fait grève ? Le salarié obéit pendant son travail, mais il reste une <b>personne libre</b>.</p>`,
   sections: [
     { t: "La règle d'or", html: `<p class="def">Une restriction aux libertés doit être <b>justifiée</b> par la nature de la tâche à accomplir et <b>proportionnée</b> au but recherché (art. L1121-1 du Code du travail).</p>
@@ -132,7 +135,7 @@ ${T(["Effets", ""], [["Le contrat est <b>suspendu</b>", "Le salaire n'est pas ve
 
 const concurrence = {
   id: "droit-concurrence", subject: "droit", title: "Le droit de la concurrence",
-  programme: "Droit, Terminale STMG, thème 8 « Dans quel cadre et comment entreprendre ? » : l'encadrement des activités économiques par le droit de la concurrence.", duree: "Environ 1 h",
+  programme: "Droit, Terminale STMG, thème 8 « Dans quel cadre et comment entreprendre ? » : l'encadrement des activités économiques par le droit de la concurrence. Dans ton livre : chapitre 10.", duree: "Environ 1 h",
   intro: `<p>Deux boulangeries dans la même rue : c'est permis. Voler des clients grâce à de meilleures brioches : c'est même le jeu. Mais dire partout que l'autre a des rats, ou se mettre d'accord pour doubler les prix ? Là, l'arbitre siffle.</p>`,
   sections: [
     { t: "Le principe : la liberté", html: `<p><b>La liberté du commerce et de l'industrie</b>, reconnue depuis 1791, permet à chacun de créer une activité et d'attirer les clients des autres. Perdre un client n'est donc pas, en soi, un dommage injuste.</p>
@@ -160,7 +163,7 @@ const concurrence = {
 
 const entreprendre = {
   id: "droit-entreprise", subject: "droit", title: "L'entreprise individuelle et la société",
-  programme: "Droit, Terminale STMG, thème 8 : l'entreprise individuelle, l'EURL, la société commerciale, la société coopérative.", duree: "Environ 1 h 30",
+  programme: "Droit, Terminale STMG, thème 8 : l'entreprise individuelle, l'EURL, la société commerciale, la société coopérative. Dans ton livre : chapitre 9.", duree: "Environ 1 h 30",
   intro: `<p>Miora fait des gâteaux magnifiques. Elle veut en vivre. Seule ou avec sa cousine ? Et si l'affaire coule, peut-on lui prendre sa maison ? Avant le four, il faut choisir une <b>forme juridique</b>.</p>`,
   sections: [
     { t: "Seul : l'entreprise individuelle", html: `<p>Dans l'<b>entreprise individuelle (EI)</b>, l'entrepreneur et l'entreprise sont <b>une seule personne</b> juridique. Les formalités sont simples et aucun capital n'est exigé.</p>
@@ -192,7 +195,7 @@ ${T(["Société", "Repères"], [["<b>SARL</b>", "2 à 100 associés, un gérant 
 
 const partenariats = {
   id: "droit-partenariats", subject: "droit", title: "Les partenariats contractuels",
-  programme: "Droit, Terminale STMG, thème 8 : les partenariats contractuels (contrat d'entreprise et sous-traitance, contrat de franchise).", duree: "Environ 45 minutes",
+  programme: "Droit, Terminale STMG, thème 8 : les partenariats contractuels (contrat d'entreprise et sous-traitance, contrat de franchise). Dans ton livre : chapitre 11.", duree: "Environ 45 minutes",
   intro: `<p>Deux restaurants identiques, dans deux villes : même enseigne, même recette, même uniforme. Pourtant, ils appartiennent à deux patrons différents. Comment est-ce possible ? Grâce à un <b>contrat de franchise</b>.</p>`,
   sections: [
     { t: "Pourquoi un partenaire ?", html: `<p>Une entreprise peut tout faire elle-même ou <b>contracter</b> avec une autre pour gagner du temps, un savoir-faire, une notoriété ou un territoire. Chacune reste <b>juridiquement indépendante</b> : ce n'est ni une fusion ni un contrat de travail.</p>`, autrement: "On s'allie, mais chacun garde sa maison et ses clés." },
