@@ -74,9 +74,21 @@ export default {
       t: 'Les sanctions de l\'inexécution',
       html: `<p>Si l'une des parties n'exécute pas son obligation, ou l'exécute mal, l'autre peut choisir parmi les sanctions de l'article 1217 du Code civil :</p>
 <div class="steps five"><div>Suspendre<span>sa propre prestation (exception d'inexécution)</span></div><div>Forcer<span>l'exécution en nature</span></div><div>Réduire<span>le prix</span></div><div>Résoudre<span>le contrat</span></div><div>Réparer<span>les conséquences (dommages et intérêts)</span></div></div>
-<p>Les sanctions qui ne sont pas incompatibles peuvent être <b>cumulées</b> ; des dommages et intérêts peuvent toujours s'y ajouter. Le plus souvent, il faut d'abord adresser une <b>mise en demeure</b> au débiteur, c'est-à-dire une demande officielle d'exécuter (art. 1221, 1223, 1226).</p>
+<p>Les sanctions qui ne sont pas incompatibles peuvent être <b>cumulées</b> ; des dommages et intérêts peuvent toujours s'y ajouter. Le plus souvent, il faut d'abord adresser une <b>mise en demeure</b> au débiteur, c'est-à-dire une demande officielle d'exécuter (art. 1221, 1223, 1226). Exception : pour <b>suspendre sa propre prestation</b>, elle n'est pas obligatoire, même si elle reste une bonne preuve (art. 1219 ; Cour de cassation, 3e chambre civile, 18 septembre 2025). Mais l'inexécution doit être suffisamment grave.</p>
 <p>La résolution peut résulter d'une <b>clause résolutoire</b> prévue au contrat (art. 1225), d'une notification du créancier en cas d'inexécution suffisamment grave (art. 1226) ou d'une décision du juge (art. 1227).</p>`,
-      autrement: 'Si l\'autre ne tient pas sa promesse, tu as 5 réponses possibles : arrêter toi aussi, l\'obliger à faire, payer moins, annuler le contrat pour l\'avenir, ou demander de l\'argent pour réparer ton préjudice.',
+      autrement: 'Si l\'autre ne tient pas sa promesse, tu as 5 réponses possibles : arrêter toi aussi, l\'obliger à faire, payer moins, mettre fin au contrat, ou demander de l\'argent pour réparer ton préjudice.',
+    },
+    {
+      t: 'Comment un contrat prend fin',
+      html: `<p>Le plus simple : chacun a fait ce qu'il devait, ou la date prévue est arrivée. Sinon, quatre mots se ressemblent. Pose-toi une question : <b>que devient le passé ?</b></p>
+<table><thead><tr><th>Mot</th><th>Quand ?</th><th>Le passé</th></tr></thead><tbody>
+<tr><td><b>Nullité</b></td><td>Le contrat était mal formé dès le départ (art. 1178).</td><td>Effacé : chacun rend ce qu'il a reçu.</td></tr>
+<tr><td><b>Rétractation</b></td><td>La loi laisse un délai pour changer d'avis, sans donner de raison. Ex. : 14 jours après un achat en ligne, sauf exceptions.</td><td>Effacé : retour du produit, remboursement.</td></tr>
+<tr><td><b>Résolution</b></td><td>Une partie n'a pas exécuté, et c'est assez grave (art. 1224).</td><td>Le plus souvent, on rend ce qui n'a servi à rien (art. 1229).</td></tr>
+<tr><td><b>Résiliation</b></td><td>Le contrat dure dans le temps : téléphone, loyer, abonnement.</td><td>Conservé : on s'arrête pour l'avenir. Les mois utilisés restent dus.</td></tr>
+</tbody></table>
+<p>Un contrat <b>à durée indéterminée</b> peut toujours être résilié, avec un délai de préavis (art. 1211). Un contrat <b>à durée déterminée</b> va en principe jusqu'à son terme (art. 1212).</p>`,
+      autrement: 'Nullité : le gâteau était raté dès la recette. Rétractation : tu rends le gâteau, tu as changé d\'avis. Résolution : le pâtissier n\'a pas livré. Résiliation : tu arrêtes l\'abonnement, mais les gâteaux déjà mangés sont à payer.',
     },
   ],
   defs: [
@@ -91,6 +103,9 @@ export default {
     ['Force obligatoire', 'Le contrat légalement formé s\'impose aux parties comme une loi (art. 1103).'],
     ['Effet relatif', 'Le contrat ne crée d\'obligations qu\'entre les parties (art. 1199).'],
     ['Force majeure', 'Événement échappant au contrôle du débiteur, imprévisible et irrésistible, qui l\'empêche d\'exécuter (art. 1218).'],
+    ['Résiliation', 'Fin d\'un contrat pour l\'avenir seulement : ce qui a déjà été exécuté est conservé.'],
+    ['Résolution', 'Fin du contrat à cause d\'une inexécution suffisamment grave (art. 1224).'],
+    ['Rétractation', 'Droit de changer d\'avis pendant un délai fixé par la loi, sans donner de raison.'],
     ['Mise en demeure', 'Demande officielle adressée au débiteur pour qu\'il exécute son obligation.'],
   ],
   fiche: {
@@ -105,6 +120,7 @@ export default {
     retenir: 'Un contrat valablement formé s\'impose aux parties comme une loi ; s\'il est mal formé, il peut être annulé ; s\'il est mal exécuté, le créancier dispose de cinq sanctions.',
     pieges: [
       'Ne confonds pas nullité (problème à la formation) et résolution (problème à l\'exécution).',
+      'Résiliation : pour l\'avenir seulement. Nullité : le contrat est effacé.',
       'Le dol suppose une intention de tromper ; l\'erreur, non.',
       'Un mineur peut conclure seul des actes courants : tous ses contrats ne sont pas nuls.',
     ],
@@ -137,6 +153,7 @@ export default {
     { q: 'Que signifie la force obligatoire du contrat ?', o: ['Le contrat s\'impose aux parties comme une loi', 'Le contrat oblige aussi les tiers', 'Le juge peut toujours modifier le contrat'], a: 0, e: 'Art. 1103 : les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits. Le contrat n\'oblige pas les tiers (effet relatif, art. 1199).', n: 'Force obligatoire' },
     { q: 'Ton client ne te paie pas. Tu arrêtes de lui livrer la marchandise prévue. Quelle sanction utilises-tu ?', o: ['La résolution', 'L\'exception d\'inexécution', 'La nullité'], a: 1, e: 'Suspendre sa propre prestation tant que l\'autre n\'exécute pas la sienne, c\'est l\'exception d\'inexécution (art. 1217 et 1219).', n: 'Sanctions de l\'inexécution' },
     { q: 'Dans un contrat d\'adhésion, une clause crée un déséquilibre significatif. Elle est…', o: ['réputée non écrite', 'sans effet sur le contrat', 'la cause de la nullité de tout le contrat'], a: 0, e: 'Art. 1171 : la clause est réputée non écrite. Elle disparaît, mais le reste du contrat s\'applique.', n: 'Clauses abusives' },
+    { q: 'Tu arrêtes ton forfait de téléphone après huit mois. Les huit mois payés ne sont pas remboursés. C\'est…', o: ['une résiliation', 'une nullité', 'une rétractation'], a: 0, e: 'Le contrat s\'arrête pour l\'avenir ; ce qui a servi reste dû.', n: 'Fin du contrat' },
     { q: 'Un événement imprévisible, irrésistible et extérieur au débiteur l\'empêche définitivement d\'exécuter. C\'est…', o: ['l\'imprévision', 'la force majeure', 'un dol'], a: 1, e: 'C\'est la force majeure (art. 1218) : le contrat est résolu de plein droit et le débiteur ne doit pas de dommages et intérêts. L\'imprévision concerne une exécution devenue excessivement onéreuse, pas impossible.', n: 'Force majeure et imprévision' },
   ],
   game: {

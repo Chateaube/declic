@@ -316,7 +316,7 @@ export const META = {
  "droit-contrat": {
   "title": "Le contrat : formation et exécution",
   "duree": "Environ 2 h",
-  "nq": 8,
+  "nq": 9,
   "file": "droit-contrat.js"
  },
  "droit-responsabilite": {
