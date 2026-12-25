@@ -475,6 +475,7 @@ tr.rec td{background:color-mix(in srgb,var(--peche) 40%,var(--card))}
 .ch-meta{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
 .ch-info{position:relative}.ch-info>summary{list-style:none}.ch-info>summary::-webkit-details-marker{display:none}
 .ch-info[open] .card{position:absolute;z-index:20;left:0;top:calc(100% + 6px);width:min(420px,86vw);box-shadow:0 10px 30px rgba(0,0,0,.15)}
+@media(max-width:600px){.ch-info{position:static}.chap-head{position:relative}.ch-info[open] .card{left:8px;right:8px;width:auto;top:100%}}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 0}
 .steps a{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:48px}
 .steps a[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}

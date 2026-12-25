@@ -364,7 +364,7 @@ export const META = {
  "eco-etat": {
   "title": "L'intervention de l'État dans l'économie",
   "duree": "Environ 1 h",
-  "nq": 8,
+  "nq": 10,
   "file": "economie-tle.js"
  },
  "eco-defaillances": {
