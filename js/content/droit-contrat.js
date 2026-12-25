@@ -36,7 +36,7 @@ export default {
 <h4>2. La capacité</h4>
 <p>Toute personne peut contracter, sauf en cas d'incapacité prévue par la loi (art. 1145). Sont incapables de contracter les <b>mineurs non émancipés</b> et les <b>majeurs protégés</b> (art. 1146). Un mineur peut toutefois accomplir seul les <b>actes courants</b> autorisés par la loi ou l'usage, conclus à des conditions normales (art. 1148) : acheter un sandwich, un livre, un ticket de cinéma.</p>
 <h4>3. Un contenu licite et certain</h4>
-<p>Le contrat ne peut déroger à l'ordre public, ni par ses stipulations, ni par son but (art. 1162). La prestation doit être possible et déterminée ou déterminable (art. 1163).</p>
+<p>Le contrat ne peut déroger à l'ordre public, ni par ses stipulations, ni par son but (art. 1162). La prestation doit être possible et déterminée ou déterminable (art. 1163). Dans un contrat à titre onéreux, la contrepartie ne doit être ni <b>illusoire</b> ni <b>dérisoire</b> (art. 1169) : vendre une maison 1 € n'est pas, en principe, une vraie vente.</p>
 <p><b>La forme</b> : en principe, le contrat est valable par le seul échange des consentements (<b>consensualisme</b>, art. 1172). Certains contrats exigent cependant une forme particulière (contrats solennels, comme la donation, qui doit être faite devant notaire). Attention à la <b>preuve</b> : pour un acte juridique portant sur une somme supérieure à 1 500 €, un écrit est en principe exigé (art. 1359).</p>`,
       autrement: 'Pour qu\'un contrat tienne, retiens les 3 « C » : un Consentement sans vice (pas d\'erreur, pas de tromperie, pas de menace), la Capacité de contracter et un Contenu légal et précis.',
     },

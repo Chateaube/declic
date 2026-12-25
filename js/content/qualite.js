@@ -6,6 +6,7 @@
 const MAJ_SVT = '2026-12-20';
 export const QUALITE = {
   default: { maj: '2026-12-20', relu: null },
+  'droit-libertes': { maj: '2026-12-25', relu: null },
   'droit-contrat': { maj: '2026-12-25', relu: null },
   'droit-contrat-travail': { maj: '2026-12-25', relu: null },
   'sgn1-activite': { maj: '2026-12-23', relu: null },
