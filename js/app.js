@@ -12,6 +12,7 @@ import { INTERACTIFS } from './interactifs.js';
 import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
 import { GO } from './content/grand-oral.js';
 import { ETLV } from './content/etlv-stmg.js';
+import { ESP } from './content/espagnol.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
@@ -279,7 +280,7 @@ function pageMatieres() {
   <div class="grid3">${SUBJECTS.filter((s) => s.filiere === S.filiere).map((s) => {
     const ready = s.chapitres.filter((c) => c.id).length;
     return `<a class="scard" href="#matiere-${s.id}" style="--c:${subjColor(s)}"><span class="sicon">${icon(s.icon)}</span><b>${esc(s.nom)}</b><span class="muted small">${s.chapitres.length} chapitres · ${ready} disponible${ready > 1 ? 's' : ''}</span></a>`;
-  }).join('')}${S.filiere !== 'stmg1' ? `<a class="scard" href="#philo" style="--c:var(--corail)"><span class="sicon">${icon('brain')}</span><b>Philosophie</b><span class="muted small">${S.filiere === 'stmg' ? 7 : 17} notions · méthode · sujets guidés</span></a>` : ''}${S.filiere === 'generale' ? `<a class="scard" href="#fiches-methode--anglais-oral" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>Anglais</b><span class="muted small">L'épreuve, l'oral, ton niveau</span></a>` : ''}${S.filiere.startsWith('stmg') ? `<a class="scard" href="#etlv" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>ETLV (anglais)</b><span class="muted small">Les axes reliés aux chapitres de STMG</span></a>` : ''}</div>`;
+  }).join('')}${S.filiere !== 'stmg1' ? `<a class="scard" href="#philo" style="--c:var(--corail)"><span class="sicon">${icon('brain')}</span><b>Philosophie</b><span class="muted small">${S.filiere === 'stmg' ? 7 : 17} notions · méthode · sujets guidés</span></a>` : ''}${S.filiere === 'generale' ? `<a class="scard" href="#fiches-methode--anglais-oral" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>Anglais</b><span class="muted small">L'épreuve, l'oral, ton niveau</span></a>` : ''}<a class="scard" href="#espagnol" style="--c:var(--corail)"><span class="sicon">${icon('compass')}</span><b>Espagnol</b><span class="muted small">${ESP.annees[S.filiere === 'stmg1' ? '1re' : 'Tle'].length} leçons · oral · écrit</span></a>${S.filiere.startsWith('stmg') ? `<a class="scard" href="#etlv" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>ETLV (anglais)</b><span class="muted small">Les axes reliés aux chapitres de STMG</span></a>` : ''}</div>`;
   $$('.seg button').forEach((b) => b.onclick = async () => { S.filiere = b.dataset.f; lsSet('filiere', S.filiere); if (S.user && S.profile) { S.profile.filiere = S.filiere; try { await S.store.updateProfile({ filiere: S.filiere }); } catch (e) { /* non bloquant */ } } pageMatieres(); });
 }
 
@@ -533,6 +534,34 @@ function pageEtlv(open) {
   $$('[data-en]').forEach((b) => b.onclick = (e) => { e.preventDefault(); speakEn(b.dataset.en); });
   if (om) setTimeout(() => $('#ax-' + om[1] + '-' + om[2])?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   $$('[data-ep]').forEach((t) => t.oninput = () => { pr[t.dataset.ep] = t.value; lsSet(kb, pr); });
+}
+
+// Espagnol (LVB) : une page, deux années, une leçon par axe évalué
+function pageEspagnol(open) {
+  const om = /^(1re|Tle)-(\d)$/.exec(open || ''), an = om ? om[1] : lsGet('esp-annee', S.filiere === 'stmg1' ? '1re' : 'Tle') === '1re' ? '1re' : 'Tle', E = ESP.epreuve[an];
+  const sp = canSpeak() ? (t) => `<button class="listen" data-es="${esc(t)}" aria-label="Écouter en espagnol" title="Écouter en espagnol">🔊</button>` : () => '';
+  const axe = (a) => `<details class="card etlv-axe" id="es-${an}-${a.n}" ${om && +om[2] === a.n ? 'open' : ''}><summary><span class="etlv-n">${a.n}</span><span><b>${esc(a.fr)}</b><br><i lang="es" class="small">${esc(a.es)}</i><br><span class="pill small">${esc(a.tag)}</span></span></summary>
+    <p lang="es"><b>${esc(a.q)}</b></p>
+    <div class="etlv-lecon"><p class="pill">📖 Lección</p><h3 lang="es">${esc(a.titre)}</h3><div lang="es" class="etlv-txt">${a.texte.map((p) => `<p>${esc(p)} ${sp(p)}</p>`).join('')}</div>
+    <h4>¿Has entendido?</h4><ol lang="es" class="etlv-q">${a.qs.map(([q, r]) => `<li>${esc(q)}<details><summary>Ver la respuesta</summary><p>${esc(r)}</p></details></li>`).join('')}</ol></div>
+    <h3>Vocabulario</h3><div class="tbl"><table class="etlv-voc"><tbody>${a.voc.map(([e, f]) => `<tr><td lang="es"><b>${esc(e)}</b> ${sp(e.replace(/ \/ /g, ', '))}</td><td>${esc(f)}</td></tr>`).join('')}</tbody></table></div>
+    ${a.oral ? `<details class="etlv-mod"><summary><b>🎤 Un modèle d'oral : comparer deux documents</b></summary><p class="small muted">Documents imaginés. Ne l'apprends pas par cœur : garde la construction.</p>${a.oral.map((x, i) => `<p lang="es"><b>${i + 1}.</b> ${esc(x)} ${sp(x)}</p>`).join('')}</details>` : ''}
+    <h3>À toi d'écrire</h3><p lang="es">${esc(a.sujet)}</p><label class="field"><span class="small muted">Écris environ dix lignes avant de regarder le modèle. Ton texte reste sur cet appareil.</span><textarea lang="es" rows="5" data-ese="${an}-${a.n}"></textarea></label>
+    <details class="etlv-mod"><summary><b>✍️ Voir un modèle</b></summary><p lang="es">${esc(a.modele)} ${sp(a.modele)}</p></details>
+    <p class="small"><b>D'autres exemples à connaître :</b> <span lang="es">${a.autres.map(esc).join(' · ')}</span></p></details>`;
+  main().innerHTML = `<section class="page-head"><h1>${icon('compass')} Espagnol</h1><p class="lead">Un texte court par axe, du vocabulaire, un modèle d'oral et un modèle d'écrit. Choisis un axe et prends vingt minutes.</p></section>
+  <div class="seg" role="tablist">${[['1re', 'Première'], ['Tle', 'Terminale']].map(([k, t]) => `<button role="tab" aria-selected="${k === an}" data-esa="${k}">${t}</button>`).join('')}</div>
+  <section class="card" style="margin-top:12px"><h2>${icon('target')} ${esc(E.t)} : ton épreuve</h2><ol class="go-steps">${E.l.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol><p class="small muted">${esc(E.note)}</p></section>
+  <section class="card" style="margin-top:12px"><h2>${icon('book')} Les leçons, axe par axe</h2><div class="etlv-axes">${ESP.annees[an].map(axe).join('')}</div></section>
+  <section class="card" style="margin-top:12px"><h2>${icon('pen')} La grammaire qui rapporte</h2>${ESP.gram.map(([t, r, x, q, c]) => `<details class="etlv-mod"><summary><b>${esc(t)}</b></summary><p>${esc(r)}</p><p lang="es"><i>${esc(x)}</i> ${sp(x)}</p><p><b>À toi :</b> ${esc(q)}</p><details><summary class="small">Voir la réponse</summary><p>${esc(c)}</p></details></details>`).join('')}</section>
+  <section class="card" style="margin-top:12px"><h2>Phrases utiles</h2><div class="etlv-ph">${ESP.phrases.map(([t, l]) => `<div><h3>${esc(t)}</h3><ul lang="es">${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>
+  <section class="card" style="margin-top:12px"><h2>⚠️ Les pièges classiques</h2><ul>${ESP.pieges.map(([a, b]) => `<li><b>${esc(a)}</b> : ${esc(b)}</li>`).join('')}</ul></section>
+  <p class="small muted">${esc(ESP.manuels)}</p><p class="small muted">Pas encore relu par un enseignant. Sources : ${ESP.sources.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</p>`;
+  $$('[data-esa]').forEach((b) => b.onclick = () => { lsSet('esp-annee', b.dataset.esa); pageEspagnol(); });
+  $$('[data-es]').forEach((b) => b.onclick = (e) => { e.preventDefault(); speakEn(b.dataset.es, 'es', 'es-ES'); });
+  const k = 'esp-textes-' + (S.user?.id || 'anon'), D = lsGet(k, {}) || {};
+  $$('[data-ese]').forEach((t) => { t.value = D[t.dataset.ese] || ''; t.oninput = () => { D[t.dataset.ese] = t.value; lsSet(k, D); }; });
+  if (om) setTimeout(() => $('#es-' + om[1] + '-' + om[2])?.scrollIntoView({ block: 'start' }), 80);
 }
 
 function pageGrandOral() {
@@ -886,12 +915,12 @@ function bestVoice() {
 }
 try { if (canSpeak()) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } } catch (e) { /* rien */ }
 // Lecture en anglais (ETLV)
-function speakEn(txt) {
+function speakEn(txt, lg = 'en', loc = 'en-GB') {
   if (!canSpeak()) return;
   try {
     speechSynthesis.cancel();
-    const V = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)), v = V.find((x) => /en-GB/i.test(x.lang) && /natural|premium|enhanced|google/i.test(x.name)) || V.find((x) => /en-GB/i.test(x.lang)) || V[0];
-    const u = new SpeechSynthesisUtterance(String(txt)); u.lang = v?.lang || 'en-GB'; if (v) u.voice = v; u.rate = 0.9; speechSynthesis.speak(u);
+    const V = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lg)), v = V.find((x) => x.lang.replace('_', '-') === loc && /natural|premium|enhanced|google/i.test(x.name)) || V.find((x) => x.lang.replace('_', '-') === loc) || V[0];
+    const u = new SpeechSynthesisUtterance(String(txt)); u.lang = v?.lang || loc; if (v) u.voice = v; u.rate = 0.9; speechSynthesis.speak(u);
   } catch (e) { /* lecture indisponible */ }
 }
 function speak(txt) {
@@ -1702,7 +1731,7 @@ function pageReserve() {
   <p class="small muted">${INSCRIPTION_LIBRE ? 'Pour créer ton compte, demande le code de ta classe à ton professeur ou à la vie scolaire.' : 'Ton identifiant et ton mot de passe te sont donnés par ton établissement.'}</p>${demoBtns()}`);
   bindEnt(); bindDemo();
 }
-const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   TIMERS.forEach(clearInterval); TIMERS = []; hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }
   let h = decodeURIComponent(location.hash.slice(1));
@@ -1720,6 +1749,7 @@ function route() {
   else if (h.startsWith('suivi--')) { page = 'suivi-eleve'; arg = h.slice(7); }
   else if (h.startsWith('fiches-methode--')) { page = 'fiches-methode'; arg = h.slice(16); }
   else if (h === 'philo' || h.startsWith('philo--')) { page = 'philo'; arg = h.slice(7); }
+  else if (h.startsWith('espagnol--')) { page = 'espagnol'; arg = h.slice(10); }
   else if (h.startsWith('etlv--')) { page = 'etlv'; arg = h.slice(6); }
   else if (h.startsWith('programme-')) { page = 'programme'; arg = h.slice(10); }
   else if (h.startsWith('carte-')) { page = 'carte'; arg = h.slice(6); }
@@ -1727,7 +1757,7 @@ function route() {
   else if (h.startsWith('epreuve-')) { page = 'epreuve'; arg = h.slice(8); }
   else if (h === 'dossiers' || h.startsWith('dossiers-')) { page = 'dossiers'; arg = h.slice(9); }
   if (page !== 'chapitre' || (S.guided && arg[0] !== S.guided.id)) { if (page !== 'chapitre') S.guided = null; }
-  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' ? 'matieres' : page === 'sans-panique' || page === 'apres-bac' || page === 'culture' || page === 'fiches-methode' || page === 'ia' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
+  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' || page === 'espagnol' ? 'matieres' : page === 'sans-panique' || page === 'apres-bac' || page === 'culture' || page === 'fiches-methode' || page === 'ia' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
   const OPEN = ['accueil', 'connexion', 'inscription', 'mdp-oublie', 'nouveau-mdp', 'qualite', 'sources'];
   if (RESERVE_ELEVES && !S.user && !OPEN.includes(page)) { pageReserve(); main().focus({ preventScroll: true }); return; }
   const need = page === 'chapitre' ? [arg[0]] : page === 'fiche' ? [arg] : page === 'recherche' ? Object.keys(META)
@@ -1751,6 +1781,7 @@ function route() {
   else if (page === 'suivi-eleve') pageEquipe('pageEleve', arg);
   else if (page === 'philo') pagePhilo(arg);
   else if (page === 'etlv') pageEtlv(arg);
+  else if (page === 'espagnol') pageEspagnol(arg);
   else (ROUTES[page] || notFound)(page === 'fiches-methode' ? arg : undefined);
   if (!h.includes('--') || !h.startsWith('chapitre-')) window.scrollTo(0, 0);
   else { const p = $('.tabs'); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView(); }
