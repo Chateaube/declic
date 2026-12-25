@@ -178,7 +178,7 @@ export const META = {
  "dr1-regle": {
   "title": "Le droit, ses fonctions et la règle de droit",
   "duree": "Environ 1 h 30",
-  "nq": 6,
+  "nq": 7,
   "file": "droit-1re.js"
  },
  "dr1-sources": {

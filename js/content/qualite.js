@@ -28,7 +28,7 @@ export const QUALITE = {
   'sgn1-temps': { maj: '2026-12-23', relu: null },
   'sgn1-outils': { maj: '2026-12-23', relu: null },
   'sgn1-risques': { maj: '2026-12-23', relu: null },
-  'dr1-regle': { maj: '2026-12-23', relu: null },
+  'dr1-regle': { maj: '2026-12-25', relu: null },
   'dr1-sources': { maj: '2026-12-23', relu: null },
   'dr1-litige': { maj: '2026-12-23', relu: null },
   'dr1-preuve': { maj: '2026-12-23', relu: null },
