@@ -110,3 +110,4 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - 26/12/2026 : Annabac SVT 2027 (Hatier) vu en extrait (sommaire p. 5-7 et quelques sujets). La page 4 manque : ANNABAC_SVT reste sur l'édition 2024 tant que le sommaire n'est pas complet.
 - 26/12/2026 : page 4 reçue : renvois Annabac SVT 2027 en ligne pour les chapitres 6 à 13 (`ed: 2027`). Chapitres 1 à 5 : attendre les pages 2-3 du sommaire.
 - 26/12/2026 : page `#automatismes` (automatismes.js, 5 séries, 52 questions sans QCM) pour l'épreuve anticipée de maths de 1re, deux voies. Programme de 1re de maths : BO 2 avril 2026 (nouveau) ; Terminale : 2019 encore en 2026-2027. Pas d'Annabac maths 1re STMG.
+- 26/12/2026 : l'école FOURNIT le descriptif de l'oral de français aux élèves : ne plus écrire qu'ils le constituent eux-mêmes.

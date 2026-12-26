@@ -277,7 +277,7 @@ function pagePhilo(arg) {
       <p><mark class="ph-m m4">Un exemple à réutiliser</mark> ${esc(n.ex)}</p><p class="small"><b>Déjà tombé :</b><br>${n.sujets.map(esc).join('<br>')}</p></details>`).join('')}</section>
   <section class="card"><h2>${icon('layers')} Les repères : des couples de mots qui débloquent</h2><p class="small muted">Quand tu ne sais pas quoi dire sur un sujet, cherche lequel de ces couples s'applique : il donne souvent le problème ou la troisième partie.</p>
     ${REPERES.map(([t, d, x]) => `<details class="ph-n"><summary><b>${esc(t)}</b></summary><p>${esc(d)}</p><p><mark class="ph-m m4">Exemple</mark> ${esc(x)}</p></details>`).join('')}</section>
-  <section class="card"><h2>${icon('user')} Si tu vas au rattrapage</h2><p>20 minutes de préparation, 10 minutes d'exposé au maximum, 10 minutes d'entretien au maximum. En candidat individuel, c'est toi qui prépares et apportes la liste de ce que tu as étudié${tech ? ' (les textes et les questions associées)' : ', avec l\'œuvre'}. Demande à ton professeur de la vérifier avant le mois de juin.</p></section>`;
+  <section class="card"><h2>${icon('user')} Si tu vas au rattrapage</h2><p>20 minutes de préparation, 10 minutes d'exposé au maximum, 10 minutes d'entretien au maximum. Apporte la liste de ce que tu as étudié${tech ? ' (les textes et les questions associées)' : ', avec l\'œuvre'}. Demande à ton professeur de la vérifier avant le mois de juin.</p></section>`;
   if (arg && $('#ph-' + arg)) setTimeout(() => $('#ph-' + arg).scrollIntoView(), 60);
 }
 function pageMatieres() {
