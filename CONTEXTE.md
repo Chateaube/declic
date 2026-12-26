@@ -112,3 +112,4 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - 26/12/2026 : page `#automatismes` (automatismes.js, 5 séries, 52 questions sans QCM) pour l'épreuve anticipée de maths de 1re, deux voies. Programme de 1re de maths : BO 2 avril 2026 (nouveau) ; Terminale : 2019 encore en 2026-2027. Pas d'Annabac maths 1re STMG.
 - 26/12/2026 : l'école FOURNIT le descriptif de l'oral de français aux élèves : ne plus écrire qu'ils le constituent eux-mêmes.
 - À FAIRE en mars 2027 au plus tard : demander aux professeurs de français de 1re les extraits et œuvres étudiés (descriptif de l'oral), puis créer les entraînements par œuvre.
+- 26/12/2026 : EPS : TOUS les candidats passent demi-fond (800 m) ET tennis de table. Pas de danse. Barèmes de temps à reconfirmer sur l'annexe 2 du BO du 26/2/2026.
