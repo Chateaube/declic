@@ -99,3 +99,4 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Format 2027 (MENE2622365N) : écrit d'une heure, une question. La page `#dossiers-emc` (1re) ne demande plus de liste pour le jury.
 - `francais-guides.js` : `fr-<id de fiche méthode>` (commentaire : Verlaine ; oral : Zola). Domaine public seulement.
 - Reste : maths STMG ch. 2-7, enseignement scientifique 6 ch., mercatique ch. 2-16, leçons d'EMC de 1re.
+- Les élèves passent toujours leurs évaluations en deux fois : programme de 1re en fin de 1re, programme de Terminale en fin de Terminale. Jamais tout en Terminale.

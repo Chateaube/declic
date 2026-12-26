@@ -477,7 +477,7 @@ function pageDossiers(arg) {
     const vus = (D.emcVus ||= {});
     el.innerHTML = `<section class="card"><h2>EMC, classe de 1re : plus de liste à remettre</h2>
       <p>À partir de la session 2027, l'évaluation des candidats individuels est un <b>écrit d'une heure</b> : une question sur le programme, sans document. Ta réponse doit contenir un <b>exemple</b>, les <b>valeurs</b> en jeu, <b>plusieurs positions</b> et <b>ton avis argumenté</b>.</p>
-      <p class="small">Tu peux être évalué en 1re puis en Terminale (coefficient 1 chacune), ou une seule fois en fin de Terminale sur les deux programmes (coefficient 2) : c'est choisi à l'inscription. <a href="https://www.education.gouv.fr/bo/2026/Hebdo35/MENE2622365N" target="_blank" rel="noopener">Texte officiel, septembre 2026</a></p>
+      <p class="small">En fin de 1re, la question porte seulement sur le programme de 1re (coefficient 1). Tu passeras une autre évaluation en Terminale, sur le programme de Terminale. <a href="https://www.education.gouv.fr/bo/2026/Hebdo35/MENE2622365N" target="_blank" rel="noopener">Texte officiel, septembre 2026</a></p>
       <p class="row-btns"><a class="btn" href="#matiere-emc">Leçons d'EMC de Terminale</a></p></section>
       <section class="card"><h2>Ce qu'il faut savoir en 1re</h2><p>Thème : <b>${esc(EMC_1RE.theme)}</b>. Coche ce que tu sais expliquer avec un exemple.</p></section>
       ${EMC_1RE.rubriques.map((r, i) => `<section class="card"><h2>${i + 1}. ${esc(r.t)}</h2><p class="small muted">${esc(r.q)}</p>
