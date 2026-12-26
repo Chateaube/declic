@@ -115,3 +115,5 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - 26/12/2026 : EPS : TOUS les candidats passent demi-fond (800 m) ET tennis de table. Pas de danse. Barèmes de temps à reconfirmer sur l'annexe 2 du BO du 26/2/2026.
 - EPS, sources lues le 26/12/2026 : guides candidats session 2027 de Bordeaux (tennis de table media/76335, demi-fond media/76333 avec plan de 10 semaines). Format des matchs : « 2 sets gagnants » (Bordeaux 2027) ou « 2 sets » (Limoges) -> le site dit « sets de 11 points ». Livret SIEC 2027 (barèmes) : site fermé jusqu'au 4/1/2027, à relire pour confirmer les temps du 800 m.
 - Projet de l'utilisatrice : livrets imprimables pour les élèves (EPS, EMC, ETLV, autres à choisir).
+- 26/12/2026 : reçu deux « carnets EMC à plier » (1re et Tle, 20 pages A5, origine inconnue). Bon fond, mais décrivent l'ANCIEN oral de 30 min (l'épreuve 2027 est un écrit d'1 h, MENE2622365N) et budget 2027 périmé (adopté le 18/12/2026 par 49.3). Ne pas distribuer tels quels. Proposé : livrets EMC propres à DÉCLIC.
+- Rappel programmé le 4/1/2027 : relire le livret EPS du SIEC.
