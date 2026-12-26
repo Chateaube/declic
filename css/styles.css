@@ -611,7 +611,8 @@ u.cx-cause,u.cx-cons,u.cx-nuan,u.cx-illu{color:var(--c);text-decoration-thicknes
   .fc-mat{font-size:28px}.fc-head h1{font-size:24px}.fc-b{margin-top:7px}.fc-b h2{font-size:20px;margin-bottom:3px}
   .fc-step b{font-size:13px}.fc-step small{font-size:11px}.fc-bulle p{font-size:12px}.fc-bulle b{font-size:15px}.fc-ret{margin:8px 4px 4px;padding:6px 12px}.fc-ret-t{font-size:20px}
   .fc-dessin .fc-svg{max-height:78mm;width:auto;margin:0 auto}
-  .fc-long{font-size:11.3px;line-height:1.25}.fc-long .fc-dessin .fc-svg{max-height:60mm}.fc-long .fc-test{display:none}.fc-long .fc-bulle p{font-size:11.3px}
+  .fc{zoom:.97}.fc-src{display:inline-block;margin:2px 0 0;font-size:10px}
+  .fc-long{zoom:.91;font-size:11.8px;line-height:1.25}.fc-long .fc-dessin .fc-svg{max-height:60mm}.fc-long .fc-test{display:none}.fc-long .fc-bulle p{font-size:11.3px}
   .fc-b,.fc-bulle,.fc-ret{break-inside:avoid}.fc-idee,.fc-voc{break-inside:auto}.fc-b h2{break-after:avoid}
   #fc{display:none!important}
 }
@@ -675,3 +676,7 @@ main>.card{margin-bottom:12px}
 .gd-red{color:#1d2b22}
 @media print{.noprint{display:none!important}}
 .pl-cu{border-left:5px solid #e8962e}.pl-cas{border-left:5px solid #8b5fd0;margin-top:12px}.pl-sup{border-left:5px solid #2f8fc4;margin-top:12px}.pl-c+.pl-c{border-top:1px solid var(--line,#e6e0f0);margin-top:14px;padding-top:10px}
+
+.orig{margin-top:18px}.orig h2{font-size:1.05rem;margin:0 0 8px}.orig-b{display:inline-block;margin:0 0 8px;padding:5px 12px;border-radius:12px;background:var(--lav,#ece8fb);color:#2b2350;font-weight:700}.orig ul{margin:0 0 8px;padding-left:18px}.orig li{margin:4px 0;overflow-wrap:anywhere}
+.errata{margin:0 0 12px}.errata summary{cursor:pointer}.errata ul{margin-top:10px}.errata li{margin:8px 0}.er-ok{color:var(--ok,#1f7a45);font-weight:700}
+@media (max-width:480px){.tbl th,.tbl td{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:9 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;overflow-wrap:break-word}}

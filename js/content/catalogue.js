@@ -709,6 +709,126 @@ export const META = {
   "nq": 8,
   "file": "hg-tle.js"
  },
+ "hist-totalitarismes": {
+  "title": "Les régimes totalitaires",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "hg-hist-1.js"
+ },
+ "hist-seconde-guerre": {
+  "title": "La Seconde Guerre mondiale",
+  "duree": "Environ 2 h",
+  "nq": 7,
+  "file": "hg-hist-1.js"
+ },
+ "hist-bipolarisation": {
+  "title": "Bipolarisation et émergence du tiers-monde",
+  "duree": "Environ 1 h 45",
+  "nq": 6,
+  "file": "hg-hist-1.js"
+ },
+ "hist-france-monde": {
+  "title": "La France : une nouvelle place dans le monde",
+  "duree": "Environ 1 h 45",
+  "nq": 6,
+  "file": "hg-hist-1.js"
+ },
+ "hist-chocs-petroliers": {
+  "title": "Les changements économiques des années 1970 et 1980",
+  "duree": "Environ 1 h 15",
+  "nq": 5,
+  "file": "hg-hist-2.js"
+ },
+ "hist-equilibres-politiques": {
+  "title": "La modification des grands équilibres politiques",
+  "duree": "Environ 1 h 30",
+  "nq": 5,
+  "file": "hg-hist-2.js"
+ },
+ "hist-france-1974-1988": {
+  "title": "La France de 1974 à 1988 : un tournant",
+  "duree": "Environ 1 h 15",
+  "nq": 5,
+  "file": "hg-hist-2.js"
+ },
+ "hist-puissances-1990": {
+  "title": "Nouveaux rapports de puissance depuis 1990",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "hg-hist-2.js"
+ },
+ "hist-construction-europeenne": {
+  "title": "La construction européenne",
+  "duree": "Environ 1 h 15",
+  "nq": 5,
+  "file": "hg-hist-2.js"
+ },
+ "hist-republique-francaise": {
+  "title": "La République française depuis les années 1990",
+  "duree": "Environ 1 h 15",
+  "nq": 5,
+  "file": "hg-hist-2.js"
+ },
+ "geo-mers-oceans": {
+  "title": "Mers et océans : au cœur de la mondialisation",
+  "duree": "Environ 1 h 45",
+  "nq": 6,
+  "file": "hg-geo.js"
+ },
+ "geo-dynamiques": {
+  "title": "Coopérations et tensions dans la mondialisation",
+  "duree": "Environ 1 h 45",
+  "nq": 5,
+  "file": "hg-geo.js"
+ },
+ "geo-union-europeenne": {
+  "title": "L'Union européenne dans la mondialisation",
+  "duree": "Environ 1 h 30",
+  "nq": 5,
+  "file": "hg-geo.js"
+ },
+ "geo-france-regions": {
+  "title": "La France et ses régions",
+  "duree": "Environ 1 h 15",
+  "nq": 5,
+  "file": "hg-geo.js"
+ },
+ "hgt-totalitarismes": {
+  "title": "Totalitarismes et Seconde Guerre mondiale",
+  "duree": "Environ 1 h 45",
+  "nq": 6,
+  "file": "hgt-tle.js"
+ },
+ "hgt-monde-1945": {
+  "title": "Du monde bipolaire au monde multipolaire",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "hgt-tle.js"
+ },
+ "hgt-france-1945": {
+  "title": "La France de 1945 à nos jours : une démocratie",
+  "duree": "Environ 1 h 45",
+  "nq": 6,
+  "file": "hgt-tle.js"
+ },
+ "hgt-mers-oceans": {
+  "title": "Mers et océans : au cœur de la mondialisation",
+  "duree": "Environ 1 h 15",
+  "nq": 5,
+  "file": "hgt-tle.js"
+ },
+ "hgt-territoires-integres": {
+  "title": "Des territoires inégalement intégrés dans la mondialisation",
+  "duree": "Environ 1 h 15",
+  "nq": 5,
+  "file": "hgt-tle.js"
+ },
+ "hgt-influence-france": {
+  "title": "Les lieux de l'influence française dans la mondialisation",
+  "duree": "Environ 1 h 15",
+  "nq": 6,
+  "file": "hgt-tle.js"
+ },
  "pc-cinetique": {
   "title": "Modélisation macroscopique de l'évolution d'un système",
   "duree": "Environ 2 h",

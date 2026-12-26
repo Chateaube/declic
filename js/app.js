@@ -7,6 +7,8 @@ import { createStore, RUBRIQUES } from './store.js';
 import { CHAPTERS, META, loadChapters, SUBJECTS, FILIERES, subjectOf } from './content/subjects.js';
 import { SCHEMAS, GAMES } from './widgets.js';
 import { QUALITE, SOURCES_OFFICIELLES } from './content/qualite.js';
+import { origine } from './content/origine.js';
+import { ERRATA } from './content/errata.js';
 import { SPECIALITES, EMC_1RE, SGN_CHAMPS } from './dossiers.js';
 import { INTERACTIFS } from './interactifs.js';
 import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
@@ -323,6 +325,7 @@ function pageMatiere(id) {
   <div class="row-btns" style="margin:12px 0">${s.chapitres.some((c) => c.id && META[c.id]?.nq) ? `<a class="btn" href="#examen-${s.id}">${icon('target')} Examen blanc chronométré</a>` : ''}${s.chapitres.some((c) => c.prog?.liens) ? `<a class="btn ghost" href="#carte-${s.id}">${icon('compass')} Carte des liens entre chapitres</a>` : ''}${s.filiere.startsWith('stmg') && s.id !== 'hgt' ? `<a class="btn ghost" href="#etlv">${icon('compass')} ETLV : la gestion en anglais</a>` : ''}${s.source || s.methodeEcrit ? `<a class="btn ghost" href="#epreuve-${s.id}">${icon('pen')} L'épreuve : méthode et sujets</a>` : ''}</div>
   ${s.auBac ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>${esc(s.auBacTitre || 'Au bac 2027 :')}</b> ${esc(s.auBac)}</p><p class="small" style="margin:6px 0 0"><a href="${s.auBacUrl}" target="_blank" rel="noopener">${esc(s.auBacLien || 'Texte officiel du 29 octobre 2026')} ↗</a>${s.auBacLien ? '' : ' · <a href="#grand-oral">Grand oral</a>'}</p></div>` : ''}
   ${s.fiches ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>Les bases à avoir :</b> ${s.fiches.map(([k, t]) => `<a href="#fiches-methode--${k}">${esc(t)}</a>`).join(' · ')}</p></div>` : ''}
+  ${errataBlock(s.id)}
   <ol class="chap-list">${s.chapitres.map((c, i) => c.id ? `<li><a href="#chapitre-${c.id}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${s.livre ? `Livre : ${esc(s.livre[i])}` : `${RUBRIQUES.length} rubriques`} · ${esc(META[c.id].duree)}</span></span>${ring(chapPct(c.id), 46)}</a></li>`
     : c.prog ? `<li><a href="#programme-${s.id}-${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${esc(c.prog.partie)}${c.prog.page ? ` · manuel p. ${c.prog.page}` : ''} · ${c.id ? 'chapitre complet' : 'programme et « Je sais… »'}</span></span>${ring(progPct(s.id, i + 1, c.prog), 46)}</a></li>`
     : `<li class="soon"><span><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">Bientôt disponible</span></span></span></li>`).join('')}</ol>
@@ -620,6 +623,22 @@ function qualiteBlock(id) {
       <p class="err" id="reperr" role="alert"></p><button class="btn">Envoyer</button></form></details>
   </section>`;
 }
+// Erreurs et points périmés du manuel de l'élève
+function errataBlock(sid) {
+  const e = ERRATA[sid]; if (!e) return '';
+  return `<details class="card orig errata" id="errata"><summary><b>⚠️ À corriger dans ton livre</b> <span class="small muted">${esc(e.livre)}</span></summary>
+    <ul>${e.faux.map(([o, l, j]) => `<li><b>${esc(o)}</b><br><span class="muted">Le livre :</span> ${esc(l)}<br><span class="er-ok">À retenir :</span> ${esc(j)}</li>`).join('')}</ul>
+    ${e.depuis ? `<p style="margin:0 0 4px"><b>Ce qui a changé depuis l'impression</b></p><ul>${e.depuis.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    <p class="small muted">Ton livre reste utile : même un bon manuel contient des coquilles, et l'actualité avance plus vite que lui. Tu en trouves une autre ? Signale-la en bas d'un chapitre.</p></details>`;
+}
+// D'où vient cette leçon : IA + ce qui a vraiment servi
+function origineBlock(c) {
+  const o = origine(c), li = (t, l) => (l?.length ? `<li><b>${t}</b> ${l.map(esc).join(' ; ')}</li>` : '');
+  return `<section class="card orig noprint"><h2>${icon('book')} D'où vient cette leçon ?</h2><p class="orig-b">${esc(o.badge)}</p><ul>
+    ${li('Programme :', o.prog && [o.prog])}${li('Cours :', o.profs)}${li('Livres :', o.livres)}${li('Autres sources :', o.autres)}${li('Plan :', o.plan && [o.plan])}</ul>
+    ${ERRATA[subjectOf(c.id).id] ? `<p class="small"><a href="#matiere-${subjectOf(c.id).id}">⚠️ Voir ce qui est à corriger dans ton livre</a></p>` : ''}
+    <p class="small muted">L'IA a rédigé cette leçon avec ses propres mots et ses propres exemples. Elle peut se tromper : si ton livre ou ton professeur dit autre chose, pose la question et signale-le ci-dessous.</p></section>`;
+}
 function bindQualite(id, tab) {
   const f = $('#repf'); if (!f) return;
   f.onsubmit = async (e) => {
@@ -636,7 +655,7 @@ function pageQualite() {
   main().innerHTML = `<section class="page-head"><h1>${icon('check')} Comment nos contenus sont faits</h1><p class="lead">DÉCLIC est un espace de révision du bac${AUTEUR ? ` créé par ${esc(AUTEUR)}` : ''}. Voici comment chaque chapitre est construit.</p></section>
   <div class="grid2">
     <section class="card"><h2>1. Le programme officiel d'abord</h2><p>Chaque chapitre part du programme publié au Bulletin officiel et des règles de l'épreuve de la session 2027 (notes de service de septembre 2026). Quand un livre n'est plus à jour sur l'examen, le site suit le texte officiel et le signale.</p></section>
-    <section class="card"><h2>2. Des livres de référence</h2><p>Nous nous appuyons sur des manuels et des livres de révision du bac, cités avec leur éditeur, leur année et les pages. Leur contenu est <b>reformulé</b>, jamais recopié. Les élèves n'ont besoin que de leur manuel : tout l'essentiel est sur le site.</p></section>
+    <section class="card"><h2>2. Des livres de référence</h2><p>Nous nous appuyons sur des manuels et des livres de révision du bac, cités avec leur éditeur, leur année et les pages. En bas de chaque leçon, « D'où vient cette leçon ? » dit ce qui a vraiment servi : ton livre, un autre livre, le cours du professeur ou le programme officiel seul. Leur contenu est <b>reformulé</b>, jamais recopié. Les élèves n'ont besoin que de leur manuel : tout l'essentiel est sur le site.</p></section>
     <section class="card"><h2>3. Rédaction et vérification</h2><p>Les cours, fiches, quiz, jeux et exercices sont rédigés avec l'aide d'un assistant d'intelligence artificielle, puis vérifiés : chaque page est testée, chaque fiche tient sur une page A4, les chiffres des exercices sont marqués « simplifiés » quand ils le sont.</p></section>
     <section class="card"><h2>4. La relecture par les enseignants</h2><p>Chaque chapitre indique s'il a été <b>relu par un enseignant</b>, et quand. Tant que ce n'est pas le cas, c'est écrit clairement. Si tu repères une erreur, utilise le bouton « Signaler une erreur » en bas du chapitre : l'équipe la corrige et met à jour la date.</p></section>
   </div>
@@ -712,7 +731,7 @@ function pageChapter(id, tab) {
   <section id="panel" class="panel"></section>
   <nav class="next-bar" aria-label="Suite">${prev ? `<a class="btn ghost" href="#chapitre-${id}--${prev}">← ${RUB[prev][0]}</a>` : '<span></span>'}
     ${nxt ? `<a class="btn" href="#chapitre-${id}--${nxt}">${RUB[nxt][0]} →</a>` : nc ? `<a class="btn" href="#chapitre-${nc.id}">Chapitre suivant : ${esc(nc.t)} →</a>` : `<a class="btn" href="#matiere-${s.id}">Retour aux chapitres →</a>`}</nav>
-  ${qualiteBlock(id)}`;
+  ${tab === 'cours' || tab === 'fiche' || tab === 'essentiel' ? origineBlock(c) : ''}${qualiteBlock(id)}`;
   refreshProgressUI(id);
   $('#favBtn').onclick = () => toggleFav(id);
   ({ essentiel: rEssentiel, guide: rGuide, cours: rCours, fiche: rFiche, carte: rCarte, schema: rSchema, quiz: rQuiz, oral: rOral, videos: rVideos, bac: rBac, methode: rMethode, plus: rPlus })[tab](c, $('#panel'));
@@ -830,7 +849,7 @@ function rCours(c, el) {
 
 function ficheOpts(c) {
   const s = subjectOf(c.id), num = s.chapitres.findIndex((x) => x.id === c.id) + 1;
-  return { matiere: s.nom, niveau: FILIERES[s.filiere].nom, num, source: s.manuel || '', maths: s.id === 'maths' || s.id === 'mathst' };
+  return { matiere: s.nom, niveau: FILIERES[s.filiere].nom, num, source: `Sources : ${origine(c).badge.replace('cours du professeur', 'cours').replace('ton livre', 'manuel').replace(/(autres )?livres de révision/, 'révision').replace('programme officiel', 'programme')}`, maths: s.id === 'maths' || s.id === 'mathst' };
 }
 function rFiche(c, el) {
   const F = c.fiche;
