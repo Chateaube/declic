@@ -43,6 +43,7 @@ pose('hgt-totalitarismes hgt-monde-1945 hgt-france-1945', { prog: HGT, plan: HGT
 pose('hgt-mers-oceans hgt-territoires-integres hgt-influence-france', { prog: HGT, autres: ['Sites officiels et organismes statistiques : chiffres 2025-2026'], plan: HGT_PLAN });
 pose('es-electricite', { prog: "Programme d'enseignement scientifique, Terminale (BO n° 25 du 22 juin 2023)", livres: ['Spécial Bac Maxi Compil Tle (Magnard), extrait'] });
 pose('emc-debat emc-opinion emc-participer emc-majorite emc-loi-europe emc-monde', { prog: "Programme d'EMC, Terminale (BO n° 24 du 13 juin 2024) et format de l'évaluation (BO n° 35 du 17 septembre 2026)", autres: ['Assemblée nationale et Vie publique : exemples de 2026'] });
+pose('emc1-solidarite emc1-femmes-hommes emc1-discriminations emc1-laicite emc1-nation-territoires emc1-memoire-defense', { prog: "Programme d'EMC, 1re (BO n° 24 du 13 juin 2024) et format de l'évaluation (BO n° 35 du 17 septembre 2026)", autres: ['Insee, Vie publique et textes officiels : chiffres et lois de 2026'] });
 
 const LIVRET = { mgt1: ['management', 'Management'], sgn1: ['sciences de gestion et numérique', 'SDGN'], dr1: ['droit et économie', 'Droit'], ec1: ['droit et économie', 'Économie'] };
 const GROUPE = { svt: 'Programme de SVT, spécialité de Terminale (' + BO19 + ')', maths: 'Programme de mathématiques, spécialité de Terminale (' + BO19 + ')', es: "Programme d'enseignement scientifique, Terminale (BO n° 25 du 22 juin 2023)" };

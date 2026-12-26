@@ -829,6 +829,42 @@ export const META = {
   "nq": 6,
   "file": "hgt-tle.js"
  },
+ "emc1-solidarite": {
+  "title": "La solidarité, un projet pour la Nation",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-1re.js"
+ },
+ "emc1-femmes-hommes": {
+  "title": "L'égalité entre les femmes et les hommes",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-1re.js"
+ },
+ "emc1-discriminations": {
+  "title": "Lutter contre les discriminations et le racisme",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-1re.js"
+ },
+ "emc1-laicite": {
+  "title": "La laïcité, une liberté pour tous",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-1re.js"
+ },
+ "emc1-nation-territoires": {
+  "title": "Une République, des territoires, une nationalité",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-1re.js"
+ },
+ "emc1-memoire-defense": {
+  "title": "Se souvenir et se défendre ensemble",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-1re.js"
+ },
  "emc-debat": {
   "title": "Débattre en démocratie : partis et société civile",
   "duree": "Environ 1 h",
