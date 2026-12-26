@@ -733,6 +733,42 @@ export const META = {
   "nq": 8,
   "file": "es-electricite.js"
  },
+ "es-climat-futur": {
+  "title": "Le climat du futur",
+  "duree": "Environ 1 h 30",
+  "nq": 10,
+  "file": "es-suite-1.js"
+ },
+ "es-deux-siecles": {
+  "title": "Deux siècles d'énergie électrique",
+  "duree": "Environ 1 h 15",
+  "nq": 10,
+  "file": "es-suite-1.js"
+ },
+ "es-choix-energie": {
+  "title": "Énergie, choix de développement et futur climatique",
+  "duree": "Environ 2 h",
+  "nq": 10,
+  "file": "es-suite-1.js"
+ },
+ "es-grille-evolution": {
+  "title": "L'évolution comme grille de lecture du monde",
+  "duree": "Environ 1 h 15",
+  "nq": 10,
+  "file": "es-suite-2.js"
+ },
+ "es-demographie": {
+  "title": "Les modèles démographiques",
+  "duree": "Environ 1 h 30",
+  "nq": 10,
+  "file": "es-suite-2.js"
+ },
+ "es-turing-ia": {
+  "title": "De la machine de Turing à l'intelligence artificielle",
+  "duree": "Environ 2 h",
+  "nq": 10,
+  "file": "es-suite-2.js"
+ },
  "hist-crise-1929": {
   "title": "L'impact de la crise de 1929",
   "duree": "Environ 1 h 15",

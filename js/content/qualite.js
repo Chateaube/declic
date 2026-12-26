@@ -104,6 +104,12 @@ export const QUALITE = {
   'pc-ondes': { maj: '2026-12-24', relu: null },
   'pc-lunette': { maj: '2026-12-24', relu: null },
   'pc-photons': { maj: '2026-12-24', relu: null },
+  'es-climat-futur': { maj: '2026-12-26', relu: null },
+  'es-deux-siecles': { maj: '2026-12-26', relu: null },
+  'es-choix-energie': { maj: '2026-12-26', relu: null },
+  'es-grille-evolution': { maj: '2026-12-26', relu: null },
+  'es-demographie': { maj: '2026-12-26', relu: null },
+  'es-turing-ia': { maj: '2026-12-26', relu: null },
   'es-evolution-humaine': { maj: '2026-12-20', relu: null },
 };
 ['svt-genetique', 'svt-diversification', 'svt-populations', 'svt-temps-roches', 'svt-passe-mouvemente', 'svt-plantes',

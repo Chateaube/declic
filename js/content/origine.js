@@ -41,6 +41,13 @@ pose('geo-union-europeenne geo-france-regions', { prog: HG, autres: ['Sites offi
 const HGT = `Programme d'histoire-géographie, Terminale technologique (${BO19})`, HGT_PLAN = 'Histoire-Géographie-EMC Tle STMG (Hachette, 2020), ton livre : ordre des chapitres seulement';
 pose('hgt-totalitarismes hgt-monde-1945 hgt-france-1945', { prog: HGT, plan: HGT_PLAN });
 pose('hgt-mers-oceans hgt-territoires-integres hgt-influence-france', { prog: HGT, autres: ['Sites officiels et organismes statistiques : chiffres 2025-2026'], plan: HGT_PLAN });
+const ES = "Programme d'enseignement scientifique, Terminale (BO n° 25 du 22 juin 2023)";
+pose('es-climat-futur', { prog: ES, autres: ['GIEC, sixième rapport (2021-2023)', 'Global Carbon Budget 2026'] });
+pose('es-deux-siecles', { prog: ES, autres: ['Banque mondiale : électricité à Madagascar (2026)'] });
+pose('es-choix-energie', { prog: ES, autres: ["SDES (2026), RTE (bilan 2025), OMS : chiffres"] });
+pose('es-grille-evolution', { prog: ES, autres: ['Institut Pasteur et revue scientifique (2006) : la peste résistante'] });
+pose('es-demographie', { prog: ES, autres: ["ONU, World Population Prospects 2024"] });
+pose('es-turing-ia', { prog: ES });
 pose('es-electricite', { prog: "Programme d'enseignement scientifique, Terminale (BO n° 25 du 22 juin 2023)", livres: ['Spécial Bac Maxi Compil Tle (Magnard), extrait'] });
 pose('emc-debat emc-opinion emc-participer emc-majorite emc-loi-europe emc-monde', { prog: "Programme d'EMC, Terminale (BO n° 24 du 13 juin 2024) et format de l'évaluation (BO n° 35 du 17 septembre 2026)", autres: ['Assemblée nationale et Vie publique : exemples de 2026'] });
 pose('emc1-solidarite emc1-femmes-hommes emc1-discriminations emc1-laicite emc1-nation-territoires emc1-memoire-defense', { prog: "Programme d'EMC, 1re (BO n° 24 du 13 juin 2024) et format de l'évaluation (BO n° 35 du 17 septembre 2026)", autres: ['Insee, Vie publique et textes officiels : chiffres et lois de 2026'] });

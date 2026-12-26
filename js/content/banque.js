@@ -2,6 +2,30 @@
 // a : un nombre (une seule réponse) ou un tableau (plusieurs réponses).
 // Elles s'ajoutent au quiz du chapitre et aux exemples à classer du jeu.
 export const BANQUE = {
+  'es-climat-futur': [
+    { q: "Quelles activités émettent des gaz à effet de serre ?", o: ["Brûler du charbon", "Élever des bovins", "Fabriquer du ciment", "Regarder les étoiles"], a: [0, 1, 2], e: "Le ciment libère le CO₂ du calcaire ; les bovins rejettent du méthane.", n: 'Sources' },
+    { q: "Comment améliore-t-on la confiance dans un modèle ?", o: ["En le comparant aux mesures", "En le testant sur les climats anciens", "En le comparant à d'autres modèles", "En supprimant les résultats gênants"], a: [0, 1, 2], e: "On ne trie pas les résultats pour qu'ils plaisent.", n: 'Validation' },
+    { q: "Le budget restant est de 200 Gt et on émet 40 Gt par an. Il dure…", o: ["5 ans", "8 000 ans", "160 ans", "50 ans"], a: 0, e: "200 ÷ 40 = 5.", n: 'Budget carbone' } ],
+  'es-deux-siecles': [
+    { q: "Quels objets contiennent des semi-conducteurs ?", o: ["Une LED", "Un panneau solaire", "Un processeur", "Une cuillère en acier"], a: [0, 1, 2], e: "L'acier est un conducteur ordinaire.", n: 'Semi-conducteurs' },
+    { q: "Un panneau de 2 m² reçoit 800 W/m². Rendement 20 %. Il fournit…", o: ["320 W", "1 600 W", "160 W", "32 W"], a: 0, e: "800 × 2 × 0,20 = 320 W.", n: 'Photovoltaïque' },
+    { q: "Que peut-on faire pour qu'une bobine produise une tension ?", o: ["Approcher un aimant", "Éloigner un aimant", "Faire tourner un aimant devant elle", "Laisser l'aimant immobile"], a: [0, 1, 2], e: "Il faut un mouvement.", n: 'Induction' } ],
+  'es-choix-energie': [
+    { q: "Quelles énergies sont bas carbone ?", o: ["L'éolien", "Le nucléaire", "L'hydraulique", "Le charbon"], a: [0, 1, 2], e: "Le charbon est la plus émettrice des quatre.", n: 'Choix' },
+    { q: "Une bouilloire de 2 000 W marche 6 minutes. Elle consomme…", o: ["0,2 kWh", "12 kWh", "2 kWh", "333 kWh"], a: 0, e: "6 min = 0,1 h ; 2 kW × 0,1 h = 0,2 kWh.", n: 'Unités' },
+    { q: "Quels critères comptent dans un choix énergétique ?", o: ["Le coût", "La santé", "Le climat", "La couleur du câble"], a: [0, 1, 2], e: "On croise plusieurs critères sérieux.", n: 'Choix' } ],
+  'es-grille-evolution': [
+    { q: "Quels gestes limitent la résistance aux antibiotiques ?", o: ["N'en prendre que sur ordonnance", "Se laver les mains", "Se faire vacciner", "En prendre pour un rhume"], a: [0, 1, 2], e: "Un rhume est dû à un virus.", n: 'Antibiotiques' },
+    { q: "Quelles structures témoignent de notre histoire évolutive ?", o: ["Le coccyx", "Le détour du nerf laryngé", "Le point aveugle de l'œil", "Une cicatrice"], a: [0, 1, 2], e: "Une cicatrice vient de ta vie, pas de tes ancêtres.", n: 'Anatomie' },
+    { q: "Une bactérie résistante double toutes les 20 minutes. Combien après 2 heures ?", o: ["64", "12", "6", "120"], a: 0, e: "2 h = 6 périodes : 2⁶ = 64.", n: 'Multiplication' } ],
+  'es-demographie': [
+    { q: "8 000 habitants, + 2 % par an. Dans 2 ans…", o: ["8 323", "8 320", "8 160", "8 640"], a: 0, e: "8 000 × 1,02² = 8 323,2.", n: 'Malthus' },
+    { q: "Que suppose le modèle de Malthus ?", o: ["Une natalité constante", "Une mortalité constante", "Des ressources sans limite", "Une baisse de la fécondité"], a: [0, 1, 2], e: "C'est justement ce qui le rend irréaliste à long terme.", n: 'Malthus' },
+    { q: "Une population passe de 1 200 à 900. La variation relative est…", o: ["−25 %", "−300", "−33 %", "+25 %"], a: 0, e: "−300 ÷ 1 200 = −0,25.", n: 'Variations' } ],
+  'es-turing-ia': [
+    { q: "Lesquels sont programmables ?", o: ["Un smartphone", "Un ordinateur", "L'ordinateur de bord d'une voiture", "Un marteau"], a: [0, 1, 2], e: "Un programme ou un fabricant peut changer leur comportement.", n: 'Objets numériques' },
+    { q: "Sur 1 000 courriels, 200 sont indésirables. Le filtre en bloque 180, et bloque aussi 40 messages normaux. Parmi les bloqués, la part d'indésirables est…", o: ["environ 82 %", "90 %", "18 %", "20 %"], a: 0, e: "180 ÷ (180 + 40) ≈ 0,82.", n: 'Bayes' },
+    { q: "Quels problèmes une IA peut-elle poser ?", o: ["Reproduire des discriminations", "Menacer la vie privée", "Affirmer des choses fausses", "Supprimer la gravité"], a: [0, 1, 2], e: "Les données et l'usage comptent autant que le calcul.", n: 'Éthique' } ],
   'es-biodiversite': [
     { q: "Quels critères définissent une crise biologique ?", o: ["Une disparition rapide à l'échelle géologique", "Une disparition à l'échelle mondiale", "Une forte chute de la biodiversité", "La disparition d'une seule espèce"], a: [0, 1, 2], e: "La disparition d'une espèce isolée est une extinction ordinaire.", n: 'Crises biologiques' },
     { q: "Quelles sont des causes humaines du déclin actuel de la biodiversité ?", o: ["La destruction des habitats", "La surexploitation", "Les espèces invasives", "Les cycles glaciaires"], a: [0, 1, 2], e: "Les cycles glaciaires sont naturels.", n: 'Sixième crise' },
