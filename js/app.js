@@ -4,11 +4,12 @@
 // rendu des pages, état de l'élève (profil, progression, favoris).
 // =====================================================================
 import { createStore, RUBRIQUES } from './store.js';
-import { CHAPTERS, META, loadChapters, SUBJECTS, FILIERES, subjectOf } from './content/subjects.js';
+import { deVoie, voieDe, CHAPTERS, META, loadChapters, SUBJECTS, FILIERES, subjectOf } from './content/subjects.js';
 import { SCHEMAS, GAMES } from './widgets.js';
 import { QUALITE, SOURCES_OFFICIELLES } from './content/qualite.js';
 import { origine } from './content/origine.js';
 import { ERRATA } from './content/errata.js';
+import { GUIDES_FR } from './content/francais-guides.js';
 import { SPECIALITES, EMC_1RE, SGN_CHAMPS } from './dossiers.js';
 import { INTERACTIFS } from './interactifs.js';
 import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
@@ -172,7 +173,7 @@ const PILLARS = [
 function chapterCard(id) {
   const c = META[id], s = subjectOf(id), pct = chapPct(id);
   return `<a class="ccard" href="#chapitre-${id}" style="--c:${subjColor(s)}">
-    <span class="ccard-top"><span class="chip-s">${icon(s.icon)}${esc(s.nom)}</span><span class="muted small">${FILIERES[s.filiere].court}</span></span>
+    <span class="ccard-top"><span class="chip-s">${icon(s.icon)}${esc(s.nom)}</span><span class="muted small">${voieDe(s).court}</span></span>
     <b>${esc(c.title)}</b>
     <span class="bar"><span style="width:${pct}%"></span></span>
     <span class="muted small">${pct ? `${pct} % terminé` : 'Pas encore commencé'} · ${esc(c.duree)}</span></a>`;
@@ -195,7 +196,7 @@ function pageHome() {
       <div class="hero-art">${mascot(220)}<div class="float f1">${icon('check')} Quiz réussi</div><div class="float f2">${icon('flame')} +40 XP</div><div class="float f3">${icon('star')} Badge débloqué</div></div>
     </section>
     <section class="sec"><h2>Choisis ta filière</h2>
-      <div class="grid2">${Object.entries(FILIERES).map(([k, f]) => `<button class="fcard ${k}" data-f="${k}"><b>${f.nom}</b><span>${f.desc}</span><span class="muted small">${SUBJECTS.filter((s) => s.filiere === k).map((s) => s.nom).join(' · ')}</span>${icon('arrow', 'go')}</button>`).join('')}</div></section>
+      <div class="grid2">${Object.entries(FILIERES).map(([k, f]) => `<button class="fcard ${k}" data-f="${k}"><b>${f.nom}</b><span>${f.desc}</span><span class="muted small">${SUBJECTS.filter((s) => deVoie(s, k)).map((s) => s.nom).join(' · ')}</span>${icon('arrow', 'go')}</button>`).join('')}</div></section>
     <section class="sec"><h2>Quelques chapitres déjà complets</h2><p class="muted">${RESERVE_ELEVES ? 'Connecte-toi pour les ouvrir. ' : ''}Chaque chapitre : cours expliqué, fiche, carte mentale, schéma, quiz, sujet type bac et méthode.</p>
       <div class="grid4">${showcase().map(chapterCard).join('')}</div></section>
     <section class="sec"><h2>Bien plus qu'un site de cours</h2>
@@ -214,7 +215,7 @@ function pageHome() {
   ];
   const latest = {}; S.quiz.forEach((q) => { if (!latest[q.chapter_id]) latest[q.chapter_id] = q; });
   const revoir = Object.values(latest).flatMap((q) => q.wrong_notions.map((n) => [q.chapter_id, n]));
-  const mine = pilots.filter((id) => subjectOf(id).filiere === S.filiere);
+  const mine = pilots.filter((id) => deVoie(subjectOf(id), S.filiere));
   main().innerHTML = `
   <section class="dash-head">
     <div><p class="muted">Bonjour</p><h1>${esc(S.profile?.pseudo || 'toi')} !</h1><p class="lead">${last ? 'Prêt à reprendre là où tu t\'es arrêté ?' : 'Commence par un chapitre : 20 minutes suffisent pour un premier déclic.'}</p>
@@ -279,7 +280,7 @@ function pagePhilo(arg) {
 function pageMatieres() {
   main().innerHTML = `<section class="page-head"><h1>Les matières</h1>
     <div class="seg" role="tablist">${Object.entries(FILIERES).map(([k, f]) => `<button role="tab" aria-selected="${k === S.filiere}" data-f="${k}">${f.nom}</button>`).join('')}</div></section>
-  <div class="grid3">${SUBJECTS.filter((s) => s.filiere === S.filiere).map((s) => {
+  <div class="grid3">${SUBJECTS.filter((s) => deVoie(s, S.filiere)).map((s) => {
     const ready = s.chapitres.filter((c) => c.id).length;
     return `<a class="scard" href="#matiere-${s.id}" style="--c:${subjColor(s)}"><span class="sicon">${icon(s.icon)}</span><b>${esc(s.nom)}</b><span class="muted small">${s.chapitres.length} chapitres · ${ready} disponible${ready > 1 ? 's' : ''}</span></a>`;
   }).join('')}${S.filiere !== 'stmg1' ? `<a class="scard" href="#philo" style="--c:var(--corail)"><span class="sicon">${icon('brain')}</span><b>Philosophie</b><span class="muted small">${S.filiere === 'stmg' ? 7 : 17} notions · méthode · sujets guidés</span></a>` : ''}${S.filiere === 'generale' ? `<a class="scard" href="#fiches-methode--anglais-oral" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>Anglais</b><span class="muted small">L'épreuve, l'oral, ton niveau</span></a>` : ''}<a class="scard" href="#espagnol" style="--c:var(--corail)"><span class="sicon">${icon('compass')}</span><b>Espagnol</b><span class="muted small">${ESP.annees[S.filiere === 'stmg1' ? '1re' : 'Tle'].length} leçons · oral · écrit</span></a>${S.filiere.startsWith('stmg') ? `<a class="scard" href="#etlv" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>ETLV (anglais)</b><span class="muted small">Les axes reliés aux chapitres de STMG</span></a>` : ''}</div>`;
@@ -321,7 +322,7 @@ function pageEpreuve(id) {
 function pageMatiere(id) {
   const s = SUBJECTS.find((x) => x.id === id); if (!s) return notFound();
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › ${esc(s.nom)}</nav>
-  <section class="subj-head" style="--c:${subjColor(s)}"><span class="sicon big">${icon(s.icon)}</span><div><span class="pill">${FILIERES[s.filiere].nom}</span><h1>${esc(s.nom)}</h1></div></section>
+  <section class="subj-head" style="--c:${subjColor(s)}"><span class="sicon big">${icon(s.icon)}</span><div><span class="pill">${voieDe(s).nom}</span><h1>${esc(s.nom)}</h1></div></section>
   <div class="row-btns" style="margin:12px 0">${s.chapitres.some((c) => c.id && META[c.id]?.nq) ? `<a class="btn" href="#examen-${s.id}">${icon('target')} Examen blanc chronométré</a>` : ''}${s.chapitres.some((c) => c.prog?.liens) ? `<a class="btn ghost" href="#carte-${s.id}">${icon('compass')} Carte des liens entre chapitres</a>` : ''}${s.filiere.startsWith('stmg') && s.id !== 'hgt' ? `<a class="btn ghost" href="#etlv">${icon('compass')} ETLV : la gestion en anglais</a>` : ''}${s.source || s.methodeEcrit ? `<a class="btn ghost" href="#epreuve-${s.id}">${icon('pen')} L'épreuve : méthode et sujets</a>` : ''}</div>
   ${s.auBac ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>${esc(s.auBacTitre || 'Au bac 2027 :')}</b> ${esc(s.auBac)}</p><p class="small" style="margin:6px 0 0"><a href="${s.auBacUrl}" target="_blank" rel="noopener">${esc(s.auBacLien || 'Texte officiel du 29 octobre 2026')} ↗</a>${s.auBacLien ? '' : ' · <a href="#grand-oral">Grand oral</a>'}</p></div>` : ''}
   ${s.fiches ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>Les bases à avoir :</b> ${s.fiches.map(([k, t]) => `<a href="#fiches-methode--${k}">${esc(t)}</a>`).join(' · ')}</p></div>` : ''}
@@ -357,7 +358,7 @@ function pageProgramme(arg) {
   const key = progKey(s.id, n), done = lsGet(key, {}) || {}, tot = s.chapitres.length;
   const item = (k, txt) => `<li><label class="pg-item"><input type="checkbox" data-k="${k}" ${done[k] ? 'checked' : ''}><span>${esc(txt)}</span></label></li>`;
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › <a href="#matiere-${s.id}">${esc(s.nom)}</a> › Chapitre ${n}</nav>
-  <section class="subj-head" style="--c:${subjColor(s)}"><span class="sicon big">${icon(s.icon)}</span><div><span class="pill">${esc(FILIERES[s.filiere].nom)} · ${esc(P.theme)}</span><h1>Chapitre ${n} · ${esc(P.t)}</h1><p class="muted" style="margin:4px 0 0">${esc(P.partie)}${P.page ? ` · manuel p. ${P.page}` : ''}</p></div></section>
+  <section class="subj-head" style="--c:${subjColor(s)}"><span class="sicon big">${icon(s.icon)}</span><div><span class="pill">${esc(voieDe(s).nom)} · ${esc(P.theme)}</span><h1>Chapitre ${n} · ${esc(P.t)}</h1><p class="muted" style="margin:4px 0 0">${esc(P.partie)}${P.page ? ` · manuel p. ${P.page}` : ''}</p></div></section>
   ${P.liens?.length ? `<section class="sec"><h2>${icon('compass')} À relier avec</h2><div class="pg-links">${P.liens.map(([k, why]) => { const o = s.chapitres[k - 1]; return o ? `<a class="pg-link" href="${chapLink(s, k)}" style="--c:${subjColor(s)}"><span class="pg-ln">Ch. ${k}</span><b>${esc(o.t)}</b><span>${esc(why)}</span></a>` : ''; }).join('')}</div>
     ${P.ext?.length ? `<p class="small muted" style="margin-top:10px"><b>Avec les autres matières :</b> ${P.ext.map(esc).join(' · ')}</p>` : ''}
     <a class="small" href="#carte-${s.id}">Voir la carte de tous les liens →</a></section>` : ''}
@@ -473,22 +474,15 @@ function pageDossiers(arg) {
   }
 
   if (cur === 'emc') {
-    const E = (D.emc ||= { r: [[], []], projet: '' });
-    el.innerHTML = `<div class="dos-form noprint"><section class="card"><h2>EMC, classe de 1re : ma liste pour le jury</h2>
-      <p>Thème annuel : <b>${esc(EMC_1RE.theme)}</b>. Pour chaque rubrique, coche <b>deux</b> contenus du programme que tu as travaillés. Tu remettras cette liste au jury le jour de l'épreuve.</p></section>
-      ${EMC_1RE.rubriques.map((r, i) => `<section class="card"><h2>Rubrique ${i + 1} : ${esc(r.t)}</h2><p class="small muted">${esc(r.q)}</p>
-        <ul class="emc-l">${r.items.map((x, k) => `<li><label><input type="checkbox" data-r="${i}" data-k="${k}" ${E.r[i].includes(k) ? 'checked' : ''}> <span>${esc(x)}</span></label></li>`).join('')}</ul><p class="emc-n small" data-n="${i}"></p></section>`).join('')}
-      <section class="card"><label class="field"><span>Si tu as travaillé sur un « projet de l'année », son intitulé</span><input id="emcp" maxlength="200" value="${esc(E.projet)}"></label></section></div>
-      <div class="dos-print"></div>${printBtn}`;
-    const upd = () => {
-      $$('.emc-n', el).forEach((p) => { const n = E.r[+p.dataset.n].length; p.innerHTML = n === 2 ? '✓ Deux contenus cochés.' : `${n} coché${n > 1 ? 's' : ''} : il en faut exactement deux.`; p.className = 'emc-n small ' + (n === 2 ? 'ok' : 'ko'); });
-      $('.dos-print', el).innerHTML = `<h1>EMC, classe de 1re : liste à remettre au jury (brouillon)</h1><table class="dp"><tr><th>Nom, prénom</th><td></td></tr></table><p>Thème annuel : ${esc(EMC_1RE.theme)}</p>
-        ${EMC_1RE.rubriques.map((r, i) => `<h2>Rubrique ${i + 1} : ${esc(r.t)}</h2><ul>${E.r[i].map((k) => `<li>${esc(r.items[k])}</li>`).join('')}</ul>`).join('')}
-        ${E.projet ? `<p><b>Projet de l'année :</b> ${esc(E.projet)}</p>` : ''}<p class="small">Brouillon préparé sur DÉCLIC. À reporter sur la fiche officielle du centre d'examen.</p>`;
-    };
-    $$('input[data-r]', el).forEach((c) => c.onchange = () => { const i = +c.dataset.r, k = +c.dataset.k; E.r[i] = E.r[i].filter((x) => x !== k); if (c.checked) E.r[i].push(k); E.r[i].sort(); save(); upd(); });
-    $('#emcp').oninput = (e) => { E.projet = e.target.value; save(); upd(); };
-    upd();
+    const vus = (D.emcVus ||= {});
+    el.innerHTML = `<section class="card"><h2>EMC, classe de 1re : plus de liste à remettre</h2>
+      <p>À partir de la session 2027, l'évaluation des candidats individuels est un <b>écrit d'une heure</b> : une question sur le programme, sans document. Ta réponse doit contenir un <b>exemple</b>, les <b>valeurs</b> en jeu, <b>plusieurs positions</b> et <b>ton avis argumenté</b>.</p>
+      <p class="small">Tu peux être évalué en 1re puis en Terminale (coefficient 1 chacune), ou une seule fois en fin de Terminale sur les deux programmes (coefficient 2) : c'est choisi à l'inscription. <a href="https://www.education.gouv.fr/bo/2026/Hebdo35/MENE2622365N" target="_blank" rel="noopener">Texte officiel, septembre 2026</a></p>
+      <p class="row-btns"><a class="btn" href="#matiere-emc">Leçons d'EMC de Terminale</a></p></section>
+      <section class="card"><h2>Ce qu'il faut savoir en 1re</h2><p>Thème : <b>${esc(EMC_1RE.theme)}</b>. Coche ce que tu sais expliquer avec un exemple.</p></section>
+      ${EMC_1RE.rubriques.map((r, i) => `<section class="card"><h2>${i + 1}. ${esc(r.t)}</h2><p class="small muted">${esc(r.q)}</p>
+        <ul class="emc-l">${r.items.map((x, k) => `<li><label><input type="checkbox" data-r="${i}-${k}" ${vus[i + '-' + k] ? 'checked' : ''}> <span>${esc(x)}</span></label></li>`).join('')}</ul></section>`).join('')}`;
+    $$('input[data-r]', el).forEach((c) => c.onchange = () => { vus[c.dataset.r] = c.checked; save(); });
   }
   bindPrint();
 }
@@ -719,7 +713,7 @@ function pageChapter(id, tab) {
   const ORD = ORDER.filter((t) => hasTab(id, t)), todo = nextTodo(id), k = ORD.indexOf(tab), nxt = ORD[k + 1], prev = ORD[k - 1], nc = nextChapter(id);
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › <a href="#matiere-${s.id}">${esc(s.nom)}</a> › ${esc(c.title)}</nav>
   <section class="chap-head" style="--c:${subjColor(s)}">
-    <span class="pill">${icon(s.icon)} ${esc(s.nom)} · ${FILIERES[s.filiere].court}</span>
+    <span class="pill">${icon(s.icon)} ${esc(s.nom)} · ${voieDe(s).court}</span>
     <h1>${esc(c.title)}</h1>
     <div class="ch-meta" id="chProg"></div>
     <div class="row-btns">${todo && todo !== tab ? `<a class="btn" href="#chapitre-${id}--${todo}">${icon('play')} ${done(id, 'cours') ? 'Continuer' : 'Commencer'} : ${RUB[todo][0]}</a>` : ''}
@@ -778,7 +772,7 @@ function rEssentiel(c, el) {
 }
 // Exercice guidé type bac : question par question, indices payants, rédaction modèle, score
 function rGuide(c, el, k = 0) {
-  const all = GUIDES[c.id] || GUIDES_PHILO[c.id], G = all[k], key = `guide-${c.id}-${k}`;
+  const all = GUIDES[c.id] || GUIDES_PHILO[c.id] || GUIDES_FR[c.id], G = all[k], key = `guide-${c.id}-${k}`;
   const st = G.questions.map(() => ({ ind: 0, err: 0, ok: false, vu: false, fx: [] })), note = suivre(c, 'guide', k);
   const meil = S.user ? meilleurGuide(c.id, k) : parseFloat(String(lsGet(key, '-1')).replace(',', '.'));
   let t0 = null, timer = null;
@@ -849,7 +843,7 @@ function rCours(c, el) {
 
 function ficheOpts(c) {
   const s = subjectOf(c.id), num = s.chapitres.findIndex((x) => x.id === c.id) + 1;
-  return { matiere: s.nom, niveau: FILIERES[s.filiere].nom, num, source: `Sources : ${origine(c).badge.replace('cours du professeur', 'cours').replace('ton livre', 'manuel').replace(/(autres )?livres de révision/, 'révision').replace('programme officiel', 'programme')}`, maths: s.id === 'maths' || s.id === 'mathst' };
+  return { matiere: s.nom, niveau: voieDe(s).nom, num, source: `Sources : ${origine(c).badge.replace('cours du professeur', 'cours').replace('ton livre', 'manuel').replace(/(autres )?livres de révision/, 'révision').replace('programme officiel', 'programme')}`, maths: s.id === 'maths' || s.id === 'mathst' };
 }
 function rFiche(c, el) {
   const F = c.fiche;
@@ -1260,7 +1254,7 @@ const CHAINES = {
 };
 const CHAINES_MAT = { svt: ['inserm', 'kurz', 'arte', 'ted'], es: ['kurz', 'arte', 'ted', 'inserm'], pc: ['kurz', 'arte', 'ted'], maths: ['ted', 'arte'], _: ['ted', 'tedx', 'arte'] };
 function rVideos(c, el) {
-  const s = subjectOf(c.id), q = encodeURIComponent(`${strip(c.title)} ${FILIERES[s.filiere].nom} ${s.nom}`);
+  const s = subjectOf(c.id), q = encodeURIComponent(`${strip(c.title)} ${voieDe(s).nom} ${s.nom}`);
   el.innerHTML = `<div class="card"><h2>${icon('video')} Vidéos</h2>
   <div class="lumni"><b>Commence par Lumni</b><p class="small">Lumni est l'offre éducative gratuite de l'audiovisuel public : des vidéos de cours faites par des professeurs, conformes aux programmes, sans publicité.</p>
     <div class="row-btns">${(LUMNI[s.id] || LUMNI._).map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>
@@ -1392,6 +1386,7 @@ function pageApresBac() {
 }
 // Fiches méthode : liste, puis une page imprimable par fiche
 function pageFichesMethode(id) {
+  if (GUIDES_FR[id]) { main().innerHTML = `<nav class="crumb"><a href="#fiches-methode">Les fiches méthode</a> › <a href="#fiches-methode--${id.slice(3)}">${esc((FM.find((x) => x.id === id.slice(3)) || {}).t || '')}</a> › Entraînement guidé</nav><div id="ph"></div>`; return rGuide({ id }, $('#ph')); }
   const f = FM.find((x) => x.id === id), l1 = S.filiere === 'stmg1';
   if (!f) {
     const gs = l1 ? ['francais', 'tout', 'gestion', 'eco', 'droit', 'anglais', 'sciences'] : S.filiere === 'generale' ? ['tout', 'sciences', 'anglais', 'francais', 'gestion'] : ['tout', 'gestion', 'eco', 'droit', 'anglais', 'francais', 'sciences'];
@@ -1408,6 +1403,7 @@ function pageFichesMethode(id) {
     <p class="small" style="margin:12px 0 4px"><b>Copie faible</b></p><p class="fm-ko">${esc(f.faible)}</p><p class="small" style="margin:12px 0 4px"><b>Copie solide</b></p><p class="gd-red">${esc(f.solide)}</p><p><b>Pourquoi ?</b> ${esc(f.pourquoi)}</p></section>
   <section class="card"><h2>${icon('file')} Des débuts de phrase</h2><ul>${f.phrases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="es-rappel">⚠️ <b>Le piège :</b> ${esc(f.piege)}</p></section>
   <section class="card"><h2>${icon('check')} À toi</h2><p>${esc(f.essai.q)}</p><label class="field noprint"><span class="small muted">Écris d'abord ta réponse</span><textarea rows="3" id="fmT"></textarea></label><button class="btn noprint" id="fmB">Comparer avec une réponse possible</button><div id="fmR" aria-live="polite"></div></section>
+  ${GUIDES_FR['fr-' + f.id] ? `<a class="card cta lav noprint" href="#fiches-methode--fr-${f.id}">${icon('pen')}<div><b>S'entraîner pas à pas : ${esc(GUIDES_FR['fr-' + f.id][0].titre)}</b><span>${GUIDES_FR['fr-' + f.id][0].duree} min, indices et rédaction modèle</span></div></a>` : ''}
   <div class="row-btns noprint"><button class="btn ghost" id="fmP">${icon('file')} Imprimer</button><a class="btn ghost" href="#fiches-methode--${nx.id}">Fiche suivante : ${esc(nx.t)}</a></div>`;
   $('#fmB').onclick = () => { $('#fmR').innerHTML = `<p class="gd-red" style="margin-top:12px">${esc(f.essai.r)}</p>`; };
   $('#fmP').onclick = () => { try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } };
@@ -1471,7 +1467,7 @@ function buildIndex() {
   FM.forEach((f) => INDEX.push({ href: `#fiches-methode--${f.id}`, title: f.t, sub: 'Fiche méthode', text: f.but + ' ' + f.etapes.flat().join(' '), w: 3 }));
   CURIOSITES.forEach((c) => INDEX.push({ href: '#culture', title: c[0], sub: 'Curiosité', text: c[1], w: 2 }));
   NOTIONS.forEach((n) => INDEX.push({ href: `#philo--${n.k}`, title: n.nom, sub: 'Philosophie · Terminale', text: [n.q, n.def, ...n.dist, ...n.auteurs.flat(), ...n.sujets].join(' '), w: 3 }));
-  SUBJECTS.forEach((s) => { INDEX.push({ href: `#matiere-${s.id}`, title: s.nom, sub: FILIERES[s.filiere].nom, text: s.chapitres.map((c) => c.t).join(' '), w: 3 }); s.chapitres.filter((c) => !c.id).forEach((c) => INDEX.push({ href: `#matiere-${s.id}`, title: c.t, sub: `${s.nom} · bientôt`, text: '', w: 1 })); });
+  SUBJECTS.forEach((s) => { INDEX.push({ href: `#matiere-${s.id}`, title: s.nom, sub: voieDe(s).nom, text: s.chapitres.map((c) => c.t).join(' '), w: 3 }); s.chapitres.filter((c) => !c.id).forEach((c) => INDEX.push({ href: `#matiere-${s.id}`, title: c.t, sub: `${s.nom} · bientôt`, text: '', w: 1 })); });
 }
 function search(q) {
   if (!INDEX) buildIndex();
@@ -1511,7 +1507,7 @@ function pageFavoris() {
 const POSTIT = ['#fff3a8', '#ffd6e0', '#cdeffd', '#d9f7c8', '#ffe1c2', '#e6dcff'];
 function pageFiches() {
   const ids = Object.keys(META);
-  const groups = Object.entries(FILIERES).map(([k, f]) => [f, SUBJECTS.filter((s) => s.filiere === k).map((s) => [s, s.chapitres.filter((c) => c.id && META[c.id])]).filter((x) => x[1].length)]).filter((g) => g[1].length);
+  const groups = Object.entries(FILIERES).map(([k, f]) => [f, SUBJECTS.filter((s) => deVoie(s, k)).map((s) => [s, s.chapitres.filter((c) => c.id && META[c.id])]).filter((x) => x[1].length)]).filter((g) => g[1].length);
   main().innerHTML = `<section class="page-head"><h1>${icon('file')} Fiches de révision</h1><p class="lead">Une fiche illustrée par chapitre, 2 pages maximum : carte mentale dessinée, schémas, exemples à retenir. À lire sur l'écran ou à imprimer en A4. ${ids.length} fiches disponibles, les autres arrivent avec les chapitres.</p></section>
   ${groups.map(([f, subs]) => `<section class="sec"><h2>${esc(f.nom)}</h2>${subs.map(([s, chs]) => `<h3 class="fl-sub" style="--c:${subjColor(s)}">${icon(s.icon)} ${esc(s.nom)}</h3>
     <div class="fl-grid">${chs.map((c) => { const C = META[c.id], i = s.chapitres.indexOf(c) + 1; return `<a class="fl-card" href="#fiche-${c.id}" style="--c:${subjColor(s)}"><span class="fl-mini"><i></i><i></i><i></i><i></i></span><span class="fl-n">Fiche ${i}</span><b>${esc(C.title)}</b></a>`; }).join('')}</div>`).join('')}</section>`).join('')}<div class="card" style="margin-top:16px">${legendeHtml()}</div>`;

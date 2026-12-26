@@ -93,3 +93,9 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - 26/12/2026 : « À corriger dans ton livre » sur la page matière (js/content/errata.js) : MANUELS DES ÉLÈVES seulement ; pour les autres livres, la liste va à la directrice dans la conversation.
 - Prépabac HG Tle (Hatier, Bac 2024), PAS le livre des élèves ; erreurs : bombe H (EU 1952, URSS 1953), blocus de Berlin juin 1948-mai 1949, Charte 26/6/1945, plan Marshall 1947, Laïka novembre 1957, Triangle d'or = Laos et non Vietnam, Polynésie française = PTOM et non RUP ; périmé : BRICS, CEDEAO 12, PMA 44, UE-Mercosur, E3C.
 - La directrice ne veut pas partager ses ressources avec les professeurs : ne plus lui répéter « à faire relire ». Reste : EMC Tle (nouveau programme), mercatique 15, maths STMG 6, ES 6.
+
+## EMC et français guidé (26 décembre 2026)
+- `emc-tle.js` : 6 leçons, matière `emc` avec `commune: ['generale','stmg']` (visible dans les deux Terminales). Utiliser `deVoie(s, filiere)` et `voieDe(s)`, jamais `s.filiere` directement.
+- Format 2027 (MENE2622365N) : écrit d'une heure, une question. La page `#dossiers-emc` (1re) ne demande plus de liste pour le jury.
+- `francais-guides.js` : `fr-<id de fiche méthode>` (commentaire : Verlaine ; oral : Zola). Domaine public seulement.
+- Reste : maths STMG ch. 2-7, enseignement scientifique 6 ch., mercatique ch. 2-16, leçons d'EMC de 1re.

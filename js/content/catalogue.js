@@ -829,6 +829,42 @@ export const META = {
   "nq": 6,
   "file": "hgt-tle.js"
  },
+ "emc-debat": {
+  "title": "Débattre en démocratie : partis et société civile",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-tle.js"
+ },
+ "emc-opinion": {
+  "title": "L'opinion publique, les sondages et les réseaux",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-tle.js"
+ },
+ "emc-participer": {
+  "title": "Participer autrement, s'engager",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-tle.js"
+ },
+ "emc-majorite": {
+  "title": "Décider : élections, majorité et blocages",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-tle.js"
+ },
+ "emc-loi-europe": {
+  "title": "Comment naît une loi, avec ou sans l'Europe",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-tle.js"
+ },
+ "emc-monde": {
+  "title": "Délibérer à l'échelle du monde",
+  "duree": "Environ 1 h",
+  "nq": 5,
+  "file": "emc-tle.js"
+ },
  "pc-cinetique": {
   "title": "Modélisation macroscopique de l'évolution d'un système",
   "duree": "Environ 2 h",
