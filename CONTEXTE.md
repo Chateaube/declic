@@ -117,3 +117,4 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Projet de l'utilisatrice : livrets imprimables pour les élèves (EPS, EMC, ETLV, autres à choisir).
 - 26/12/2026 : reçu deux « carnets EMC à plier » (1re et Tle, 20 pages A5, origine inconnue). Bon fond, mais décrivent l'ANCIEN oral de 30 min (l'épreuve 2027 est un écrit d'1 h, MENE2622365N) et budget 2027 périmé (adopté le 18/12/2026 par 49.3). Ne pas distribuer tels quels. Proposé : livrets EMC propres à DÉCLIC.
 - Rappel programmé le 4/1/2027 : relire le livret EPS du SIEC.
+- 26/12/2026 : annexe 2 du BO du 26/2/2026 lue en entier : temps du 800 m, 10/4/3/3, tennis de table 8/6/6 et « deux sets de 11 points » CONFIRMÉS. Le rappel du 4/1/2027 n'est plus nécessaire. Livret EPS créé (16 pages A5 sur 4 feuilles A4 paysage, recto verso bord court) ; source : tools/livrets/eps.mjs (polices @fontsource). Modèle à réutiliser pour EMC, ETLV, etc.
