@@ -107,3 +107,4 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 
 - 26/12/2026 : EMC de 1re (`emc-1re.js`, 6 leçons, ids `emc1-…`) et maths STMG chapitres 2 à 7 (`maths-techno-2.js`, ids `matht-…`) en ligne. 177 chapitres. Suite prévue : enseignement scientifique (6), mercatique (ch. 2-16).
 - 26/12/2026 : CONFIRMÉ, les élèves composent à Madagascar (groupe 1 des centres étrangers), rattachés à l'académie de La Réunion. N'afficher que les dates de Madagascar : philo 8 juin, spécialités 9-11, français 3 juin, maths 4 juin 2027.
+- 26/12/2026 : Annabac SVT 2027 (Hatier) vu en extrait (sommaire p. 5-7 et quelques sujets). La page 4 manque : ANNABAC_SVT reste sur l'édition 2024 tant que le sommaire n'est pas complet.
