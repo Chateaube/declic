@@ -14,6 +14,7 @@ import { SPECIALITES, EMC_1RE, SGN_CHAMPS } from './dossiers.js';
 import { INTERACTIFS } from './interactifs.js';
 import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
 import { GO } from './content/grand-oral.js';
+import { JOURJ, JJ_DATES, JJ_CONSEILS, JJ_ABSENCE, JJ_CALCUL } from './content/jour-j.js';
 import { ETLV } from './content/etlv-stmg.js';
 import { ESP } from './content/espagnol.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
@@ -235,6 +236,7 @@ function pageHome() {
     <a class="card cta lav" href="#fiches">${icon('file')}<div><b>Les fiches de révision</b><span>Une fiche illustrée par chapitre (carte mentale, schémas, exemples), 2 pages maximum.</span></div></a>
     <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Apprendre à réviser</b><span>La méthode DÉCLIC en 3 étapes, un minuteur et un plan de révision.</span></div></a>
     <a class="card cta mint" href="#fiches-methode">${icon('pen')}<div><b>Les fiches méthode</b><span>Copie faible, copie solide : comment répondre pour gagner des points.</span></div></a>
+    <a class="card cta mint" href="#jour-j">${icon('target')}<div><b>Le jour J</b><span>Chaque épreuve : déroulé, coefficient, et ce que regarde le jury.</span></div></a>
     <a class="card cta lav" href="#culture">${icon('eye')}<div><b>La curiosité de la semaine</b><span>${esc(CURIOSITES[curioIdx()][0])}</span></div></a>
   </section>`;
 }
@@ -280,6 +282,7 @@ function pagePhilo(arg) {
 function pageMatieres() {
   main().innerHTML = `<section class="page-head"><h1>Les matières</h1>
     <div class="seg" role="tablist">${Object.entries(FILIERES).map(([k, f]) => `<button role="tab" aria-selected="${k === S.filiere}" data-f="${k}">${f.nom}</button>`).join('')}</div></section>
+  <a class="card cta mint" href="#jour-j" style="margin-bottom:14px">${icon('target')}<div><b>Le jour J : à quoi m'attendre ?</b><span>Coefficients, déroulé et notation de chaque épreuve.</span></div></a>
   <div class="grid3">${SUBJECTS.filter((s) => deVoie(s, S.filiere)).map((s) => {
     const ready = s.chapitres.filter((c) => c.id).length;
     return `<a class="scard" href="#matiere-${s.id}" style="--c:${subjColor(s)}"><span class="sicon">${icon(s.icon)}</span><b>${esc(s.nom)}</b><span class="muted small">${s.chapitres.length} chapitres · ${ready} disponible${ready > 1 ? 's' : ''}</span></a>`;
@@ -559,6 +562,35 @@ function pageEspagnol(open) {
   const k = 'esp-textes-' + (S.user?.id || 'anon'), D = lsGet(k, {}) || {};
   $$('[data-ese]').forEach((t) => { t.value = D[t.dataset.ese] || ''; t.oninput = () => { D[t.dataset.ese] = t.value; lsSet(k, D); }; });
   if (om) setTimeout(() => $('#es-' + om[1] + '-' + om[2])?.scrollIntoView({ block: 'start' }), 80);
+}
+
+// Le jour J : déroulé, coefficients et notation de chaque épreuve (candidats individuels)
+function pageJourJ(cl) {
+  const k = JOURJ[cl] ? cl : S.filiere, J = JOURJ[k], prem = k === 'stmg1' || k === 'generale1', D = JJ_DATES[prem ? 'P' : 'T'];
+  const ligne = (l) => l.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');
+  main().innerHTML = `<section class="page-head"><h1>${icon('target')} Le jour J</h1><p class="lead">Ce qui t'attend à chaque épreuve : durée, déroulé, coefficient, et ce que regarde celui qui te note. Pour les candidats individuels.</p>
+    <nav class="jj-tabs noprint" aria-label="Ma classe">${Object.entries(JOURJ).map(([x, v]) => `<a href="#jour-j--${x}" ${x === k ? 'class="on" aria-current="page"' : ''}>${esc(v.nom)}</a>`).join('')}</nav></section>
+  <section class="card"><h2>${esc(J.nom)} : ${J.total} points de coefficient sur 100</h2>
+    <p>${prem ? 'Ces notes sont gardées pour ton bac : un tiers se joue dès cette année.' : 'Les 33 autres ont été passés en fin de 1re.'} ${J.note ? esc(J.note) : ''}</p>
+    <div class="jj-bars">${J.ep.map((e, i) => `<a href="#jj-${i}" data-jj="${i}"><span class="jj-n">${esc(e.t)}</span><span class="jj-b"><i style="width:${e.c / 16 * 100}%"></i></span><b>${e.c}</b></a>`).join('')}</div>
+    <p class="small muted">Session : ${esc(J.an)}. Touche une ligne pour voir l'épreuve.</p></section>
+  <section class="sec"><h2>Chaque épreuve</h2>${J.ep.map((e, i) => `<details class="card jj-e" id="jj-${i}"><summary><span><b>${esc(e.t)}</b><span class="small muted">${esc(e.k)} · ${esc(e.d)}</span></span><span class="pill">coef. ${e.c}</span></summary>
+    <h3>Comment ça se passe</h3><ol class="go-steps">${ligne(e.l)}</ol>
+    ${e.b ? `<h3>Les points</h3><div class="jj-pts">${e.b.map(([n, t]) => `<span><b>${n}</b>${esc(t)}</span>`).join('')}</div>` : ''}
+    <h3>Ce qu'on regarde dans ton travail</h3><ul>${e.g.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    ${e.n ? `<p class="small"><b>Les niveaux du correcteur, sur 20 :</b> ${e.n.map(([a, b]) => `${esc(a)} : ${esc(b.toLowerCase())}`).join(' · ')}</p>` : ''}
+    <p class="jj-piege"><b>Le piège :</b> ${esc(e.p)}</p>
+    ${e.h ? `<p><a class="btn small" href="${e.h[0]}">${esc(e.h[1])}</a></p>` : ''}
+    <p class="small muted">${esc(e.gr)}. <a href="${e.s[0]}" target="_blank" rel="noopener">${esc(e.s[1])} ↗</a></p></details>`).join('')}</section>
+  <section class="sec"><h2>Quand ?</h2><div class="grid2"><div class="card"><h3>Centre d'examen à Madagascar</h3><ul class="jj-d">${ligne(D.mada)}</ul></div><div class="card"><h3>Centre d'examen à La Réunion</h3><ul class="jj-d">${ligne(D.reu)}</ul></div></div>
+    <p class="card small"><b>Seule ta convocation fait foi</b> : date, heure et lieu. Les dates des autres épreuves (oraux, EPS, évaluations de l'année) sont fixées par l'académie. ${JJ_DATES.sources.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</p></section>
+  <section class="sec"><h2>De la veille à la dernière minute</h2><div class="grid2">${JJ_CONSEILS.map(([t, l]) => `<div class="card"><h3>${esc(t)}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+    <p class="card small"><b>Et si je suis absent ?</b> ${esc(JJ_ABSENCE)}</p></section>
+  <section class="card"><h2>Comment se calcule ta note du bac</h2><p>Chaque note est multipliée par son coefficient. On additionne tout, puis on divise par 100. Exemple : 14 en EPS (coefficient 6) rapporte 84 points.</p><ul class="jj-d">${ligne(JJ_CALCUL)}</ul>
+    <p class="small muted">Moyenne sur 20, avant les options. Informations vérifiées le 26 décembre 2026.</p></section>
+  <p class="noprint"><button class="btn ghost" id="jjP">${icon('file')} Imprimer cette page</button></p>`;
+  $$('[data-jj]').forEach((a) => a.onclick = (ev) => { ev.preventDefault(); const d = $('#jj-' + a.dataset.jj); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('#jjP').onclick = () => { $$('.jj-e').forEach((d) => { d.open = true; }); window.print(); };
 }
 
 function pageGrandOral() {
@@ -1466,6 +1498,7 @@ function buildIndex() {
   });
   FM.forEach((f) => INDEX.push({ href: `#fiches-methode--${f.id}`, title: f.t, sub: 'Fiche méthode', text: f.but + ' ' + f.etapes.flat().join(' '), w: 3 }));
   CURIOSITES.forEach((c) => INDEX.push({ href: '#culture', title: c[0], sub: 'Curiosité', text: c[1], w: 2 }));
+  Object.entries(JOURJ).forEach(([k, J]) => INDEX.push({ href: `#jour-j--${k}`, title: `Le jour J : ${J.nom}`, sub: 'Coefficients, déroulé, notation', text: 'examen épreuve coefficient jury grille convocation bac ' + J.ep.map((e) => e.t + ' ' + e.d).join(' '), w: 3 }));
   NOTIONS.forEach((n) => INDEX.push({ href: `#philo--${n.k}`, title: n.nom, sub: 'Philosophie · Terminale', text: [n.q, n.def, ...n.dist, ...n.auteurs.flat(), ...n.sujets].join(' '), w: 3 }));
   SUBJECTS.forEach((s) => { INDEX.push({ href: `#matiere-${s.id}`, title: s.nom, sub: voieDe(s).nom, text: s.chapitres.map((c) => c.t).join(' '), w: 3 }); s.chapitres.filter((c) => !c.id).forEach((c) => INDEX.push({ href: `#matiere-${s.id}`, title: c.t, sub: `${s.nom} · bientôt`, text: '', w: 1 })); });
 }
@@ -1763,6 +1796,7 @@ function route() {
   else if (h.startsWith('fiche-')) { page = 'fiche'; arg = h.slice(6); }
   else if (h.startsWith('suivi--')) { page = 'suivi-eleve'; arg = h.slice(7); }
   else if (h.startsWith('fiches-methode--')) { page = 'fiches-methode'; arg = h.slice(16); }
+  else if (h === 'jour-j' || h.startsWith('jour-j--')) { page = 'jour-j'; arg = h.slice(8); }
   else if (h === 'philo' || h.startsWith('philo--')) { page = 'philo'; arg = h.slice(7); }
   else if (h.startsWith('espagnol--')) { page = 'espagnol'; arg = h.slice(10); }
   else if (h.startsWith('etlv--')) { page = 'etlv'; arg = h.slice(6); }
@@ -1795,6 +1829,7 @@ function route() {
   else if (page === 'dossiers') pageDossiers(arg);
   else if (page === 'suivi-eleve') pageEquipe('pageEleve', arg);
   else if (page === 'philo') pagePhilo(arg);
+  else if (page === 'jour-j') pageJourJ(arg);
   else if (page === 'etlv') pageEtlv(arg);
   else if (page === 'espagnol') pageEspagnol(arg);
   else (ROUTES[page] || notFound)(page === 'fiches-methode' ? arg : undefined);

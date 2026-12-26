@@ -680,3 +680,11 @@ main>.card{margin-bottom:12px}
 .orig{margin-top:18px}.orig h2{font-size:1.05rem;margin:0 0 8px}.orig-b{display:inline-block;margin:0 0 8px;padding:5px 12px;border-radius:12px;background:var(--lav,#ece8fb);color:#2b2350;font-weight:700}.orig ul{margin:0 0 8px;padding-left:18px}.orig li{margin:4px 0;overflow-wrap:anywhere}
 .errata{margin:0 0 12px}.errata summary{cursor:pointer}.errata ul{margin-top:10px}.errata li{margin:8px 0}.er-ok{color:var(--ok,#1f7a45);font-weight:700}
 @media (max-width:480px){.tbl th,.tbl td{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:9 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;overflow-wrap:break-word}}
+/* Le jour J */
+.jj-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.jj-tabs a{padding:10px 14px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}.jj-tabs a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.jj-bars{display:grid;gap:2px;margin:12px 0}.jj-bars a{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 26px;gap:10px;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.25}.jj-bars b{text-align:right}.jj-b{height:12px;border-radius:99px;background:var(--accent-soft);overflow:hidden}.jj-b i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.jj-e{margin-bottom:10px;scroll-margin-top:86px}.jj-e>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:44px}.jj-e>summary::-webkit-details-marker{display:none}.jj-e>summary>span:first-child{display:grid;gap:2px}.jj-e>summary .pill{margin:0;white-space:nowrap;flex:none}.jj-e h3{margin:16px 0 6px}
+.jj-pts{display:flex;flex-wrap:wrap;gap:8px}.jj-pts span{display:grid;padding:8px 14px;border-radius:var(--r-sm);background:var(--accent-soft);font-size:14.5px}.jj-pts b{font-size:20px}
+.jj-piege{padding:10px 14px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--peche) 45%,var(--card))}
+.jj-d{list-style:none;padding:0;display:grid;gap:8px}.jj-d li{display:grid}.jj-d span{color:var(--muted,inherit)}
+@media print{.jj-e{break-inside:avoid}}

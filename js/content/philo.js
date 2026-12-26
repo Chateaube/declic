@@ -5,7 +5,7 @@ export const PHILO_TITRES = { 'philo-debattre': 'Philosophie : dissertation « D
 
 export const EPREUVE = {
   generale: { nom: 'Voie générale', coef: 8, notions: 17, texte: 'Explication libre : tu rédiges une explication suivie, sans questions pour te guider.', url: 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622661N' },
-  techno: { nom: 'Voie technologique (STMG)', coef: 4, notions: 7, texte: 'Le texte est accompagné de questions en trois parties : A (analyse), B (synthèse), C (commentaire). Tu choisis : option 1, répondre aux questions dans l\'ordre ; option 2, rédiger une explication suivie. Écris ton option en début de copie.', url: 'https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2622663N' },
+  techno: { nom: 'Voie technologique (STMG)', coef: 4, notions: 7, texte: 'Le texte est accompagné de questions en trois parties : A (analyse), B (synthèse), C (commentaire). Tu choisis : option 1, répondre aux questions dans l\'ordre ; option 2, rédiger une explication suivie. Écris ton option en début de copie.', url: 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622663N' },
 };
 export const RELECTURE = ['Chaque phrase commence par une majuscule, finit par un point et contient un verbe conjugué.', 'Les verbes s\'accordent avec leur sujet (souligne le sujet si tu hésites).', 'a / à, et / est, ou / où, ces / ses / c\'est, on / ont.', 'Les participes passés : remplace par « vendu / vendre » pour choisir entre -é et -er.', 'Un paragraphe = une idée, avec un alinéa.', 'Les noms d\'auteurs et les titres sont bien écrits (titres soulignés).'];
 
