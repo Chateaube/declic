@@ -21,6 +21,7 @@ import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
 import { PLUS } from './content/plus.js';
+import { AUTOMATISMES } from './content/automatismes.js';
 import { FM, FM_GROUPES } from './content/fiches-methode.js';
 import { CURIOSITES, CARNET, SOURCES_ACTU, PETIT_PAS } from './content/culture.js';
 import { AB_DATES, AB_CAS, AB_PISTES, AB_DOSSIER, AB_LETTRE, AB_CLICHES, AB_SOURCES } from './content/apres-bac.js';
@@ -41,7 +42,7 @@ import { icon, mascot } from './icons.js';
 import { esc, strip, norm, lsGet, lsSet, dateFr } from './util.js';
 import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, ENT_PROVIDER, ENT_NOM, INSCRIPTION_LIBRE } from './config.js';
 
-Object.assign(GUIDES, GUIDES_MERCATIQUE, GUIDES_MSGN, GUIDES_MATHS_TECHNO, GUIDES_PC, GUIDES_SGN);
+Object.assign(GUIDES, { automatismes: AUTOMATISMES }, GUIDES_MERCATIQUE, GUIDES_MSGN, GUIDES_MATHS_TECHNO, GUIDES_PC, GUIDES_SGN);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = () => $('#main');
@@ -282,6 +283,7 @@ function pagePhilo(arg) {
 function pageMatieres() {
   main().innerHTML = `<section class="page-head"><h1>Les matières</h1>
     <div class="seg" role="tablist">${Object.entries(FILIERES).map(([k, f]) => `<button role="tab" aria-selected="${k === S.filiere}" data-f="${k}">${f.nom}</button>`).join('')}</div></section>
+  ${S.filiere === 'stmg1' ? `<a class="card cta lav" href="#automatismes" style="margin-bottom:14px">${icon('pen')}<div><b>Maths : les automatismes sans QCM</b><span>Cinq séries pour l'épreuve anticipée du 4 juin 2027.</span></div></a>` : ''}
   <a class="card cta mint" href="#jour-j" style="margin-bottom:14px">${icon('target')}<div><b>Le jour J : à quoi m'attendre ?</b><span>Coefficients, déroulé et notation de chaque épreuve.</span></div></a>
   <div class="grid3">${SUBJECTS.filter((s) => deVoie(s, S.filiere)).map((s) => {
     const ready = s.chapitres.filter((c) => c.id).length;
@@ -814,7 +816,7 @@ function rGuide(c, el, k = 0) {
   ${all.length > 1 ? `<div class="row-btns">${all.map((g, i) => `<button class="btn small ${i === k ? '' : 'ghost'}" data-ex="${i}">Exercice ${i + 1}</button>`).join('')}</div>` : ''}
   <section class="card"><h2>${esc(G.titre)}</h2><p class="small muted">⏱ ${G.duree} min · ${G.points} points${G.philo || G.redige ? ' d\'entraînement' : ' (comme au bac)'} · meilleur score : <b id="gdBest">${meil >= 0 ? String(meil).replace('.', ',') : '—'}</b></p>
   ${G.source ? `<p class="small muted">${esc(G.source)}. Correction rédigée pour DÉCLIC : une proposition, pas la seule réponse possible.</p>` : ''}${G.enonce}<p class="small"><b>Notions en jeu :</b> ${G.notions.map(esc).join(' · ')}</p>
-  <p class="small">Mode d'emploi : ${G.philo || G.redige ? 'écris d\'abord ta réponse au brouillon, puis choisis.' : 'cherche chaque question sur ton brouillon, tape ton résultat.'} Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. Dans les questions à choix, une mauvaise réponse coûte aussi des points. Puis compare ta rédaction avec le modèle.</p>
+  <p class="small">Mode d'emploi : ${(G.philo || G.redige) && G.questions.some((q) => q.verif.o) ? 'écris d\'abord ta réponse au brouillon, puis choisis ou tape ton résultat.' : 'cherche chaque question sur ton brouillon, tape ton résultat.'} Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. ${G.questions.some((q) => q.verif.o) ? 'Dans les questions à choix, une mauvaise réponse coûte aussi des points. ' : ''}Puis compare ta rédaction avec le modèle.</p>
   <div class="row-btns"><button class="btn" id="gdGo">▶ Lancer le chrono</button><span id="gdChrono" class="pill">0:00</span><span class="pill">Score : <b id="gdScore">0</b> / ${G.points}</span></div></section>
   ${G.questions.map((q, i) => `<section class="card gd-q" data-i="${i}"><h3>Question ${i + 1} <small class="muted">· ${q.points} pt · ≈ ${q.temps} min</small></h3><p>${q.q}</p>
     ${q.verif.type === 'qcm' ? `<div class="es-opts">${q.verif.o.map((o, j) => [o, j]).sort(() => (q.verif.o.length > 2 ? Math.random() - .5 : 0)).map(([o, j]) => `<button class="btn ghost small" data-o="${j}">${esc(o)}</button>`).join('')}</div>` : `<div class="row-btns"><input type="text" inputmode="decimal" class="es-in" aria-label="Ton résultat"><button class="btn ghost small" data-sgn aria-label="Changer le signe">±</button><button class="btn small" data-chk>Vérifier</button></div>`}
@@ -1416,6 +1418,13 @@ function pageApresBac() {
   $$('[data-l]').forEach((x) => x.oninput = () => { D.l[x.dataset.l] = x.value; save(); maj(); }); maj();
   $('#abK').onclick = async () => { if (!txt()) { toast('Écris d\'abord un paragraphe.', 'info'); return; } try { await navigator.clipboard.writeText(txt()); toast('Copié !', 'success'); } catch (e) { toast('La copie n\'a pas marché sur cet appareil.', 'info'); } };
 }
+// Automatismes de l'épreuve anticipée de maths (1re) : cinq séries sans QCM
+function pageAutomatismes() {
+  main().innerHTML = `<nav class="crumb"><a href="#jour-j--${S.filiere === 'stmg1' ? 'stmg1' : 'generale1'}">Le jour J</a> › Automatismes de maths</nav>
+  <section class="page-head"><h1>Automatismes de maths, fin de 1re</h1><p class="lead">Pour l'épreuve anticipée : 6 points sur 20, réponses à écrire, sans calculatrice.</p></section>
+  <p class="card small"><b>Pour les deux voies, générale et STMG.</b> Depuis cette année, ce n'est plus un QCM : personne ne te propose de réponse. Fais une série par semaine, puis la série mélangée.</p><div id="ph"></div>`;
+  rGuide({ id: 'automatismes' }, $('#ph'));
+}
 // Fiches méthode : liste, puis une page imprimable par fiche
 function pageFichesMethode(id) {
   if (GUIDES_FR[id]) { main().innerHTML = `<nav class="crumb"><a href="#fiches-methode">Les fiches méthode</a> › <a href="#fiches-methode--${id.slice(3)}">${esc((FM.find((x) => x.id === id.slice(3)) || {}).t || '')}</a> › Entraînement guidé</nav><div id="ph"></div>`; return rGuide({ id }, $('#ph')); }
@@ -1498,6 +1507,7 @@ function buildIndex() {
   });
   FM.forEach((f) => INDEX.push({ href: `#fiches-methode--${f.id}`, title: f.t, sub: 'Fiche méthode', text: f.but + ' ' + f.etapes.flat().join(' '), w: 3 }));
   CURIOSITES.forEach((c) => INDEX.push({ href: '#culture', title: c[0], sub: 'Curiosité', text: c[1], w: 2 }));
+  INDEX.push({ href: '#automatismes', title: 'Automatismes de maths (1re)', sub: 'Cinq séries sans QCM, sans calculatrice', text: 'épreuve anticipée mathématiques calcul mental pourcentages fractions fonctions probabilités première', w: 3 });
   Object.entries(JOURJ).forEach(([k, J]) => INDEX.push({ href: `#jour-j--${k}`, title: `Le jour J : ${J.nom}`, sub: 'Coefficients, déroulé, notation', text: 'examen épreuve coefficient jury grille convocation bac ' + J.ep.map((e) => e.t + ' ' + e.d).join(' '), w: 3 }));
   NOTIONS.forEach((n) => INDEX.push({ href: `#philo--${n.k}`, title: n.nom, sub: 'Philosophie · Terminale', text: [n.q, n.def, ...n.dist, ...n.auteurs.flat(), ...n.sujets].join(' '), w: 3 }));
   SUBJECTS.forEach((s) => { INDEX.push({ href: `#matiere-${s.id}`, title: s.nom, sub: voieDe(s).nom, text: s.chapitres.map((c) => c.t).join(' '), w: 3 }); s.chapitres.filter((c) => !c.id).forEach((c) => INDEX.push({ href: `#matiere-${s.id}`, title: c.t, sub: `${s.nom} · bientôt`, text: '', w: 1 })); });
@@ -1830,6 +1840,7 @@ function route() {
   else if (page === 'suivi-eleve') pageEquipe('pageEleve', arg);
   else if (page === 'philo') pagePhilo(arg);
   else if (page === 'jour-j') pageJourJ(arg);
+  else if (page === 'automatismes') pageAutomatismes();
   else if (page === 'etlv') pageEtlv(arg);
   else if (page === 'espagnol') pageEspagnol(arg);
   else (ROUTES[page] || notFound)(page === 'fiches-methode' ? arg : undefined);
