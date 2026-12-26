@@ -505,6 +505,42 @@ export const META = {
   "nq": 10,
   "file": "maths-techno.js"
  },
+ "matht-exponentielles": {
+  "title": "Les fonctions exponentielles de base a",
+  "duree": "Environ 1 h 30",
+  "nq": 5,
+  "file": "maths-techno-2.js"
+ },
+ "matht-log": {
+  "title": "Le logarithme décimal",
+  "duree": "Environ 1 h 30",
+  "nq": 5,
+  "file": "maths-techno-2.js"
+ },
+ "matht-inverse": {
+  "title": "La fonction inverse",
+  "duree": "Environ 1 h 30",
+  "nq": 5,
+  "file": "maths-techno-2.js"
+ },
+ "matht-stat2": {
+  "title": "Les séries statistiques à deux variables",
+  "duree": "Environ 1 h 15",
+  "nq": 5,
+  "file": "maths-techno-2.js"
+ },
+ "matht-probas": {
+  "title": "Les probabilités conditionnelles",
+  "duree": "Environ 1 h 15",
+  "nq": 5,
+  "file": "maths-techno-2.js"
+ },
+ "matht-binomiale": {
+  "title": "Variables aléatoires et loi binomiale",
+  "duree": "Environ 1 h 30",
+  "nq": 5,
+  "file": "maths-techno-2.js"
+ },
  "mercatique-segmentation": {
   "title": "La segmentation, le ciblage et le positionnement",
   "duree": "Environ 1 h 30",

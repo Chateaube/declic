@@ -21,4 +21,5 @@ const PAGES = [
   [130, [['Formule des probabilités totales (p. 132)'], ['Indépendance de deux événements (p. 134)'], ['L\'essentiel du chapitre (p. 136)'], ['Exercices (p. 138)'], ['Être prêt pour le bac (p. 150)']]],
   [152, [['Espérance (p. 154)'], ['Loi binomiale (p. 154)'], ['Coefficients binomiaux (p. 156)'], ['Triangle de Pascal (p. 156)'], ['L\'essentiel du chapitre (p. 158)'], ['Exercices (p. 160)'], ['Être prêt pour le bac (p. 174)']]],
 ];
+['suites', 'exponentielles', 'log', 'inverse', 'stat2', 'probas', 'binomiale'].forEach((id, i) => { PROGRAMME_MATHS_TECHNO[i].id = 'matht-' + id; });
 PROGRAMME_MATHS_TECHNO.forEach((x, i) => { [x.page, x.sections] = PAGES[i]; });

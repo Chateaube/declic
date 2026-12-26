@@ -104,3 +104,5 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 ## Le jour J (26 décembre 2026)
 - Page `#jour-j--<stmg1|generale1|stmg|generale>`, données dans `js/content/jour-j.js` : coefficients (33 en 1re, 67 en Terminale), durée, déroulé, points, critères, piège, source. À revoir à chaque nouvelle session.
 - À confirmer : lieu du centre d'examen (dates Madagascar ou La Réunion) ; durée de la spécialité arrêtée en 1re (texte de 2021).
+
+- 26/12/2026 : EMC de 1re (`emc-1re.js`, 6 leçons, ids `emc1-…`) et maths STMG chapitres 2 à 7 (`maths-techno-2.js`, ids `matht-…`) en ligne. 177 chapitres. Suite prévue : enseignement scientifique (6), mercatique (ch. 2-16).
