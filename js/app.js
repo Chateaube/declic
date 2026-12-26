@@ -347,11 +347,11 @@ const ATYPE = { ex1: ['Exercice 1', 'ex1'], ex2: ['Exercice 2', 'ex2'], go: ['Gr
 function annabacBlock(s, n) {
   const A = s.annabac; if (!A) return '';
   const d = A.ch[n];
-  if (!d || (!d.fiches.length && !d.sujets.length)) return `<section class="card pg-ann"><h2>${icon('book')} Dans ton Annabac</h2><p>Pas de fiche ni de sujet pour ce chapitre dans ton Annabac : il était exclu de l'écrit quand le livre a été fait. <b>En 2027, il peut tomber.</b> Révise-le avec ton manuel et les chapitres à relier ci-dessus.</p></section>`;
-  return `<section class="card pg-ann"><h2>${icon('book')} Dans ton Annabac</h2>
-    ${d.fiches.length ? `<h3>Fiches à relire</h3><ul class="pg-ann-l">${d.fiches.map(([k, t, p]) => `<li><span class="pg-ann-n">Fiche ${k}</span>${esc(t)} <span class="muted">p. ${p}</span></li>`).join('')}</ul>` : ''}
+  if (!d || (!d.fiches.length && !d.sujets.length)) return `<section class="card pg-ann"><h2>${icon('book')} Dans l'Annabac 2024</h2><p>Pas de fiche ni de sujet pour ce chapitre dans cette édition : il était exclu de l'écrit quand le livre a été fait. <b>En 2027, il peut tomber.</b> Révise-le avec ton manuel et les chapitres à relier ci-dessus.</p></section>`;
+  return `<section class="card pg-ann"><h2>${icon('book')} Dans l'Annabac ${d.ed || 2024}</h2>
+    ${d.fiches.length ? `<h3>Fiches à relire</h3><ul class="pg-ann-l">${d.fiches.map(([k, t, p]) => `<li><span class="pg-ann-n">${d.ed ? 'Mémo' : 'Fiche'} ${k}</span>${esc(t)} <span class="muted">p. ${p}</span></li>`).join('')}</ul>` : ''}
     ${d.sujets.length ? `<h3>Sujets corrigés pour t'entraîner</h3><ul class="pg-ann-l">${d.sujets.map(([k, t, p, ty, o]) => `<li><span class="pg-ann-n">Sujet ${k}</span>${esc(t)} <span class="pg-tag ${ATYPE[ty][1]}">${ATYPE[ty][0]}</span><span class="muted small"> p. ${p}${o ? ' · ' + esc(o) : ''}</span></li>`).join('')}</ul>` : ''}
-    <p class="small muted">Fais le sujet en temps limité (1 h pour l'exercice 1, 1 h 15 pour l'exercice 2) avant de lire le corrigé.${d.sujets.some((x) => x[3] === 'ece') ? ' Le sujet d\'ECE n\'est pas à ton examen, mais il entraîne au raisonnement sur documents.' : ''}</p></section>`;
+    <p class="small muted">Fais le sujet en temps limité (1 h 30 pour l'exercice 1, 1 h 45 pour l'exercice 2) avant de lire le corrigé. Barème de 2027 : 6 et 7 points, plus 2 points de langue.${d.sujets.some((x) => x[3] === 'ece') ? ' Le sujet d\'ECE n\'est pas à ton examen, mais il entraîne au raisonnement sur documents.' : ''}</p></section>`;
 }
 const TAGS = { demo: ['Démo', 'Démonstration au programme : à savoir refaire'], tp: ['TP', 'Travaux pratiques : algorithme, tableur ou logiciel'], ece: ['TP', 'Activité pratique : utile pour l\'exercice 2 de l\'écrit (pas d\'ECE pour les candidats individuels)'], go: ['Grand oral', 'Bonne piste pour une question de Grand oral'], collab: ['Travail de groupe', 'Travail collaboratif'] };
 const chapLink = (s, n) => { const c = s.chapitres[n - 1]; return c ? `#programme-${s.id}-${n}` : '#'; };

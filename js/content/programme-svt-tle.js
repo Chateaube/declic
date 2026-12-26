@@ -155,7 +155,8 @@ export const PROGRAMME_SVT_TLE = [
 // Annabac 2024 SVT Terminale spécialité (Hatier) : fiches et sujets corrigés,
 // classés d'après le sommaire « Les sujets et les fiches classés par thème » (p. 4-6).
 // [numéro, titre, page, type, origine] ; type : 'ex1' | 'ex2' | 'go' | 'ece'
-// Les chapitres 3, 5, 8 et 10 n'ont pas de sujet dans cette édition : ils étaient
+// Chapitres 6 à 13 : édition 2027 (ed: 2027). Chapitres 1 à 5 : édition 2024, en attendant les pages 2-3 du sommaire 2027.
+// Dans l'édition 2024, les chapitres 3, 5, 8 et 10 n'ont pas de sujet dans cette édition : ils étaient
 // exclus de l'écrit à l'époque. En 2027, ils peuvent tomber.
 // =====================================================================
 export const ANNABAC_SVT = {
@@ -169,19 +170,22 @@ export const ANNABAC_SVT = {
          sujets: [[2, "L'origine d'une protéine placentaire", 32, 'ex2', "corrigé étape par étape"], [5, "Endosymbiose des mitochondries", 64, 'ex1', ""], [6, "Transferts horizontaux et verticaux chez les bactéries", 69, 'ex2', ""], [33, "Quel a été l'apport de la science à la gestion de la Covid-19 ?", 331, 'go', ""]] },
     4: { fiches: [[5, "Chronologies relative et absolue", 247]],
          sujets: [[7, "Les témoins d'une histoire géologique", 79, 'ex1', "sujet zéro"], [8, "Histoire géologique de la région d'Andlau", 87, 'ex2', "France métropolitaine, septembre 2021"]] },
-    6: { fiches: [[6, "Organisation fonctionnelle et reproduction de la plante", 250]],
-         sujets: [[9, "Les sèves des plantes à fleurs", 96, 'ex1', "sujet spécimen 2021"], [10, "Le phototropisme chez les végétaux", 105, 'ex2', "sujet spécimen 2021"], [28, "Molécules organiques et germination des graines", 280, 'ex1', "France métropolitaine, mars 2023"], [30, "Localisation des stomates et perte en eau", 298, 'ece', "sujet d'ECE"]] },
-    7: { fiches: [[6, "Organisation fonctionnelle et reproduction de la plante", 250]],
-         sujets: [[11, "Reproduction et hérédité chez les végétaux", 116, 'ex1', "France métropolitaine, septembre 2021"], [12, "Fleur et diversité génétique des végétaux", 122, 'ex1', "France métropolitaine, mai 2022"], [13, "Allogamie chez les angiospermes", 127, 'ex2', "France métropolitaine, mai 2022"]] },
-    9: { fiches: [[7, "Les variations climatiques passées", 252]],
-         sujets: [[14, "Climats et dioxyde de carbone", 137, 'ex1', "sujet spécimen 2021"], [15, "La Grande Coupure", 147, 'ex2', "sujet spécimen 2021"], [26, "Climat et utilisation des combustibles fossiles", 263, 'ex1', "France métropolitaine, mars 2023"], [29, "Étude d'une modification climatique dans la région du lac Salinas au Pérou", 287, 'ex2', "France métropolitaine, mars 2023"], [31, "Les sociétés humaines sont-elles dépendantes du climat ? L'exemple de l'Égypte", 322, 'go', ""]] },
-    10: { fiches: [], sujets: [[26, "Climat et utilisation des combustibles fossiles", 263, 'ex1', "France métropolitaine, mars 2023 (classé au ch. 9, utile ici aussi)"]] },
-    11: { fiches: [[8, "L'arc réflexe myotatique", 255]],
-          sujets: [[16, "Modulation de la contraction musculaire", 157, 'ex1', "France métropolitaine, mai 2022"], [17, "Réflexe et fonctionnement des cellules", 164, 'ex1', "sujet zéro"], [18, "Une toxine d'araignée contre le botulisme", 173, 'ex2', ""]] },
-    12: { fiches: [[9, "La régulation de la glycémie", 256]],
-          sujets: [[19, "La production d'ATP dans les cellules musculaires", 180, 'ex1', ""], [20, "Vitesse de raccourcissement des cellules musculaires", 188, 'ex2', "France métropolitaine, juin 2021"], [21, "Régulation de la glycémie lors d'un jeûne", 197, 'ex2', "France métropolitaine, mai 2022"], [22, "Les besoins en glucose de l'organisme au cours de l'effort", 207, 'ex2', ""]] },
-    13: { fiches: [[10, "Mécanismes neuroendocriniens du stress aigu (1)", 259], [11, "Mécanismes neuroendocriniens du stress aigu (2)", 262]],
-          sujets: [[23, "Mécanismes neuroendocriniens lors d'un stress aigu", 214, 'ex1', ""], [24, "Un cas clinique de perturbation physiologique et son traitement", 221, 'ex2', "France métropolitaine, septembre 2021"], [25, "Influence du microbiote intestinal sur le comportement de stress", 229, 'ex2', "Polynésie française, mars 2021"], [32, "Quelles sont les conséquences de l'utilisation de la nicotine sur l'organisme humain ?", 326, 'go', ""]] },
+    6: { ed: 2027, fiches: [[8, "Organisation fonctionnelle et reproduction de la plante", 110]],
+         sujets: [[9, "Molécules organiques et germination des graines", 112, 'ex1', "France métropolitaine, mars 2023"]] },
+    7: { ed: 2027, fiches: [[8, "Organisation fonctionnelle et reproduction de la plante", 110]],
+         sujets: [[10, "Reproduction et hérédité chez les végétaux", 119, 'ex1', "France métropolitaine, septembre 2021"], [11, "Fleur et diversité génétique des végétaux", 125, 'ex1', "France métropolitaine, mai 2022"], [12, "Allogamie chez les angiospermes", 130, 'ex2', "France métropolitaine, mai 2022"]] },
+    8: { ed: 2027, fiches: [],
+         sujets: [[13, "Production de substances organiques chez les plantes domestiquées", 140, 'ex1', "France métropolitaine, juin 2025"]] },
+    9: { ed: 2027, fiches: [[9, "Les variations climatiques passées", 147]],
+         sujets: [[14, "Climat et utilisation des combustibles fossiles", 150, 'ex1', "France métropolitaine, mars 2023"], [15, "Étude d'une modification climatique dans la région du lac Salinas au Pérou", 157, 'ex2', "France métropolitaine, mars 2023"], [27, "L'utilisation des isotopes en sciences de la Terre", 264, 'ex1', "France métropolitaine, juin 2026"], [32, "Les sociétés humaines sont-elles dépendantes du climat ? L'exemple de l'Égypte", 322, 'go', ""]] },
+    10: { ed: 2027, fiches: [],
+          sujets: [[14, "Climat et utilisation des combustibles fossiles", 150, 'ex1', "France métropolitaine, mars 2023"], [16, "Le blanchissement des récifs coralliens", 167, 'ex2', "Amérique du Sud, novembre 2015, ancien bac"], [30, "Conséquences du changement climatique et applications biotechnologiques", 287, 'ex2', "Amérique du Nord, mai 2026"]] },
+    11: { ed: 2027, fiches: [[10, "L'arc réflexe myotatique", 175]],
+          sujets: [[17, "Tumeur cérébrale et motricité", 176, 'ex1', "France métropolitaine, juin 2024"], [18, "Les conséquences d'une lésion cérébrale", 182, 'ex1', "Amérique du Nord, mai 2025"], [19, "Le syndrome de Guillain-Barré", 187, 'ex2', "Amérique du Nord, mai 2024"], [20, "Modulation de la contraction musculaire", 197, 'ex1', "France métropolitaine, mai 2022"]] },
+    12: { ed: 2027, fiches: [[11, "La régulation de la glycémie", 221]],
+          sujets: [[21, "La production d'ATP dans les cellules musculaires", 204, 'ex1', ""], [22, "Vitesse de raccourcissement des cellules musculaires", 212, 'ex2', "France métropolitaine, juin 2021"], [23, "Régulation de la glycémie lors d'un jeûne", 224, 'ex2', "France métropolitaine, mai 2022"], [24, "Les besoins en glucose de l'organisme au cours de l'effort", 234, 'ex2', ""], [28, "L'effet incrétine", 270, 'ex2', "France métropolitaine, juin 2026"]] },
+    13: { ed: 2027, fiches: [[12, "Mécanismes neuroendocriniens du stress aigu (1)", 241], [13, "Mécanismes neuroendocriniens du stress aigu (2)", 244]],
+          sujets: [[25, "Mécanismes neuroendocriniens lors d'un stress aigu", 245, 'ex1', ""], [26, "Stress et transit intestinal", 252, 'ex2', "France métropolitaine, juin 2024"], [33, "Quelles sont les conséquences de l'utilisation de la nicotine sur l'organisme humain ?", 326, 'go', ""]] },
   },
 };
 
