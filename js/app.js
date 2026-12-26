@@ -582,7 +582,7 @@ function pageJourJ(cl) {
     <p class="jj-piege"><b>Le piège :</b> ${esc(e.p)}</p>
     ${e.h ? `<p><a class="btn small" href="${e.h[0]}">${esc(e.h[1])}</a></p>` : ''}
     <p class="small muted">${esc(e.gr)}. <a href="${e.s[0]}" target="_blank" rel="noopener">${esc(e.s[1])} ↗</a></p></details>`).join('')}</section>
-  <section class="sec"><h2>Quand ?</h2><div class="grid2"><div class="card"><h3>Centre d'examen à Madagascar</h3><ul class="jj-d">${ligne(D.mada)}</ul></div><div class="card"><h3>Centre d'examen à La Réunion</h3><ul class="jj-d">${ligne(D.reu)}</ul></div></div>
+  <section class="sec"><h2>Quand ?</h2><div class="card"><h3>Ton centre d'examen est à Madagascar</h3><ul class="jj-d">${ligne(D)}</ul></div>
     <p class="card small"><b>Seule ta convocation fait foi</b> : date, heure et lieu. Les dates des autres épreuves (oraux, EPS, évaluations de l'année) sont fixées par l'académie. ${JJ_DATES.sources.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</p></section>
   <section class="sec"><h2>De la veille à la dernière minute</h2><div class="grid2">${JJ_CONSEILS.map(([t, l]) => `<div class="card"><h3>${esc(t)}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
     <p class="card small"><b>Et si je suis absent ?</b> ${esc(JJ_ABSENCE)}</p></section>
@@ -690,7 +690,7 @@ function pageQualite() {
 function pageSources() {
   main().innerHTML = `<section class="page-head"><h1>${icon('file')} Sources officielles</h1><p class="lead">Les textes officiels et les livres sur lesquels DÉCLIC s'appuie. Les sources propres à un chapitre sont dans sa rubrique « Ressources ».</p></section>
   ${SOURCES_OFFICIELLES.map((g) => `<section class="card" style="margin-bottom:12px"><h2>${esc(g.groupe)}</h2><ul>${g.items.map(([t, u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t)}</li>`).join('')}</ul></section>`).join('')}
-  <p class="small muted">Dates de l'examen : les écrits de spécialité de la session 2027 ont lieu les 16, 17 et 18 juin 2027 en métropole et à La Réunion ; dans les centres ouverts à l'étranger, les dates peuvent être différentes. Seule ta convocation fait foi.</p>`;
+  <p class="small muted">Dates de l'examen : à Madagascar, les écrits de spécialité de la session 2027 ont lieu les 9, 10 et 11 juin 2027. Seule ta convocation fait foi.</p>`;
 }
 
 // Carte des liens entre chapitres d'une matière

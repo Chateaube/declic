@@ -53,15 +53,17 @@ export const JOURJ = {
     spe('Spécialité SVT', '3 h 30', [['Exercice 1', 'Une synthèse argumentée sur une question scientifique.'], ['Exercice 2', 'Un raisonnement à partir de documents.'], ['Pas d\'épreuve pratique', 'Les candidats individuels ne passent pas l\'ECE : seul l\'écrit compte.']], null, ['Une synthèse qui répond à la question, avec des preuves', 'Des documents reliés entre eux'], 'Raconter tout le chapitre au lieu de répondre.', ['#matiere-svt', 'Réviser'], SP4('MENE2622653N')),
     GO(false), philo(false), EPS, hg(false, 'Tle'), ES('Tle'), lvT('Langue A (anglais)', 'B2', ['#fiches-methode--anglais-oral', 'Préparer l\'oral d\'anglais']), lvT('Langue B (espagnol)', 'B1', ESP), emc('Terminale')], note: 'Tu passes deux des trois spécialités ci-dessous : 16 + 16.' },
 };
+// Les élèves composent à Madagascar (confirmé le 26/12/2026), rattachés à l'académie de La Réunion.
+const ORAUX = 'Date fixée par l\'académie de La Réunion : regarde ta convocation';
 export const JJ_DATES = {
-  T: { mada: [['Mardi 8 juin 2027', 'Philosophie'], ['Du 9 au 11 juin', 'Spécialités, deux journées sur les trois']], reu: [['Lundi 14 juin 2027', 'Philosophie'], ['Du 16 au 18 juin', 'Spécialités'], ['Du 21 juin au 2 juillet', 'Grand oral']] },
-  P: { mada: [['Jeudi 3 juin 2027', 'Français, écrit'], ['Vendredi 4 juin', 'Maths, épreuve anticipée']], reu: [['Mardi 15 juin 2027', 'Français, écrit'], ['Lundi 21 juin', 'Maths, épreuve anticipée'], ['Du 21 juin au 9 juillet', 'Français, oral']] },
-  sources: [BO('2026/Hebdo40/MENE2625294N', 'Calendrier des centres à l\'étranger (octobre 2026)'), BO('2026/Special2/MENE2622686N', 'Calendrier de La Réunion (août 2026)')],
+  T: [['Mardi 8 juin 2027', 'Philosophie'], ['Du 9 au 11 juin', 'Spécialités : deux journées sur les trois, une spécialité par jour'], ['Grand oral', ORAUX], ['Du 6 au 9 septembre', 'Écrits de remplacement, si tu étais absent pour une raison grave']],
+  P: [['Jeudi 3 juin 2027', 'Français, écrit'], ['Vendredi 4 juin', 'Maths, épreuve anticipée'], ['Oral de français', ORAUX], ['9 et 10 septembre', 'Remplacement : français le 9, maths le 10']],
+  sources: [BO('2026/Hebdo40/MENE2625294N', 'Calendrier officiel des centres à l\'étranger (octobre 2026)')],
 };
 export const JJ_CONSEILS = [
   ['La veille', ['Prépare ton sac : convocation, pièce d\'identité, stylos, règle, montre simple, eau.', 'Vérifie ta calculatrice : piles, mode examen.', 'Repère le trajet. Prévois la pluie, la coupure et le taxi en retard.', 'Relis tes fiches une fois, puis dors.']],
   ['À l\'entrée', ['Arrive une demi-heure avant.', 'Téléphone et montre connectée : éteints et rangés dans le sac. Les garder sur toi peut être traité comme une fraude.', 'Si tu es en retard, viens quand même et présente-toi tout de suite : c\'est le centre qui décide.']],
-  ['Pendant un écrit', ['Lis tout le sujet avant d\'écrire.', 'Note les points de chaque partie et partage ton temps.', 'Écris lisiblement, numérote tes réponses et tes pages.', 'Garde dix minutes pour relire.']],
+  ['Pendant un écrit', ['Lis tout le sujet avant d\'écrire.', 'À Madagascar, tu dois rester dans la salle jusqu\'à la fin de l\'épreuve, même si tu as fini.', 'Note les points de chaque partie et partage ton temps.', 'Écris lisiblement, numérote tes réponses et tes pages.', 'Garde dix minutes pour relire.']],
   ['Pendant un oral', ['Dis bonjour, donne tes papiers, respire.', 'Parle à quelqu\'un, pas à ta feuille.', 'Si tu ne comprends pas, demande de reformuler. C\'est permis.', 'Un jury neutre n\'est pas un jury déçu.']],
 ];
 export const JJ_ABSENCE = 'Absent sans raison valable : zéro. Pour les évaluations ponctuelles, il faut envoyer un justificatif à l\'académie au plus tard trois jours ouvrables après. Préviens ton établissement le jour même.';
