@@ -7,7 +7,7 @@
 export const GO = {
   deroule: [
     ['Avant', 'Tu présentes au jury ta convocation, ta pièce d\'identité et la fiche avec tes deux questions. Le jury en choisit une.'],
-    ['20 min de préparation', 'Tu organises tes idées et tu peux écrire un support sur papier : plan, mots-clés, schéma, courbe, tableau, formule. Il n\'est pas noté. Rien de numérique, aucun autre matériel.'],
+    ['20 min de préparation', 'Tu organises tes idées et tu peux écrire un support sur papier : plan, mots-clés, schéma, courbe, tableau, formule. Il n\'est pas noté. Rien de numérique, aucun autre matériel : n\'apporte ni article, ni graphique, ni affiche préparés à l\'avance. Tu peux redessiner un graphique de mémoire.'],
     ['10 min de présentation', 'Debout. Tu expliques pourquoi tu as choisi cette question, tu la présentes, puis tu y réponds. Tu peux t\'appuyer sur ton support et le montrer, mais pas le donner.'],
     ['10 min d\'échange', 'Assis ou debout. Le jury te pose des questions en lien avec ta présentation ; elles peuvent porter sur tout le programme de Terminale de la spécialité. Un tableau est disponible si tu veux.'],
   ],

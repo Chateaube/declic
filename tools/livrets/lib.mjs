@@ -15,7 +15,7 @@ table{border-collapse:collapse;width:100%;font-size:10.5pt;line-height:1.24}th{b
 .two{display:flex;gap:4mm}.two>*{flex:1}.sm{font-size:10pt}
 .ck{list-style:none;padding:0}.ck li{padding-left:7mm;position:relative;margin:1mm 0}.ck li:before{content:'';position:absolute;left:0;top:.7mm;width:3.8mm;height:3.8mm;border:.4mm solid var(--c);border-radius:.8mm}
 .ln{border-bottom:.3mm solid #8a8f9c;height:8mm}.lines{flex:1;background:repeating-linear-gradient(#fff 0 7.7mm,#9aa0ad 7.7mm 8mm)}
-.bar{display:flex;height:12mm;border-radius:2mm;overflow:hidden;font:700 10pt/1.1 Nunito}.bar span{display:grid;place-items:center;text-align:center;border:.4mm solid #fff}
+.bar{flex-shrink:0;display:flex;height:12mm;border-radius:2mm;overflow:hidden;font:700 10pt/1.1 Nunito}.bar span{display:grid;place-items:center;text-align:center;border:.4mm solid #fff}
 .copie p{margin-bottom:1.6mm}.tag{font:700 9pt Nunito;color:#fff;background:var(--c);border-radius:1.5mm;padding:.2mm 1.6mm;white-space:nowrap}
 `;
 export const P=(cls,k,t,body)=>({cls,h:`<div class="hd"><div class="k">${k}</div><h1>${t}</h1></div>${body}`});
