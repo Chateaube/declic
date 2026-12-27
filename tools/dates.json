@@ -1,0 +1,862 @@
+{
+ "mgt1-action-collective": {
+  "h": "4bdb6bb82f30",
+  "maj": "2026-12-27"
+ },
+ "mgt1-diversite": {
+  "h": "a44959d12f27",
+  "maj": "2026-12-20"
+ },
+ "mgt1-management": {
+  "h": "ee67fa909400",
+  "maj": "2026-12-20"
+ },
+ "mgt1-environnement": {
+  "h": "c628d0efd49c",
+  "maj": "2026-12-20"
+ },
+ "mgt1-strategie": {
+  "h": "7d93139e5919",
+  "maj": "2026-12-20"
+ },
+ "mgt1-diagnostic": {
+  "h": "d99785911146",
+  "maj": "2026-12-20"
+ },
+ "mgt1-objectifs": {
+  "h": "d8e0fb255bb0",
+  "maj": "2026-12-20"
+ },
+ "mgt1-evaluer": {
+  "h": "84f78d264da4",
+  "maj": "2026-12-20"
+ },
+ "mgt1-options": {
+  "h": "77240e923401",
+  "maj": "2026-12-20"
+ },
+ "mgt1-developpement": {
+  "h": "8fa5a07efe4c",
+  "maj": "2026-12-20"
+ },
+ "mgt1-public": {
+  "h": "996bd366369e",
+  "maj": "2026-12-20"
+ },
+ "mgt1-societe-civile": {
+  "h": "095b748f8560",
+  "maj": "2026-12-20"
+ },
+ "droit-contrat": {
+  "h": "28f31a0103d7",
+  "maj": "2026-12-25"
+ },
+ "mercatique-segmentation": {
+  "h": "ecf14e4bc0e2",
+  "maj": "2026-12-23"
+ },
+ "maths-suites": {
+  "h": "bbd8031231c7",
+  "maj": "2026-12-23"
+ },
+ "svt-genetique": {
+  "h": "e7b8d16ebbc9",
+  "maj": "2026-12-20"
+ },
+ "svt-climats-passes": {
+  "h": "ffe3ea780231",
+  "maj": "2026-12-20"
+ },
+ "svt-rechauffement": {
+  "h": "59c73ffe9dbc",
+  "maj": "2026-12-20"
+ },
+ "svt-systeme-nerveux": {
+  "h": "5ffeb6deae3d",
+  "maj": "2026-12-20"
+ },
+ "svt-muscle-energie": {
+  "h": "5deb3fa5a6ec",
+  "maj": "2026-12-20"
+ },
+ "svt-stress": {
+  "h": "61906d227e60",
+  "maj": "2026-12-20"
+ },
+ "svt-diversification": {
+  "h": "4ea046fce732",
+  "maj": "2026-12-20"
+ },
+ "svt-populations": {
+  "h": "9a65941e3caa",
+  "maj": "2026-12-20"
+ },
+ "svt-temps-roches": {
+  "h": "48014c33192d",
+  "maj": "2026-12-20"
+ },
+ "svt-plantes": {
+  "h": "d44c6ad75bdb",
+  "maj": "2026-12-20"
+ },
+ "svt-passe-mouvemente": {
+  "h": "29c7806a4ea0",
+  "maj": "2026-12-20"
+ },
+ "svt-reproduction-plantes": {
+  "h": "b15088cd2b1a",
+  "maj": "2026-12-20"
+ },
+ "svt-domestication": {
+  "h": "d1c9a4a57666",
+  "maj": "2026-12-20"
+ },
+ "es-evolution-humaine": {
+  "h": "349c3481cbf1",
+  "maj": "2026-12-20"
+ },
+ "es-biodiversite": {
+  "h": "3d12b92d8ac3",
+  "maj": "2026-12-20"
+ },
+ "es-atmosphere": {
+  "h": "bdb62987cc61",
+  "maj": "2026-12-20"
+ },
+ "es-climat": {
+  "h": "af74d743cfe9",
+  "maj": "2026-12-20"
+ },
+ "maths-limites-fonctions": {
+  "h": "13a12b5c0aab",
+  "maj": "2026-12-27"
+ },
+ "maths-derivation": {
+  "h": "9bf5d41ae6fc",
+  "maj": "2026-12-23"
+ },
+ "maths-ln": {
+  "h": "929e744804fc",
+  "maj": "2026-12-23"
+ },
+ "maths-trigo": {
+  "h": "47ba9e15d879",
+  "maj": "2026-12-23"
+ },
+ "maths-primitives": {
+  "h": "9f0c8e355c23",
+  "maj": "2026-12-23"
+ },
+ "maths-integrale": {
+  "h": "d06e43a4811e",
+  "maj": "2026-12-23"
+ },
+ "sgn1-types": {
+  "h": "14b662ee6cf5",
+  "maj": "2026-12-27"
+ },
+ "sgn1-individu": {
+  "h": "7c3c1ba14fc9",
+  "maj": "2026-12-23"
+ },
+ "sgn1-communication": {
+  "h": "cb7ae6bbda88",
+  "maj": "2026-12-23"
+ },
+ "sgn1-groupe": {
+  "h": "30560954c547",
+  "maj": "2026-12-23"
+ },
+ "sgn1-activite": {
+  "h": "bccfe956c263",
+  "maj": "2026-12-23"
+ },
+ "sgn1-retribution": {
+  "h": "c4a8e4672433",
+  "maj": "2026-12-27"
+ },
+ "sgn1-information": {
+  "h": "06497b9486e0",
+  "maj": "2026-12-23"
+ },
+ "sgn1-collectif": {
+  "h": "5c555c82a64f",
+  "maj": "2026-12-23"
+ },
+ "sgn1-processus": {
+  "h": "2379aaefde10",
+  "maj": "2026-12-27"
+ },
+ "sgn1-ajoutee": {
+  "h": "87dd355c57c4",
+  "maj": "2026-12-27"
+ },
+ "sgn1-financiere": {
+  "h": "0da502f1732d",
+  "maj": "2026-12-27"
+ },
+ "sgn1-percue": {
+  "h": "b9adf46ac40b",
+  "maj": "2026-12-23"
+ },
+ "sgn1-marge": {
+  "h": "c645a2470455",
+  "maj": "2026-12-27"
+ },
+ "sgn1-performance": {
+  "h": "40c2a061a73f",
+  "maj": "2026-12-27"
+ },
+ "sgn1-temps": {
+  "h": "618865006f80",
+  "maj": "2026-12-27"
+ },
+ "sgn1-outils": {
+  "h": "2112c0b2dccc",
+  "maj": "2026-12-27"
+ },
+ "sgn1-risques": {
+  "h": "1cc326ed7538",
+  "maj": "2026-12-23"
+ },
+ "dr1-regle": {
+  "h": "7e40cbe727b6",
+  "maj": "2026-12-25"
+ },
+ "dr1-sources": {
+  "h": "19b7a8081d1b",
+  "maj": "2026-12-23"
+ },
+ "dr1-litige": {
+  "h": "6dd1da684bee",
+  "maj": "2026-12-23"
+ },
+ "dr1-preuve": {
+  "h": "b694382b463b",
+  "maj": "2026-12-23"
+ },
+ "dr1-juge": {
+  "h": "221547ee137f",
+  "maj": "2026-12-23"
+ },
+ "dr1-personne": {
+  "h": "577d5c86ee7b",
+  "maj": "2026-12-23"
+ },
+ "dr1-capacite": {
+  "h": "d16b7350cfc2",
+  "maj": "2026-12-23"
+ },
+ "dr1-patrimoine": {
+  "h": "75cc520a4a98",
+  "maj": "2026-12-23"
+ },
+ "dr1-extrapatrimoniaux": {
+  "h": "af96f40c3376",
+  "maj": "2026-12-23"
+ },
+ "dr1-propriete": {
+  "h": "b6f811664d14",
+  "maj": "2026-12-23"
+ },
+ "ec1-intro": {
+  "h": "d8a4cbf4a82d",
+  "maj": "2026-12-27"
+ },
+ "ec1-consommateur": {
+  "h": "bcbab6afb31c",
+  "maj": "2026-12-23"
+ },
+ "ec1-producteur": {
+  "h": "e2e262138803",
+  "maj": "2026-12-23"
+ },
+ "ec1-echanges": {
+  "h": "72fd484fdcc1",
+  "maj": "2026-12-23"
+ },
+ "ec1-facteurs": {
+  "h": "121f0444355d",
+  "maj": "2026-12-23"
+ },
+ "ec1-production": {
+  "h": "deca1152f475",
+  "maj": "2026-12-23"
+ },
+ "ec1-revenus": {
+  "h": "802690b239f2",
+  "maj": "2026-12-23"
+ },
+ "ec1-epargne": {
+  "h": "71ee400ce9a2",
+  "maj": "2026-12-23"
+ },
+ "ec1-pouvoir": {
+  "h": "38f4526e76f9",
+  "maj": "2026-12-23"
+ },
+ "ec1-financement": {
+  "h": "bad66d0f619c",
+  "maj": "2026-12-27"
+ },
+ "ec1-banques": {
+  "h": "b6bc2528e6ad",
+  "maj": "2026-12-23"
+ },
+ "ec1-concurrence": {
+  "h": "ae144d132bc7",
+  "maj": "2026-12-23"
+ },
+ "ec1-strategies": {
+  "h": "47dd66cf2049",
+  "maj": "2026-12-23"
+ },
+ "droit-responsabilite": {
+  "h": "083cbadcf905",
+  "maj": "2026-12-25"
+ },
+ "droit-contrat-travail": {
+  "h": "07570c07eeb8",
+  "maj": "2026-12-25"
+ },
+ "droit-rupture": {
+  "h": "f42efd001175",
+  "maj": "2026-12-25"
+ },
+ "droit-libertes": {
+  "h": "da0b9f31689d",
+  "maj": "2026-12-25"
+ },
+ "droit-concurrence": {
+  "h": "33646be5c977",
+  "maj": "2026-12-25"
+ },
+ "droit-entreprise": {
+  "h": "747443888b5e",
+  "maj": "2026-12-25"
+ },
+ "droit-partenariats": {
+  "h": "2935659699ca",
+  "maj": "2026-12-25"
+ },
+ "eco-etat": {
+  "h": "97dc3fde4fc5",
+  "maj": "2026-12-25"
+ },
+ "eco-defaillances": {
+  "h": "9f0433c24c97",
+  "maj": "2026-12-23"
+ },
+ "eco-politiques": {
+  "h": "cf0170747a01",
+  "maj": "2026-12-23"
+ },
+ "eco-chomage": {
+  "h": "71b2618418b0",
+  "maj": "2026-12-23"
+ },
+ "eco-emploi": {
+  "h": "ba6db699a7fb",
+  "maj": "2026-12-23"
+ },
+ "eco-commerce": {
+  "h": "83f03b8b6246",
+  "maj": "2026-12-23"
+ },
+ "eco-croissance": {
+  "h": "4aa5c96b0bb3",
+  "maj": "2026-12-25"
+ },
+ "msgn-besoins": {
+  "h": "565621652f6f",
+  "maj": "2026-12-27"
+ },
+ "msgn-valeur": {
+  "h": "1e59716cda04",
+  "maj": "2026-12-27"
+ },
+ "msgn-travail": {
+  "h": "eefb84877062",
+  "maj": "2026-12-23"
+ },
+ "msgn-financement": {
+  "h": "e4184fa05357",
+  "maj": "2026-12-27"
+ },
+ "msgn-couts": {
+  "h": "154b43ea1038",
+  "maj": "2026-12-27"
+ },
+ "msgn-rh": {
+  "h": "b7e37c37a349",
+  "maj": "2026-12-27"
+ },
+ "msgn-production": {
+  "h": "7ccc23a4f3af",
+  "maj": "2026-12-27"
+ },
+ "msgn-numerique": {
+  "h": "9f33f36b7660",
+  "maj": "2026-12-27"
+ },
+ "msgn-acteurs": {
+  "h": "2b54d6e49333",
+  "maj": "2026-12-23"
+ },
+ "msgn-federer": {
+  "h": "6c10a46e61d8",
+  "maj": "2026-12-23"
+ },
+ "msgn-relation": {
+  "h": "165cc560da60",
+  "maj": "2026-12-23"
+ },
+ "msgn-communication": {
+  "h": "770ba00508a6",
+  "maj": "2026-12-27"
+ },
+ "msgn-ethique": {
+  "h": "ca360f95ae82",
+  "maj": "2026-12-27"
+ },
+ "msgn-modes-de-vie": {
+  "h": "39d587de3714",
+  "maj": "2026-12-27"
+ },
+ "msgn-donnees": {
+  "h": "d85755207b52",
+  "maj": "2026-12-23"
+ },
+ "msgn-ecosysteme": {
+  "h": "35ce08331213",
+  "maj": "2026-12-27"
+ },
+ "matht-suites": {
+  "h": "af0aa9ffe68f",
+  "maj": "2026-12-27"
+ },
+ "maths-denombrement": {
+  "h": "f3ccff6a7094",
+  "maj": "2026-12-23"
+ },
+ "maths-espace": {
+  "h": "32f65a9d5747",
+  "maj": "2026-12-23"
+ },
+ "maths-orthogonalite": {
+  "h": "e44424970732",
+  "maj": "2026-12-23"
+ },
+ "maths-plans": {
+  "h": "e2d4ef2d8390",
+  "maj": "2026-12-23"
+ },
+ "maths-binomiale": {
+  "h": "d848d0b578f3",
+  "maj": "2026-12-23"
+ },
+ "maths-lgn": {
+  "h": "bb7039ce2125",
+  "maj": "2026-12-23"
+ },
+ "es-electricite": {
+  "h": "f0f246c1f183",
+  "maj": "2026-12-23"
+ },
+ "hist-crise-1929": {
+  "h": "3b3ddf707291",
+  "maj": "2026-12-23"
+ },
+ "hist-nouvel-ordre": {
+  "h": "42ce9b7f1eb7",
+  "maj": "2026-12-23"
+ },
+ "pc-cinetique": {
+  "h": "6b1991d9da52",
+  "maj": "2026-12-23"
+ },
+ "pc-rc": {
+  "h": "94995d10bf30",
+  "maj": "2026-12-23"
+ },
+ "pc-acide-base": {
+  "h": "e91e461cac36",
+  "maj": "2026-12-23"
+ },
+ "pc-equilibre": {
+  "h": "0f088e31c61e",
+  "maj": "2026-12-23"
+ },
+ "pc-methodes-physiques": {
+  "h": "8990f058be58",
+  "maj": "2026-12-23"
+ },
+ "pc-titrages": {
+  "h": "b4bf6030c070",
+  "maj": "2026-12-23"
+ },
+ "pc-mecanismes": {
+  "h": "f353998943aa",
+  "maj": "2026-12-24"
+ },
+ "pc-nucleaire": {
+  "h": "e9ed7e29a424",
+  "maj": "2026-12-24"
+ },
+ "pc-ka": {
+  "h": "2236a23c276f",
+  "maj": "2026-12-24"
+ },
+ "pc-electrolyse": {
+  "h": "26e853eccfd6",
+  "maj": "2026-12-24"
+ },
+ "pc-synthese": {
+  "h": "6804f4deeeb8",
+  "maj": "2026-12-24"
+ },
+ "pc-newton": {
+  "h": "8499f20e4ef5",
+  "maj": "2026-12-24"
+ },
+ "pc-champ-uniforme": {
+  "h": "7d827240ae88",
+  "maj": "2026-12-24"
+ },
+ "pc-gravitation": {
+  "h": "403062c9fc49",
+  "maj": "2026-12-24"
+ },
+ "pc-fluides": {
+  "h": "a6c4c6335197",
+  "maj": "2026-12-24"
+ },
+ "pc-thermo": {
+  "h": "0f090ed5b62b",
+  "maj": "2026-12-24"
+ },
+ "pc-thermique": {
+  "h": "c45ddf525676",
+  "maj": "2026-12-24"
+ },
+ "pc-sons": {
+  "h": "39c121b44d6c",
+  "maj": "2026-12-24"
+ },
+ "pc-ondes": {
+  "h": "eb86770b1c87",
+  "maj": "2026-12-24"
+ },
+ "pc-lunette": {
+  "h": "fbb704d9cc7d",
+  "maj": "2026-12-24"
+ },
+ "pc-photons": {
+  "h": "c09fd36c0622",
+  "maj": "2026-12-24"
+ },
+ "matht-exponentielles": {
+  "h": "e832cb813b2e",
+  "maj": "2026-12-26"
+ },
+ "matht-log": {
+  "h": "7cc9a85c4da5",
+  "maj": "2026-12-26"
+ },
+ "matht-inverse": {
+  "h": "14cf798445a9",
+  "maj": "2026-12-26"
+ },
+ "matht-stat2": {
+  "h": "0e7bdbbd44a2",
+  "maj": "2026-12-26"
+ },
+ "matht-probas": {
+  "h": "a872ac729d8f",
+  "maj": "2026-12-26"
+ },
+ "matht-binomiale": {
+  "h": "8b41a4ef31f8",
+  "maj": "2026-12-27"
+ },
+ "es-climat-futur": {
+  "h": "32bf58445200",
+  "maj": "2026-12-26"
+ },
+ "es-deux-siecles": {
+  "h": "f37607370d3b",
+  "maj": "2026-12-26"
+ },
+ "es-choix-energie": {
+  "h": "badcaaeedde5",
+  "maj": "2026-12-26"
+ },
+ "es-grille-evolution": {
+  "h": "94a095ea6f90",
+  "maj": "2026-12-26"
+ },
+ "es-demographie": {
+  "h": "7c1f4e6e73e9",
+  "maj": "2026-12-27"
+ },
+ "es-turing-ia": {
+  "h": "1e921e38a04f",
+  "maj": "2026-12-26"
+ },
+ "hist-totalitarismes": {
+  "h": "a48d5643d4b0",
+  "maj": "2026-12-26"
+ },
+ "hist-seconde-guerre": {
+  "h": "bffbdb38c036",
+  "maj": "2026-12-26"
+ },
+ "hist-bipolarisation": {
+  "h": "2df9b72495ec",
+  "maj": "2026-12-26"
+ },
+ "hist-france-monde": {
+  "h": "b90686e1fa34",
+  "maj": "2026-12-26"
+ },
+ "hist-chocs-petroliers": {
+  "h": "285f86a76ad9",
+  "maj": "2026-12-26"
+ },
+ "hist-equilibres-politiques": {
+  "h": "755e4839db7c",
+  "maj": "2026-12-26"
+ },
+ "hist-france-1974-1988": {
+  "h": "5fcf6ee1eb43",
+  "maj": "2026-12-26"
+ },
+ "hist-puissances-1990": {
+  "h": "bba3043677ab",
+  "maj": "2026-12-26"
+ },
+ "hist-construction-europeenne": {
+  "h": "9f7a8dd00c5b",
+  "maj": "2026-12-26"
+ },
+ "hist-republique-francaise": {
+  "h": "ed88997d5af2",
+  "maj": "2026-12-26"
+ },
+ "geo-mers-oceans": {
+  "h": "1769b2398eab",
+  "maj": "2026-12-26"
+ },
+ "geo-dynamiques": {
+  "h": "ec1e46b7c862",
+  "maj": "2026-12-26"
+ },
+ "geo-union-europeenne": {
+  "h": "bf387f99184c",
+  "maj": "2026-12-26"
+ },
+ "geo-france-regions": {
+  "h": "510470f0f374",
+  "maj": "2026-12-26"
+ },
+ "hgt-totalitarismes": {
+  "h": "111c2afbd64b",
+  "maj": "2026-12-26"
+ },
+ "hgt-monde-1945": {
+  "h": "544a52c9da73",
+  "maj": "2026-12-26"
+ },
+ "hgt-france-1945": {
+  "h": "3a085fa76770",
+  "maj": "2026-12-26"
+ },
+ "hgt-mers-oceans": {
+  "h": "bbd4b0e37581",
+  "maj": "2026-12-26"
+ },
+ "hgt-territoires-integres": {
+  "h": "5273db70af54",
+  "maj": "2026-12-26"
+ },
+ "hgt-influence-france": {
+  "h": "9cc7e5cb5c8d",
+  "maj": "2026-12-26"
+ },
+ "emc1-solidarite": {
+  "h": "727f1cdb1dc8",
+  "maj": "2026-12-26"
+ },
+ "emc1-femmes-hommes": {
+  "h": "432ae7f7d8c1",
+  "maj": "2026-12-26"
+ },
+ "emc1-discriminations": {
+  "h": "94c3f0018497",
+  "maj": "2026-12-26"
+ },
+ "emc1-laicite": {
+  "h": "a011a8758c1f",
+  "maj": "2026-12-26"
+ },
+ "emc1-nation-territoires": {
+  "h": "46dadba7ae4e",
+  "maj": "2026-12-26"
+ },
+ "emc1-memoire-defense": {
+  "h": "bc8749608738",
+  "maj": "2026-12-26"
+ },
+ "emc-debat": {
+  "h": "c66130cbc800",
+  "maj": "2026-12-26"
+ },
+ "emc-opinion": {
+  "h": "16b5445eddc5",
+  "maj": "2026-12-26"
+ },
+ "emc-participer": {
+  "h": "59170f9265af",
+  "maj": "2026-12-26"
+ },
+ "emc-majorite": {
+  "h": "2d5f512ed635",
+  "maj": "2026-12-26"
+ },
+ "emc-loi-europe": {
+  "h": "d15491ca72c1",
+  "maj": "2026-12-26"
+ },
+ "emc-monde": {
+  "h": "a0417190beee",
+  "maj": "2026-12-26"
+ },
+ "mercatique-composantes": {
+  "h": "24a8080d7060",
+  "maj": "2026-12-27"
+ },
+ "mercatique-conception": {
+  "h": "e16977e83340",
+  "maj": "2026-12-27"
+ },
+ "mercatique-experience": {
+  "h": "745d5e41d230",
+  "maj": "2026-12-27"
+ },
+ "mercatique-politiques-prix": {
+  "h": "e049b04b46e6",
+  "maj": "2026-12-27"
+ },
+ "mercatique-fixation-prix": {
+  "h": "a5476ad3b523",
+  "maj": "2026-12-27"
+ },
+ "mercatique-gratuite": {
+  "h": "71f088a25e38",
+  "maj": "2026-12-27"
+ },
+ "mercatique-distribution": {
+  "h": "d8e9e5aaf71a",
+  "maj": "2026-12-27"
+ },
+ "mercatique-relations": {
+  "h": "d4b13c95161e",
+  "maj": "2026-12-27"
+ },
+ "mercatique-choix-consommateurs": {
+  "h": "84926077443e",
+  "maj": "2026-12-27"
+ },
+ "mercatique-digitalisation": {
+  "h": "fc22cf9f808b",
+  "maj": "2026-12-27"
+ },
+ "mercatique-valorisation": {
+  "h": "b86cd500c260",
+  "maj": "2026-12-27"
+ },
+ "mercatique-formes-communication": {
+  "h": "5a177d9a4df8",
+  "maj": "2026-12-27"
+ },
+ "mercatique-fidelisation": {
+  "h": "65ac9617f87b",
+  "maj": "2026-12-27"
+ },
+ "mercatique-numerique-participative": {
+  "h": "cab154533d50",
+  "maj": "2026-12-27"
+ },
+ "mercatique-virale": {
+  "h": "6a028e34724f",
+  "maj": "2026-12-27"
+ },
+ "hg1-revolution": {
+  "h": "8bba1475355f",
+  "maj": "2026-12-27"
+ },
+ "hg1-1848-1870": {
+  "h": "edd4a965abf6",
+  "maj": "2026-12-27"
+ },
+ "hg1-troisieme-republique": {
+  "h": "f9be8a30beef",
+  "maj": "2026-12-27"
+ },
+ "hg1-grande-guerre": {
+  "h": "81694a850d77",
+  "maj": "2026-12-27"
+ },
+ "hg1-metropolisation": {
+  "h": "28d40db15780",
+  "maj": "2026-12-27"
+ },
+ "hg1-espaces-productifs": {
+  "h": "0f9daf22f00f",
+  "maj": "2026-12-27"
+ },
+ "hg1-espaces-ruraux": {
+  "h": "4a6cba461030",
+  "maj": "2026-12-27"
+ },
+ "hg1-chine": {
+  "h": "634c86ec08f4",
+  "maj": "2026-12-27"
+ },
+ "math1-suites": {
+  "h": "455a99e4aa0e",
+  "maj": "2026-12-27"
+ },
+ "math1-arith-geo": {
+  "h": "b2340b0dc68a",
+  "maj": "2026-12-27"
+ },
+ "math1-fonctions": {
+  "h": "f428c747fd27",
+  "maj": "2026-12-27"
+ },
+ "math1-degre-2-3": {
+  "h": "397d7a5e3c8f",
+  "maj": "2026-12-27"
+ },
+ "math1-derivation": {
+  "h": "7a68ab7dbc77",
+  "maj": "2026-12-27"
+ },
+ "math1-conditionnelles": {
+  "h": "3011992410b4",
+  "maj": "2026-12-27"
+ },
+ "math1-ajustement": {
+  "h": "412798d7d147",
+  "maj": "2026-12-27"
+ },
+ "math1-variables-aleatoires": {
+  "h": "525451b84f7d",
+  "maj": "2026-12-27"
+ },
+ "math1-ensembles-logique": {
+  "h": "5e127dd97c46",
+  "maj": "2026-12-27"
+ }
+}

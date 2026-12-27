@@ -23,7 +23,7 @@ export const INSCRIPTION_LIBRE = false;
 // Nom de l'établissement affiché sur l'accueil (laisser vide pour ne pas l'afficher).
 export const ETABLISSEMENT = '';
 // Signature du site.
-export const AUTEUR = '';
+export const AUTEUR = 'Sheena LO THION KAO';
 // Connexion avec l'ENT (bouton « Me connecter avec l'ENT »).
 // Laisser vide tant que l'ENT n'est pas relié. Valeurs possibles, selon l'ENT :
 //   'google'  si les comptes élèves sont des comptes Google Workspace de l'école

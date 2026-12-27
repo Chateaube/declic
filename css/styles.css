@@ -688,3 +688,4 @@ main>.card{margin-bottom:12px}
 .jj-piege{padding:10px 14px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--peche) 45%,var(--card))}
 .jj-d{list-style:none;padding:0;display:grid;gap:8px}.jj-d li{display:grid}.jj-d span{color:var(--muted,inherit)}
 @media print{.jj-e{break-inside:avoid}}
+.subj-head .maj{margin:4px 0 0}

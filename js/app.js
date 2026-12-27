@@ -287,7 +287,7 @@ function pageMatieres() {
   <a class="card cta mint" href="#jour-j" style="margin-bottom:14px">${icon('target')}<div><b>Le jour J : à quoi m'attendre ?</b><span>Coefficients, déroulé et notation de chaque épreuve.</span></div></a>
   <div class="grid3">${SUBJECTS.filter((s) => deVoie(s, S.filiere)).map((s) => {
     const ready = s.chapitres.filter((c) => c.id).length;
-    return `<a class="scard" href="#matiere-${s.id}" style="--c:${subjColor(s)}"><span class="sicon">${icon(s.icon)}</span><b>${esc(s.nom)}</b><span class="muted small">${s.chapitres.length} chapitres · ${ready} disponible${ready > 1 ? 's' : ''}</span></a>`;
+    return `<a class="scard" href="#matiere-${s.id}" style="--c:${subjColor(s)}"><span class="sicon">${icon(s.icon)}</span><b>${esc(s.nom)}</b><span class="muted small">${s.chapitres.length} chapitres · ${ready} disponible${ready > 1 ? 's' : ''}</span>${majMatiere(s) ? `<span class="muted small">Mis à jour le ${frDate(majMatiere(s))}</span>` : ''}</a>`;
   }).join('')}${S.filiere !== 'stmg1' ? `<a class="scard" href="#philo" style="--c:var(--corail)"><span class="sicon">${icon('brain')}</span><b>Philosophie</b><span class="muted small">${S.filiere === 'stmg' ? 7 : 17} notions · méthode · sujets guidés</span></a>` : ''}${S.filiere === 'generale' ? `<a class="scard" href="#fiches-methode--anglais-oral" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>Anglais</b><span class="muted small">L'épreuve, l'oral, ton niveau</span></a>` : ''}<a class="scard" href="#espagnol" style="--c:var(--corail)"><span class="sicon">${icon('compass')}</span><b>Espagnol</b><span class="muted small">${ESP.annees[S.filiere === 'stmg1' ? '1re' : 'Tle'].length} leçons · oral · écrit</span></a>${S.filiere.startsWith('stmg') ? `<a class="scard" href="#etlv" style="--c:var(--accent)"><span class="sicon">${icon('compass')}</span><b>ETLV (anglais)</b><span class="muted small">Les axes reliés aux chapitres de STMG</span></a>` : ''}</div>`;
   $$('.seg button').forEach((b) => b.onclick = async () => { S.filiere = b.dataset.f; lsSet('filiere', S.filiere); if (S.user && S.profile) { S.profile.filiere = S.filiere; try { await S.store.updateProfile({ filiere: S.filiere }); } catch (e) { /* non bloquant */ } } pageMatieres(); });
 }
@@ -327,7 +327,7 @@ function pageEpreuve(id) {
 function pageMatiere(id) {
   const s = SUBJECTS.find((x) => x.id === id); if (!s) return notFound();
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › ${esc(s.nom)}</nav>
-  <section class="subj-head" style="--c:${subjColor(s)}"><span class="sicon big">${icon(s.icon)}</span><div><span class="pill">${voieDe(s).nom}</span><h1>${esc(s.nom)}</h1></div></section>
+  <section class="subj-head" style="--c:${subjColor(s)}"><span class="sicon big">${icon(s.icon)}</span><div><span class="pill">${voieDe(s).nom}</span><h1>${esc(s.nom)}</h1>${majMatiere(s) ? `<p class="small maj">Mis à jour le ${frDate(majMatiere(s))} · session 2027</p>` : ''}</div></section>
   <div class="row-btns" style="margin:12px 0">${s.chapitres.some((c) => c.id && META[c.id]?.nq) ? `<a class="btn" href="#examen-${s.id}">${icon('target')} Examen blanc chronométré</a>` : ''}${s.chapitres.some((c) => c.prog?.liens) ? `<a class="btn ghost" href="#carte-${s.id}">${icon('compass')} Carte des liens entre chapitres</a>` : ''}${s.filiere.startsWith('stmg') && !s.id.startsWith('hg') ? `<a class="btn ghost" href="#etlv">${icon('compass')} ETLV : la gestion en anglais</a>` : ''}${s.source || s.methodeEcrit ? `<a class="btn ghost" href="#epreuve-${s.id}">${icon('pen')} L'épreuve : méthode et sujets</a>` : ''}</div>
   ${s.auBac ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>${esc(s.auBacTitre || 'Au bac 2027 :')}</b> ${esc(s.auBac)}</p><p class="small" style="margin:6px 0 0"><a href="${s.auBacUrl}" target="_blank" rel="noopener">${esc(s.auBacLien || 'Texte officiel du 29 octobre 2026')} ↗</a>${s.auBacLien ? '' : ' · <a href="#grand-oral">Grand oral</a>'}</p></div>` : ''}
   ${s.fiches ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>Les bases à avoir :</b> ${s.fiches.map(([k, t]) => `<a href="#fiches-methode--${k}">${esc(t)}</a>`).join(' · ')}</p></div>` : ''}
@@ -641,8 +641,12 @@ function pageGrandOral() {
 
 // Qualité des contenus : transparence et signalement d'erreur
 const frDate = (d) => { try { return new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } };
+// Date d'une matière = son chapitre modifié en dernier ; date du site = le plus récent de tous
+const majMax = (ids) => ids.map((i) => META[i]?.maj).filter(Boolean).sort().pop();
+const majMatiere = (s) => majMax(s.chapitres.map((c) => c.id).filter(Boolean));
+const majSite = () => majMax(Object.keys(META));
 function qualiteBlock(id) {
-  const Q = QUALITE[id] || QUALITE.default;
+  const Q = { ...QUALITE.default, ...QUALITE[id], ...(META[id]?.maj ? { maj: META[id].maj } : {}) };
   return `<section class="qual small">
     <span>${Q.relu ? `${icon('check')} Relu par ${esc(Q.relu.par)} le ${frDate(Q.relu.le)}` : 'Pas encore relu par un enseignant'} · mis à jour le ${frDate(Q.maj)} · <a href="#qualite">en savoir plus</a></span>
     <details class="qual-rep"><summary>${icon('target')} Signaler une erreur</summary>
@@ -679,11 +683,12 @@ function bindQualite(id, tab) {
     catch (err) { $('#reperr').textContent = err.message || 'Envoi impossible pour le moment.'; }
   };
 }
+{ const m = document.getElementById('majsite'); if (m) m.textContent = `Dernière mise à jour : ${frDate(majSite())}. `; }
 function pageQualite() {
-  main().innerHTML = `<section class="page-head"><h1>${icon('check')} À propos de DÉCLIC</h1><p class="lead">Un site de révision du bac pour les lycéens${AUTEUR ? `, créé par ${esc(AUTEUR)}` : ''}. Il est indépendant : ce n'est pas un service du ministère de l'Éducation nationale.</p></section>
+  main().innerHTML = `<section class="page-head"><h1>${icon('check')} À propos de DÉCLIC</h1><p class="lead">Un site de révision du bac pour les lycéens${AUTEUR ? `, créé par ${esc(AUTEUR)}` : ''}. Il est indépendant : ce n'est pas un service du ministère de l'Éducation nationale.</p><p class="small muted">Dernière mise à jour du site : ${frDate(majSite())} · Contenus prévus pour la session 2027 du bac</p></section>
   <div class="grid2">
     <section class="card"><h2>Notre méthode</h2><p>Chaque leçon part du programme officiel et des règles de l'examen. Quand nous avons un manuel ou un livre de révision, nous comparons. Tout est écrit avec nos mots et nos exemples : rien n'est recopié.</p><p>Les leçons, fiches et exercices sont préparés avec l'aide d'outils automatiques, puis vérifiés et corrigés. Cela ne veut pas dire que chaque leçon a été validée par un professeur : quand c'est le cas, c'est écrit en bas de la leçon.</p></section>
-    <section class="card"><h2>Nos sources</h2><p>Bulletin officiel, Éduscol, Légifrance, Insee, Banque de France, ONU, et des livres cités avec leur éditeur, leur année et leurs pages. En bas de chaque leçon, tu trouves celles qui ont vraiment servi.</p><p>Regarde toujours la date : une loi ou un chiffre peut changer.</p><p><a href="#sources">Voir la liste des sources ›</a></p></section>
+    <section class="card"><h2>Nos sources</h2><p>Bulletin officiel, Éduscol, Légifrance, Insee, Banque de France, ONU, et des livres cités avec leur éditeur, leur année et leurs pages. En bas de chaque leçon, tu trouves celles qui ont vraiment servi.</p><p>Une loi ou un chiffre peut changer. Chaque matière et chaque leçon portent donc la date de leur dernière modification.</p><p><a href="#sources">Voir la liste des sources ›</a></p></section>
     <section class="card"><h2>Ton livre et le site</h2><p>Quand ton manuel contient une erreur ou une information dépassée, la page de la matière te le dit, avec le numéro de page et ce qu'il faut retenir.</p></section>
     <section class="card"><h2>Signaler une erreur</h2><p>Une erreur reste possible. En bas de chaque leçon, touche « Signaler une erreur », puis indique l'endroit et ce qui ne va pas. Nous corrigeons et nous changeons la date de mise à jour.</p></section>
   </div>`;
