@@ -659,13 +659,13 @@ function errataBlock(sid) {
     ${e.depuis ? `<p style="margin:0 0 4px"><b>Ce qui a changé depuis l'impression</b></p><ul>${e.depuis.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     <p class="small muted">Ton livre reste utile : même un bon manuel contient des coquilles, et l'actualité avance plus vite que lui. Tu en trouves une autre ? Signale-la en bas d'un chapitre.</p></details>`;
 }
-// D'où vient cette leçon : IA + ce qui a vraiment servi
+// Sources de la leçon : seulement ce qui a vraiment servi
 function origineBlock(c) {
   const o = origine(c), li = (t, l) => (l?.length ? `<li><b>${t}</b> ${l.map(esc).join(' ; ')}</li>` : '');
-  return `<section class="card orig noprint"><h2>${icon('book')} D'où vient cette leçon ?</h2><p class="orig-b">${esc(o.badge)}</p><ul>
+  return `<section class="card orig noprint"><h2>${icon('book')} Les sources de cette leçon</h2><p class="orig-b">${esc(o.badge)}</p><ul>
     ${li('Programme :', o.prog && [o.prog])}${li('Cours :', o.profs)}${li('Livres :', o.livres)}${li('Autres sources :', o.autres)}${li('Plan :', o.plan && [o.plan])}</ul>
     ${ERRATA[subjectOf(c.id).id] ? `<p class="small"><a href="#matiere-${subjectOf(c.id).id}">⚠️ Voir ce qui est à corriger dans ton livre</a></p>` : ''}
-    <p class="small muted">L'IA a rédigé cette leçon avec ses propres mots et ses propres exemples. Elle peut se tromper : si ton livre ou ton professeur dit autre chose, pose la question et signale-le ci-dessous.</p></section>`;
+    <p class="small muted">Le texte et les exemples sont propres à DÉCLIC. Une erreur reste possible : si ton livre ou ton professeur dit autre chose, pose la question et signale-le ci-dessous. <a href="#qualite">Notre méthode</a></p></section>`;
 }
 function bindQualite(id, tab) {
   const f = $('#repf'); if (!f) return;
@@ -680,14 +680,13 @@ function bindQualite(id, tab) {
   };
 }
 function pageQualite() {
-  main().innerHTML = `<section class="page-head"><h1>${icon('check')} Comment nos contenus sont faits</h1><p class="lead">DÉCLIC est un espace de révision du bac${AUTEUR ? ` créé par ${esc(AUTEUR)}` : ''}. Voici comment chaque chapitre est construit.</p></section>
+  main().innerHTML = `<section class="page-head"><h1>${icon('check')} À propos de DÉCLIC</h1><p class="lead">Un site de révision du bac pour les lycéens${AUTEUR ? `, créé par ${esc(AUTEUR)}` : ''}. Il est indépendant : ce n'est pas un service du ministère de l'Éducation nationale.</p></section>
   <div class="grid2">
-    <section class="card"><h2>1. Le programme officiel d'abord</h2><p>Chaque chapitre part du programme publié au Bulletin officiel et des règles de l'épreuve de la session 2027 (notes de service de septembre 2026). Quand un livre n'est plus à jour sur l'examen, le site suit le texte officiel et le signale.</p></section>
-    <section class="card"><h2>2. Des livres de référence</h2><p>Nous nous appuyons sur des manuels et des livres de révision du bac, cités avec leur éditeur, leur année et les pages. En bas de chaque leçon, « D'où vient cette leçon ? » dit ce qui a vraiment servi : ton livre, un autre livre, le cours du professeur ou le programme officiel seul. Leur contenu est <b>reformulé</b>, jamais recopié. Les élèves n'ont besoin que de leur manuel : tout l'essentiel est sur le site.</p></section>
-    <section class="card"><h2>3. Rédaction et vérification</h2><p>Les cours, fiches, quiz, jeux et exercices sont rédigés avec l'aide d'un assistant d'intelligence artificielle, puis vérifiés : chaque page est testée, chaque fiche tient sur une page A4, les chiffres des exercices sont marqués « simplifiés » quand ils le sont.</p></section>
-    <section class="card"><h2>4. La relecture par les enseignants</h2><p>Chaque chapitre indique s'il a été <b>relu par un enseignant</b>, et quand. Tant que ce n'est pas le cas, c'est écrit clairement. Si tu repères une erreur, utilise le bouton « Signaler une erreur » en bas du chapitre : l'équipe la corrige et met à jour la date.</p></section>
-  </div>
-  <a class="btn ghost" href="#sources" style="margin-top:16px">${icon('file')} Voir les sources officielles</a>`;
+    <section class="card"><h2>Notre méthode</h2><p>Chaque leçon part du programme officiel et des règles de l'examen. Quand nous avons un manuel ou un livre de révision, nous comparons. Tout est écrit avec nos mots et nos exemples : rien n'est recopié.</p><p>Les leçons, fiches et exercices sont préparés avec l'aide d'outils automatiques, puis vérifiés et corrigés. Cela ne veut pas dire que chaque leçon a été validée par un professeur : quand c'est le cas, c'est écrit en bas de la leçon.</p></section>
+    <section class="card"><h2>Nos sources</h2><p>Bulletin officiel, Éduscol, Légifrance, Insee, Banque de France, ONU, et des livres cités avec leur éditeur, leur année et leurs pages. En bas de chaque leçon, tu trouves celles qui ont vraiment servi.</p><p>Regarde toujours la date : une loi ou un chiffre peut changer.</p><p><a href="#sources">Voir la liste des sources ›</a></p></section>
+    <section class="card"><h2>Ton livre et le site</h2><p>Quand ton manuel contient une erreur ou une information dépassée, la page de la matière te le dit, avec le numéro de page et ce qu'il faut retenir.</p></section>
+    <section class="card"><h2>Signaler une erreur</h2><p>Une erreur reste possible. En bas de chaque leçon, touche « Signaler une erreur », puis indique l'endroit et ce qui ne va pas. Nous corrigeons et nous changeons la date de mise à jour.</p></section>
+  </div>`;
 }
 function pageSources() {
   main().innerHTML = `<section class="page-head"><h1>${icon('file')} Sources officielles</h1><p class="lead">Les textes officiels et les livres sur lesquels DÉCLIC s'appuie. Les sources propres à un chapitre sont dans sa rubrique « Ressources ».</p></section>
@@ -878,7 +877,7 @@ function rCours(c, el) {
 
 function ficheOpts(c) {
   const s = subjectOf(c.id), num = s.chapitres.findIndex((x) => x.id === c.id) + 1;
-  return { matiere: s.nom, niveau: voieDe(s).nom, num, source: `Sources : ${origine(c).badge.replace('cours du professeur', 'cours').replace('ton livre', 'manuel').replace(/(autres )?livres de révision/, 'révision').replace('programme officiel', 'programme')}`, maths: s.id === 'maths' || s.id === 'mathst' };
+  return { matiere: s.nom, niveau: voieDe(s).nom, num, source: `Sources : ${origine(c).badge.replace('cours du professeur', 'cours').replace('ton livre', 'manuel').replace(/(autres )?livres de révision/, 'révision').replace(/programme officiel/i, 'programme')}`, maths: s.id === 'maths' || s.id === 'mathst' };
 }
 function rFiche(c, el) {
   const F = c.fiche;

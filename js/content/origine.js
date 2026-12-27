@@ -74,6 +74,6 @@ export function origine(c) {
     o = { prog: GROUPE[pre], livres, profs, manuel: livres.some((t) => /^(Planète SVT|Barbazo)/.test(t)), autres: r.filter((t) => /^(GIEC|IPBES|WWF|Organisation météo|Ministère de la Trans|Bhattacharya)/.test(t)) };
   }
   const annabac = (o.livres || []).some((t) => /annabac/i.test(t)), autresLivres = (o.livres || []).some((t) => !/annabac|ton livre|Planète SVT|Barbazo/i.test(t));
-  const badge = ['IA', o.profs?.length && 'cours du professeur', o.manuel && 'ton livre', annabac && 'Annabac', autresLivres && (o.manuel || annabac ? 'autres livres de révision' : 'livres de révision'), 'programme officiel'].filter(Boolean);
-  return { badge: badge.length === 2 ? 'IA + programme officiel seul' : badge.join(' + '), ...o };
+  const badge = ['programme officiel', o.profs?.length && 'cours du professeur', o.manuel && 'ton livre', annabac && 'Annabac', autresLivres && (o.manuel || annabac ? 'autres livres de révision' : 'livres de révision')].filter(Boolean);
+  return { badge: badge.length === 1 ? 'Programme officiel' : badge.join(' + ').replace(/^p/, 'P'), ...o };
 }
