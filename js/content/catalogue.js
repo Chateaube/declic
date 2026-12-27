@@ -547,6 +547,96 @@ export const META = {
   "nq": 11,
   "file": "mercatique-segmentation.js"
  },
+ "mercatique-composantes": {
+  "title": "Les composantes de l'offre",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-offre.js"
+ },
+ "mercatique-conception": {
+  "title": "La conception de l'offre",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-offre.js"
+ },
+ "mercatique-experience": {
+  "title": "L'expérience de consommation",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-offre.js"
+ },
+ "mercatique-politiques-prix": {
+  "title": "La diversité des politiques de prix",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-offre.js"
+ },
+ "mercatique-fixation-prix": {
+  "title": "La fixation du prix selon une logique rationnelle",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-offre.js"
+ },
+ "mercatique-gratuite": {
+  "title": "Les modèles de gratuité",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-offre.js"
+ },
+ "mercatique-distribution": {
+  "title": "Les stratégies de distribution",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-distribution.js"
+ },
+ "mercatique-relations": {
+  "title": "Les relations producteurs-distributeurs",
+  "duree": "Environ 50 min",
+  "nq": 8,
+  "file": "mercatique-distribution.js"
+ },
+ "mercatique-choix-consommateurs": {
+  "title": "La prise en compte du choix des consommateurs",
+  "duree": "Environ 50 min",
+  "nq": 8,
+  "file": "mercatique-distribution.js"
+ },
+ "mercatique-digitalisation": {
+  "title": "La digitalisation des unités commerciales",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-distribution.js"
+ },
+ "mercatique-valorisation": {
+  "title": "La valorisation de l'offre par la communication",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-communication.js"
+ },
+ "mercatique-formes-communication": {
+  "title": "La diversité des formes de communication",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-communication.js"
+ },
+ "mercatique-fidelisation": {
+  "title": "Les stratégies de fidélisation",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-communication.js"
+ },
+ "mercatique-numerique-participative": {
+  "title": "La communication numérique et participative",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "mercatique-communication.js"
+ },
+ "mercatique-virale": {
+  "title": "La communication virale",
+  "duree": "Environ 50 min",
+  "nq": 8,
+  "file": "mercatique-communication.js"
+ },
  "maths-suites": {
   "title": "Les suites : récurrence et limites",
   "duree": "Environ 3 h",
