@@ -75,7 +75,7 @@ ch.push({
   ],
   game: { kind: "classify", titre: "Quelle ressource ?", consigne: "Classe chaque élément dans le bon type de ressource.", cats: ["Humaine", "Financière", "Matérielle", "Immatérielle"], items: [
     ["Les 15 bénévoles de l'association", 0, "Des personnes et leurs compétences : ressource humaine."],
-    ["Un prêt bancaire de 5 millions d'ariary", 1, "De l'argent emprunté : ressource financière."],
+    ["Un prêt bancaire de 5 000 €", 1, "De l'argent emprunté : ressource financière."],
     ["Le camion de livraison", 2, "Un bien physique : ressource matérielle."],
     ["La marque connue dans toute la région", 3, "Elle ne se touche pas mais elle a de la valeur : ressource immatérielle."],
     ["Une subvention de la commune", 1, "Une aide en argent : ressource financière."],

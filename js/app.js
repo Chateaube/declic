@@ -862,6 +862,7 @@ function rCours(c, el) {
     <p><b>Matériel :</b> ${esc(x.materiel)}</p><ol>${x.etapes.map((e) => `<li>${esc(e)}</li>`).join('')}</ol>
     <details><summary><b>Ce que tu vas observer, et pourquoi</b></summary><p>${esc(x.observe)}</p><p>${esc(x.explication)}</p></details>
     <p class="small xp-sec">⚠️ ${esc(x.securite)}</p></aside>`).join('')}
+  ${/€|euros/.test(JSON.stringify([c.sections, c.bac, c.quiz])) ? `<p class="small muted euro">💶 <b>Pourquoi en euros ?</b> Parce que les sujets d'examen sont en euros. Repère simple : <b>1 € = 5 000 Ar</b>. Multiplie par 5 000 pour passer en ariary, divise par 5 000 pour revenir en euros. Exemple : 20 € = 100 000 Ar. Le vrai taux change chaque jour.</p>` : ''}
   ${c.chezNous ? `<aside class="chez"><h2>🌍 Et chez nous ?</h2><p>${c.chezNous}</p></aside>` : ''}
   ${PLUS[c.id] ? `<a class="card cta lav" href="#chapitre-${c.id}--plus" style="margin-top:14px">${icon('eye')}<div><b>Déclic + : ${esc(PLUS[c.id].cu[0])}</b><span>Une histoire vraie, deux défis de cinq minutes et des idées d'études.</span></div></a>` : ''}
   <section class="card defs"><h2>${icon('book')} Les définitions à connaître</h2><dl>${c.defs.map((d) => `<div><dt>${esc(d[0])}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></section>

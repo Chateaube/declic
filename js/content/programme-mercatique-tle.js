@@ -33,7 +33,7 @@ export const PROGRAMME_MERCATIQUE_TLE = [
   c('La fixation du prix selon une logique rationnelle', 13, 59,
     ['Coûts, marge, taux de marge.', 'Prix cible : partir du prix accepté par le client pour trouver le coût à ne pas dépasser.', 'Prix de la concurrence et prix accepté par la demande.'],
     ['Calculer une marge et un taux de marge.', 'Retrouver un prix de vente à partir d\'un taux de marge.', 'Trouver un coût maximal à partir d\'un prix cible.'],
-    'Pourcentages, coût, marge et TVA (1re STMG).', 'Taux de marge = marge ÷ coût d\'achat hors taxe × 100. Exemple inventé : acheté 8 000 Ar, vendu 10 000 Ar hors taxe, la marge est de 2 000 Ar et le taux de marge de 25 %. Ne le confonds pas avec le taux de marque, calculé sur le prix de vente (ici 20 %).',
+    'Pourcentages, coût, marge et TVA (1re STMG).', 'Taux de marge = marge ÷ coût d\'achat hors taxe × 100. Exemple inventé : acheté 8 €, vendu 10 € hors taxe, la marge est de 2 € et le taux de marge de 25 %. Ne le confonds pas avec le taux de marque, calculé sur le prix de vente (ici 20 %).',
     [[5, 'Le calcul fixe un plancher, la politique de prix fait le reste.'], [9, 'Le distributeur prend aussi une marge.']], { id: 'mercatique-fixation-prix', ext: ['Maths : proportions et évolutions'] }),
   c('Les modèles de gratuité', 13, 69,
     ['Freemium : version gratuite limitée, version complète payante.', 'Marché tripartite : un troisième acteur paie (souvent l\'annonceur).', 'Subventions croisées, don, vente de données.'],

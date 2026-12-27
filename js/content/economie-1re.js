@@ -7,7 +7,7 @@ const C = (id, n, title, th, o) => ({ id: 'ec1-' + id, subject: 'economie1', n, 
 
 export default [
 C('intro', 1, "L'économie, c'est pas sorcier !", 1, {
-  intro: "<p>Tu as 5 000 Ar et deux heures. Un film, un repas, ou réviser ? <b>Tu viens de faire de l'économie.</b> Choisir quand on ne peut pas tout avoir : voilà toute l'histoire.</p>",
+  intro: "<p>Tu as 5 € et deux heures. Un film, un repas, ou réviser ? <b>Tu viens de faire de l'économie.</b> Choisir quand on ne peut pas tout avoir : voilà toute l'histoire.</p>",
   sections: [
     S("Le problème de départ : la rareté", `${D("<b>L'économie</b> étudie comment les personnes et les sociétés utilisent des ressources limitées pour satisfaire des besoins très nombreux.")}<p>Les <b>contraintes</b> : le revenu, le temps, l'espace, l'information. Il faut donc <b>arbitrer</b>, c'est-à-dire choisir une chose et renoncer à une autre.</p>`, "Une couverture trop courte : tu couvres les pieds ou les épaules."),
     S("Les agents économiques", `${T(["Agent", "Fonction principale"], [["<b>Ménages</b>", "Consommer"], ["<b>Entreprises</b> (sociétés non financières)", "Produire pour vendre"], ["<b>Banques et assurances</b> (sociétés financières)", "Financer, assurer, gérer l'épargne"], ["<b>Administrations publiques</b>", "Produire des services non marchands, redistribuer"], ["<b>Associations</b> (ISBLSM)", "Rendre des services non marchands aux ménages"], ["<b>Reste du monde</b>", "Échanger avec le pays"]])}<p>ISBLSM : institutions sans but lucratif au service des ménages (associations, syndicats, partis).</p>`, "Un agent économique, c'est un rôle : la même personne peut en jouer plusieurs."),
@@ -169,7 +169,7 @@ C('pouvoir', 9, "Le pouvoir d'achat et la consommation des ménages", 3, {
   chezNous: "Quand le prix du <b>riz</b> augmente à la soudure, avant la récolte, toutes les familles le sentent aussitôt : c'est une grande part du budget. La même hausse sur les téléphones passerait inaperçue. Le poids dans le panier change tout.",
 }),
 C('financement', 10, "Le financement de l'activité économique", 4, {
-  intro: "<p>Une idée géniale, zéro ariary. À côté, un voisin a de l'argent qui dort. <b>Le financement, c'est l'art de faire se rencontrer ces deux-là</b>, directement ou grâce à une banque.</p>",
+  intro: "<p>Une idée géniale, zéro euro. À côté, un voisin a de l'argent qui dort. <b>Le financement, c'est l'art de faire se rencontrer ces deux-là</b>, directement ou grâce à une banque.</p>",
   sections: [
     S("Besoin ou capacité ?", `${T(["Situation", "Sens", "Qui, souvent ?"], [["<b>Capacité de financement</b>", "Les ressources dépassent les dépenses", "Les ménages, dans leur ensemble"], ["<b>Besoin de financement</b>", "Les dépenses dépassent les ressources", "Beaucoup d'entreprises qui investissent, l'État"]])}<p>En 2025, les administrations publiques françaises ont eu un besoin de financement de <b>5,1 % du PIB</b> (Insee).</p><p>C'est une tendance, pas une règle : une famille peut emprunter, une entreprise peut avoir de l'argent d'avance.</p>`, "L'un a trop d'eau, l'autre a soif : il faut un tuyau."),
     S("Financement interne : l'autofinancement", `${D("<b>L'autofinancement</b> consiste à payer un projet avec ses propres ressources, par exemple les bénéfices conservés.")}${T(["Avantages", "Limites"], [["Pas d'intérêts, pas de dette", "Montant limité"], ["Indépendance", "Il faut attendre d'avoir gagné assez"], ["Simplicité", "Cet argent ne servira pas à autre chose"]])}`, "Casser sa tirelire."),

@@ -5,20 +5,20 @@ export default [{
   id: 'matht-suites', subject: 'mathst', title: 'Les suites arithmétiques et géométriques',
   programme: 'Mathématiques, tronc commun de Terminale technologique, partie « Analyse » : suites numériques.',
   duree: 'Environ 1 h 30',
-  intro: `<p>Deux emplois te sont proposés au même salaire de départ. Le premier augmente de 40 000 Ar chaque année, le second de 6 % chaque année. Lequel choisir ? Tout dépend du temps que tu comptes y rester.</p>
+  intro: `<p>Deux emplois te sont proposés au même salaire de départ. Le premier augmente de 40 € chaque année, le second de 6 % chaque année. Lequel choisir ? Tout dépend du temps que tu comptes y rester.</p>
 <p>Dans ce chapitre, tu n'as qu'<b>une seule question</b> à te poser : est-ce que j'<b>ajoute</b> toujours le même nombre, ou est-ce que je <b>multiplie</b> toujours par le même nombre ?</p>`,
   sections: [
     { t: 'Ajouter ou multiplier ?', html: `<p>Une <b>suite</b> est une liste de nombres rangés : ${u(0)}, ${u(1)}, ${u(2)}… Le petit nombre en bas est le <b>rang</b>.</p>
 <div class="tbl"><table><thead><tr><th></th><th>Arithmétique</th><th>Géométrique</th></tr></thead><tbody>
 <tr><td><b>D'un terme au suivant</b></td><td>On ajoute la raison <i>r</i></td><td>On multiplie par la raison <i>q</i></td></tr>
 <tr><td><b>Relation</b></td><td>${u(n + '+1')} = ${u(n)} + <i>r</i></td><td>${u(n + '+1')} = ${u(n)} × <i>q</i></td></tr>
-<tr><td><b>Dans la vie</b></td><td>+ 15 000 Ar par mois</td><td>+ 8 % par mois</td></tr>
+<tr><td><b>Dans la vie</b></td><td>+ 15 € par mois</td><td>+ 8 % par mois</td></tr>
 <tr><td><b>Croissance</b></td><td>Linéaire</td><td>Exponentielle</td></tr></tbody></table></div>
 <p><b>Le réflexe des pourcentages.</b> Une hausse de 8 % se calcule en multipliant par 1 + 0,08 = <b>1,08</b>. Une baisse de 10 % : par 1 − 0,10 = <b>0,90</b>. Un pourcentage constant donne donc toujours une suite <b>géométrique</b>.</p>`, autrement: 'Un montant fixe chaque mois : arithmétique. Un pourcentage fixe chaque mois : géométrique.' },
     { t: 'Aller directement au terme que l\'on veut', html: `<div class="tbl"><table><thead><tr><th></th><th>Arithmétique</th><th>Géométrique</th></tr></thead><tbody>
 <tr><td><b>En partant de ${u(0)}</b></td><td>${u(n)} = ${u(0)} + ${n} × <i>r</i></td><td>${u(n)} = ${u(0)} × ${pw('<i>q</i>', n)}</td></tr>
 <tr><td><b>En partant de ${u(1)}</b></td><td>${u(n)} = ${u(1)} + (${n} − 1) × <i>r</i></td><td>${u(n)} = ${u(1)} × ${pw('<i>q</i>', n + '−1')}</td></tr></tbody></table></div>
-<p><b>Exemple 1.</b> Tu as 20 000 Ar et tu mets 15 000 Ar de côté chaque mois. ${u(n)} = 20 000 + 15 000 ${n}. Après un an : ${u(12)} = 20 000 + 15 000 × 12 = <b>200 000 Ar</b>.</p>
+<p><b>Exemple 1.</b> Tu as 20 € et tu mets 15 € de côté chaque mois. ${u(n)} = 20 + 15 ${n}. Après un an : ${u(12)} = 20 + 15 × 12 = <b>200 €</b>.</p>
 <p><b>Exemple 2.</b> Une page a 500 abonnés et gagne 8 % par mois. ${v(n)} = 500 × ${pw('1,08', n)}. Après six mois : ${v(6)} = 500 × ${pw('1,08', 6)} ≈ <b>793 abonnés</b>.</p>
 <p class="note"><b>À la calculatrice :</b> tape 500 × 1,08 ^ 6. La puissance est calculée avant la multiplication, sans parenthèses à ajouter.</p>`, autrement: 'Arithmétique : départ + (nombre d\'étapes × ce que j\'ajoute). Géométrique : départ × (le coefficient multiplié par lui-même à chaque étape).' },
     { t: 'Trois nombres sont-ils des termes consécutifs ?', html: `<p>On range les trois nombres dans l'ordre, puis on teste celui du <b>milieu</b>.</p>
@@ -31,7 +31,7 @@ export default [{
 <div class="tbl"><table><thead><tr><th>Suite</th><th>Somme</th></tr></thead><tbody>
 <tr><td><b>Arithmétique</b></td><td>nombre de termes × (premier + dernier) ÷ 2</td></tr>
 <tr><td><b>Géométrique</b> (<i>q</i> ≠ 1)</td><td>premier terme × (1 − ${pw('<i>q</i>', 'nombre de termes')}) ÷ (1 − <i>q</i>)</td></tr></tbody></table></div>
-<p><b>Exemple 1.</b> Tu rembourses 10 000 Ar le premier mois, puis 2 000 Ar de plus chaque mois. Le douzième versement est de 10 000 + 11 × 2 000 = 32 000 Ar. Total : 12 × (10 000 + 32 000) ÷ 2 = <b>252 000 Ar</b>.</p>
+<p><b>Exemple 1.</b> Tu rembourses 10 € le premier mois, puis 2 € de plus chaque mois. Le douzième versement est de 10 + 11 × 2 = 32 €. Total : 12 × (10 + 32) ÷ 2 = <b>252 €</b>.</p>
 <p><b>Exemple 2.</b> Une boutique vend 1 000 articles en janvier, puis 10 % de moins chaque mois. Total sur six mois : 1 000 × (1 − ${pw('0,9', 6)}) ÷ (1 − 0,9) ≈ <b>4 686 articles</b>.</p>
 <p>Cas particulier utile : 1 + 2 + 3 + … + ${n} = ${n}(${n} + 1) ÷ 2. De 1 à 100, on trouve 100 × 101 ÷ 2 = 5 050.</p>`, autrement: 'Pour l\'arithmétique, on fait comme si tous les termes valaient la moyenne du premier et du dernier.' },
     { t: 'Trouver un seuil avec le tableur ou Python', html: `<p>Question fréquente : <b>à partir de quel rang</b> dépasse-t-on une valeur ? On peut essayer à la calculatrice, utiliser un tableur ou un petit programme.</p>
@@ -53,13 +53,13 @@ print(n)</pre>
   },
   mind: [{ t: 'Arithmétique', items: ['On ajoute r', 'u(0) + n × r', 'Croissance linéaire'] }, { t: 'Géométrique', items: ['On multiplie par q', 'u(0) × q^n', 'Croissance exponentielle'] }, { t: 'Pourcentages', items: ['Hausse : 1 + t/100', 'Baisse : 1 − t/100'] }, { t: 'Trois termes', items: ['(x + z) ÷ 2', '√(x × z)'] }, { t: 'Sommes', items: ['Compter les termes', 'Premier et dernier', 'Symbole Σ'] }, { t: 'Seuil', items: ['Calculatrice', 'Tableur', 'Python : while'] }],
   schema: { kind: 'flow', titre: 'Quelle suite, quelle formule ?', consigne: 'Clique sur chaque étape pour voir comment réagir devant un énoncé.', steps: [
-    { t: 'Lire l\'évolution', sub: 'montant ou %', d: '« 15 000 Ar de plus » : j\'ajoute. « 8 % de plus » : je multiplie par 1,08.' },
+    { t: 'Lire l\'évolution', sub: 'montant ou %', d: '« 15 € de plus » : j\'ajoute. « 8 % de plus » : je multiplie par 1,08.' },
     { t: 'Nommer la suite', sub: 'et sa raison', d: 'Arithmétique de raison r, ou géométrique de raison q. Écris la phrase en entier : elle rapporte des points.' },
     { t: 'Repérer le départ', sub: 'u(0) ou u(1)', d: 'À quelle date correspond le premier terme ? Note-le : 2026 correspond à n = 0, par exemple.' },
     { t: 'Écrire la formule', sub: 'en fonction de n', d: 'u(n) = u(0) + n × r, ou u(n) = u(0) × q^n.' },
     { t: 'Calculer et conclure', sub: 'avec une phrase', d: 'Remplace n, arrondis comme demandé, puis réponds à la question avec l\'unité.' }] },
   quiz: [
-    { q: 'Le prix d\'un abonnement augmente de 500 Ar chaque année. La suite des prix est…', o: ['arithmétique', 'géométrique', 'ni l\'une ni l\'autre'], a: 0, e: 'On ajoute toujours 500.', n: 'Reconnaître une suite' },
+    { q: 'Le prix d\'un abonnement augmente de 0,50 € chaque année. La suite des prix est…', o: ['arithmétique', 'géométrique', 'ni l\'une ni l\'autre'], a: 0, e: 'On ajoute toujours 500.', n: 'Reconnaître une suite' },
     { q: 'Une population baisse de 3 % par an. La suite est géométrique de raison…', o: ['0,03', '0,97', '1,03'], a: 1, e: '1 − 0,03 = 0,97.', n: 'Pourcentages' },
     { q: 'u(0) = 7 et r = 4. Combien vaut u(10) ?', o: ['47', '44', '110'], a: 0, e: '7 + 10 × 4 = 47.', n: 'Terme général' },
     { q: 'v(0) = 3 et q = 2. Combien vaut v(5) ?', o: ['30', '96', '13'], a: 1, e: '3 × 2⁵ = 3 × 32 = 96.', n: 'Terme général' },
@@ -71,7 +71,7 @@ print(n)</pre>
     { q: 'Dans un tableur, B2 contient 800. Quelle formule écrire en B3 pour une hausse de 5 % ?', o: ['=B2*1,05', '=B2+5', '=B2*0,05'], a: 0, e: 'Augmenter de 5 % revient à multiplier par 1,05.', n: 'Tableur et Python' },
   ],
   game: { kind: 'classify', titre: 'J\'ajoute ou je multiplie ?', consigne: 'Range chaque situation.', cats: ['Arithmétique', 'Géométrique', 'Ni l\'une ni l\'autre'], items: [
-    ['Le loyer augmente de 2 % chaque année', 1, 'Pourcentage constant : on multiplie par 1,02.'], ['Tu économises 5 000 Ar chaque semaine', 0, 'On ajoute toujours 5 000.'], ['2, 4, 8, 16', 1, 'On multiplie par 2.'], ['1, 4, 9, 16', 2, 'Écarts : 3, 5, 7. Quotients : 4 ; 2,25… Rien n\'est constant.'], ['20, 17, 14, 11', 0, 'On ajoute −3 à chaque fois.'], ['La moitié du stock est vendue chaque mois', 1, 'On multiplie par 0,5.'], ['Un taxi facture 1 000 Ar de plus par kilomètre', 0, 'Chaque kilomètre ajoute la même somme.'], ['+ 10 % une année, + 4 % la suivante', 2, 'Le pourcentage change : la raison n\'est pas constante.']] },
+    ['Le loyer augmente de 2 % chaque année', 1, 'Pourcentage constant : on multiplie par 1,02.'], ['Tu économises 5 € chaque semaine', 0, 'On ajoute toujours 5.'], ['2, 4, 8, 16', 1, 'On multiplie par 2.'], ['1, 4, 9, 16', 2, 'Écarts : 3, 5, 7. Quotients : 4 ; 2,25… Rien n\'est constant.'], ['20, 17, 14, 11', 0, 'On ajoute −3 à chaque fois.'], ['La moitié du stock est vendue chaque mois', 1, 'On multiplie par 0,5.'], ['Un taxi facture 1 € de plus par kilomètre', 0, 'Chaque kilomètre ajoute la même somme.'], ['+ 10 % une année, + 4 % la suivante', 2, 'Le pourcentage change : la raison n\'est pas constante.']] },
   bac: { titre: 'Exercice complet : l\'agence de voyages', duree: '35 minutes',
     contexte: `<p>En 2026, une agence de voyages compte <b>2 000 clients</b>. La directrice compare deux prévisions :</p>
 <ul><li><b>Prévision A :</b> 150 clients de plus chaque année ;</li><li><b>Prévision B :</b> 6 % de clients de plus chaque année.</li></ul>

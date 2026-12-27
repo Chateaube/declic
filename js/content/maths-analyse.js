@@ -50,7 +50,7 @@ const limites = {
       autrement: "Dans la course vers l'infini, l'exponentielle est toujours la plus rapide : elle finit par écraser n'importe quelle puissance de x.",
     },
   ],
-  chezNous: "Une coopérative de vanille de la SAVA a des frais fixes (local, transport) et un coût pour chaque kilo préparé. Son coût moyen par kilo s'écrit C(x) = 2 000/x + 15 (en milliers d'ariary, valeurs inventées). Quand la production x augmente, 2 000/x tend vers 0 : le coût moyen se rapproche de 15 sans jamais l'atteindre. La droite y = 15 est une asymptote horizontale : produire plus fait baisser le coût moyen, mais de moins en moins.",
+  chezNous: "Une coopérative de vanille de la SAVA a des frais fixes (local, transport) et un coût pour chaque kilo préparé. Son coût moyen par kilo s'écrit C(x) = 2 000/x + 15 (en euros, valeurs inventées). Quand la production x augmente, 2 000/x tend vers 0 : le coût moyen se rapproche de 15 sans jamais l'atteindre. La droite y = 15 est une asymptote horizontale : produire plus fait baisser le coût moyen, mais de moins en moins.",
   defs: [
     ['Limite infinie', "f(x) devient aussi grand (ou aussi négatif) que l'on veut."],
     ['Limite finie ℓ', "f(x) devient aussi proche de ℓ que l'on veut."],
