@@ -1039,6 +1039,60 @@ export const META = {
   "nq": 8,
   "file": "hg1-techno.js"
  },
+ "math1-suites": {
+  "title": "Les suites : calculer, dessiner, comparer",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "maths-1re-techno.js"
+ },
+ "math1-arith-geo": {
+  "title": "Suites arithmétiques et géométriques",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "maths-1re-techno.js"
+ },
+ "math1-fonctions": {
+  "title": "Les fonctions et le taux de variation",
+  "duree": "Environ 1 h",
+  "nq": 7,
+  "file": "maths-1re-techno.js"
+ },
+ "math1-degre-2-3": {
+  "title": "Fonctions du second et du troisième degré",
+  "duree": "Environ 1 h 20",
+  "nq": 7,
+  "file": "maths-1re-techno.js"
+ },
+ "math1-derivation": {
+  "title": "La dérivation",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "maths-1re-techno.js"
+ },
+ "math1-conditionnelles": {
+  "title": "Tableaux croisés et probabilités conditionnelles",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "maths-1re-techno.js"
+ },
+ "math1-ajustement": {
+  "title": "Nuages de points et droite d'ajustement",
+  "duree": "Environ 1 h",
+  "nq": 7,
+  "file": "maths-1re-techno.js"
+ },
+ "math1-variables-aleatoires": {
+  "title": "Épreuves répétées et variables aléatoires",
+  "duree": "Environ 1 h 20",
+  "nq": 8,
+  "file": "maths-1re-techno.js"
+ },
+ "math1-ensembles-logique": {
+  "title": "Ensembles et logique : le vocabulaire",
+  "duree": "Environ 50 min",
+  "nq": 7,
+  "file": "maths-1re-techno.js"
+ },
  "emc1-solidarite": {
   "title": "La solidarité, un projet pour la Nation",
   "duree": "Environ 1 h",

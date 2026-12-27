@@ -43,6 +43,9 @@ const HGT = `Programme d'histoire-géographie, Terminale technologique (${BO19})
 pose('hgt-totalitarismes hgt-monde-1945 hgt-france-1945', { prog: HGT, plan: HGT_PLAN });
 pose('hgt-mers-oceans hgt-territoires-integres hgt-influence-france', { prog: HGT, autres: ['Sites officiels et organismes statistiques : chiffres 2025-2026'], plan: HGT_PLAN });
 pose('hg1-revolution hg1-1848-1870 hg1-troisieme-republique hg1-grande-guerre hg1-metropolisation hg1-espaces-productifs hg1-espaces-ruraux hg1-chine', { prog: "Programme d'histoire-géographie, 1re technologique (2019)", autres: ['ONU, Insee, Agreste, Airbus, port de Rotterdam, bureau statistique chinois : chiffres 2020-2025'] });
+pose('math1-arith-geo', { prog: 'Programme de mathématiques, 1re technologique (2026, nouveau)', livres: ['Mathématiques 1re techno, Hachette Technique (2025), ton livre : p. 50-61 et 70-71'], manuel: true });
+pose('math1-suites math1-fonctions math1-degre-2-3 math1-derivation math1-conditionnelles math1-variables-aleatoires', { prog: 'Programme de mathématiques, 1re technologique (2026, nouveau)', plan: 'Mathématiques 1re techno, Hachette Technique (2025), ton livre : ordre des chapitres' });
+pose('math1-ajustement math1-ensembles-logique', { prog: 'Programme de mathématiques, 1re technologique (2026, nouveau)' });
 const ES = "Programme d'enseignement scientifique, Terminale (BO n° 25 du 22 juin 2023)";
 pose('es-climat-futur', { prog: ES, autres: ['GIEC, sixième rapport (2021-2023)', 'Global Carbon Budget 2026'] });
 pose('es-deux-siecles', { prog: ES, autres: ['Banque mondiale : électricité à Madagascar (2026)'] });
