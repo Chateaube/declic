@@ -1,6 +1,7 @@
 // Fiches méthode DÉCLIC : textes, copies et exemples originaux (organisations inventées).
 // Français : règles du BO spécial n° 4 du 17 septembre 2026 (NOR MENE2622658N), élèves de première 2026-2027.
 // Structure : id, g (groupe), t, but, etapes [[titre, texte]], faible, solide, pourquoi, phrases, piege, essai { q, r }, table { h, l }
+import { BOITE } from './boite-francais.js';
 export const FM_GROUPES = { tout: 'Pour toutes les matières', gestion: 'Chiffres et documents', eco: 'Économie', droit: 'Droit', sciences: 'Sciences', anglais: 'Anglais : l\'épreuve de Terminale', francais: 'Français : l\'épreuve de première' };
 export const FM = [
   { id: 'consigne', g: 'tout', t: 'Comprendre la consigne', but: 'Beaucoup de points se perdent parce qu\'on répond à une autre question. Le verbe te dit quoi faire.',
@@ -282,4 +283,5 @@ export const FM = [
     solide: '« Je l\'ai choisie parce que le personnage principal m\'a mis mal à l\'aise. Je pense à la scène où il ment à son frère : j\'ai d\'abord compris son choix, puis j\'ai eu honte de le comprendre. C\'est rare qu\'un livre fasse changer d\'avis en trois pages. »',
     pourquoi: 'Une raison personnelle, une scène précise, un effet de lecture.', phrases: ['Ce passage se compose de … mouvements.', 'J\'ai été frappé(e) par…', 'Cette scène fait écho à…'],
     piege: 'Lire ses notes. Le jury veut t\'entendre penser.', essai: { q: 'Analyse la négation : « Il ne parle plus à personne. »', r: 'La négation est formée de « ne », « plus » et « personne ». Elle est partielle : « plus » porte sur le temps (il parlait avant) et « personne » sur les destinataires.' } },
+  ...BOITE,
 ];

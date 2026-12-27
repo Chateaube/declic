@@ -41,7 +41,7 @@ export const META = {
   "duree": "Environ 2 h",
   "nq": 5,
   "file": "management-1re.js",
-  "maj": "2026-12-20"
+  "maj": "2026-12-27"
  },
  "mgt1-objectifs": {
   "title": "Interpréter le diagnostic et le traduire en objectifs",
@@ -223,7 +223,7 @@ export const META = {
   "duree": "Environ 1 h 30",
   "nq": 6,
   "file": "droit-1re.js",
-  "maj": "2026-12-23"
+  "maj": "2026-12-27"
  },
  "dr1-preuve": {
   "title": "La preuve",
@@ -412,7 +412,7 @@ export const META = {
   "duree": "Environ 1 h 30",
   "nq": 8,
   "file": "droit-tle.js",
-  "maj": "2026-12-25"
+  "maj": "2026-12-27"
  },
  "droit-partenariats": {
   "title": "Les partenariats contractuels",
@@ -440,7 +440,7 @@ export const META = {
   "duree": "Environ 1 h 30",
   "nq": 8,
   "file": "economie-tle.js",
-  "maj": "2026-12-23"
+  "maj": "2026-12-27"
  },
  "eco-chomage": {
   "title": "Activité, emploi et chômage",
@@ -1126,7 +1126,7 @@ export const META = {
   "duree": "Environ 1 h 30",
   "nq": 6,
   "file": "hgt-tle.js",
-  "maj": "2026-12-26"
+  "maj": "2026-12-27"
  },
  "hgt-france-1945": {
   "title": "La France de 1945 à nos jours : une démocratie",
@@ -1154,7 +1154,7 @@ export const META = {
   "duree": "Environ 1 h 15",
   "nq": 6,
   "file": "hgt-tle.js",
-  "maj": "2026-12-26"
+  "maj": "2026-12-27"
  },
  "hg1-revolution": {
   "title": "La Révolution française et l'Europe (1789-1815)",
