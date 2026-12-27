@@ -102,7 +102,7 @@ function xpOf() {
   let xp = 0;
   S.progress.forEach((m) => xp += m.size * 10);
   Object.keys(META).forEach((c) => { const b = bestQuiz(c); if (b > 0) xp += Math.round(b * 50); });
-  xp += S.fiches.length * 15;
+  xp += S.fiches.length * 15 + (lsGet(`jeux-${S.user?.id || 'demo'}-xp`, 0) || 0);
   return xp;
 }
 function levelOf(xp) {
@@ -224,6 +224,7 @@ function pageHome() {
     ${last ? `<a class="btn" href="#chapitre-${last}">${icon('play')} Continuer : ${esc(META[last].title)}</a>` : `<a class="btn" href="#matieres">${icon('play')} Choisir un chapitre</a>`}</div>
     <div class="level card"><div class="lv-top">${icon('trophy')}<div><b>Niveau ${lv.n} · ${lv.name}</b><span class="muted small">${xp} XP${lv.next ? ` · encore ${lv.next} XP pour le niveau suivant` : ''}</span></div></div><span class="bar big"><span style="width:${lv.pct}%"></span></span></div>
   </section>
+  <a class="jh-jour" href="#jeux"><span class="jh-f">🎮</span><span><b>Jouer</b><small>Le défi du jour, des histoires à vivre, un ami à battre.</small></span></a>
   <section class="grid3 dash">
     <div class="card"><h3>${icon('flame')} Quêtes du jour</h3><ul class="quests">${quests.map((q) => `<li class="${q[1] ? 'ok' : ''}">${icon(q[1] ? 'check' : 'clock')}<span>${q[0]}</span></li>`).join('')}</ul></div>
     ${(() => { const D = fcDue(), ids = Object.keys(D).filter((k) => META[k]); return ids.length ? `<div class="card"><h3>${icon('layers')} Flashcards à revoir aujourd'hui</h3><ul class="links">${ids.map((k) => `<li><a href="#chapitre-${k}--fiche">${esc(META[k].title)}</a><span class="muted small">${D[k]} carte${D[k] > 1 ? 's' : ''}</span></li>`).join('')}</ul></div>` : ''; })()}
@@ -1088,6 +1089,7 @@ function rQuiz(c, el) {
     <div class="qz-bank"><b>Ton chemin : ${nOk} / ${bank.length} questions réussies</b>${nKo ? ` · <span class="ko-t">${nKo} à revoir</span>` : ''}${chemin(bank.map((q, i) => ({ cls: stState(st[q.key]), label: i + 1, title: q.n })))}${LEGENDE}</div>
     ${nOk === bank.length ? '<p class="ok-t"><b>Toutes les questions sont réussies, bravo !</b> Rejoue pour les garder en mémoire.</p>' : ''}
     <div class="row-btns"><button class="btn big" id="qzT">${icon('play')} S'entraîner</button><button class="btn big defi-btn" id="qzC">${icon('flame')} Défi chrono</button></div>
+    <div class="qz-jx"><a href="#jeux--sur~${c.id}">😎 Sûr de toi ?</a><a href="#jeux--defs~${c.id}">⚡ Le bon mot</a><a href="#jeux--defi~${Math.random().toString(36).slice(2, 7)}~${c.id}">⚔️ Défier un ami</a></div>
     ${canSpeak() ? `<label class="defi-opt"><input type="checkbox" id="dv" ${voixPref ? 'checked' : ''}> ${icon('play')} Lire les questions à voix haute</label>` : ''}
     ${best ? `<p class="muted small">Record au défi chrono : <b>${best}</b> points.</p>` : ''}</div>`;
   const start = (chrono) => {
@@ -1794,8 +1796,16 @@ function pageReserve() {
   <p class="small muted">${INSCRIPTION_LIBRE ? 'Pour créer ton compte, demande le code de ta classe à ton professeur ou à la vie scolaire.' : 'Ton identifiant et ton mot de passe te sont donnés par ton établissement.'}</p>${demoBtns()}`);
   bindEnt(); bindDemo();
 }
+async function pageJouer(arg) {
+  main().innerHTML = `<div class="empty loading">${mascot(80, 'calme')}<p>Chargement…</p></div>`;
+  const at = location.hash;
+  try { JX = await import('./jeux.js'); } catch (e) { if (location.hash === at) main().innerHTML = '<div class="empty"><p>Les jeux n\'ont pas pu être chargés. Vérifie ta connexion.</p></div>'; return; }
+  if (location.hash === at) JX.pageJeux({ S, main: main(), META, SUBJECTS, FILIERES, CHAPTERS, loadChapters, deVoie, toast }, arg);
+}
+let JX = null;
 const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
+  if (JX) JX.stop();
   TIMERS.forEach(clearInterval); TIMERS = []; hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }
   let h = decodeURIComponent(location.hash.slice(1));
   if (/^(access_token|error)=/.test(h)) {
@@ -1812,6 +1822,7 @@ function route() {
   else if (h.startsWith('suivi--')) { page = 'suivi-eleve'; arg = h.slice(7); }
   else if (h.startsWith('fiches-methode--')) { page = 'fiches-methode'; arg = h.slice(16); }
   else if (h === 'jour-j' || h.startsWith('jour-j--')) { page = 'jour-j'; arg = h.slice(8); }
+  else if (h === 'jeux' || h.startsWith('jeux--')) { page = 'jeux'; arg = h.slice(6); }
   else if (h === 'philo' || h.startsWith('philo--')) { page = 'philo'; arg = h.slice(7); }
   else if (h.startsWith('espagnol--')) { page = 'espagnol'; arg = h.slice(10); }
   else if (h.startsWith('etlv--')) { page = 'etlv'; arg = h.slice(6); }
@@ -1843,6 +1854,7 @@ function route() {
   else if (page === 'epreuve') pageEpreuve(arg);
   else if (page === 'dossiers') pageDossiers(arg);
   else if (page === 'suivi-eleve') pageEquipe('pageEleve', arg);
+  else if (page === 'jeux') pageJouer(arg);
   else if (page === 'philo') pagePhilo(arg);
   else if (page === 'jour-j') pageJourJ(arg);
   else if (page === 'automatismes') pageAutomatismes();
