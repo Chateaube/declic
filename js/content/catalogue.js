@@ -1035,8 +1035,8 @@ export const META = {
  },
  "hg1-chine": {
   "title": "La Chine : des recompositions spatiales multiples",
-  "duree": "Environ 1 h",
-  "nq": 8,
+  "duree": "Environ 1 h 20",
+  "nq": 10,
   "file": "hg1-techno.js"
  },
  "math1-suites": {

@@ -50,7 +50,8 @@ export const SUBJECTS = [
   // ---------------- Terminale STMG (pochettes Nathan « Réflexe », éd. 2026)
   { id: 'hg1', filiere: 'stmg1', nom: 'Histoire-géographie', couleur: 'peche', icon: 'compass',
     auBacTitre: 'Pour toi, candidat individuel :', auBac: "en fin de 1re, un écrit de 2 heures sur le programme de 1re (coefficient 3). Partie 1 : des questions de cours : définir, dater, localiser, justifier (10 points). Partie 2 : une analyse de document(s) sur un sujet d'étude à choisir (10 points). L'EMC est évalué à part.", auBacUrl: 'https://www.education.gouv.fr/bo/21/Hebdo31/MENE2121383N.htm', auBacLien: 'Format officiel de l\'évaluation',
-    manuel: 'Histoire-Géographie-EMC 1re séries technologiques, Hachette, éd. 2025',
+    manuel: 'Histoire-Géographie-EMC 1re séries technologiques, Hachette Technique, éd. 2025',
+    livre: ['p. 16', 'p. 48', 'p. 80', 'p. 112', 'p. 144', 'p. 176', 'p. 208', 'p. 240'],
     fiches: [['consigne', 'Comprendre la consigne'], ['document', 'Lire un tableau ou un graphique']],
     chapitres: L([["Histoire : la Révolution française et l'Europe (1789-1815)", "hg1-revolution"], ["Histoire : la France de 1848 à 1870", "hg1-1848-1870"], ["Histoire : la Troisième République et l'empire colonial", "hg1-troisieme-republique"], ["Histoire : la Première Guerre mondiale et la fin des empires", "hg1-grande-guerre"], ["Géographie : la métropolisation", "hg1-metropolisation"], ["Géographie : les espaces de la production", "hg1-espaces-productifs"], ["Géographie : les espaces ruraux", "hg1-espaces-ruraux"], ["Géographie : la Chine", "hg1-chine"]]) },
   { id: 'maths1', filiere: 'stmg1', nom: 'Mathématiques', couleur: 'bleu', icon: 'sigma',
