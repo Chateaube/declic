@@ -36,11 +36,14 @@ export const ERRATA = {
     ['p. 167, doc. 9', '« 42 tunnels ont été construits » pour la nouvelle ligne.', "Il s'agit de 42 kilomètres de tunnels. Et le nom exact est Elizabeth line, avec un z."],
     ['p. 171, doc. 3 et 4', 'Titres : « places boursières », « bourses ».', "Ces tableaux classent des centres financiers (banques, assurances, services), pas des bourses. San Francisco et Los Angeles n'ont pas de grande bourse."],
     ['p. 173', 'Titre de la photo : « Le centre de Londres ».', "On voit l'est de Londres : l'aéroport London City et les anciens docks. Le centre est au fond."],
+    ['Cartes de fin du livre', '« Swaziland » et « Macédoine ».', "Ces pays ont changé de nom : Eswatini (2018) et Macédoine du Nord (2019)."],
+    ['Carte « Les États européens »', 'Istanbul est placée comme les capitales.', "La capitale de la Turquie est Ankara. Istanbul est seulement sa plus grande ville."],
     ['p. 7', 'Géographie, thème 4 (la Chine) : la question obligatoire porte le titre du thème 2.', "La bonne question du programme : « Urbanisation, littoralisation, mutations des espaces ruraux »."],
     ['Pages « Se préparer au contrôle continu »', 'Elles parlent du contrôle continu.', "Toi, candidat individuel, tu passes un écrit de 2 heures. Les exercices restent un bon entraînement."]] },
   emc1: { livre: 'Histoire-Géographie-EMC 1re séries technologiques, Hachette Technique, 2025', faux: [
     ['p. 270', 'Les Gilets jaunes sont actifs « entre octobre 2018 et mars 2019 ».', "La première grande journée de manifestation est le 17 novembre 2018. En octobre, c'étaient surtout des appels en ligne."],
-    ['p. 276, doc. 1', 'La charte de la laïcité porte l\u2019étiquette « Texte de loi ».', "Une charte n'est pas une loi : elle rappelle les règles. Les vrais textes à citer sont l'article 1er de la Constitution et la loi du 9 décembre 1905."]] },
+    ['p. 276, doc. 1', 'La charte de la laïcité porte l\u2019étiquette « Texte de loi ».', "Une charte n'est pas une loi : elle rappelle les règles. Les vrais textes à citer sont l'article 1er de la Constitution et la loi du 9 décembre 1905."],
+    ['p. 304', 'Le programme cite le « service national universel » (SNU).', "Il a été supprimé en 2026. Un service national militaire et volontaire, de dix mois, l'a remplacé en septembre 2026."]] },
   maths1: { livre: 'Mathématiques 1re séries technologiques, Hachette Technique, 2025', faux: [
     ['Tout le livre', "Il suit l'ancien programme.", "Le programme a changé à la rentrée 2026. Le sommaire du livre n'a pas de chapitre sur les nuages de points avec droite d'ajustement, ni sur les ensembles et la logique : utilise les leçons du site."],
     ['p. 200, exercice 89', '« Dans 4 ans, la population de Nansouty sera supérieure. »', 'Dans 5 ans. Après 4 ans : environ 1 914 contre 1 943. Après 5 ans : 1 890 contre 1 799.'],
