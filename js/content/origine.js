@@ -42,6 +42,7 @@ pose('geo-union-europeenne geo-france-regions', { prog: HG, autres: ['Sites offi
 const HGT = `Programme d'histoire-géographie, Terminale technologique (${BO19})`, HGT_PLAN = 'Histoire-Géographie-EMC Tle STMG (Hachette, 2020), ton livre : ordre des chapitres seulement';
 pose('hgt-totalitarismes hgt-monde-1945 hgt-france-1945', { prog: HGT, plan: HGT_PLAN });
 pose('hgt-mers-oceans hgt-territoires-integres hgt-influence-france', { prog: HGT, autres: ['Sites officiels et organismes statistiques : chiffres 2025-2026'], plan: HGT_PLAN });
+pose('hg1-revolution hg1-1848-1870 hg1-troisieme-republique hg1-grande-guerre hg1-metropolisation hg1-espaces-productifs hg1-espaces-ruraux hg1-chine', { prog: "Programme d'histoire-géographie, 1re technologique (2019)", autres: ['ONU, Insee, Agreste, Airbus, port de Rotterdam, bureau statistique chinois : chiffres 2020-2025'] });
 const ES = "Programme d'enseignement scientifique, Terminale (BO n° 25 du 22 juin 2023)";
 pose('es-climat-futur', { prog: ES, autres: ['GIEC, sixième rapport (2021-2023)', 'Global Carbon Budget 2026'] });
 pose('es-deux-siecles', { prog: ES, autres: ['Banque mondiale : électricité à Madagascar (2026)'] });

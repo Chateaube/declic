@@ -9,3 +9,6 @@ export const CROQUIS = (piege) => ({ titre: "Réaliser un croquis", etapes: [["L
 const fab = (subject, voie) => (id, title, duree, programme, o) => ({ id, subject, title, duree, programme: `${voie}, ${programme}`, ressources: RES, ...o });
 export const CG = fab('hg', 'Terminale générale');
 export const CT = fab('hgt', 'Terminale STMG');
+export const CP = fab('hg1', 'Première STMG');
+// Méthode de l'écrit en voie technologique (1re) : questions de cours, puis analyse de document.
+export const ECRIT_T = (piege) => ({ titre: "Réussir les deux parties de l'écrit", etapes: [["Définir", "Une phrase exacte, puis un exemple."], ["Dater, localiser", "Une date avec son événement ; un lieu avec son pays ou sa mer."], ["Justifier", "Une affirmation, « car », un fait précis."], ["Choisir le sujet d'étude", "Prends celui que tu as travaillé, pas celui qui paraît court."], ["Analyser le document", "Présente, cite, explique avec le cours, donne une limite."], ["Le piège du chapitre", piege]] });

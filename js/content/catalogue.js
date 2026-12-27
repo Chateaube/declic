@@ -991,6 +991,54 @@ export const META = {
   "nq": 6,
   "file": "hgt-tle.js"
  },
+ "hg1-revolution": {
+  "title": "La Révolution française et l'Europe (1789-1815)",
+  "duree": "Environ 1 h 30",
+  "nq": 8,
+  "file": "hg1-techno.js"
+ },
+ "hg1-1848-1870": {
+  "title": "La France de 1848 à 1870",
+  "duree": "Environ 1 h 20",
+  "nq": 8,
+  "file": "hg1-techno.js"
+ },
+ "hg1-troisieme-republique": {
+  "title": "La Troisième République avant 1914 : un régime, un empire colonial",
+  "duree": "Environ 1 h 40",
+  "nq": 8,
+  "file": "hg1-techno.js"
+ },
+ "hg1-grande-guerre": {
+  "title": "La Première Guerre mondiale et la fin des empires",
+  "duree": "Environ 1 h 40",
+  "nq": 8,
+  "file": "hg1-techno.js"
+ },
+ "hg1-metropolisation": {
+  "title": "La métropolisation : un processus mondial différencié",
+  "duree": "Environ 1 h 20",
+  "nq": 8,
+  "file": "hg1-techno.js"
+ },
+ "hg1-espaces-productifs": {
+  "title": "Une diversification des espaces et des acteurs de la production",
+  "duree": "Environ 1 h 20",
+  "nq": 8,
+  "file": "hg1-techno.js"
+ },
+ "hg1-espaces-ruraux": {
+  "title": "Les espaces ruraux : une multifonctionnalité toujours plus marquée",
+  "duree": "Environ 1 h 10",
+  "nq": 8,
+  "file": "hg1-techno.js"
+ },
+ "hg1-chine": {
+  "title": "La Chine : des recompositions spatiales multiples",
+  "duree": "Environ 1 h",
+  "nq": 8,
+  "file": "hg1-techno.js"
+ },
  "emc1-solidarite": {
   "title": "La solidarité, un projet pour la Nation",
   "duree": "Environ 1 h",
