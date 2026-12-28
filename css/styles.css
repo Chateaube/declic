@@ -823,3 +823,7 @@ main:focus,main:focus-visible{outline:none;box-shadow:none}
 .avis[hidden],.jeu-on:not(:has(.jx-fin)) .avis{display:none!important}
 .jeu-on:has(.jx-fin) .jx{min-height:0}.jeu-on .avis{margin-top:18px}
 @media(max-width:760px){.avis{margin:0 14px 90px}}
+/* Ma progression par matière */
+.mp{border-top:1px solid var(--line)}.mp summary{display:flex;align-items:center;gap:14px;padding:12px 0;cursor:pointer;list-style:none}.mp summary::-webkit-details-marker{display:none}
+.mp summary>span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0}.mp summary i{font-style:normal;font-size:22px;color:var(--muted);transition:transform .15s}.mp[open] summary i{transform:rotate(90deg)}
+.mp a{display:flex;justify-content:space-between;gap:12px;padding:10px 0 10px 14px;margin-left:10px;border-left:3px solid var(--c);color:var(--ink);text-decoration:none}.mp a:hover{background:var(--accent-soft)}.mp a span{display:flex;flex-direction:column;flex:1;min-width:0}.mp a small{color:var(--muted);font-size:13px}.mp a b{flex:none;min-width:48px;text-align:right;white-space:nowrap}.mp a:last-child{margin-bottom:12px}

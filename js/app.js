@@ -1700,6 +1700,18 @@ function editor(fiche) {
 function needLogin(what) {
   main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Connecte-toi pour accéder à ${what}</h2><p class="muted">Ton compte garde tes résultats, ta progression, tes favoris et tes fiches, sur tous tes appareils.</p><div class="row-btns center"><a class="btn" href="#connexion">Me connecter</a></div></div>`;
 }
+// Ma progression : une ligne par matière de la classe ; les chapitres s'ouvrent au toucher.
+// La 1re d'un élève de Terminale n'apparaît que s'il y a déjà travaillé.
+function progressionBloc() {
+  const F = [S.filiere, ...filieresOuvertes().filter((f) => f !== S.filiere)];
+  const vus = new Set(), M = F.flatMap((f) => SUBJECTS.filter((s) => deVoie(s, f) && !vus.has(s.id) && vus.add(s.id)).map((s) => {
+    const ids = s.chapitres.map((c) => c.id).filter((id) => id && META[id]), n = ids.filter((id) => chapPct(id) > 0).length;
+    return { s, ids, n, pct: ids.length ? Math.round(ids.reduce((a, id) => a + chapPct(id), 0) / ids.length) : 0, autre: f !== S.filiere };
+  })).filter((m) => m.ids.length && (!m.autre || m.n));
+  return `<section class="card"><h2>${icon('chart')} Ma progression</h2><p class="small muted">Touche une matière pour voir ses chapitres.</p>
+    ${M.map(({ s, ids, n, pct, autre }) => `<details class="mp" style="--c:${subjColor(s)}"><summary>${ring(pct, 48)}<span><b>${esc(s.nom)}${autre ? ` · ${esc(voieDe(s).court)}` : ''}</b><span class="muted small">${n ? `${n} chapitre${n > 1 ? 's' : ''} commencé${n > 1 ? 's' : ''} sur ${ids.length}` : `Pas encore commencé · ${ids.length} chapitres`}</span></span><i aria-hidden="true">›</i></summary>
+      ${ids.map((id) => `<a href="#chapitre-${id}"><span>${esc(META[id].title)}${bestQuiz(id) >= 0 ? `<small>Meilleur quiz : ${Math.round(bestQuiz(id) * 100)} %</small>` : ''}</span><b>${chapPct(id)} %</b></a>`).join('')}</details>`).join('')}</section>`;
+}
 function pageEspace() {
   if (!S.user) return needLogin('ton espace');
   const P = S.profile || {}, xp = xpOf(), lv = levelOf(xp);
@@ -1707,7 +1719,7 @@ function pageEspace() {
   <div class="row-btns" style="margin-bottom:14px">${['generale', 'stmg', 'stmg1'].includes(filiereDeClasse(P.classe) || P.filiere) ? `<a class="btn" href="#dossiers">${icon('file')} Mes fiches d'examen (${(filiereDeClasse(P.classe) || P.filiere) === 'stmg1' ? 'oral de SGN' : 'Grand oral'})</a>` : ''}<a class="btn ghost" href="#favoris">${icon('star')} Mes favoris</a></div>
   <div class="grid2">
     ${voicePanel()}
-    <section class="card"><h2>${icon('chart')} Ma progression</h2>${Object.keys(META).map((id) => `<a class="prow" href="#chapitre-${id}">${ring(chapPct(id), 44)}<span><b>${esc(META[id].title)}</b><span class="muted small">${esc(subjectOf(id).nom)}${bestQuiz(id) >= 0 ? ` · meilleur quiz ${Math.round(bestQuiz(id) * 100)} %` : ''}</span></span></a>`).join('')}</section>
+    ${progressionBloc()}
     <section class="card"><h2>${icon('check')} Historique des quiz</h2>${S.quiz.length ? `<div class="tbl"><table><thead><tr><th>Date</th><th>Chapitre</th><th>Score</th></tr></thead><tbody>${S.quiz.slice(0, 12).map((q) => `<tr><td>${dateFr(q.created_at)}</td><td>${esc(META[q.chapter_id]?.title || q.chapter_id)}</td><td><b>${q.score}/${q.total}</b></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Aucun quiz pour l\'instant.</p>'}</section>
     <section class="card"><h2>${icon('file')} Mes fiches</h2>${S.fiches.length ? `<ul class="flist">${S.fiches.map((f) => `<li><span><b>${esc(f.titre)}</b><span class="muted small">${esc(SUBJECTS.find((s) => s.id === f.matiere)?.nom || f.matiere || 'Sans matière')} · ${dateFr(f.updated_at)}</span></span><span class="row-btns"><button class="btn ghost sm" data-open="${esc(f.id)}">Ouvrir</button><button class="btn ghost sm danger" data-del="${esc(f.id)}">Supprimer</button></span></li>`).join('')}</ul>` : '<p class="muted">Aucune fiche. <a href="#generateur">Crée ta première fiche</a>.</p>'}</section>
     <section class="card"><h2>${icon('star')} Mes favoris</h2>${S.fav.size ? `<ul class="links">${[...S.fav].filter((id) => META[id]).map((id) => `<li><a href="#chapitre-${id}">${esc(META[id].title)}</a></li>`).join('')}</ul>` : '<p class="muted">Aucun favori.</p>'}</section>
