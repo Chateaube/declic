@@ -789,3 +789,13 @@ main>.card{margin-bottom:12px}
 .jh-p{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .jh-p button{flex:none;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 .jh-p button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+/* Listes simples (Méthode, Fiches) */
+.jh-p button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.li{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;margin-bottom:14px}
+.li-a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid var(--line);margin-top:-1px;color:var(--ink);text-decoration:none}
+.li-a:hover{background:var(--accent-soft)}
+.li-a>span{display:flex;flex-direction:column;gap:2px;min-width:0}.li-a small,.li-a>span>span{font-size:14px;color:var(--muted);line-height:1.35}.li-a small{font-size:13px}
+.li-a i{font-style:normal;font-size:20px;color:var(--muted)}.li-a em{font-style:normal;font-size:12px;font-weight:600;background:var(--accent-soft);padding:2px 8px;border-radius:99px}
+.me-3{display:grid;gap:10px}.me-3 .card{display:flex;gap:14px;align-items:flex-start;margin:0;padding:16px}.me-3 .num{flex:none}.me-3 p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.me-mnt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+@media(min-width:961px){.me-3{grid-template-columns:repeat(3,1fr)}.li{display:grid;grid-template-columns:1fr 1fr}.li-a:nth-child(even){border-left:1px solid var(--line)}}
