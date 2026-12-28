@@ -776,3 +776,16 @@ main>.card{margin-bottom:12px}
 .vec1{position:relative;display:inline-block;line-height:1;padding-top:.32em;white-space:nowrap}
 .vec1::before{content:"";position:absolute;left:0;right:.08em;top:.13em;border-top:1.5px solid currentColor}
 .vec1::after{content:"";position:absolute;right:.06em;top:.02em;width:.2em;height:.2em;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+/* Minuteur flottant */
+.mnt{position:fixed;right:12px;bottom:84px;z-index:40;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--card);border:2px solid var(--accent);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.mnt.p{border-color:var(--mint,#2bb673)}
+.mnt-t{display:flex;flex-direction:column;line-height:1.05;margin-right:4px}
+.mnt-t b{font-size:18px;font-variant-numeric:tabular-nums}
+.mnt-t small{font-size:11px;color:var(--muted)}
+.mnt-b{width:40px;height:40px;border-radius:50%;border:0;background:var(--accent-soft);color:var(--ink);font-size:15px;cursor:pointer}
+.mnt-b[data-m="x"]{background:transparent}
+@media(min-width:961px){.mnt{bottom:20px;right:20px}}
+@media print{.mnt{display:none!important}}
+.jh-p{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.jh-p button{flex:none;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.jh-p button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}

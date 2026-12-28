@@ -171,8 +171,9 @@ const CALC = {
     () => { const x = E(2, 5); return [`f(x) = x³. Nombre dérivé en ${x} ?`, 3 * x * x, [x ** 3, 3 * x, 2 * x * x], nf, 'f′(x) = 3x²']; },
     () => { const c = [3, 5, 6][E(0, 2)]; return [`Un son revient ${c * 2} s après avoir touché une falaise (340 m/s). Distance de la falaise ?`, 340 * c, [680 * c, 340 / c, 170 * c], (x) => nf(x) + ' m', 'Aller-retour : on divise la durée par deux']; }],
 };
+CALC.maths = CALC.sciences.slice(3, 7); CALC.pc = [0, 1, 2, 7].map((i) => CALC.sciences[i]);
 function calcul() {
-  const G = CALC[X.S.filiere.startsWith('generale') ? 'sciences' : 'gestion'], B = scene('Calcul éclair', '🧮', GR.calcul, ''); let vies = 3, pts = 0, P = [];
+  const sub = mats().find((m) => m.id === get('scope', 'tout')), G = CALC[(sub && calcDe(sub)) || (X.S.filiere.startsWith('generale') ? 'sciences' : 'gestion')], B = scene('Calcul éclair', '🧮', GR.calcul, ''); let vies = 3, pts = 0, P = [];
   const pose = () => {
     if (!vies) return fin({ id: 'calcul', ico: '🧮', t: pts > 9 ? 'Calculatrice humaine' : 'Plus de vies', grand: `${pts} bonnes réponses`, p: 'Les nombres changent à chaque partie : impossible d\'apprendre les réponses par cœur, seulement les méthodes.', score: pts, rejouer: calcul });
     if (!P.length) P = mix(G); let q, S; do { q = P[P.length - 1](); S = [...new Set([q[1], ...q[2]].map((v) => Math.round(v * 100) / 100))].filter((v) => v !== 0 || q[1] === 0); } while (S.length < 4); P.pop();
@@ -195,18 +196,33 @@ function temps() {
   tour();
 }
 
-// ---------- Accueil des jeux ----------
+// ---------- Accueil des jeux : on choisit d'abord sa matière ----------
+const sans = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// Une histoire va avec une matière si son étiquette se retrouve dans le nom de la matière (« Histoire » → Histoire-géographie, « Gestion » → Management, sciences de gestion…)
+const vaAvec = (h, s) => { const a = sans(h.mat), b = sans(s.nom); return b.includes(a) || (a === 'gestion' && /management|gestion/.test(b)) || (a === 'svt' && /svt|vie et de la terre/.test(b)); };
+const calcDe = (s) => (/math/.test(s.id) ? 'maths' : s.id === 'pc' ? 'pc' : /msgn|sgn|management|mercatique/.test(s.id) ? 'gestion' : null);
 function hub() {
-  document.body.classList.remove('jeu-on'); const f = X.S.filiere, best = get('best', {}), s = get('serie', { d: '', n: 0 }), fait = s.d === jour(), hier = new Date(); hier.setDate(hier.getDate() - 1); const n = fait || s.d === jour(hier) ? s.n : 0, sc = get('scope', 'tout');
-  const R = [['defi', '⚔️', 'Défie un ami', '5 questions, un lien. Il a les mêmes que toi.', 'defi'], ['sur', '😎', 'Sûr de toi ?', 'Dis d\'abord si tu es sûr. Te connais-tu bien ?', 'sur'], ['defs', '⚡', 'Le bon mot', '60 secondes, une définition, trois mots.', 'defs'], ['minutes', '⏱️', 'J\'ai un petit moment', '2, 5 ou 10 minutes, on s\'occupe du reste.', 'minutes'], ['calcul', '🧮', 'Calcul éclair', 'Trois vies. Les nombres changent toujours.', 'calcul'], ['temps', '⏳', 'Avant ou après ?', 'Construis la frise sans casser le fil.', 'temps']];
+  document.body.classList.remove('jeu-on'); const f = X.S.filiere, best = get('best', {}), s = get('serie', { d: '', n: 0 }), fait = s.d === jour(), hier = new Date(); hier.setDate(hier.getDate() - 1); const n = fait || s.d === jour(hier) ? s.n : 0;
+  const M = mats(), Hs = HISTOIRES.filter((h) => h.voies.includes(f));
+  // matières des histoires sans quiz (anglais, espagnol, philosophie, français) : une pastille pour leur histoire
+  const seules = [...new Set(Hs.filter((h) => !M.some((m) => vaAvec(h, m))).map((h) => h.mat))];
+  let sc = get('scope', 'tout'); if (sc !== 'tout' && !M.some((m) => m.id === sc) && !seules.includes(sc)) sc = 'tout';
+  const sub = M.find((m) => m.id === sc), nom = sc === 'tout' ? 'toutes tes matières' : sub ? sub.nom : sc;
+  const hist = sc === 'tout' ? Hs : sub ? Hs.filter((h) => vaAvec(h, sub)) : Hs.filter((h) => h.mat === sc);
+  const R = [['sur', '😎', 'Sûr de toi ?', 'Dis d\'abord si tu es sûr. Te connais-tu bien ?', 'sur'], ['defs', '⚡', 'Le bon mot', '60 secondes, une définition, trois mots.', 'defs'], ['defi', '⚔️', 'Défie un ami', '5 questions, un lien. Il a les mêmes que toi.', 'defi'], ['minutes', '⏱️', 'J\'ai un petit moment', '2, 5 ou 10 minutes, on s\'occupe du reste.', 'minutes']];
+  if (sc === 'tout' || (sub && calcDe(sub))) R.push(['calcul', '🧮', 'Calcul éclair', sub ? 'Trois vies. Les nombres changent toujours.' : `Trois vies, en ${/generale/.test(f) ? 'maths et physique-chimie' : 'gestion'}.`, 'calcul']);
+  if (sc === 'tout' || (sub && /^hg/.test(sub.id))) R.push(['temps', '⏳', 'Avant ou après ?', 'Construis la frise sans casser le fil.', 'temps']);
+  const rapides = sub || sc === 'tout';
   H.innerHTML = `<section class="page-head"><h1>Jouer</h1><p class="lead">Rien à lire avant. Tu choisis, tu te trompes, tu comprends.</p></section>
-  <a class="jh-jour" href="#jeux--jour"><span class="jh-f">🔥<b>${n}</b></span><span><b>${fait ? 'Défi du jour réussi !' : 'Le défi du jour'}</b><small>${fait ? 'Reviens demain pour garder ta série.' : n ? `${n} jour${n > 1 ? 's' : ''} de suite. Ne casse pas la série !` : 'Cinq questions. Commence une série.'}</small></span></a>
-  <h2>Histoires à vivre</h2><p class="muted small">Cinq minutes. Tes choix ont des conséquences.</p>
-  <div class="jh-h">${HISTOIRES.filter((h) => h.voies.includes(f)).map((h) => `<a href="#jeux--${h.id}" style="--a:${h.fond[0]};--b:${h.fond[1]}"><span class="jh-i" aria-hidden="true">${h.ico}</span><small>${h.mat}</small><b>${esc(h.nom)}</b><span>${esc(h.acc)}</span>${best[h.id] != null ? '<em>Déjà joué</em>' : ''}</a>`).join('')}</div>
-  <h2>Parties rapides</h2><label class="field jh-m"><span class="small">Avec les questions de</span><select id="jhS"><option value="tout">Toutes mes matières</option>${mats().map((m) => `<option value="${m.id}" ${m.id === sc ? 'selected' : ''}>${esc(m.nom)}</option>`).join('')}</select></label>
-  <div class="jh-r">${R.map(([id, i, t, d, g]) => `<a href="#jeux--${id}" style="--a:${GR[g][0]};--b:${GR[g][1]}"><span aria-hidden="true">${i}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></a>`).join('')}</div>
-  <p class="muted small">Calcul éclair et la frise ont leurs propres questions. Chaque partie rapporte 10 XP, cinq fois par jour. Tes records restent sur cet appareil : pas de classement, tu joues contre toi ou contre un ami.</p>`;
-  $('#jhS').onchange = (e) => set('scope', e.target.value);
+  <a class="jh-jour" href="#jeux--jour"><span class="jh-f">🔥<b>${n}</b></span><span><b>${fait ? 'Défi du jour réussi !' : 'Le défi du jour'}</b><small>${fait ? 'Reviens demain pour garder ta série.' : n ? `${n} jour${n > 1 ? 's' : ''} de suite. Ne casse pas la série !` : 'Cinq questions, toutes matières. Commence une série.'}</small></span></a>
+  <h2>Choisis ta matière</h2>
+  <div class="jh-p" role="tablist">${[['tout', 'Tout mélanger'], ...M.map((m) => [m.id, m.id === 'msgn' ? 'Gestion' : m.id === 'sgn1' ? 'Gestion et numérique' : m.id === 'es1' || m.id === 'es' ? 'Ens. scientifique' : m.nom.replace(' (spécialité)', '')]), ...seules.map((x) => [x, x])].map(([k, l]) => `<button role="tab" aria-selected="${k === sc}" data-s="${esc(k)}">${esc(l)}</button>`).join('')}</div>
+  ${hist.length ? `<h2>${hist.length > 1 ? 'Histoires' : 'Histoire'} à vivre${sc === 'tout' ? '' : ' en ' + esc(nom)}</h2><p class="muted small">Cinq minutes. Tes choix ont des conséquences.</p>
+  <div class="jh-h">${hist.map((h) => `<a href="#jeux--${h.id}" style="--a:${h.fond[0]};--b:${h.fond[1]}"><span class="jh-i" aria-hidden="true">${h.ico}</span><small>${h.mat}</small><b>${esc(h.nom)}</b><span>${esc(h.acc)}</span>${best[h.id] != null ? '<em>Déjà joué</em>' : ''}</a>`).join('')}</div>` : ''}
+  ${rapides ? `<h2>Les jeux rapides${sc === 'tout' ? '' : ' en ' + esc(nom)}</h2>
+  <div class="jh-r">${R.map(([id, i, t, d, g]) => `<a href="#jeux--${id}" style="--a:${GR[g][0]};--b:${GR[g][1]}"><span aria-hidden="true">${i}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></a>`).join('')}</div>` : `<p class="muted small">Pour les jeux rapides, choisis une matière avec des quiz, ou « Tout mélanger ».</p>`}
+  <p class="muted small">Chaque partie rapporte 10 XP, cinq fois par jour. Pas de classement : tu joues contre toi ou contre un ami.</p>`;
+  $$('[data-s]').forEach((b) => b.onclick = () => { set('scope', b.dataset.s); hub(); });
 }
 export function pageJeux(ctx, arg) {
   X = ctx; H = ctx.main; stop(); if (!mats().some((s) => s.id === get('scope', 'tout'))) set('scope', 'tout');

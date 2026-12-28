@@ -249,7 +249,7 @@ function pageHome() {
     <div class="grid4">${orderMine(mine.length ? mine : pilots).slice(0, 8).map(chapterCard).join('')}</div></section>
   <section class="sec grid2">
     <a class="card cta lav" href="#fiches">${icon('file')}<div><b>Les fiches de révision</b><span>Une fiche illustrée par chapitre (carte mentale, schémas, exemples), 2 pages maximum.</span></div></a>
-    <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Apprendre à réviser</b><span>La méthode DÉCLIC en 3 étapes, un minuteur et un plan de révision.</span></div></a>
+    <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Apprendre à réviser</b><span>La méthode DÉCLIC en 3 étapes et un minuteurision.</span></div></a>
     <a class="card cta mint" href="#fiches-methode">${icon('pen')}<div><b>Les fiches méthode</b><span>Copie faible, copie solide : comment répondre pour gagner des points.</span></div></a>
     <a class="card cta mint" href="#jour-j">${icon('target')}<div><b>Le jour J</b><span>Chaque épreuve : déroulé, coefficient, et ce que regarde le jury.</span></div></a>
     <a class="card cta lav" href="#culture">${icon('eye')}<div><b>La curiosité de la semaine</b><span>${esc(CURIOSITES[curioIdx()][0])}</span></div></a>
@@ -1340,7 +1340,7 @@ function rPlus(c, el) {
 function rMethode(c, el) {
   el.innerHTML = `<h2>${esc(c.methode.titre)}</h2><ol class="method">${c.methode.etapes.map((e, i) => `<li class="card"><span class="num">${i + 1}</span><div><b>${esc(e[0])}</b><p>${esc(e[1])}</p></div></li>`).join('')}</ol>
   ${subjectOf(c.id)?.argumenter ? `<a class="card cta" href="#epreuve-${subjectOf(c.id).id}">${icon('pen')}<div><b>Argumenter en ${esc(subjectOf(c.id).nom)}</b><span>Les 4 types d'arguments, les connecteurs logiques, exercice 1 et exercice 2.</span></div></a>` : ''}
-  <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Toutes les méthodes pour réviser</b><span>Plan de révision, minuteur, conseils pour faire une fiche.</span></div></a>`;
+  <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Toutes les méthodes pour réviser</b><span>Minuteur, conseils pour faire une fiche.</span></div></a>`;
   markDone(c.id, 'methode');
 }
 
@@ -1489,22 +1489,32 @@ function pageMethode() {
   <a class="card cta lav" href="#apres-bac" style="margin-bottom:14px">${icon('compass')}<div><b>Après le bac</b><span>Le calendrier Parcoursup 2027, les démarches depuis Madagascar, les pistes et ta lettre.</span></div></a>
   <a class="card cta lav" href="#ia" style="margin-bottom:14px">${icon('brain')}<div><b>Réviser avec l'IA sans se faire avoir</b><span>Ce qui aide, ce qui piège, et des demandes prêtes à copier.</span></div></a>
   <div class="grid3 steps3">${[['1', 'Comprendre', 'Lis le cours une fois, calmement. Si un passage bloque, ouvre « Autrement dit » ou regarde le schéma.', 'book'], ['2', 'Mémoriser', 'Fais ta fiche avec tes mots (ou avec le générateur), puis entraîne-toi avec les flashcards.', 'brain'], ['3', 'Vérifier', 'Fais le quiz sans le cours. Ce que tu rates devient ta liste de notions à revoir.', 'check']].map((s) => `<div class="card step"><span class="num big">${s[0]}</span>${icon(s[3])}<b>${s[1]}</b><p>${s[2]}</p></div>`).join('')}</div>
-  <section class="sec grid2">
-    <div class="card"><h2>${icon('clock')} Minuteur de concentration</h2><p class="muted">25 minutes de travail, téléphone retourné, puis 5 minutes de pause.</p><div class="clock" id="clk">25:00</div><p class="muted" id="ph">Travail</p><div class="row-btns"><button class="btn" id="tgo">Démarrer</button><button class="btn ghost" id="trs">Remettre à zéro</button></div></div>
-    <div class="card"><h2>${icon('grid')} Mon plan de révision</h2><p class="muted">On oublie vite après un cours. Revoir la leçon à intervalles réguliers la fixe pour longtemps. Indique la date du cours.</p>
-      <label class="field"><span>Date du cours</span><input type="date" id="dt"></label><ol id="cal" class="cal"></ol></div>
-  </section>
+  <section class="card"><h2>${icon('clock')} Minuteur de concentration</h2><p class="muted">25 minutes de travail, téléphone retourné, puis 5 minutes de pause. Le minuteur reste affiché en bas de l'écran pendant que tu révises.</p><button class="btn" id="mntGo">${icon('clock')} Lancer le minuteur</button></section>
   <section class="sec"><h2>Faire une bonne fiche</h2><div class="grid4">${[['Une page maximum', 'Si ça ne tient pas sur une page, c\'est que tu recopies le cours.'], ['Avec tes mots', 'Reformuler oblige à comprendre ; recopier, non.'], ['Des couleurs qui ont un sens', 'Une couleur pour les définitions, une pour les exemples, une pour les pièges.'], ['Une question au dos', 'Termine par 3 questions pour te tester plus tard.']].map((x) => `<div class="pcard" style="--c:var(--peche)"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
   <a class="btn" href="#fiches" style="margin-top:16px">${icon('file')} Voir les fiches prêtes</a></section>`;
-  let left = 1500, run = false, work = true;
-  const show = () => { if (!$('#clk')) return; $('#clk').textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); $('#ph').textContent = work ? 'Travail' : 'Pause'; $('#tgo').textContent = run ? 'Pause' : 'Démarrer'; };
-  $('#tgo').onclick = () => { run = !run; show(); }; $('#trs').onclick = () => { run = false; work = true; left = 1500; show(); };
-  TIMERS.push(setInterval(() => { if (!run) return; left--; if (left < 0) { work = !work; left = work ? 1500 : 300; toast(work ? 'C\'est reparti pour 25 minutes.' : 'Pause de 5 minutes !', 'info'); } show(); }, 1000));
-  const cal = () => { const v = $('#dt').value; lsSet('cal', v); if (!v) { $('#cal').innerHTML = ''; return; } const [y, m, d] = v.split('-').map(Number);
-    $('#cal').innerHTML = [[1, 'relis ta fiche et refais les flashcards'], [3, 'refais le quiz'], [7, 'carte mentale de tête puis défi chrono'], [14, 'exercice type bac'], [30, 'quiz + notions à revoir']].map(([j, t]) => `<li><b>${new Date(y, m - 1, d + j).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</b><span>J+${j} : ${t}</span></li>`).join(''); };
-  $('#dt').value = lsGet('cal', ''); $('#dt').oninput = cal; cal();
+  $('#mntGo').onclick = () => minuteur.ouvrir(true);
 }
 let TIMERS = [];
+// Minuteur de concentration flottant : visible sur toutes les pages, garde son état si on change de page ou recharge
+const minuteur = (() => {
+  const T = 1500, P = 300; let st = lsGet('mnt', null) || { on: false, run: false, work: true, left: T, fin: 0 }, iv = null;
+  const save = () => lsSet('mnt', st);
+  const reste = () => (st.run ? Math.max(0, Math.round((st.fin - Date.now()) / 1000)) : st.left);
+  const fmt = (x) => String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0');
+  function dessin() {
+    const el = $('#mnt'); if (!el) return;
+    el.hidden = !st.on || !S.user; if (el.hidden) return;
+    el.className = 'mnt ' + (st.work ? 'w' : 'p');
+    el.innerHTML = `<span class="mnt-t"><b>${fmt(reste())}</b><small>${st.work ? 'Travail' : 'Pause'}</small></span><button class="mnt-b" data-m="go" aria-label="${st.run ? 'Pause' : 'Démarrer'}">${st.run ? '❚❚' : '▶'}</button><button class="mnt-b" data-m="raz" aria-label="Remettre à zéro">↺</button><button class="mnt-b" data-m="x" aria-label="Fermer le minuteur">✕</button>`;
+    el.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { const m = b.dataset.m;
+      if (m === 'go') { if (st.run) { st.left = reste(); st.run = false; } else { st.fin = Date.now() + st.left * 1000; st.run = true; } }
+      if (m === 'raz') { st.run = false; st.work = true; st.left = T; }
+      if (m === 'x') { st.on = false; st.run = false; }
+      save(); dessin(); });
+  }
+  function tick() { if (st.on && st.run && reste() <= 0) { st.work = !st.work; st.left = st.work ? T : P; st.fin = Date.now() + st.left * 1000; save(); toast(st.work ? 'C\'est reparti pour 25 minutes.' : 'Pause de 5 minutes !', 'info'); try { navigator.vibrate && navigator.vibrate(300); } catch (e) { /* rien */ } } if (st.on) { const b = $('#mnt b'); if (b) b.textContent = fmt(reste()); else dessin(); } }
+  return { ouvrir(go) { st.on = true; if (go && !st.run) { st.fin = Date.now() + st.left * 1000; st.run = true; } save(); dessin(); }, dessin, start() { if (!iv) iv = setInterval(tick, 1000); dessin(); } };
+})();
 
 // ---------------------------------------------------------------------
 // Recherche, favoris
@@ -1797,7 +1807,7 @@ const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apr
 function route() {
   if (JX) JX.stop();
   if (CS) CS.stop();
-  TIMERS.forEach(clearInterval); TIMERS = []; hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }
+  TIMERS.forEach(clearInterval); TIMERS = []; minuteur.dessin(); hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }
   let h = decodeURIComponent(location.hash.slice(1));
   if (/^(access_token|error)=/.test(h)) {
     const err = /error_description=([^&]+)/.exec(h);
@@ -1875,6 +1885,7 @@ async function boot() {
   S.store = await createStore();
   if (S.store.mode !== 'supabase') { $('#demo').hidden = false; $('#demo').innerHTML = 'Connexion au serveur impossible pour le moment. Vérifie ta connexion internet, puis recharge la page.'; }
   suivreTemps(S);
+  setTimeout(() => minuteur.start(), 0);
   S.store.onAuth(async (u) => { if ((u && u.id) !== (S.user && S.user.id)) { await loadUserData(); route(); } });
   await loadUserData();
   $('#modeBtn').onclick = (e) => {
