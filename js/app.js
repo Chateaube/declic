@@ -3,14 +3,15 @@
 // Navigation par ancre (#accueil, #chapitre-droit-contrat--quiz…),
 // rendu des pages, état de l'élève (profil, progression, favoris).
 // =====================================================================
-import { createStore, RUBRIQUES } from './store.js';
+import { createStore, RUBRIQUES, filiereDeClasse } from './store.js';
+import { suivreTemps } from './temps.js';
 import { deVoie, voieDe, CHAPTERS, META, loadChapters, SUBJECTS, FILIERES, subjectOf } from './content/subjects.js';
 import { SCHEMAS, GAMES } from './widgets.js';
 import { QUALITE, SOURCES_OFFICIELLES } from './content/qualite.js';
 import { origine } from './content/origine.js';
 import { ERRATA } from './content/errata.js';
 import { GUIDES_FR } from './content/francais-guides.js';
-import { SPECIALITES, EMC_1RE, SGN_CHAMPS } from './dossiers.js';
+import { SPECIALITES, SGN_CHAMPS } from './dossiers.js';
 import { INTERACTIFS } from './interactifs.js';
 import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
 import { GO } from './content/grand-oral.js';
@@ -41,7 +42,7 @@ import { EXPERIENCES } from './content/experiences.js';
 import { generateFiche, ficheToText, EXEMPLE_COURS } from './generator.js';
 import { icon, mascot } from './icons.js';
 import { esc, strip, norm, lsGet, lsSet, dateFr } from './util.js';
-import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, ENT_PROVIDER, ENT_NOM, INSCRIPTION_LIBRE } from './config.js';
+import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR } from './config.js';
 
 Object.assign(GUIDES, { automatismes: AUTOMATISMES }, GUIDES_MERCATIQUE, GUIDES_MSGN, GUIDES_MATHS_TECHNO, GUIDES_PC, GUIDES_SGN);
 const $ = (s, r = document) => r.querySelector(s);
@@ -139,11 +140,23 @@ async function loadUserData() {
       S.profile = profile; S.act = act; S.quiz = quiz; S.fav = new Set(fav); S.fiches = fiches;
       prog.forEach((r) => { if (!S.progress.has(r.chapter_id)) S.progress.set(r.chapter_id, new Map()); S.progress.get(r.chapter_id).set(r.rubrique, r.done_at); });
       if (profile?.filiere) S.filiere = profile.filiere;
+      if (!filieresOuvertes().includes(S.filiere)) S.filiere = filieresOuvertes()[0];
     } catch (e) { toast(e.message || 'Impossible de charger tes données.', 'error'); }
   }
   applyLook(); renderAccount();
 }
 const equipe = () => ['prof', 'direction'].includes(S.profile?.role);
+// Filières ouvertes à l'élève : celle de sa classe dans l'ENT ; en Terminale, aussi la 1re de sa série.
+// Direction, ou classe inconnue : tout est ouvert.
+function filieresOuvertes() {
+  const f = S.user && S.profile && S.profile.role !== 'direction' ? filiereDeClasse(S.profile.classe) : null;
+  if (!f) return Object.keys(FILIERES);
+  return f === 'stmg' ? ['stmg', 'stmg1'] : f === 'generale' ? ['generale', 'generale1'] : [f];
+}
+const matiereOuverte = (s) => !s || s.id === 'philo' || filieresOuvertes().some((f) => deVoie(s, f));
+function pageVerrou() {
+  main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Cette page n'est pas ouverte à ta classe</h2><p class="muted">DÉCLIC te montre les matières de ta classe${filieresOuvertes().length > 1 ? ' et celles de la 1re de ta série' : ''}. Si ta classe n'est pas la bonne, signale-le à la Direction.</p><a class="btn" href="#matieres">Mes matières</a></div>`;
+}
 // Suivi d'un exercice : chaque réponse est enregistrée, même si l'élève s'arrête en route.
 function suivre(c, type, exo = 0) {
   const a = { id: crypto.randomUUID(), chapter_id: c.id, type, exo, score: 0, total: 0, fini: false, duree: 0, detail: [], created_at: new Date().toISOString() }, t0 = Date.now(); let timer = null;
@@ -193,8 +206,8 @@ function pageHome() {
         <h1>Comprendre, apprendre, réussir <em>à ta manière</em>.</h1>
         <p class="lead">DÉCLIC t'accompagne chapitre par chapitre : un cours expliqué de plusieurs façons, des fiches, des cartes mentales, des schémas à manipuler, des quiz corrigés et des sujets type bac.</p>
         ${RESERVE_ELEVES ? `<p class="small muted">Réservé aux élèves inscrits.</p>` : ''}
-        ${demoBtns()}
-        <div class="row-btns">${ENT_PROVIDER ? `<button class="btn big" id="entBtn">${icon('user')} Me connecter avec l'${esc(ENT_NOM)}</button><a class="btn ghost big" href="#connexion">Autre connexion</a>` : `<a class="btn big" href="#connexion">Me connecter</a>${INSCRIPTION_LIBRE ? '<a class="btn ghost big" href="#inscription">Créer mon compte élève</a>' : ''}`}</div>
+        <div class="row-btns"><a class="btn big" href="#connexion">${icon('user')} Me connecter</a></div>
+        <p class="small muted">Avec ton identifiant et ton code de l'ENT.</p>
       </div>
       <div class="hero-art">${mascot(220)}<div class="float f1">${icon('check')} Quiz réussi</div><div class="float f2">${icon('flame')} +40 XP</div><div class="float f3">${icon('star')} Badge débloqué</div></div>
     </section>
@@ -205,7 +218,6 @@ function pageHome() {
     <section class="sec"><h2>Bien plus qu'un site de cours</h2>
       <div class="grid4 pillars">${PILLARS.map((p) => `<div class="pcard" style="--c:var(--${p[3]})">${icon(p[2])}<b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div></section>`;
     $$('.fcard').forEach((b) => b.onclick = () => chooseFiliere(b.dataset.f));
-    bindEnt(); bindDemo();
     return;
   }
   const xp = xpOf(), lv = levelOf(xp), B = badges();
@@ -248,7 +260,6 @@ function pageHome() {
 function showcase() { const seen = new Set(); return Object.keys(META).filter((id) => { const s = subjectOf(id); if (!s || seen.has(s.id)) return false; seen.add(s.id); return true; }); }
 // Chapitres commencés d'abord, puis l'ordre du manuel
 function orderMine(ids) { return [...ids].sort((a, b) => (chapPct(b) > 0) - (chapPct(a) > 0)); }
-function bindEnt() { const b = $('#entBtn'); if (b) b.onclick = async () => { try { await S.store.signInEnt(ENT_PROVIDER); } catch (e) { toast(e.message, 'error'); } }; }
 
 async function chooseFiliere(f) {
   S.filiere = f; lsSet('filiere', f);
@@ -285,7 +296,7 @@ function pagePhilo(arg) {
 const prem = () => S.filiere === 'stmg1' || S.filiere === 'generale1';
 function pageMatieres() {
   main().innerHTML = `<section class="page-head"><h1>Les matières</h1>
-    <div class="seg" role="tablist">${Object.entries(FILIERES).map(([k, f]) => `<button role="tab" aria-selected="${k === S.filiere}" data-f="${k}">${f.nom}</button>`).join('')}</div></section>
+    ${filieresOuvertes().length < 2 ? '' : `<div class="seg" role="tablist">${Object.entries(FILIERES).filter(([k]) => filieresOuvertes().includes(k)).map(([k, f]) => `<button role="tab" aria-selected="${k === S.filiere}" data-f="${k}">${f.nom}</button>`).join('')}</div>`}</section>
   ${prem() ? `<a class="card cta lav" href="#automatismes" style="margin-bottom:14px">${icon('pen')}<div><b>Maths : les automatismes sans QCM</b><span>Cinq séries pour l'épreuve anticipée du 4 juin 2027.</span></div></a>` : ''}
   <a class="card cta mint" href="#jour-j" style="margin-bottom:14px">${icon('target')}<div><b>Le jour J : à quoi m'attendre ?</b><span>Coefficients, déroulé et notation de chaque épreuve.</span></div></a>
   <div class="grid3">${SUBJECTS.filter((s) => deVoie(s, S.filiere)).map((s) => {
@@ -407,8 +418,9 @@ function pageDossiers(arg) {
   const key = 'dossiers-' + (S.user?.id || 'anon');
   const D = lsGet(key, {}) || {};
   const save = () => lsSet(key, D);
-  const tabs = [['go', 'Grand oral', 'Terminale'], ['sgn', 'Fiche d\'étude SGN', '1re STMG'], ['emc', 'EMC', '1re, candidats individuels']];
-  const cur = tabs.some((t) => t[0] === arg) ? arg : (fil === 'stmg1' ? 'sgn' : 'go');
+  const ouv = filieresOuvertes(), tabs = [['go', 'Grand oral', 'Terminale'], ['sgn', 'Fiche d\'étude SGN', '1re STMG']].filter(([k]) => (k === 'go' ? ouv.some((f) => !f.endsWith('1')) : ouv.includes('stmg1')));
+  if (!tabs.length) { main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Pas de fiche d'examen à préparer cette année</h2><p class="muted">En 1re générale, tes épreuves sont écrites, sauf l'oral de français.</p><a class="btn" href="#jour-j">Le jour J</a></div>`; return; }
+  const cur = tabs.some((t) => t[0] === arg) ? arg : tabs[0][0];
   main().innerHTML = `<section class="page-head noprint"><h1>${icon('file')} Mes fiches d'examen</h1>
     <p class="lead">Prépare ici le brouillon des fiches que le centre d'examen demande avant les oraux. Tout est enregistré au fur et à mesure ; tu peux ensuite imprimer ton brouillon et le recopier sur la fiche officielle.</p>
     <p class="small muted">Modèles des sessions 2025 et 2026 de l'académie de La Réunion. Ils peuvent changer pour 2027 : vérifie toujours le modèle envoyé par ton centre d'examen.</p></section>
@@ -481,17 +493,7 @@ function pageDossiers(arg) {
     upd();
   }
 
-  if (cur === 'emc') {
-    const vus = (D.emcVus ||= {});
-    el.innerHTML = `<section class="card"><h2>EMC, classe de 1re : plus de liste à remettre</h2>
-      <p>À partir de la session 2027, l'évaluation des candidats individuels est un <b>écrit d'une heure</b> : une question sur le programme, sans document. Ta réponse doit contenir un <b>exemple</b>, les <b>valeurs</b> en jeu, <b>plusieurs positions</b> et <b>ton avis argumenté</b>.</p>
-      <p class="small">En fin de 1re, la question porte seulement sur le programme de 1re (coefficient 1). Tu passeras une autre évaluation en Terminale, sur le programme de Terminale. <a href="https://www.education.gouv.fr/bo/2026/Hebdo35/MENE2622365N" target="_blank" rel="noopener">Texte officiel, septembre 2026</a></p>
-      <p class="row-btns"><a class="btn" href="#matiere-emc1">Les 6 leçons de 1re</a> <a class="btn ghost" href="#matiere-emc">Terminale</a></p></section>
-      <section class="card"><h2>Ce qu'il faut savoir en 1re</h2><p>Thème : <b>${esc(EMC_1RE.theme)}</b>. Coche ce que tu sais expliquer avec un exemple.</p></section>
-      ${EMC_1RE.rubriques.map((r, i) => `<section class="card"><h2>${i + 1}. ${esc(r.t)}</h2><p class="small muted">${esc(r.q)}</p>
-        <ul class="emc-l">${r.items.map((x, k) => `<li><label><input type="checkbox" data-r="${i}-${k}" ${vus[i + '-' + k] ? 'checked' : ''}> <span>${esc(x)}</span></label></li>`).join('')}</ul></section>`).join('')}`;
-    $$('input[data-r]', el).forEach((c) => c.onchange = () => { vus[c.dataset.r] = c.checked; save(); });
-  }
+
   bindPrint();
 }
 
@@ -1650,13 +1652,13 @@ function editor(fiche) {
 // Espace élève
 // ---------------------------------------------------------------------
 function needLogin(what) {
-  main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Connecte-toi pour accéder à ${what}</h2><p class="muted">Ton compte garde tes résultats, ta progression, tes favoris et tes fiches, sur tous tes appareils.</p><div class="row-btns center"><a class="btn" href="#connexion">Me connecter</a>${INSCRIPTION_LIBRE ? '<a class="btn ghost" href="#inscription">Créer un compte</a>' : ''}</div></div>`;
+  main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Connecte-toi pour accéder à ${what}</h2><p class="muted">Ton compte garde tes résultats, ta progression, tes favoris et tes fiches, sur tous tes appareils.</p><div class="row-btns center"><a class="btn" href="#connexion">Me connecter</a></div></div>`;
 }
 function pageEspace() {
   if (!S.user) return needLogin('ton espace');
   const P = S.profile || {}, xp = xpOf(), lv = levelOf(xp);
-  main().innerHTML = `<section class="page-head prof"><span class="avatar xl">${esc((P.pseudo || '?').charAt(0).toUpperCase())}</span><div><h1>${esc(P.pseudo || 'Mon espace')}</h1><p class="muted">${esc(S.user.email || '')} · ${FILIERES[P.filiere || S.filiere].nom} · Niveau ${lv.n} ${lv.name} (${xp} XP)</p></div></section>
-  <div class="row-btns" style="margin-bottom:14px"><a class="btn" href="#dossiers">${icon('file')} Mes fiches d'examen (Grand oral, oraux)</a><a class="btn ghost" href="#favoris">${icon('star')} Mes favoris</a></div>
+  main().innerHTML = `<section class="page-head prof"><span class="avatar xl">${esc((P.pseudo || '?').charAt(0).toUpperCase())}</span><div><h1>${esc(P.nom || P.pseudo || 'Mon espace')}</h1><p class="muted">${esc(P.classe || FILIERES[P.filiere || S.filiere].nom)} · Niveau ${lv.n} ${lv.name} (${xp} XP)</p></div></section>
+  <div class="row-btns" style="margin-bottom:14px">${['generale', 'stmg', 'stmg1'].includes(filiereDeClasse(P.classe) || P.filiere) ? `<a class="btn" href="#dossiers">${icon('file')} Mes fiches d'examen (${(filiereDeClasse(P.classe) || P.filiere) === 'stmg1' ? 'oral de SGN' : 'Grand oral'})</a>` : ''}<a class="btn ghost" href="#favoris">${icon('star')} Mes favoris</a></div>
   <div class="grid2">
     ${voicePanel()}
     <section class="card"><h2>${icon('chart')} Ma progression</h2>${Object.keys(META).map((id) => `<a class="prow" href="#chapitre-${id}">${ring(chapPct(id), 44)}<span><b>${esc(META[id].title)}</b><span class="muted small">${esc(subjectOf(id).nom)}${bestQuiz(id) >= 0 ? ` · meilleur quiz ${Math.round(bestQuiz(id) * 100)} %` : ''}</span></span></a>`).join('')}</section>
@@ -1665,20 +1667,18 @@ function pageEspace() {
     <section class="card"><h2>${icon('star')} Mes favoris</h2>${S.fav.size ? `<ul class="links">${[...S.fav].filter((id) => META[id]).map((id) => `<li><a href="#chapitre-${id}">${esc(META[id].title)}</a></li>`).join('')}</ul>` : '<p class="muted">Aucun favori.</p>'}</section>
     <section class="card"><h2>${icon('palette')} Mon profil</h2>
       <form id="pf" novalidate>
-        <label class="field"><span>Pseudo</span><input id="pp" maxlength="40" required value="${esc(P.pseudo || '')}"></label>
-        <fieldset class="field"><legend>Filière</legend><div class="radios">${Object.entries(FILIERES).map(([k, f]) => `<label><input type="radio" name="pfil" value="${k}" ${(P.filiere || S.filiere) === k ? 'checked' : ''}> ${f.nom}</label>`).join('')}</div></fieldset>
+        ${filieresOuvertes().length < 2 ? '' : `<fieldset class="field"><legend>Classe affichée</legend><div class="radios">${Object.entries(FILIERES).filter(([k]) => filieresOuvertes().includes(k)).map(([k, f]) => `<label><input type="radio" name="pfil" value="${k}" ${(P.filiere || S.filiere) === k ? 'checked' : ''}> ${f.nom}</label>`).join('')}</div></fieldset>`}
         <fieldset class="field"><legend>Couleur préférée</legend><div class="swatches">${['lavande', 'corail', 'menthe', 'bleu', 'peche'].map((c) => `<label class="sw" style="--c:var(--${c})"><input type="radio" name="pcol" value="${c}" ${(P.couleur || 'lavande') === c ? 'checked' : ''}><span>${c === 'peche' ? 'Pêche' : c.charAt(0).toUpperCase() + c.slice(1)}</span></label>`).join('')}</div></fieldset>
         <fieldset class="field"><legend>Affichage</legend><div class="radios"><label><input type="radio" name="pmode" value="colore" ${(P.mode || 'colore') === 'colore' ? 'checked' : ''}> Coloré</label><label><input type="radio" name="pmode" value="sobre" ${P.mode === 'sobre' ? 'checked' : ''}> Sobre</label></div></fieldset>
         <p class="err" id="perr" role="alert"></p><button class="btn">Enregistrer mon profil</button></form></section>
-    <section class="card"><h2>${icon('lock')} Sécurité</h2>
-      ${S.store.mode === 'supabase' ? `<form id="pwf" novalidate><label class="field"><span>Nouveau mot de passe</span><input id="pw1" type="password" autocomplete="new-password" minlength="8"></label><label class="field"><span>Confirmation</span><input id="pw2" type="password" autocomplete="new-password"></label><p class="small muted">8 caractères minimum, avec au moins une lettre et un chiffre.</p><p class="err" id="pwerr" role="alert"></p><button class="btn ghost">Changer mon mot de passe</button></form>` : '<p class="muted">En mode démo, les mots de passe ne sont pas gérés.</p>'}
-      ${S.store.mode === 'supabase' ? '<hr><p class="small muted">Tes résultats sont visibles par tes professeurs et la direction, pour t\'aider là où tu bloques. Pour faire effacer tes données, demande à la direction.</p>' : '<hr><button class="btn ghost danger" id="reset">Effacer mes résultats et ma progression</button>'}
+    <section class="card"><h2>${icon('lock')} Mon compte</h2>
+      <p class="small">Tu te connectes avec ton identifiant et ton code de l'<b>ENT</b>. Pour changer ton code, va dans l'ENT ; en cas d'oubli, adresse-toi à la Direction.</p>
+      <p class="small muted">Tes révisions (leçons ouvertes, temps passé, résultats aux quiz et exercices) sont visibles par la Direction, pour t'aider là où tu bloques. Pour les faire effacer, demande à la Direction.</p>
       <hr><button class="btn ghost" id="logout">${icon('logout')} Me déconnecter</button></section>
   </div>`;
   $('#pf').onsubmit = async (e) => {
-    e.preventDefault(); const pseudo = $('#pp').value.trim();
-    if (!pseudo) { $('#perr').textContent = 'Choisis un pseudo.'; return; }
-    const patch = { pseudo, filiere: $('[name=pfil]:checked').value, couleur: $('[name=pcol]:checked').value, mode: $('[name=pmode]:checked').value };
+    e.preventDefault();
+    const patch = { filiere: $('[name=pfil]:checked')?.value || S.filiere, couleur: $('[name=pcol]:checked').value, mode: $('[name=pmode]:checked').value };
     try { S.profile = await S.store.updateProfile(patch); S.filiere = patch.filiere; lsSet('mode', patch.mode); lsSet('couleur', patch.couleur); applyLook(); renderAccount(); toast('Profil enregistré.', 'success'); pageEspace(); }
     catch (er) { $('#perr').textContent = er.message; }
   };
@@ -1701,11 +1701,11 @@ const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 function pwCheck(p) { if (p.length < 8) return 'Le mot de passe doit contenir au moins 8 caractères.'; if (!/[A-Za-zÀ-ÿ]/.test(p) || !/\d/.test(p)) return 'Le mot de passe doit contenir au moins une lettre et un chiffre.'; return ''; }
 const pwField = (id, label, ac) => `<label class="field"><span>${label}</span><span class="pw"><input id="${id}" type="password" autocomplete="${ac}" required><button type="button" class="icon-only eye" data-for="${id}" aria-label="Afficher le mot de passe">${icon('eye')}</button></span></label>`;
 function bindEyes() { $$('.eye').forEach((b) => b.onclick = () => { const i = $('#' + b.dataset.for); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; b.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'); }); }
-function authShell(title, body) { main().innerHTML = `<div class="auth"><div class="auth-art">${mascot(160)}<p>Comprendre, apprendre, réussir à ta manière.</p></div><section class="card auth-card"><h1>${title}</h1>${S.store.mode !== 'supabase' ? '<p class="warn small">Mode démo : aucun compte réel n\'est créé, les données restent dans ce navigateur.</p>' : ''}${body}</section></div>`; bindEyes(); }
+function authShell(title, body) { main().innerHTML = `<div class="auth"><div class="auth-art">${mascot(160)}<p>Comprendre, apprendre, réussir à ta manière.</p></div><section class="card auth-card"><h1>${title}</h1>${body}</section></div>`; bindEyes(); }
 function busy(btn, on, txt) { btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = txt || 'Patiente…'; } else btn.textContent = btn.dataset.t; }
 
 function pageInscription() {
-  if (S.user) return go('espace');
+  return go(S.user ? 'espace' : 'connexion');
   authShell('Créer mon compte', `<form id="f" novalidate>
     <label class="field"><span>Pseudo</span><input id="ps" maxlength="40" autocomplete="nickname" required></label>
     <label class="field"><span>Code de ma classe</span><input id="cc" autocomplete="off" autocapitalize="characters"></label><p class="small muted">Donné par ton professeur ou la vie scolaire. Laisse vide seulement si la direction a préparé ton compte.</p>
@@ -1731,22 +1731,23 @@ function pageInscription() {
 }
 function pageConnexion() {
   if (S.user) return go('espace');
-  authShell('Me connecter', `${ENT_PROVIDER ? `<button class="btn big wide" id="entBtn">Me connecter avec l'${esc(ENT_NOM)}</button><p class="center small muted">ou avec mon adresse e-mail</p>` : ''}<form id="f" novalidate>
-    <label class="field"><span>Identifiant (ou adresse e-mail)</span><input id="em" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required></label>
-    ${pwField('pw', 'Mot de passe', 'current-password')}
+  authShell('Me connecter', `<form id="f" novalidate>
+    <p class="muted">Avec l'identifiant et le code de l'ENT, remis par l'école.</p>
+    <label class="field"><span>Identifiant</span><input id="em" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required></label>
+    ${pwField('pw', 'Code', 'current-password')}
     <p class="err" id="err" role="alert"></p><button class="btn big wide" id="sub">Me connecter</button>
-    <p class="center small"><a href="#mdp-oublie">Mot de passe oublié ?</a> ${INSCRIPTION_LIBRE ? ' · <a href="#inscription">Créer un compte</a>' : ''}</p>${INSCRIPTION_LIBRE ? '' : '<p class="center small muted">Ton identifiant et ton mot de passe te sont donnés par ton établissement.</p>'}</form>`);
-  bindEnt();
+    <p class="center small muted">Code oublié ? Adresse-toi à la Direction.</p></form>`);
   $('#f').onsubmit = async (e) => {
     e.preventDefault(); const email = $('#em').value.trim(), pw = $('#pw').value;
     if (!email) { $('#err').textContent = 'Saisis ton identifiant.'; return; }
-    if (S.store.mode === 'supabase' && !pw) { $('#err').textContent = 'Saisis ton mot de passe.'; return; }
+    if (!pw) { $('#err').textContent = 'Saisis ton code.'; return; }
     const b = $('#sub'); busy(b, true, 'Connexion…');
     try { await S.store.signIn({ email, password: pw }); await loadUserData(); toast('Content de te revoir !', 'success'); go('accueil'); }
-    catch (er) { $('#err').textContent = er.message; busy(b, false); }
+    catch (er) { setTimeout(() => { const x = $('#err'); if (x) x.textContent = er.message; else toast(er.message, 'error'); }, 50); busy(b, false); }
   };
 }
 function pageMdpOublie() {
+  authShell('Code oublié', '<p>DÉCLIC utilise ton identifiant et ton code de l\'ENT. Si tu as oublié ton code, adresse-toi à la Direction.</p><a class="btn" href="#connexion">Retour à la connexion</a>'); return;
   authShell('Mot de passe oublié', `<form id="f" novalidate><p class="muted">Si tu te connectes avec un identifiant (sans adresse e-mail), demande un nouveau mot de passe à la direction. Avec une adresse e-mail, tu recevras un lien.</p>
     <label class="field"><span>Adresse e-mail</span><input id="em" type="email" autocomplete="email" required></label>
     <p class="err" id="err" role="alert"></p><button class="btn big wide" id="sub">Recevoir le lien</button><p class="center small"><a href="#connexion">Retour à la connexion</a></p></form>`);
@@ -1759,6 +1760,7 @@ function pageMdpOublie() {
   };
 }
 function pageNouveauMdp() {
+  return pageMdpOublie();
   if (!S.user) { authShell('Lien expiré', '<p>Ce lien n\'est plus valable. Demande un nouveau lien.</p><a class="btn" href="#mdp-oublie">Recevoir un nouveau lien</a>'); return; }
   authShell('Nouveau mot de passe', `<form id="f" novalidate>${pwField('pw', 'Nouveau mot de passe', 'new-password')}${pwField('pw2', 'Confirmation', 'new-password')}<p class="small muted">8 caractères minimum, avec au moins une lettre et un chiffre.</p><p class="err" id="err" role="alert"></p><button class="btn big wide" id="sub">Enregistrer</button></form>`);
   $('#f').onsubmit = async (e) => {
@@ -1774,31 +1776,10 @@ function notFound() { main().innerHTML = `<div class="empty">${mascot(110, 'calm
 // ---------------------------------------------------------------------
 // Routeur
 // ---------------------------------------------------------------------
-function demoBtns() {
-  if (S.store.mode === 'supabase') return '';
-  return `<div class="demo-enter card"><b>${icon('play')} Essayer la démo sans créer de compte</b><div class="row-btns">${Object.entries(FILIERES).map(([k, f]) => `<button class="btn" data-demo="${k}">${esc(f.nom)}</button>`).join('')}<button class="btn ghost" data-demo-prof>Espace prof (élèves fictifs)</button></div><p class="small muted" style="margin:0">Tu pourras changer de classe dans « Mon espace ».</p></div>`;
-}
-function bindDemo() {
-  $$('[data-demo-prof]').forEach((b) => b.onclick = async () => {
-    const email = 'demo-direction@declic.local';
-    try { await S.store.signIn({ email }); } catch (e) { await S.store.signUp({ email, pseudo: 'Direction', filiere: 'generale' }); }
-    await S.store.updateProfile({ role: 'direction', nom: 'Direction (démo)' });
-    location.hash = '#suivi'; setTimeout(() => location.reload(), 50);
-  });
-  $$('[data-demo]').forEach((b) => b.onclick = async () => {
-    const f = b.dataset.demo, email = 'demo-' + f + '@declic.local';
-    try { await S.store.signIn({ email }); } catch (e) { await S.store.signUp({ email, pseudo: 'Démo', filiere: f, code: 'DEMO' }); }
-    await S.store.updateProfile({ filiere: f });
-    location.hash = f === 'generale' ? '#matiere-svt' : '#matieres';
-    setTimeout(() => location.reload(), 50);
-  });
-}
 function pageReserve() {
-  authShell('Espace réservé aux élèves', `<p>Les cours, fiches, quiz et sujets de DÉCLIC sont réservés aux élèves inscrits${ETABLISSEMENT ? ` (${esc(ETABLISSEMENT)})` : ''}.</p>
-  ${ENT_PROVIDER ? `<button class="btn big wide" id="entBtn">Me connecter avec l'${esc(ENT_NOM)}</button>` : ''}
-  <div class="row-btns"><a class="btn ${ENT_PROVIDER ? 'ghost' : ''}" href="#connexion">Me connecter</a>${INSCRIPTION_LIBRE ? '<a class="btn ghost" href="#inscription">Créer mon compte élève</a>' : ''}</div>
-  <p class="small muted">${INSCRIPTION_LIBRE ? 'Pour créer ton compte, demande le code de ta classe à ton professeur ou à la vie scolaire.' : 'Ton identifiant et ton mot de passe te sont donnés par ton établissement.'}</p>${demoBtns()}`);
-  bindEnt(); bindDemo();
+  authShell('Espace réservé aux élèves', `<p>Les cours, fiches, quiz et sujets de DÉCLIC sont réservés aux élèves du lycée.</p>
+  <div class="row-btns"><a class="btn big" href="#connexion">Me connecter</a></div>
+  <p class="small muted">Avec ton identifiant et ton code de l'ENT.</p>`);
 }
 async function pageJouer(arg) {
   main().innerHTML = `<div class="empty loading">${mascot(80, 'calme')}<p>Chargement…</p></div>`;
@@ -1812,7 +1793,7 @@ async function pageConsignes() {
   try { CS = await import('./consignes.js'); } catch (e) { return notFound(); }
   if (location.hash === at) CS.pageConsignes(main(), S.filiere);
 }
-const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageSuivi'), temps: () => pageEquipe('pageTemps'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   if (JX) JX.stop();
   if (CS) CS.stop();
@@ -1855,6 +1836,9 @@ function route() {
       .catch(() => { if (location.hash !== at) return; main().innerHTML = `<div class="empty">${mascot(80, 'calme')}<p>Le chapitre n'a pas pu être chargé. Vérifie ta connexion.</p><button class="btn" id="retry">Réessayer</button></div>`; $('#retry').onclick = route; });
     return;
   }
+  const sujet = page === 'chapitre' ? subjectOf(arg[0]) : ['matiere', 'examen', 'epreuve', 'programme', 'carte'].includes(page) ? SUBJECTS.find((x) => x.id === arg) : null;
+  const ouv = filieresOuvertes(), tle = ouv.some((f) => !f.endsWith('1')), pre = ouv.some((f) => f.endsWith('1'));
+  if (S.user && ((sujet && !matiereOuverte(sujet)) || (page === 'jour-j' && arg && FILIERES[arg] && !ouv.includes(arg)) || (page === 'philo' && !tle) || (page === 'automatismes' && !pre))) { pageVerrou(); main().focus({ preventScroll: true }); return; }
   if (page === 'chapitre') pageChapter(arg[0], arg[1]);
   else if (page === 'matiere') pageMatiere(arg);
   else if (page === 'fiche') pageFicheIllustree(arg);
@@ -1889,9 +1873,9 @@ async function pageEquipe(quoi, arg) {
 async function boot() {
   applyLookEarly();
   S.store = await createStore();
-  if (S.store.mode === 'demo-fallback') { $('#demo').hidden = false; $('#demo').innerHTML = 'Connexion impossible pour le moment : ta progression est gardée sur cet appareil.'; }
+  if (S.store.mode !== 'supabase') { $('#demo').hidden = false; $('#demo').innerHTML = 'Connexion au serveur impossible pour le moment. Vérifie ta connexion internet, puis recharge la page.'; }
+  suivreTemps(S);
   S.store.onAuth(async (u) => { if ((u && u.id) !== (S.user && S.user.id)) { await loadUserData(); route(); } });
-  S.store.onRecovery(() => go('nouveau-mdp'));
   await loadUserData();
   $('#modeBtn').onclick = (e) => {
     e.stopPropagation(); const old = $('.look-pop'); if (old) { old.remove(); return; }

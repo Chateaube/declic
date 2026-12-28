@@ -11,7 +11,7 @@ export const RUBRIQUES = ['cours', 'fiche', 'carte', 'schema', 'quiz', 'bac', 'm
 // Messages d'erreur Supabase traduits pour les élèves
 const ERR = [
   [/database error saving new user/i, 'Code de classe invalide ou désactivé. Demande le bon code à ton professeur ou à la vie scolaire.'],
-  [/invalid login credentials/i, 'E-mail ou mot de passe incorrect.'],
+  [/invalid login credentials/i, 'Identifiant ou code incorrect. Ce sont les mêmes que pour l\'ENT.'],
   [/email not confirmed/i, 'Ton adresse n\'est pas encore confirmée : clique sur le lien reçu par e-mail.'],
   [/already registered|already been registered|user already exists/i, 'Un compte existe déjà avec cette adresse. Connecte-toi ou réinitialise ton mot de passe.'],
   [/password should be at least|weak password/i, 'Mot de passe trop court ou trop simple.'],
@@ -34,127 +34,86 @@ class StoreError extends Error {}
 const fail = (msg) => { throw new StoreError(msg); };
 
 // ---------------------------------------------------------------------
-// Mode réel : Supabase
+// Mode réel : la base Supabase de l'ENT de l'école (tables declic_*, voir supabase/ent-declic.sql).
+// L'élève se connecte avec l'identifiant et le code de l'ENT : aucun compte propre à DÉCLIC.
 // ---------------------------------------------------------------------
+// Filière déduite de la classe de l'ENT (« 1re STMG », « Terminale Générale »…)
+export function filiereDeClasse(cls) {
+  const c = String(cls || '').toLowerCase();
+  if (/^(1re|1ère|premi)/.test(c)) return /stmg/.test(c) ? 'stmg1' : 'generale1';
+  if (/^(t|term)/.test(c)) return /stmg/.test(c) ? 'stmg' : 'generale';
+  return null;
+}
+const nomComplet = (p, n) => [p, n].filter(Boolean).join(' ');
 async function supabaseStore() {
   const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');
-  const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+  const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'declic-ent' } });
   let user = null;
   const { data } = await sb.auth.getSession();
   user = data.session ? data.session.user : null;
-  const listeners = new Set(), recovery = new Set();
-  sb.auth.onAuthStateChange((ev, session) => {
-    user = session ? session.user : null;
-    if (ev === 'PASSWORD_RECOVERY') recovery.forEach((f) => f());
-    listeners.forEach((f) => f(user));
-  });
+  const listeners = new Set();
+  sb.auth.onAuthStateChange((ev, session) => { user = session ? session.user : null; listeners.forEach((f) => f(user)); });
   const need = () => { if (!user) fail('Connecte-toi pour enregistrer ta progression.'); return user.id; };
-  const tout = async (table, cols, ordre) => { let out = [], i = 0; for (;;) { const d = await q(sb.from(table).select(cols).order(ordre, { ascending: false }).range(i, i + 999)); out = out.concat(d); if (d.length < 1000) return out; i += 1000; } };
-  const PROFIL = 'pseudo,filiere,couleur,mode,created_at,role,nom,classe,classes_suivies';
   const q = async (p) => { const { data, error } = await p; if (error) fail(frError(error)); return data; };
+  const tout = async (table, cols, ordre) => { let out = [], i = 0; for (;;) { const d = await q(sb.from(table).select(cols).order(ordre, { ascending: false }).range(i, i + 999)); out = out.concat(d); if (d.length < 1000 || out.length >= 50000) return out; i += 1000; } };
+  const profil = (m) => (m ? { pseudo: m.prenom || 'Élève', nom: nomComplet(m.prenom, m.nom), classe: m.classe || '', specialites: m.specialites || [], role: m.role, filiere: m.filiere || filiereDeClasse(m.classe), couleur: m.couleur, mode: m.mode, created_at: m.created_at } : null);
 
   return {
     mode: 'supabase',
     onAuth: (f) => listeners.add(f),
-    onRecovery: (f) => recovery.add(f),
+    onRecovery: () => {},
     user: () => user,
-    async signUp({ email, password, pseudo, filiere, code }) {
-      const { data, error } = await sb.auth.signUp({
-        email, password,
-        options: { data: { pseudo, filiere, code }, emailRedirectTo: location.origin + location.pathname },
-      });
-      if (error) fail(frError(error));
-      // Supabase renvoie un utilisateur sans identités si l'adresse existe déjà
-      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) fail(frError({ message: 'already registered' }));
-      return { needsConfirmation: !data.session };
-    },
-    async signIn({ email, password }) {
-      const { error } = await sb.auth.signInWithPassword({ email: versEmail(email), password });
-      if (error) fail(frError(error));
-    },
-    async signInEnt(provider) {
-      const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + location.pathname } });
-      if (error) fail(frError(error));
+    async signIn({ email: login, password: code }) {
+      const { data: mail, error } = await sb.rpc('ent_login_check', { p_login: String(login || '').trim(), p_code: code });
+      if (error) fail(/TROP_ESSAIS/.test(error.message) ? 'Trop d\'essais. Attends 15 minutes avant de réessayer.' : frError(error));
+      if (!mail) fail('Identifiant ou code incorrect. Ce sont les mêmes que pour l\'ENT.');
+      const r = await sb.auth.signInWithPassword({ email: mail, password: code });
+      if (r.error) fail(frError(r.error));
+      const moi = await q(sb.rpc('declic_moi'));
+      if (!moi) { await sb.auth.signOut(); fail('DÉCLIC est réservé aux élèves du lycée. Ce compte de l\'ENT n\'y a pas accès.'); }
     },
     async signOut() { await sb.auth.signOut(); },
-    async resetPassword(email) {
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-      if (error) fail(frError(error));
-    },
-    async updatePassword(password) {
-      const { error } = await sb.auth.updateUser({ password });
-      if (error) fail(frError(error));
-    },
-    async getProfile() {
-      if (!user) return null;
-      return q(sb.from('profiles').select(PROFIL).eq('id', user.id).single());
-    },
+    async getProfile() { if (!user) return null; return profil(await q(sb.rpc('declic_moi'))); },
     async updateProfile(patch) {
-      const id = need();
-      return q(sb.from('profiles').update(patch).eq('id', id).select(PROFIL).single());
+      need();
+      const row = Object.fromEntries(Object.entries(patch).filter(([k]) => ['filiere', 'couleur', 'mode'].includes(k)));
+      await q(sb.from('declic_profil').upsert({ ...row, user_id: user.id, updated_at: new Date().toISOString() }, { onConflict: 'user_id' }));
+      return this.getProfile();
     },
-    async getProgress() {
-      if (!user) return [];
-      return q(sb.from('progress').select('chapter_id,rubrique,done_at').eq('user_id', user.id));
+    async getProgress() { if (!user) return []; return q(sb.from('declic_progres').select('chapter_id,rubrique,done_at').eq('user_id', user.id)); },
+    async markDone(chapter_id, rubrique) { const id = need(); await q(sb.from('declic_progres').upsert({ user_id: id, chapter_id, rubrique }, { onConflict: 'user_id,chapter_id,rubrique', ignoreDuplicates: true })); },
+    async saveQuiz(chapter_id, score, total, wrong_notions, created_at = new Date().toISOString()) { const id = need(); await q(sb.from('declic_quiz').insert({ user_id: id, chapter_id, score, total, wrong_notions, created_at })); },
+    async saveActivite(a) {
+      const id = need(), row = { id: a.id, user_id: id, chapter_id: a.chapter_id, type: a.type, exo: a.exo, score: a.score, total: a.total, fini: a.fini, duree: a.duree, detail: a.detail, created_at: a.created_at, updated_at: a.updated_at || new Date().toISOString() };
+      const { error } = await sb.from('declic_activites').insert(row);
+      if (error) { if (!/duplicate|23505/.test(error.message + error.code)) fail(frError(error)); await q(sb.from('declic_activites').update({ score: row.score, total: row.total, fini: row.fini, duree: row.duree, detail: row.detail, updated_at: row.updated_at }).eq('id', a.id).eq('user_id', id)); }
     },
-    async markDone(chapter_id, rubrique) {
-      const id = need();
-      await q(sb.from('progress').upsert({ user_id: id, chapter_id, rubrique }, { onConflict: 'user_id,chapter_id,rubrique', ignoreDuplicates: true }));
-    },
-    async saveQuiz(chapter_id, score, total, wrong_notions, created_at = new Date().toISOString()) {
-      const id = need();
-      await q(sb.from('quiz_results').insert({ user_id: id, chapter_id, score, total, wrong_notions, created_at }));
-    },
-    async saveActivite(a) { const id = need(); await q(sb.from('activites').upsert({ ...a, user_id: id })); },
-    async getActivites() {
-      if (!user) return [];
-      return q(sb.from('activites').select('id,chapter_id,type,exo,score,total,fini,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false }).limit(500));
-    },
-    // Espace professeur : les règles de la base ne renvoient que les élèves autorisés.
+    async getActivites() { if (!user) return []; return q(sb.from('declic_activites').select('id,chapter_id,type,exo,score,total,fini,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false }).limit(500)); },
+    async ajouterTemps(items) { if (!user || !items.length) return 0; return q(sb.rpc('declic_temps_ajouter', { p: items })); },
+    // Direction : tous les élèves, leurs résultats et le temps passé (les règles de la base refusent tout autre compte)
     async suivi() {
-      const [profils, progress, quiz, activites] = await Promise.all([
-        tout('profiles', 'id,pseudo,nom,classe,filiere,role,classes_suivies,created_at', 'created_at'), tout('progress', 'user_id,chapter_id,rubrique,done_at', 'done_at'),
-        tout('quiz_results', 'user_id,chapter_id,score,total,wrong_notions,created_at', 'created_at'), tout('activites', 'user_id,chapter_id,type,exo,score,total,fini,duree,detail,updated_at', 'updated_at')]);
-      return { profils, progress, quiz, activites };
+      const [eleves, progress, quiz, activites, temps] = await Promise.all([q(sb.rpc('declic_eleves')), tout('declic_progres', 'user_id,chapter_id,rubrique,done_at', 'done_at'),
+        tout('declic_quiz', 'user_id,chapter_id,score,total,wrong_notions,created_at', 'created_at'), tout('declic_activites', 'user_id,chapter_id,type,exo,score,total,fini,duree,detail,updated_at', 'updated_at'), tout('declic_temps', 'user_id,jour,page,secondes', 'jour')]);
+      const profils = eleves.map((e) => ({ id: e.id, pseudo: e.prenom, nom: nomComplet(e.prenom, e.nom), classe: e.classe || 'Sans classe', filiere: filiereDeClasse(e.classe), role: 'eleve', derniere_connexion: e.derniere_connexion }));
+      return { profils, progress, quiz, activites, temps };
     },
-    async comptes(body) {
-      const { data, error } = await sb.functions.invoke('comptes', { body });
-      if (error) { let m = ''; try { m = (await error.context.json()).erreur; } catch (e) { /* rien */ } fail(m || frError(error)); }
-      if (data.erreur) fail(data.erreur);
-      return data;
-    },
-    async getQuizResults() {
-      if (!user) return [];
-      return q(sb.from('quiz_results').select('chapter_id,score,total,wrong_notions,created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(200));
-    },
-    async getFavorites() {
-      if (!user) return [];
-      return (await q(sb.from('favorites').select('chapter_id').eq('user_id', user.id))).map((r) => r.chapter_id);
-    },
+    async comptes() { fail('Les comptes se créent dans l\'ENT (Élèves › Portail des élèves).'); },
+    async getQuizResults() { if (!user) return []; return q(sb.from('declic_quiz').select('chapter_id,score,total,wrong_notions,created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(200)); },
+    async getFavorites() { if (!user) return []; return (await q(sb.from('declic_favoris').select('chapter_id').eq('user_id', user.id))).map((r) => r.chapter_id); },
     async toggleFavorite(chapter_id, on) {
       const id = need();
-      if (on) await q(sb.from('favorites').upsert({ user_id: id, chapter_id }, { onConflict: 'user_id,chapter_id', ignoreDuplicates: true }));
-      else await q(sb.from('favorites').delete().eq('user_id', id).eq('chapter_id', chapter_id));
+      if (on) await q(sb.from('declic_favoris').upsert({ user_id: id, chapter_id }, { onConflict: 'user_id,chapter_id', ignoreDuplicates: true }));
+      else await q(sb.from('declic_favoris').delete().eq('user_id', id).eq('chapter_id', chapter_id));
     },
-    async listFiches() {
-      if (!user) return [];
-      return q(sb.from('fiches').select('id,titre,matiere,contenu,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false }));
-    },
+    async listFiches() { if (!user) return []; return q(sb.from('declic_fiches').select('id,titre,matiere,contenu,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false })); },
     async saveFiche(f) {
-      const id = need();
-      const row = { user_id: id, titre: f.titre, matiere: f.matiere || '', contenu: f.contenu };
-      if (f.id) return q(sb.from('fiches').update(row).eq('id', f.id).eq('user_id', id).select('id').single());
-      return q(sb.from('fiches').insert(row).select('id').single());
+      const id = need(), row = { user_id: id, titre: f.titre, matiere: f.matiere || '', contenu: f.contenu, updated_at: new Date().toISOString() };
+      if (f.id) return q(sb.from('declic_fiches').update(row).eq('id', f.id).eq('user_id', id).select('id').single());
+      return q(sb.from('declic_fiches').insert(row).select('id').single());
     },
-    async deleteFiche(fid) {
-      const id = need();
-      await q(sb.from('fiches').delete().eq('id', fid).eq('user_id', id));
-    },
+    async deleteFiche(fid) { const id = need(); await q(sb.from('declic_fiches').delete().eq('id', fid).eq('user_id', id)); },
     async resetResults() { fail('Demande à la direction pour effacer tes résultats.'); },
-    async report({ chapter_id, rubrique, message }) {
-      const id = need();
-      await q(sb.from('signalements').insert({ user_id: id, chapter_id, rubrique, message }));
-    },
+    async report({ chapter_id, rubrique, message }) { const id = need(); await q(sb.from('declic_signalements').insert({ user_id: id, chapter_id, rubrique, message })); },
   };
 }
 
@@ -205,7 +164,7 @@ function demoStore() {
     async saveQuiz(chapter_id, score, total, wrong_notions, created_at = new Date().toISOString()) { D().quiz.unshift({ chapter_id, score, total, wrong_notions, created_at }); save(); },
     async saveActivite(a) { const d = D(); d.act = (d.act || []).filter((x) => x.id !== a.id); d.act.unshift(a); d.act = d.act.slice(0, 200); save(); },
     async getActivites() { return user ? (D().act || []).slice() : []; },
-    async suivi() { return (await import('./demo-suivi.js')).donneesFictives(); },
+    async suivi() { fail('Suivi indisponible hors connexion.'); },
     async comptes(b) { if (b.action === 'supprimer') return { ok: true }; return { comptes: (b.noms || ['Élève fictif']).map((nom) => ({ nom, identifiant: nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.'), mdp: 'exemple-1234-demo' })) }; },
     async getQuizResults() { return user ? D().quiz.slice() : []; },
     async getFavorites() { return user ? D().fav.slice() : []; },
@@ -223,10 +182,16 @@ function demoStore() {
   };
 }
 
+// Serveur injoignable : on ne peut pas se connecter (pas de faux compte local)
+function horsLigne() {
+  const s = demoStore(); s.mode = 'hors-ligne'; s.user = () => null;
+  s.signIn = async () => fail('Connexion au serveur impossible. Vérifie ta connexion internet, puis recharge la page.');
+  return s;
+}
 export async function createStore() {
   if (SUPABASE_URL && SUPABASE_ANON_KEY) {
     try { return await supabaseStore(); }
-    catch (e) { console.error(e); const s = demoStore(); s.mode = 'demo-fallback'; return s; }
+    catch (e) { console.error(e); return horsLigne(); }
   }
-  return demoStore();
+  return horsLigne();
 }

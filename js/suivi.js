@@ -20,8 +20,8 @@ async function charger(ctx, force) {
   catch (e) { C.main.innerHTML = `<div class="empty"><h2>Suivi indisponible</h2><p>${esc(e.message)}</p></div>`; return false; }
 }
 const an = (o = F) => analyser(data, { ...o, subjectOf: C.subjectOf });
-const demo = () => (C.S.store.mode === 'supabase' ? '' : '<p class="warn small">Démonstration : tous ces élèves et leurs résultats sont fictifs.</p>');
-const onglets = (x) => `<div class="row-btns noprint sv-tabs"><a class="btn sm ${x === 1 ? '' : 'ghost'}" href="#suivi">Suivi</a>${C.S.profile.role === 'direction' ? `<a class="btn sm ${x === 2 ? '' : 'ghost'}" href="#comptes">Comptes</a>` : ''}<a class="btn sm ghost" href="#matieres">Voir les cours</a></div>`;
+const demo = () => '';
+const onglets = (x) => `<div class="row-btns noprint sv-tabs"><a class="btn sm ${x === 1 ? '' : 'ghost'}" href="#suivi">Suivi</a><a class="btn sm ${x === 3 ? '' : 'ghost'}" href="#temps">Temps passé</a><a class="btn sm ghost" href="#matieres">Voir les cours</a></div>`;
 
 export async function pageSuivi(ctx) {
   if (!await charger(ctx)) return;
@@ -34,7 +34,7 @@ export async function pageSuivi(ctx) {
     <label>Classe<select id="fc"><option value="">Toutes</option>${classes.map((c) => `<option ${c === F.classe ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
     <label>Matière<select id="fm"><option value="">Toutes</option>${mats.map((m) => `<option value="${m.id}" ${m.id === F.matiere ? 'selected' : ''}>${esc(m.nom)}</option>`).join('')}</select></label>
     <label>Période<select id="fj">${[[7, '7 jours'], [30, '30 jours'], [0, 'Depuis le début']].map(([v, l]) => `<option value="${v}" ${v === F.jours ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
-  ${!A.eleves.length ? `<section class="card"><p>Aucun élève pour l'instant.${C.S.profile.role === 'direction' ? ' Crée les premiers comptes dans l\'onglet <a href="#comptes">Comptes</a>.' : ''}</p></section>` : `
+  ${!A.eleves.length ? `<section class="card"><p>Aucun élève pour l'instant.${C.S.profile.role === 'direction' ? ' Les élèves apparaissent ici après leur première connexion avec leur compte de l\'ENT.' : ''}</p></section>` : `
   <div class="sv-k"><div class="card"><b>${A.actifs} / ${A.eleves.length}</b><span>actifs cette semaine</span></div><div class="card"><b>${A.moyenne === null ? '—' : A.moyenne + ' %'}</b><span>de réussite récente</span></div><div class="card"><b>${aider.length}</b><span>à relancer ou aider</span></div></div>
   <section class="card"><h2>${C.icon('target')} Où ça bloque</h2>
     <p class="small muted">Les points à reprendre en classe : ceux où le plus d'élèves se trompent encore à leur dernier essai.</p>
@@ -71,13 +71,13 @@ export async function pageEleve(ctx, id) {
   const e = an({ classe: '', matiere: '', jours: 0 }).eleves.find((x) => x.id === id);
   if (!e) { C.main.innerHTML = '<div class="empty"><h2>Élève introuvable</h2><a class="btn" href="#suivi">Retour au suivi</a></div>'; return; }
   const chaps = [...new Set([...e.quiz, ...e.act, ...e.prog].map((r) => r.chapter_id))];
-  const min = Math.round(e.act.reduce((a, x) => a + (x.duree || 0), 0) / 60);
   const moyC = (ch) => { const v = e.points.filter((p) => p.chap === ch).map((p) => p.v); return v.length ? v[v.length - 1] : null; };
   C.main.innerHTML = `<p class="noprint"><a href="#suivi">← Retour à la classe</a></p>${demo()}
   <section class="page-head"><h1>${esc(e.nom)}</h1><p>${esc(e.classe)} · ${quand(e)} ${badge(e.statut)}</p></section>
-  <div class="sv-k"><div class="card"><b>${e.recent === null ? '—' : e.recent + ' %'}</b><span>réussite récente ${evol(e)}</span></div><div class="card"><b>${e.points.length}</b><span>quiz et exercices terminés</span></div><div class="card"><b>${min} min</b><span>sur les exercices</span></div></div>
+  <div class="sv-k"><div class="card"><b>${e.recent === null ? '—' : e.recent + ' %'}</b><span>réussite récente ${evol(e)}</span></div><div class="card"><b>${e.points.length}</b><span>quiz et exercices terminés</span></div><div class="card"><b>${duree(tempsFiltre('', 0, id).reduce((a, r) => a + r.secondes, 0))}</b><span>de révision en tout</span></div></div>
   <section class="card"><h2>Son évolution</h2>${courbe(e.points.slice(-20))}${e.abandons ? `<p class="small">${pl(e.abandons, 'exercice guidé')} commencé${e.abandons > 1 ? 's' : ''} sans aller au bout.</p>` : ''}</section>
   <section class="card"><h2>Là où ça bloque encore</h2>${e.blocages.length ? `<ul class="sv-bl">${e.blocages.map((b, i) => `<li class="${i > 7 ? 'plus' : ''}"><b>${esc(b.label)}</b> <span class="small muted">${TYPE[b.type]}</span><p class="small"><a href="${lien(b)}">${esc(titre(b.chap))}</a>${b.q ? `<br>« ${esc(b.q)}${b.q.length >= 140 ? '…' : ''} »` : ''}${fauxTxt(b.fx)}${b.type === 'guide' ? `<br>${b.vu ? 'A affiché la correction.' : b.ok ? 'A fini par trouver.' : 'N\'a pas trouvé.'}${b.ind ? ' ' + pl(b.ind, 'indice') + ' utilisé' + (b.ind > 1 ? 's' : '') + '.' : ''}` : ''}</p></li>`).join('')}</ul>${e.blocages.length > 8 ? `<button class="btn ghost sm noprint" id="plus">Voir les ${e.blocages.length} blocages</button>` : ''}` : '<p class="muted">Aucun blocage repéré pour l\'instant.</p>'}</section>
+  <details class="card"><summary><b>Ce qu'il a regardé (temps passé, 30 derniers jours)</b></summary>${blocTemps(tempsFiltre('', 30, id), false)}</details>
   <section class="card"><h2>Chapitre par chapitre</h2><div class="tbl"><table><thead><tr><th>Chapitre</th><th>Dernier résultat</th><th>Rubriques vues</th></tr></thead><tbody>${chaps.map((c) => `<tr><td>${esc(titre(c))}</td><td>${moyC(c) === null ? '—' : `<b>${moyC(c)} %</b>`}</td><td>${new Set(e.prog.filter((r) => r.chapter_id === c).map((r) => r.rubrique)).size}</td></tr>`).join('') || '<tr><td colspan="3">Rien encore.</td></tr>'}</tbody></table></div></section>
   <div class="row-btns noprint"><button class="btn ghost" id="imp">Imprimer pour un rendez-vous</button></div>`;
   $('#imp').onclick = () => window.print();
@@ -115,4 +115,56 @@ export async function pageComptes(ctx) {
   const deux = (b, txt, f) => { let s = false; const t0 = b.textContent; b.onclick = async () => { if (!s) { s = true; b.textContent = txt; setTimeout(() => { s = false; b.textContent = t0; }, 5000); return; } b.disabled = true; try { await f(); } catch (x) { C.toast(x.message, 'error'); b.disabled = false; } }; };
   $$('[data-mdp]').forEach((b) => deux(b, 'Confirmer', async () => { montrer((await C.S.store.comptes({ action: 'mdp', id: b.dataset.mdp })).comptes); b.disabled = false; }));
   $$('[data-sup]').forEach((b) => deux(b, 'Confirmer : efface tout', async () => { await C.S.store.comptes({ action: 'supprimer', id: b.dataset.sup }); C.toast('Compte supprimé.', 'success'); await charger(C, true); pageComptes(C); }));
+}
+
+// ---------------------------------------------------------------------
+// Temps passé : ce que les élèves regardent le plus, en minutes réelles de lecture
+// ---------------------------------------------------------------------
+const T = { classe: '', jours: 30 };
+const RUB = { cours: 'Cours', fiche: 'Fiche', carte: 'Carte mentale', schema: 'Schéma', quiz: 'Quiz', sujet: 'Sujet type bac', methode: 'Méthode', guide: 'Exercice guidé', essentiel: 'L\'essentiel bac', plus: 'Pour aller plus loin' };
+const PAGES = { accueil: 'Accueil', matieres: 'Liste des matières', jeux: 'Jouer', 'jour-j': 'Le jour J', philo: 'Philosophie', 'fiches-methode': 'Fiches méthode', espagnol: 'Espagnol', etlv: 'ETLV', dossiers: 'Mes fiches d\'examen', recherche: 'Recherche', espace: 'Mon espace', favoris: 'Favoris', culture: 'Culture générale', 'apres-bac': 'Après le bac', 'sans-panique': 'Sans panique', automatismes: 'Automatismes de maths', 'grand-oral': 'Grand oral', outils: 'Logiciels utiles', ia: 'Bien utiliser l\'IA' };
+export const duree = (s) => { const m = Math.round(s / 60); return m < 1 ? (s > 0 ? '< 1 min' : '0 min') : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; };
+function lirePage(page) {
+  const [type, a, b] = page.split(':');
+  if (type === 'chapitre') { const m = C.subjectOf(a); return { mat: m?.nom || 'Autre', chap: a, rub: RUB[b] || b }; }
+  if (['matiere', 'examen', 'epreuve', 'programme', 'carte'].includes(type)) { const m = C.SUBJECTS?.find((x) => x.id === a); return { mat: m?.nom || a, autre: { matiere: 'Page de la matière', examen: 'Révision d\'examen', epreuve: 'L\'épreuve', programme: 'Programme', carte: 'Carte de la matière' }[type] }; }
+  if (type === 'philo') return { mat: 'Philosophie', autre: a ? 'Notion : ' + (PHILO_TITRES[a] || a) : 'Philosophie' };
+  if (type === 'espagnol') return { mat: 'Espagnol', autre: 'Espagnol' };
+  if (type === 'etlv') return { mat: 'Anglais (ETLV)', autre: 'ETLV' };
+  return { autre: (PAGES[type] || type) + (a ? ' › ' + a.replace(/-/g, ' ') : '') };
+}
+function tempsFiltre(classe, jours, id) {
+  const ids = new Set(data.profils.filter((p) => !classe || p.classe === classe).map((p) => p.id));
+  const depuis = jours ? new Date(Date.now() + 3 * 3600e3 - jours * 864e5).toISOString().slice(0, 10) : '';
+  return (data.temps || []).filter((r) => (id ? r.user_id === id : ids.has(r.user_id)) && (!depuis || r.jour > depuis));
+}
+const somme = (L, cle) => { const m = new Map(); L.forEach((r) => { const k = cle(r); if (k) m.set(k, (m.get(k) || 0) + r.secondes); }); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+const barres = (L, max, lab) => (L.length ? `<ol class="sv-bl">${L.map(([k, v]) => `<li><div class="sv-bt"><b>${lab(k)}</b><span>${duree(v)}</span></div><span class="bar"><span style="width:${Math.max(2, Math.round((v / max) * 100))}%"></span></span></li>`).join('')}</ol>` : '<p class="muted">Rien pour cette période.</p>');
+function blocTemps(L, avecEleves) {
+  const P = L.map((r) => ({ ...r, ...lirePage(r.page) }));
+  const tot = P.reduce((a, r) => a + r.secondes, 0);
+  const mats = somme(P, (r) => r.mat), chaps = somme(P, (r) => r.chap), autres = somme(P, (r) => (r.chap ? null : r.autre));
+  const rubs = (ch) => somme(P.filter((r) => r.chap === ch), (r) => r.rub).map(([k, v]) => `${esc(k)} ${duree(v)}`).join(' · ');
+  const nb = (ch) => new Set(P.filter((r) => r.chap === ch).map((r) => r.user_id)).size;
+  const parE = somme(P, (r) => r.user_id), nomE = (id) => data.profils.find((p) => p.id === id);
+  return `${avecEleves ? `<div class="sv-k"><div class="card"><b>${duree(tot)}</b><span>de révision au total</span></div><div class="card"><b>${parE.length}</b><span>élève${parE.length > 1 ? 's' : ''} actif${parE.length > 1 ? 's' : ''}</span></div><div class="card"><b>${parE.length ? duree(tot / parE.length) : '—'}</b><span>en moyenne par élève</span></div></div>` : ''}
+  <section class="card"><h2>${C.icon('book')} Par matière</h2>${barres(mats.slice(0, 15), mats[0]?.[1], esc)}</section>
+  <section class="card"><h2>${C.icon('star')} Les chapitres les plus regardés</h2><p class="small muted">Classés par temps de lecture, pas par nombre de clics.</p>
+    ${chaps.length ? `<ol class="sv-bl">${chaps.slice(0, 20).map(([ch, v]) => `<li><div class="sv-bt"><b><a href="#chapitre-${esc(ch)}">${esc(titre(ch))}</a></b><span>${duree(v)}</span></div><span class="bar"><span style="width:${Math.max(2, Math.round((v / chaps[0][1]) * 100))}%"></span></span><p class="small muted">${esc(C.subjectOf(ch)?.nom || '')}${avecEleves ? ` · ${pl(nb(ch), 'élève')}` : ''} · ${rubs(ch)}</p></li>`).join('')}</ol>` : '<p class="muted">Aucun chapitre ouvert pour cette période.</p>'}</section>
+  <section class="card"><h2>${C.icon('compass')} Les autres pages</h2>${barres(autres.slice(0, 12), autres[0]?.[1], esc)}</section>
+  ${avecEleves ? `<section class="card"><h2>${C.icon('user')} Par élève</h2>${parE.length ? parE.map(([id, v]) => `<a class="sv-e" href="#suivi--${id}"><span><b>${esc(nomE(id)?.nom || 'Élève')}</b><span class="small muted">${esc(nomE(id)?.classe || '')}</span></span><span class="sv-r"><b>${duree(v)}</b></span></a>`).join('') : '<p class="muted">Aucun élève actif pour cette période.</p>'}</section>` : ''}`;
+}
+export async function pageTemps(ctx) {
+  if (!await charger(ctx)) return;
+  const classes = [...new Set(data.profils.map((p) => p.classe).filter(Boolean))].sort();
+  C.main.innerHTML = `<section class="page-head"><h1>${C.icon('clock')} Temps passé</h1><p class="lead">Ce que les élèves regardent le plus. Seul le temps où l'élève est vraiment sur la page compte : sans action pendant une minute, ou l'onglet caché, le compteur s'arrête.</p></section>${onglets(3)}
+  <div class="sv-f noprint">
+    <label>Classe<select id="tc"><option value="">Toutes</option>${classes.map((c) => `<option ${c === T.classe ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+    <label>Période<select id="tj">${[[1, 'Aujourd\'hui'], [7, '7 jours'], [30, '30 jours'], [0, 'Depuis le début']].map(([v, l]) => `<option value="${v}" ${v === T.jours ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+  ${blocTemps(tempsFiltre(T.classe, T.jours), true)}
+  <div class="row-btns noprint"><button class="btn ghost" id="maj">Actualiser</button><button class="btn ghost" id="imp">Imprimer</button></div>`;
+  $('#tc').onchange = (e) => { T.classe = e.target.value; pageTemps(C); };
+  $('#tj').onchange = (e) => { T.jours = +e.target.value; pageTemps(C); };
+  $('#maj').onclick = async () => { if (await charger(C, true)) pageTemps(C); };
+  $('#imp').onclick = () => window.print();
 }
