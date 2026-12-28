@@ -1577,7 +1577,7 @@ function pageFavoris() {
 // ---------------------------------------------------------------------
 const POSTIT = ['#fff3a8', '#ffd6e0', '#cdeffd', '#d9f7c8', '#ffe1c2', '#e6dcff'];
 // Fiches : la classe de l'élève seulement, une matière à la fois
-const voiesFiches = () => (equipe() ? Object.keys(FILIERES) : S.filiere === 'stmg' ? ['stmg', 'stmg1'] : S.filiere === 'generale' ? ['generale', 'generale1'] : [S.filiere]);
+const voiesFiches = () => filieresOuvertes();
 function pageFiches() {
   const V = voiesFiches(); let v = lsGet('fiches-voie', V[0]); if (!V.includes(v)) v = V[0];
   main().innerHTML = `<section class="page-head"><h1>${icon('file')} Fiches</h1><p class="lead">Une fiche par chapitre, à lire ou à imprimer.</p></section><div id="fiL"></div>
