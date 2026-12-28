@@ -1808,7 +1808,7 @@ let JX = null, CS = null;
 async function pageConsignes() {
   const at = location.hash;
   try { CS = await import('./consignes.js'); } catch (e) { return notFound(); }
-  if (location.hash === at) CS.pageConsignes(main());
+  if (location.hash === at) CS.pageConsignes(main(), S.filiere);
 }
 const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
