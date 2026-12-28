@@ -1439,16 +1439,13 @@ function pageAutomatismes() {
 // Fiches méthode : liste, puis une page imprimable par fiche
 function pageFichesMethode(id) {
   if (GUIDES_FR[id]) { main().innerHTML = `<nav class="crumb"><a href="#fiches-methode">Les fiches méthode</a> › <a href="#fiches-methode--${id.slice(3)}">${esc((FM.find((x) => x.id === id.slice(3)) || {}).t || '')}</a> › Entraînement guidé</nav><div id="ph"></div>`; return rGuide({ id }, $('#ph')); }
-  const f = FM.find((x) => x.id === id), l1 = prem();
+  const f = FM.find((x) => x.id === id);
   if (!f) {
-    const gs = S.filiere === 'generale1' ? ['francais', 'tout', 'sciences', 'anglais'] : l1 ? ['francais', 'tout', 'gestion', 'eco', 'droit', 'anglais', 'sciences'] : S.filiere === 'generale' ? ['tout', 'sciences', 'anglais', 'francais', 'gestion'] : ['tout', 'gestion', 'eco', 'droit', 'anglais', 'francais', 'sciences'];
-    main().innerHTML = `<section class="page-head"><h1>Les fiches méthode</h1><p class="lead">Savoir son cours ne suffit pas : il faut savoir répondre. Chaque fiche montre une copie faible, une copie solide, et pourquoi.</p></section>
-    ${gs.map((g) => `<section class="sec"><h2>${esc(FM_GROUPES[g])}</h2>${FM.filter((x) => x.g === g).map((x) => `<a class="card cta lav" href="#fiches-methode--${x.id}" style="margin-bottom:10px">${icon('pen')}<div><b>${esc(x.t)}</b><span>${x.voie ? `${esc(x.voie)}. ` : ''}${esc(x.but)}</span></div></a>`).join('')}</section>`).join('')}
-    <p class="small muted">Français : règles des épreuves anticipées passées en juin 2027. <a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622658N" target="_blank" rel="noopener">Texte officiel ↗</a><br>Anglais : évaluation des candidats individuels, session 2027 (année de terminale ou fin de cycle). <a href="https://www.education.gouv.fr/bo/2026/Hebdo30/MENE2618195N" target="_blank" rel="noopener">Texte officiel ↗</a></p>`;
+    pageMethode(true);
     return;
   }
   const i = FM.indexOf(f), nx = FM[(i + 1) % FM.length];
-  main().innerHTML = `<p class="small noprint"><a href="#fiches-methode">← Les fiches méthode</a></p><section class="page-head"><h1>${esc(f.t)}</h1><p class="lead">${esc(f.but)}</p>${f.voie ? `<span class="pill">${esc(f.voie)}</span>` : ''}</section>
+  main().innerHTML = `<p class="small noprint"><a href="#fiches-methode">← Méthode</a></p><section class="page-head"><h1>${esc(f.t)}</h1><p class="lead">${esc(f.but)}</p>${f.voie ? `<span class="pill">${esc(f.voie)}</span>` : ''}</section>
   <section class="card"><h2>${icon('target')} Les étapes</h2><ol class="go-steps">${f.etapes.map(([t, d], k) => `<li><b>${k + 1}. ${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></section>
   ${f.table ? `<section class="card"><h2>${icon('book')} À garder sous les yeux</h2><div class="tbl"><table><thead><tr>${f.table.h.map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${f.table.l.map((r) => `<tr>${r.map((x, j) => (j ? `<td>${esc(x)}</td>` : `<td><b>${esc(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
   <section class="card"><h2>${icon('pen')} Un exemple corrigé</h2><p>${esc(f.texte ? f.ex.replace('@TEXTE', f.texte) : f.ex)}</p>
@@ -1479,18 +1476,26 @@ function pageCulture() {
   $('#cuC').onclick = async () => { if (!D.n.length) { toast('Ton carnet est vide pour l\'instant.', 'info'); return; } try { await navigator.clipboard.writeText(D.n.map((x) => x.d + '\n' + CARNET.filter(([id]) => x[id]).map(([id, t]) => `${t} ${x[id]}`).join('\n')).join('\n\n')); toast('Copié !', 'success'); } catch (e) { toast('La copie n\'a pas marché sur cet appareil.', 'info'); } };
   $$('[data-p]').forEach((b) => b.onchange = () => { D.p[b.dataset.p] = b.checked; save(); }); liste();
 }
-function pageMethode() {
-  main().innerHTML = `<section class="page-head"><h1>Apprendre à réviser</h1><p class="lead">Réviser, ce n'est pas relire dix fois : c'est essayer de se rappeler, souvent, un peu à la fois. Voici la méthode DÉCLIC.</p></section>
-  <a class="card cta lav" href="#fiches-methode" style="margin-bottom:14px">${icon('pen')}<div><b>Les fiches méthode</b><span>Consigne, rédaction, documents, calculs, français : copie faible, copie solide, et pourquoi.</span></div></a>
-  <a class="card cta lav" href="#culture" style="margin-bottom:14px">${icon('eye')}<div><b>Ouvrir les yeux</b><span>Une curiosité par semaine et ton carnet d'actualité.</span></div></a>
-  <a class="card cta lav" href="#sans-panique" style="margin-bottom:14px">${icon('sparkle')}<div><b>Le bac sans panique</b><span>Vrai ou faux ? Les idées reçues sur le bac, puis ton objectif et ton plan.</span></div></a>
-  <a class="card cta lav" href="#apres-bac" style="margin-bottom:14px">${icon('compass')}<div><b>Après le bac</b><span>Le calendrier Parcoursup 2027, les démarches depuis Madagascar, les pistes et ta lettre.</span></div></a>
-  <a class="card cta lav" href="#ia" style="margin-bottom:14px">${icon('brain')}<div><b>Réviser avec l'IA sans se faire avoir</b><span>Ce qui aide, ce qui piège, et des demandes prêtes à copier.</span></div></a>
-  <div class="grid3 steps3">${[['1', 'Comprendre', 'Lis le cours une fois, calmement. Si un passage bloque, ouvre « Autrement dit » ou regarde le schéma.', 'book'], ['2', 'Mémoriser', 'Fais ta fiche avec tes mots (ou avec le générateur), puis entraîne-toi avec les flashcards.', 'brain'], ['3', 'Vérifier', 'Fais le quiz sans le cours. Ce que tu rates devient ta liste de notions à revoir.', 'check']].map((s) => `<div class="card step"><span class="num big">${s[0]}</span>${icon(s[3])}<b>${s[1]}</b><p>${s[2]}</p></div>`).join('')}</div>
-  <section class="card"><h2>${icon('clock')} Minuteur de concentration</h2><p class="muted">25 minutes de travail, téléphone retourné, puis 5 minutes de pause. Le minuteur reste affiché en bas de l'écran pendant que tu révises.</p><button class="btn" id="mntGo">${icon('clock')} Lancer le minuteur</button></section>
-  <section class="sec"><h2>Faire une bonne fiche</h2><div class="grid4">${[['Une page maximum', 'Si ça ne tient pas sur une page, c\'est que tu recopies le cours.'], ['Avec tes mots', 'Reformuler oblige à comprendre ; recopier, non.'], ['Des couleurs qui ont un sens', 'Une couleur pour les définitions, une pour les exemples, une pour les pièges.'], ['Une question au dos', 'Termine par 3 questions pour te tester plus tard.']].map((x) => `<div class="pcard" style="--c:var(--peche)"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-  <a class="btn" href="#fiches" style="margin-top:16px">${icon('file')} Voir les fiches prêtes</a></section>`;
-  $('#mntGo').onclick = () => minuteur.ouvrir(true);
+// Méthode : trois parties dans l'ordre (réviser, répondre à l'examen, aller plus loin)
+const FM_COURT = { tout: 'Toutes matières', gestion: 'Gestion', eco: 'Économie', droit: 'Droit', sciences: 'Sciences', anglais: 'Anglais', francais: 'Français' };
+const fmGroupes = () => (S.filiere === 'generale1' ? ['tout', 'francais', 'sciences', 'anglais'] : S.filiere === 'generale' ? ['tout', 'sciences', 'anglais', 'gestion', 'francais'] : S.filiere === 'stmg1' ? ['tout', 'francais', 'gestion', 'eco', 'droit', 'anglais', 'sciences'] : ['tout', 'gestion', 'eco', 'droit', 'anglais', 'sciences', 'francais']);
+const ligne = (href, t, d = '', sur = '') => `<a class="li-a" href="${href}"><span>${sur ? `<small>${sur}</small>` : ''}<b>${t}</b>${d ? `<span>${d}</span>` : ''}</span><i aria-hidden="true">›</i></a>`;
+const pastilles = (L, cur, att) => `<div class="jh-p" role="group">${L.map(([k, l]) => `<button aria-pressed="${k === cur}" data-${att}="${k}">${esc(l)}</button>`).join('')}</div>`;
+function pageMethode(versFiches) {
+  const gs = fmGroupes(); let g = lsGet('fm-groupe', 'tout'); if (!gs.includes(g)) g = 'tout';
+  main().innerHTML = `<section class="page-head"><h1>Méthode</h1><p class="lead">Comment réviser, puis comment répondre à l'examen.</p></section>
+  <section class="sec"><h2>1. Réviser en 3 étapes</h2>
+  <div class="me-3">${[['Comprendre', 'Lis le cours une fois, calmement. Si un passage bloque, ouvre «\u00a0Autrement dit\u00a0» ou regarde le schéma.'], ['Mémoriser', 'Fais ta fiche avec tes mots, puis entraîne-toi avec les flashcards.'], ['Vérifier', 'Fais le quiz sans le cours. Ce que tu rates devient ta liste de notions à revoir.']].map(([t, d], i) => `<div class="card"><span class="num big">${i + 1}</span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>
+  <div class="me-mnt"><button class="btn" id="mntGo">${icon('clock')} Lancer le minuteur</button><span class="small muted">25 minutes de travail, 5 minutes de pause. Il reste affiché pendant que tu révises.</span></div></section>
+  <section class="sec" id="meF"><h2>2. Répondre à l'examen</h2><p class="muted">Dans chaque fiche : une copie faible, une copie solide, et pourquoi.</p><div id="meL"></div></section>
+  <section class="sec"><h2>3. Pour aller plus loin</h2><div class="li">${ligne('#sans-panique', 'Le bac sans panique', 'Les idées reçues sur le bac, puis ton objectif.')}${ligne('#apres-bac', 'Après le bac', 'Parcoursup 2027 et les démarches depuis Madagascar.')}${ligne('#ia', 'Réviser avec l\'IA sans se faire avoir', 'Ce qui aide et ce qui piège.')}${ligne('#culture', 'Ouvrir les yeux', 'Une curiosité par semaine et ton carnet d\'actualité.')}</div></section>`;
+  const liste = () => {
+    $('#meL').innerHTML = `${pastilles(gs.map((k) => [k, k === 'gestion' && S.filiere.startsWith('generale') ? 'Chiffres et documents' : FM_COURT[k]]), g, 'g')}<div class="li">${FM.filter((x) => x.g === g).map((x) => ligne(`#fiches-methode--${x.id}`, esc(x.t), esc(x.but), x.voie ? esc(x.voie) : '')).join('')}</div>
+    ${g === 'francais' ? '<p class="small muted">Règles des épreuves anticipées passées en juin 2027. <a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622658N" target="_blank" rel="noopener">Texte officiel ↗</a></p>' : g === 'anglais' ? '<p class="small muted">Évaluation des candidats individuels, session 2027 (année de terminale ou fin de cycle). <a href="https://www.education.gouv.fr/bo/2026/Hebdo30/MENE2618195N" target="_blank" rel="noopener">Texte officiel ↗</a></p>' : ''}`;
+    $$('[data-g]').forEach((b) => b.onclick = () => { g = b.dataset.g; lsSet('fm-groupe', g); liste(); $(`[data-g="${g}"]`).focus({ preventScroll: true }); });
+  };
+  liste(); $('#mntGo').onclick = () => minuteur.ouvrir(true);
+  if (versFiches === true) requestAnimationFrame(() => requestAnimationFrame(() => $('#meF')?.scrollIntoView()));
 }
 let TIMERS = [];
 // Minuteur de concentration flottant : visible sur toutes les pages, garde son état si on change de page ou recharge
@@ -1569,12 +1574,24 @@ function pageFavoris() {
 // Fiches de révision prêtes à imprimer (A4, 2 pages maximum)
 // ---------------------------------------------------------------------
 const POSTIT = ['#fff3a8', '#ffd6e0', '#cdeffd', '#d9f7c8', '#ffe1c2', '#e6dcff'];
+// Fiches : la classe de l'élève seulement, une matière à la fois
+const voiesFiches = () => (equipe() ? Object.keys(FILIERES) : S.filiere === 'stmg' ? ['stmg', 'stmg1'] : S.filiere === 'generale' ? ['generale', 'generale1'] : [S.filiere]);
 function pageFiches() {
-  const ids = Object.keys(META);
-  const groups = Object.entries(FILIERES).map(([k, f]) => [f, SUBJECTS.filter((s) => deVoie(s, k)).map((s) => [s, s.chapitres.filter((c) => c.id && META[c.id])]).filter((x) => x[1].length)]).filter((g) => g[1].length);
-  main().innerHTML = `<section class="page-head"><h1>${icon('file')} Fiches de révision</h1><p class="lead">Une fiche illustrée par chapitre, 2 pages maximum : carte mentale dessinée, schémas, exemples à retenir. À lire sur l'écran ou à imprimer en A4. ${ids.length} fiches disponibles, les autres arrivent avec les chapitres.</p></section>
-  ${groups.map(([f, subs]) => `<section class="sec"><h2>${esc(f.nom)}</h2>${subs.map(([s, chs]) => `<h3 class="fl-sub" style="--c:${subjColor(s)}">${icon(s.icon)} ${esc(s.nom)}</h3>
-    <div class="fl-grid">${chs.map((c) => { const C = META[c.id], i = s.chapitres.indexOf(c) + 1; return `<a class="fl-card" href="#fiche-${c.id}" style="--c:${subjColor(s)}"><span class="fl-mini"><i></i><i></i><i></i><i></i></span><span class="fl-n">Fiche ${i}</span><b>${esc(C.title)}</b></a>`; }).join('')}</div>`).join('')}</section>`).join('')}<div class="card" style="margin-top:16px">${legendeHtml()}</div>`;
+  const V = voiesFiches(); let v = lsGet('fiches-voie', V[0]); if (!V.includes(v)) v = V[0];
+  main().innerHTML = `<section class="page-head"><h1>${icon('file')} Fiches</h1><p class="lead">Une fiche par chapitre, à lire ou à imprimer.</p></section><div id="fiL"></div>
+  <details class="card"><summary><b>Faire une bonne fiche soi-même</b></summary><ul>${[['Une page maximum', 'si ça ne tient pas sur une page, c\'est que tu recopies le cours.'], ['Avec tes mots', 'reformuler oblige à comprendre ; recopier, non.'], ['Des couleurs qui ont un sens', 'une pour les définitions, une pour les exemples, une pour les pièges.'], ['Trois questions au dos', 'pour te tester plus tard.']].map(([t, d]) => `<li><b>${t} :</b> ${d}</li>`).join('')}</ul></details>
+  <details class="card"><summary><b>Comprendre les symboles des fiches</b></summary>${legendeHtml()}</details>
+  <div class="li">${ligne('#generateur', 'Créer ma fiche', 'À partir de ton cours.')}${ligne('#espace', 'Mes fiches enregistrées', 'Les relire, les modifier.')}</div>`;
+  const liste = () => {
+    const M = SUBJECTS.filter((s) => deVoie(s, v) && s.chapitres.some((c) => c.id && META[c.id])); let m = lsGet('fiches-matiere', ''); if (!M.some((s) => s.id === m)) m = M[0].id;
+    const s = M.find((x) => x.id === m);
+    $('#fiL').innerHTML = `${V.length > 1 ? `<div class="seg" style="margin-bottom:14px">${V.map((k) => `<button aria-selected="${k === v}" role="tab" data-v="${k}">${FILIERES[k].nom}</button>`).join('')}</div>` : ''}
+    ${pastilles(M.map((x) => [x.id, x.id === 'msgn' ? 'Gestion' : x.nom.replace(' (spécialité)', '')]), m, 'm')}
+    <div class="li">${s.chapitres.map((c, i) => (c.id && META[c.id] ? ligne(`#fiche-${c.id}`, `${esc(META[c.id].title)}${S.fav.has(c.id) ? ' <em>favori</em>' : ''}`, '', `Fiche ${i + 1}`) : '')).join('')}</div>`;
+    $$('[data-v]').forEach((b) => b.onclick = () => { v = b.dataset.v; lsSet('fiches-voie', v); liste(); });
+    $$('[data-m]', $('#fiL')).forEach((b) => b.onclick = () => { lsSet('fiches-matiere', b.dataset.m); liste(); });
+  };
+  liste();
 }
 
 function pageFicheIllustree(id) {

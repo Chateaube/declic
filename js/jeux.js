@@ -207,7 +207,7 @@ function hub() {
   // matières des histoires sans quiz (anglais, espagnol, philosophie, français) : une pastille pour leur histoire
   const seules = [...new Set(Hs.filter((h) => !M.some((m) => vaAvec(h, m))).map((h) => h.mat))];
   let sc = get('scope', 'tout'); if (sc !== 'tout' && !M.some((m) => m.id === sc) && !seules.includes(sc)) sc = 'tout';
-  const sub = M.find((m) => m.id === sc), nom = sc === 'tout' ? 'toutes tes matières' : sub ? sub.nom : sc;
+  const sub = M.find((m) => m.id === sc), nom = sc === 'tout' ? 'toutes tes matières' : sub ? (sub.id === 'msgn' ? 'gestion' : sub.nom.replace(' (spécialité)', '')) : sc;
   const hist = sc === 'tout' ? Hs : sub ? Hs.filter((h) => vaAvec(h, sub)) : Hs.filter((h) => h.mat === sc);
   const R = [['sur', '😎', 'Sûr de toi ?', 'Dis d\'abord si tu es sûr. Te connais-tu bien ?', 'sur'], ['defs', '⚡', 'Le bon mot', '60 secondes, une définition, trois mots.', 'defs'], ['defi', '⚔️', 'Défie un ami', '5 questions, un lien. Il a les mêmes que toi.', 'defi'], ['minutes', '⏱️', 'J\'ai un petit moment', '2, 5 ou 10 minutes, on s\'occupe du reste.', 'minutes']];
   if (sc === 'tout' || (sub && calcDe(sub))) R.push(['calcul', '🧮', 'Calcul éclair', sub ? 'Trois vies. Les nombres changent toujours.' : `Trois vies, en ${/generale/.test(f) ? 'maths et physique-chimie' : 'gestion'}.`, 'calcul']);
