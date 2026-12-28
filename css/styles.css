@@ -786,3 +786,6 @@ main>.card{margin-bottom:12px}
 .mnt-b[data-m="x"]{background:transparent}
 @media(min-width:961px){.mnt{bottom:20px;right:20px}}
 @media print{.mnt{display:none!important}}
+.jh-p{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.jh-p button{flex:none;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.jh-p button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
