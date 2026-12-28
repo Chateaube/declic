@@ -872,6 +872,7 @@ function rCours(c, el) {
     <p class="small xp-sec">⚠️ ${esc(x.securite)}</p></aside>`).join('')}
   ${/€|euros/.test(JSON.stringify([c.sections, c.bac, c.quiz])) ? `<p class="small muted euro">💶 <b>Pourquoi en euros ?</b> Parce que les sujets d'examen sont en euros. Repère simple : <b>1 € = 5 000 Ar</b>. Multiplie par 5 000 pour passer en ariary, divise par 5 000 pour revenir en euros. Exemple : 20 € = 100 000 Ar. Le vrai taux change chaque jour.</p>` : ''}
   ${c.chezNous ? `<aside class="chez"><h2>🌍 Et chez nous ?</h2><p>${c.chezNous}</p></aside>` : ''}
+  ${c.livreLigne ? `<aside class="card"><p><b>📘 Un manuel conforme au programme, à lire en ligne</b><br>${esc(c.livreLigne[0])}, page ${c.livreLigne[1]}. <a href="${esc(c.livreLigne[2])}" target="_blank" rel="noopener">Ouvrir le manuel ↗</a></p></aside>` : ''}
   ${PLUS[c.id] ? `<a class="card cta lav" href="#chapitre-${c.id}--plus" style="margin-top:14px">${icon('eye')}<div><b>Déclic + : ${esc(PLUS[c.id].cu[0])}</b><span>Une histoire vraie, deux défis de cinq minutes et des idées d'études.</span></div></a>` : ''}
   <section class="card defs"><h2>${icon('book')} Les définitions à connaître</h2><dl>${c.defs.map((d) => `<div><dt>${esc(d[0])}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></section>
   ${c.english ? `<aside class="card etlv-box"><h2>🇬🇧 In English</h2><p class="small muted">Les mots clés du chapitre, utiles aussi pour l'ETLV.</p><p class="etlv-mots">${c.english.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p></aside>` : ''}
@@ -1296,7 +1297,7 @@ const CHAINES = {
   ted: ['TED', '@TED', "Des conférences de 18 minutes maximum, par les meilleurs spécialistes.", 'en'],
   tedx: ['TEDx', '@TEDx', 'Des conférences dans le même format, organisées partout dans le monde.', 'en'],
 };
-const CHAINES_MAT = { svt: ['inserm', 'kurz', 'arte', 'ted'], es: ['kurz', 'arte', 'ted', 'inserm'], pc: ['kurz', 'arte', 'ted'], maths: ['ted', 'arte'], _: ['ted', 'tedx', 'arte'] };
+const CHAINES_MAT = { svt: ['inserm', 'kurz', 'arte', 'ted'], es: ['kurz', 'arte', 'ted', 'inserm'], es1: ['kurz', 'arte', 'ted', 'inserm'], pc: ['kurz', 'arte', 'ted'], maths: ['ted', 'arte'], _: ['ted', 'tedx', 'arte'] };
 function rVideos(c, el) {
   const s = subjectOf(c.id), q = encodeURIComponent(`${strip(c.title)} ${voieDe(s).nom} ${s.nom}`);
   el.innerHTML = `<div class="card"><h2>${icon('video')} Vidéos</h2>

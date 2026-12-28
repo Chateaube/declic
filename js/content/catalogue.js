@@ -1464,6 +1464,104 @@ export const META = {
   "file": "hg1-generale-geo.js",
   "maj": "2026-12-28"
  },
+ "es1-elements": {
+  "title": "Les éléments chimiques : de l'étoile à nous",
+  "duree": "Environ 1 h 30",
+  "nq": 8,
+  "file": "es-1re-1.js",
+  "maj": "2026-12-28"
+ },
+ "es1-cristaux": {
+  "title": "Des édifices ordonnés : les cristaux",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "es-1re-1.js",
+  "maj": "2026-12-28"
+ },
+ "es1-cellule": {
+  "title": "Une structure complexe : la cellule vivante",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "es-1re-1.js",
+  "maj": "2026-12-28"
+ },
+ "es1-rayonnement-solaire": {
+  "title": "Le rayonnement solaire",
+  "duree": "Environ 1 h 30",
+  "nq": 8,
+  "file": "es-1re-1.js",
+  "maj": "2026-12-28"
+ },
+ "es1-bilan-radiatif": {
+  "title": "Le bilan radiatif terrestre",
+  "duree": "Environ 1 h 30",
+  "nq": 8,
+  "file": "es-1re-1.js",
+  "maj": "2026-12-28"
+ },
+ "es1-photosynthese-nutrition": {
+  "title": "De la photosynthèse à l'énergie des êtres vivants",
+  "duree": "Environ 1 h 15",
+  "nq": 8,
+  "file": "es-1re-1.js",
+  "maj": "2026-12-28"
+ },
+ "es1-sources-energie": {
+  "title": "Une diversité de sources d'énergie",
+  "duree": "Environ 1 h",
+  "nq": 7,
+  "file": "es-1re-1.js",
+  "maj": "2026-12-28"
+ },
+ "es1-forme-terre": {
+  "title": "La forme de la Terre",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "es-1re-2.js",
+  "maj": "2026-12-28"
+ },
+ "es1-age-terre": {
+  "title": "L'histoire de l'âge de la Terre",
+  "duree": "Environ 1 h",
+  "nq": 7,
+  "file": "es-1re-2.js",
+  "maj": "2026-12-28"
+ },
+ "es1-terre-univers": {
+  "title": "La Terre dans l'Univers",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "es-1re-2.js",
+  "maj": "2026-12-28"
+ },
+ "es1-son-musique": {
+  "title": "Son et musique",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "es-1re-2.js",
+  "maj": "2026-12-28"
+ },
+ "es1-son-coder": {
+  "title": "Le son, une information à coder",
+  "duree": "Environ 1 h",
+  "nq": 7,
+  "file": "es-1re-2.js",
+  "maj": "2026-12-28"
+ },
+ "es1-audition": {
+  "title": "Entendre et protéger son audition",
+  "duree": "Environ 1 h",
+  "nq": 7,
+  "file": "es-1re-2.js",
+  "maj": "2026-12-28"
+ },
+ "es1-esprit-critique": {
+  "title": "Raisonner en scientifique : l'esprit critique",
+  "duree": "Environ 45 min",
+  "nq": 7,
+  "file": "es-1re-2.js",
+  "maj": "2026-12-28"
+ },
  "emc1-solidarite": {
   "title": "La solidarité, un projet pour la Nation",
   "duree": "Environ 1 h",

@@ -966,5 +966,61 @@
  "hg1g-chine": {
   "h": "618ef0f3948c",
   "maj": "2026-12-28"
+ },
+ "es1-elements": {
+  "h": "9b144f5ab9cd",
+  "maj": "2026-12-28"
+ },
+ "es1-cristaux": {
+  "h": "c310749c304c",
+  "maj": "2026-12-28"
+ },
+ "es1-cellule": {
+  "h": "8fd1ab64d25b",
+  "maj": "2026-12-28"
+ },
+ "es1-rayonnement-solaire": {
+  "h": "9c73c9c4c287",
+  "maj": "2026-12-28"
+ },
+ "es1-bilan-radiatif": {
+  "h": "4c939dbf8584",
+  "maj": "2026-12-28"
+ },
+ "es1-photosynthese-nutrition": {
+  "h": "fd2b29e3f33b",
+  "maj": "2026-12-28"
+ },
+ "es1-sources-energie": {
+  "h": "fa537dafbc68",
+  "maj": "2026-12-28"
+ },
+ "es1-forme-terre": {
+  "h": "b454fc7027fe",
+  "maj": "2026-12-28"
+ },
+ "es1-age-terre": {
+  "h": "17b2c2d50428",
+  "maj": "2026-12-28"
+ },
+ "es1-terre-univers": {
+  "h": "72174a115643",
+  "maj": "2026-12-28"
+ },
+ "es1-son-musique": {
+  "h": "f51d0a322d8d",
+  "maj": "2026-12-28"
+ },
+ "es1-son-coder": {
+  "h": "2d473d963d0c",
+  "maj": "2026-12-28"
+ },
+ "es1-audition": {
+  "h": "65fe922db279",
+  "maj": "2026-12-28"
+ },
+ "es1-esprit-critique": {
+  "h": "9be7c09e9f68",
+  "maj": "2026-12-28"
  }
 }
