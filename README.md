@@ -1,3 +1,5 @@
+> **Depuis le 28/12/2026 :** DÉCLIC utilise les comptes de l'ENT (voir la fin de `CONTEXTE.md` et `supabase/ent-declic.sql`). Les étapes d'installation, le mode démo et la page Comptes décrits plus bas ne servent plus.
+
 # DÉCLIC — Comprendre, apprendre, réussir à sa manière
 
 Plateforme de révision pour la 1re STMG, la Terminale STMG et la Terminale générale, réservée aux élèves de l'établissement.

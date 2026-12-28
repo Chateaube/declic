@@ -160,3 +160,11 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - RESTE 1re générale : enseignement scientifique, physique-chimie, SVT. Puis 3e.
 - 28/12/2026 : ENSEIGNEMENT SCIENTIFIQUE 1re GÉNÉRALE en ligne (14/14) : `es-1re-1.js` (thèmes 1-2, fabrique `C`, table `LLS` des pages) et `es-1re-2.js` (thèmes 3-4 + esprit critique), matière `es1`, ids `es1-…`. 256 chapitres. Programme 2023 (MENE2312806A). Manuel des élèves : Hachette 2019 = ancien programme (errata `es1`, 24 points ; pages lues sur le spécimen en ligne). Manuel Lelivrescolaire 2023 (conforme) lisible ici : https://www.calameo.com/read/000596729c59e54022478, lien en fin de chaque leçon ; ce n'est PAS un manuel des élèves. Évaluation : 2 h, deux exercices au choix parmi trois (10 + 10) avec la spécialité maths. Calculs : `node tools/verif-es-1re.mjs`. Test : /tmp/pwt/t95.mjs.
 - RESTE 1re générale : physique-chimie, SVT. Puis 3e.
+
+## Accès et comptes (28/12/2026) — remplace tout ce qui précède sur la démo et les comptes
+- Plus de mode démo. Connexion avec l'identifiant et le code de l'ENT (projet Supabase de l'ENT, `js/config.js`, clé publique). Tables et règles : `supabase/ent-declic.sql` (installé par Sheena le 28/12/2026). `supabase/schema.sql` et `supabase/functions` : ancienne version, plus utilisés.
+- Accès : l'élève voit sa classe ; en Terminale, aussi la 1re de sa série ; professeurs refusés ; Direction voit tout (`filieresOuvertes()` dans `js/app.js`).
+- Sans compte : accueil, plus `EXEMPLES` (un chapitre par classe) et `JEU_EXEMPLE` ; le reste renvoie à la connexion.
+- Temps passé : `js/temps.js` (envoi), page Direction `#temps` (`js/suivi.js`).
+- Minuteur : bouton du haut, `minuteur` dans `js/app.js`. Méthode en trois parties, Fiches par classe et matière.
+- Ne pas afficher de lien DÉCLIC dans l'ENT pour l'instant.

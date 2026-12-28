@@ -85,7 +85,7 @@ async function markDone(ch, r) {
   try { await S.store.markDone(ch, r); } catch (e) { toast(e.message, 'error'); }
 }
 let nudged = false;
-function nudge() { if (nudged) return; nudged = true; toast('Crée un compte gratuit pour sauvegarder ta progression.', 'info'); }
+function nudge() { if (nudged) return; nudged = true; toast('Connecte-toi pour garder ta progression.', 'info'); }
 
 function applyLook() {
   const mode = S.profile?.mode || lsGet('mode', 'colore');
@@ -179,13 +179,6 @@ function renderAccount() {
 // ---------------------------------------------------------------------
 // Pages
 // ---------------------------------------------------------------------
-const PILLARS = [
-  ['Comprendre', 'Un cours clair, avec une deuxième explication pour chaque notion et des schémas à manipuler.', 'book', 'lavande'],
-  ['Mémoriser', 'Une fiche d\'une page, des flashcards et une carte mentale par chapitre.', 'brain', 'peche'],
-  ['S\'entraîner', 'Des quiz où les questions ratées reviennent, des défis chrono et des sujets type bac corrigés.', 'check', 'menthe'],
-  ['Progresser', 'Ton avancement, chapitre par chapitre, et les notions à revoir.', 'chart', 'bleu'],
-];
-
 function chapterCard(id) {
   const c = META[id], s = subjectOf(id), pct = chapPct(id);
   return `<a class="ccard" href="#chapitre-${id}" style="--c:${subjColor(s)}">
@@ -195,6 +188,9 @@ function chapterCard(id) {
     <span class="muted small">${pct ? `${pct} % terminé` : 'Pas encore commencé'} · ${esc(c.duree)}</span></a>`;
 }
 
+// Ouverts à tous, sans connexion : un chapitre par classe et un jeu
+const EXEMPLES = ['ec1-intro', 'es1-elements', 'droit-contrat', 'svt-genetique'], JEU_EXEMPLE = 'gargote';
+const ouvertATous = (page, arg) => (page === 'chapitre' && EXEMPLES.includes(arg?.[0])) || (page === 'jeux' && arg === JEU_EXEMPLE);
 function pageHome() {
   if (equipe()) return go('suivi');
   const pilots = Object.keys(META);
@@ -205,19 +201,18 @@ function pageHome() {
         <span class="pill">Espace de révision${ETABLISSEMENT ? ' · ' + esc(ETABLISSEMENT) : ''}${AUTEUR ? ' · par ' + esc(AUTEUR) : ''}</span>
         <h1>Comprendre, apprendre, réussir <em>à ta manière</em>.</h1>
         <p class="lead">DÉCLIC t'accompagne chapitre par chapitre : un cours expliqué de plusieurs façons, des fiches, des cartes mentales, des schémas à manipuler, des quiz corrigés et des sujets type bac.</p>
-        ${RESERVE_ELEVES ? `<p class="small muted">Réservé aux élèves inscrits.</p>` : ''}
-        <div class="row-btns"><a class="btn big" href="#connexion">${icon('user')} Me connecter</a></div>
+        <div class="row-btns"><a class="btn big" href="#connexion">${icon('user')} Me connecter</a><a class="btn ghost big" href="#accueil" id="voirEx">Voir des exemples</a></div>
         <p class="small muted">Avec ton identifiant et ton code de l'ENT.</p>
       </div>
       <div class="hero-art">${mascot(220)}<div class="float f1">${icon('check')} Quiz réussi</div><div class="float f2">${icon('flame')} +40 XP</div><div class="float f3">${icon('star')} Badge débloqué</div></div>
     </section>
-    <section class="sec"><h2>Choisis ta filière</h2>
-      <div class="grid2">${Object.entries(FILIERES).map(([k, f]) => `<button class="fcard ${k}" data-f="${k}"><b>${f.nom}</b><span>${f.desc}</span><span class="muted small">${SUBJECTS.filter((s) => deVoie(s, k)).map((s) => s.nom).join(' · ')}</span>${icon('arrow', 'go')}</button>`).join('')}</div></section>
-    <section class="sec"><h2>Quelques chapitres déjà complets</h2><p class="muted">${RESERVE_ELEVES ? 'Connecte-toi pour les ouvrir. ' : ''}Chaque chapitre : cours expliqué, fiche, carte mentale, schéma, quiz, sujet type bac et méthode.</p>
-      <div class="grid4">${showcase().map(chapterCard).join('')}</div></section>
-    <section class="sec"><h2>Bien plus qu'un site de cours</h2>
-      <div class="grid4 pillars">${PILLARS.map((p) => `<div class="pcard" style="--c:var(--${p[3]})">${icon(p[2])}<b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div></section>`;
-    $$('.fcard').forEach((b) => b.onclick = () => chooseFiliere(b.dataset.f));
+    <section class="sec" id="exemples"><h2>Essaie tout de suite, sans compte</h2><p class="muted">Un chapitre complet par classe et un jeu, ouverts à tous.</p>
+      <div class="grid4 ex-g">${EXEMPLES.map((id) => { const c = META[id], x = subjectOf(id); return `<a class="ccard" href="#chapitre-${id}" style="--c:${subjColor(x)}"><span class="ccard-top"><span class="chip-s">${icon(x.icon)}${esc(x.nom)}</span><span class="muted small">${voieDe(x).court}</span></span><b>${esc(c.title)}</b><span class="ex-go">Ouvrir ${icon('arrow')}</span></a>`; }).join('')}
+      <a class="ccard" href="#jeux--${JEU_EXEMPLE}" style="--c:var(--peche)"><span class="ccard-top"><span class="chip-s">🍛 Jeu</span><span class="muted small">5 min</span></span><b>Ma gargote : un mois, 200 €, une marmite</b><span class="ex-go">Jouer ${icon('arrow')}</span></a></div></section>
+    <section class="sec"><h2>Avec ton compte, tout s'ouvre</h2>
+      <div class="ver-g">${Object.entries(FILIERES).map(([k, f]) => { const L = SUBJECTS.filter((x) => deVoie(x, k)); return `<a class="ver" href="#connexion"><span class="ver-i">${icon('lock')}</span><span><b>${f.nom}</b><span class="muted small">${L.length} matières · ${L.reduce((a, x) => a + x.chapitres.filter((c) => c.id).length, 0)} chapitres</span></span></a>`; }).join('')}</div>
+      <p class="muted">Cours, fiches, quiz, sujets type bac, jeux et suivi de ta progression.</p><a class="btn big" href="#connexion">${icon('user')} Me connecter</a></section>`;
+    $('#voirEx').onclick = (e) => { e.preventDefault(); $('#exemples').scrollIntoView({ behavior: 'smooth' }); };
     return;
   }
   const xp = xpOf(), lv = levelOf(xp), B = badges();
@@ -255,8 +250,6 @@ function pageHome() {
   </section>`;
 }
 
-// Un chapitre complet par matière, pour la vitrine de l'accueil
-function showcase() { const seen = new Set(); return Object.keys(META).filter((id) => { const s = subjectOf(id); if (!s || seen.has(s.id)) return false; seen.add(s.id); return true; }); }
 // Chapitres commencés d'abord, puis l'ordre du manuel
 function orderMine(ids) { return [...ids].sort((a, b) => (chapPct(b) > 0) - (chapPct(a) > 0)); }
 
@@ -1339,7 +1332,7 @@ function rPlus(c, el) {
 function rMethode(c, el) {
   el.innerHTML = `<h2>${esc(c.methode.titre)}</h2><ol class="method">${c.methode.etapes.map((e, i) => `<li class="card"><span class="num">${i + 1}</span><div><b>${esc(e[0])}</b><p>${esc(e[1])}</p></div></li>`).join('')}</ol>
   ${subjectOf(c.id)?.argumenter ? `<a class="card cta" href="#epreuve-${subjectOf(c.id).id}">${icon('pen')}<div><b>Argumenter en ${esc(subjectOf(c.id).nom)}</b><span>Les 4 types d'arguments, les connecteurs logiques, exercice 1 et exercice 2.</span></div></a>` : ''}
-  <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Toutes les méthodes pour réviser</b><span>Minuteur, conseils pour faire une fiche.</span></div></a>`;
+  <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Toutes les méthodes pour réviser</b><span>Réviser en 3 étapes, puis répondre à l'examen.</span></div></a>`;
   markDone(c.id, 'methode');
 }
 
@@ -1487,7 +1480,7 @@ function pageMethode(versFiches) {
   main().innerHTML = `<section class="page-head"><h1>Méthode</h1><p class="lead">Comment réviser, puis comment répondre à l'examen.</p></section>
   <section class="sec"><h2>1. Réviser en 3 étapes</h2>
   <div class="me-3">${[['Comprendre', 'Lis le cours une fois, calmement. Si un passage bloque, ouvre «\u00a0Autrement dit\u00a0» ou regarde le schéma.'], ['Mémoriser', 'Fais ta fiche avec tes mots, puis entraîne-toi avec les flashcards.'], ['Vérifier', 'Fais le quiz sans le cours. Ce que tu rates devient ta liste de notions à revoir.']].map(([t, d], i) => `<div class="card"><span class="num big">${i + 1}</span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>
-  <div class="me-mnt"><button class="btn" id="mntGo">${icon('clock')} Lancer le minuteur</button><span class="small muted">25 minutes de travail, 5 minutes de pause. Il reste affiché pendant que tu révises.</span></div></section>
+  <p class="muted">Pour rester concentré, lance le minuteur ${icon('clock')} en haut de l'écran : il te suit sur toutes les pages.</p></section>
   <section class="sec" id="meF"><h2>2. Répondre à l'examen</h2><p class="muted">Dans chaque fiche : une copie faible, une copie solide, et pourquoi.</p><div id="meL"></div></section>
   <section class="sec"><h2>3. Pour aller plus loin</h2><div class="li">${ligne('#sans-panique', 'Le bac sans panique', 'Les idées reçues sur le bac, puis ton objectif.')}${ligne('#apres-bac', 'Après le bac', 'Parcoursup 2027 et les démarches depuis Madagascar.')}${ligne('#ia', 'Réviser avec l\'IA sans se faire avoir', 'Ce qui aide et ce qui piège.')}${ligne('#culture', 'Ouvrir les yeux', 'Une curiosité par semaine et ton carnet d\'actualité.')}</div></section>`;
   const liste = () => {
@@ -1495,29 +1488,55 @@ function pageMethode(versFiches) {
     ${g === 'francais' ? '<p class="small muted">Règles des épreuves anticipées passées en juin 2027. <a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622658N" target="_blank" rel="noopener">Texte officiel ↗</a></p>' : g === 'anglais' ? '<p class="small muted">Évaluation des candidats individuels, session 2027 (année de terminale ou fin de cycle). <a href="https://www.education.gouv.fr/bo/2026/Hebdo30/MENE2618195N" target="_blank" rel="noopener">Texte officiel ↗</a></p>' : ''}`;
     $$('[data-g]').forEach((b) => b.onclick = () => { g = b.dataset.g; lsSet('fm-groupe', g); liste(); $(`[data-g="${g}"]`).focus({ preventScroll: true }); });
   };
-  liste(); $('#mntGo').onclick = () => minuteur.ouvrir(true);
+  liste();
   if (versFiches === true) requestAnimationFrame(() => requestAnimationFrame(() => $('#meF')?.scrollIntoView()));
 }
 let TIMERS = [];
-// Minuteur de concentration flottant : visible sur toutes les pages, garde son état si on change de page ou recharge
+// Minuteur de concentration : bouton en haut de toutes les pages, durées au choix (25/5 conseillé),
+// pastille flottante qui garde son état si on change de page ou recharge.
 const minuteur = (() => {
-  const T = 1500, P = 300; let st = lsGet('mnt', null) || { on: false, run: false, work: true, left: T, fin: 0 }, iv = null;
-  const save = () => lsSet('mnt', st);
-  const reste = () => (st.run ? Math.max(0, Math.round((st.fin - Date.now()) / 1000)) : st.left);
+  const MODELES = [[25, 5, 'Conseillé'], [15, 3, 'Court'], [45, 10, 'Long']];
+  const st = { on: false, run: false, work: true, left: 1500, fin: 0, t: 25, p: 5, ...(lsGet('mnt', null) || {}) }; let iv = null, son = null;
+  const save = () => lsSet('mnt', st), duree = () => (st.work ? st.t : st.p) * 60;
+  const reste = () => (st.run ? Math.max(0, Math.ceil((st.fin - Date.now()) / 1000)) : st.left);
   const fmt = (x) => String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0');
+  const lancer = () => { try { son ||= new (window.AudioContext || window.webkitAudioContext)(); son.resume(); } catch (e) { /* sans son */ } st.fin = Date.now() + st.left * 1000; st.run = true; };
+  const pauser = () => { st.left = reste(); st.run = false; };
+  const bip = () => { try { [0, .35, .7].forEach((d) => { const o = son.createOscillator(), g = son.createGain(); o.frequency.value = 740; g.gain.setValueAtTime(.18, son.currentTime + d); g.gain.exponentialRampToValueAtTime(.001, son.currentTime + d + .28); o.connect(g).connect(son.destination); o.start(son.currentTime + d); o.stop(son.currentTime + d + .3); }); } catch (e) { /* sans son */ } try { navigator.vibrate?.(300); } catch (e) { /* rien */ } };
   function dessin() {
     const el = $('#mnt'); if (!el) return;
-    el.hidden = !st.on || !S.user; if (el.hidden) return;
+    el.hidden = !st.on; $('#mntBtn')?.classList.toggle('on', st.on); if (el.hidden) return;
     el.className = 'mnt ' + (st.work ? 'w' : 'p');
-    el.innerHTML = `<span class="mnt-t"><b>${fmt(reste())}</b><small>${st.work ? 'Travail' : 'Pause'}</small></span><button class="mnt-b" data-m="go" aria-label="${st.run ? 'Pause' : 'Démarrer'}">${st.run ? '❚❚' : '▶'}</button><button class="mnt-b" data-m="raz" aria-label="Remettre à zéro">↺</button><button class="mnt-b" data-m="x" aria-label="Fermer le minuteur">✕</button>`;
+    el.innerHTML = `<button class="mnt-t" data-m="reg" aria-label="Régler le minuteur"><b>${fmt(reste())}</b><small>${st.work ? 'Travail' : 'Pause'}${st.run ? '' : ' · arrêté'}</small></button><button class="mnt-b" data-m="go" aria-label="${st.run ? 'Mettre en pause' : 'Reprendre'}">${st.run ? '❚❚' : '▶'}</button><button class="mnt-b" data-m="x" aria-label="Fermer le minuteur">✕</button>`;
     el.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { const m = b.dataset.m;
-      if (m === 'go') { if (st.run) { st.left = reste(); st.run = false; } else { st.fin = Date.now() + st.left * 1000; st.run = true; } }
-      if (m === 'raz') { st.run = false; st.work = true; st.left = T; }
-      if (m === 'x') { st.on = false; st.run = false; }
+      if (m === 'reg') return panneau();
+      if (m === 'go') { if (st.run) pauser(); else lancer(); }
+      if (m === 'x') { st.on = false; st.run = false; st.work = true; st.left = st.t * 60; }
       save(); dessin(); });
   }
-  function tick() { if (st.on && st.run && reste() <= 0) { st.work = !st.work; st.left = st.work ? T : P; st.fin = Date.now() + st.left * 1000; save(); toast(st.work ? 'C\'est reparti pour 25 minutes.' : 'Pause de 5 minutes !', 'info'); try { navigator.vibrate && navigator.vibrate(300); } catch (e) { /* rien */ } } if (st.on) { const b = $('#mnt b'); if (b) b.textContent = fmt(reste()); else dessin(); } }
-  return { ouvrir(go) { st.on = true; if (go && !st.run) { st.fin = Date.now() + st.left * 1000; st.run = true; } save(); dessin(); }, dessin, start() { if (!iv) iv = setInterval(tick, 1000); dessin(); } };
+  function panneau() {
+    const D = $('#mntP'); let t = st.t, p = st.p;
+    const borne = (v, a, b) => Math.min(b, Math.max(a, v));
+    const vue = () => {
+      const pas = (k, nom, v) => `<div class="mp-pas"><span>${nom}</span><button type="button" data-k="${k}" data-d="-1" aria-label="${nom} : moins">−</button><b aria-live="polite">${v} min</b><button type="button" data-k="${k}" data-d="1" aria-label="${nom} : plus">+</button></div>`;
+      D.innerHTML = `<div class="mp-h"><h2>Minuteur</h2><button type="button" class="mnt-b" id="mpX" aria-label="Fermer">✕</button></div>
+      <div class="mp-m">${MODELES.map(([a, b, l]) => `<button type="button" data-a="${a}" data-b="${b}" aria-pressed="${a === t && b === p}"><b>${a} / ${b}</b><small>${l}</small></button>`).join('')}</div>
+      ${pas('t', 'Travail', t)}${pas('p', 'Pause', p)}
+      <p class="small muted">À la fin du travail, la pause démarre toute seule, puis le travail reprend.</p>
+      <button type="button" class="btn wide" id="mpG">${st.on ? 'Recommencer avec ces durées' : 'Démarrer'}</button>`;
+      $('#mpX').onclick = () => D.close();
+      D.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => { t = +b.dataset.a; p = +b.dataset.b; vue(); });
+      D.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { const k = b.dataset.k, d = +b.dataset.d; if (k === 't') t = borne(t + d * 5, 5, 90); else p = borne(p + d, 1, 30); vue(); $(`[data-k="${k}"][data-d="${d}"]`, D).focus(); });
+      $('#mpG').onclick = () => { Object.assign(st, { t, p, on: true, work: true, left: t * 60 }); lancer(); save(); D.close(); dessin(); };
+    };
+    vue(); if (!D.open) D.showModal();
+  }
+  function tick() {
+    if (!st.on) return;
+    if (st.run && reste() <= 0) { st.work = !st.work; st.left = duree(); st.fin = Date.now() + st.left * 1000; save(); bip(); toast(st.work ? `C'est reparti pour ${st.t} minutes.` : `Bravo ! Pause de ${st.p} minute${st.p > 1 ? 's' : ''}.`, 'info'); return dessin(); }
+    const b = $('#mnt b'); if (b) b.textContent = fmt(reste());
+  }
+  return { panneau, dessin, start() { if (!iv) iv = setInterval(tick, 1000); $('#mntBtn').onclick = panneau; $('#mntP').onclick = (e) => { if (e.target.id === 'mntP') e.target.close(); }; dessin(); } };
 })();
 
 // ---------------------------------------------------------------------
@@ -1804,7 +1823,7 @@ function notFound() { main().innerHTML = `<div class="empty">${mascot(110, 'calm
 // ---------------------------------------------------------------------
 function pageReserve() {
   authShell('Espace réservé aux élèves', `<p>Les cours, fiches, quiz et sujets de DÉCLIC sont réservés aux élèves du lycée.</p>
-  <div class="row-btns"><a class="btn big" href="#connexion">Me connecter</a></div>
+  <div class="row-btns"><a class="btn big" href="#connexion">Me connecter</a><a class="btn ghost big" href="#accueil">Voir les exemples</a></div>
   <p class="small muted">Avec ton identifiant et ton code de l'ENT.</p>`);
 }
 async function pageJouer(arg) {
@@ -1851,7 +1870,7 @@ function route() {
   if (page !== 'chapitre' || (S.guided && arg[0] !== S.guided.id)) { if (page !== 'chapitre') S.guided = null; }
   $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' || page === 'espagnol' ? 'matieres' : page === 'sans-panique' || page === 'apres-bac' || page === 'culture' || page === 'fiches-methode' || page === 'ia' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
   const OPEN = ['accueil', 'connexion', 'inscription', 'mdp-oublie', 'nouveau-mdp', 'qualite', 'sources'];
-  if (RESERVE_ELEVES && !S.user && !OPEN.includes(page)) { pageReserve(); main().focus({ preventScroll: true }); return; }
+  if (RESERVE_ELEVES && !S.user && !OPEN.includes(page) && !ouvertATous(page, arg)) { pageReserve(); main().focus({ preventScroll: true }); return; }
   const need = page === 'chapitre' ? [arg[0]] : page === 'fiche' ? [arg] : page === 'recherche' ? Object.keys(META)
     : page === 'examen' ? (SUBJECTS.find((x) => x.id === arg)?.chapitres || []).map((c) => c.id).filter(Boolean) : [];
   const missing = need.filter((id) => META[id] && !CHAPTERS[id]);
