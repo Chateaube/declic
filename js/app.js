@@ -14,6 +14,7 @@ import { SPECIALITES, EMC_1RE, SGN_CHAMPS } from './dossiers.js';
 import { INTERACTIFS } from './interactifs.js';
 import { LOGICIELS, OUTILS_CHAPITRE, BOITE } from './content/outils.js';
 import { GO } from './content/grand-oral.js';
+import { SCENES as CONSIGNES, svg as csSvg } from './content/consignes.js';
 import { JOURJ, JJ_DATES, JJ_CONSEILS, JJ_ABSENCE, JJ_CALCUL } from './content/jour-j.js';
 import { ETLV } from './content/etlv-stmg.js';
 import { ESP } from './content/espagnol.js';
@@ -573,6 +574,7 @@ function pageJourJ(cl) {
   const ligne = (l) => l.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');
   main().innerHTML = `<section class="page-head"><h1>${icon('target')} Le jour J</h1><p class="lead">Ce qui t'attend à chaque épreuve : durée, déroulé, coefficient, et ce que regarde celui qui te note. Pour les candidats individuels.</p>
     <nav class="jj-tabs noprint" aria-label="Ma classe">${Object.entries(JOURJ).map(([x, v]) => `<a href="#jour-j--${x}" ${x === k ? 'class="on" aria-current="page"' : ''}>${esc(v.nom)}</a>`).join('')}</nav></section>
+  <a class="cs-cta noprint" href="#consignes">${csSvg(CONSIGNES[0])}<span><b>Les consignes en animation ▶</b><span>Deux minutes pour savoir quoi faire, de la veille à la remise de la copie.</span></span></a>
   <section class="card"><h2>${esc(J.nom)} : ${J.total} points de coefficient sur 100</h2>
     <p>${prem ? 'Ces notes sont gardées pour ton bac : un tiers se joue dès cette année.' : 'Les 33 autres ont été passés en fin de 1re.'} ${J.note ? esc(J.note) : ''}</p>
     <div class="jj-bars">${J.ep.map((e, i) => `<a href="#jj-${i}" data-jj="${i}"><span class="jj-n">${esc(e.t)}</span><span class="jj-b"><i style="width:${e.c / 16 * 100}%"></i></span><b>${e.c}</b></a>`).join('')}</div>
@@ -1802,10 +1804,16 @@ async function pageJouer(arg) {
   try { JX = await import('./jeux.js'); } catch (e) { if (location.hash === at) main().innerHTML = '<div class="empty"><p>Les jeux n\'ont pas pu être chargés. Vérifie ta connexion.</p></div>'; return; }
   if (location.hash === at) JX.pageJeux({ S, main: main(), META, SUBJECTS, FILIERES, CHAPTERS, loadChapters, deVoie, toast }, arg);
 }
-let JX = null;
+let JX = null, CS = null;
+async function pageConsignes() {
+  const at = location.hash;
+  try { CS = await import('./consignes.js'); } catch (e) { return notFound(); }
+  if (location.hash === at) CS.pageConsignes(main());
+}
 const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageComptes'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   if (JX) JX.stop();
+  if (CS) CS.stop();
   TIMERS.forEach(clearInterval); TIMERS = []; hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }
   let h = decodeURIComponent(location.hash.slice(1));
   if (/^(access_token|error)=/.test(h)) {
@@ -1855,6 +1863,7 @@ function route() {
   else if (page === 'dossiers') pageDossiers(arg);
   else if (page === 'suivi-eleve') pageEquipe('pageEleve', arg);
   else if (page === 'jeux') pageJouer(arg);
+  else if (page === 'consignes') pageConsignes();
   else if (page === 'philo') pagePhilo(arg);
   else if (page === 'jour-j') pageJourJ(arg);
   else if (page === 'automatismes') pageAutomatismes();
