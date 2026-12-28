@@ -1719,7 +1719,7 @@ function pageEspace() {
         <p class="err" id="perr" role="alert"></p><button class="btn">Enregistrer mon profil</button></form></section>
     <section class="card"><h2>${icon('lock')} Mon compte</h2>
       <p class="small">Tu te connectes avec ton identifiant et ton code de l'<b>ENT</b>. Pour changer ton code, va dans l'ENT ; en cas d'oubli, adresse-toi à la Direction.</p>
-      <p class="small muted">Tes révisions (leçons ouvertes, temps passé, résultats aux quiz et exercices) sont visibles par la Direction, pour t'aider là où tu bloques. Pour les faire effacer, demande à la Direction.</p>
+      <p class="small muted">DÉCLIC est en version bêta. Pour améliorer le site, tes commentaires, tes avis, le temps passé sur chaque page et tes résultats sont enregistrés. Ils sont visibles uniquement par la Direction.</p>
       <hr><button class="btn ghost" id="logout">${icon('logout')} Me déconnecter</button></section>
   </div>`;
   $('#pf').onsubmit = async (e) => {
@@ -1783,7 +1783,7 @@ function pageConnexion() {
     ${pwField('pw', 'Code', 'current-password')}
     <p class="err" id="err" role="alert"></p><button class="btn big wide" id="sub">Me connecter</button>
     <p class="center small muted">Code oublié ? Adresse-toi à la Direction.</p>
-    <p class="center small muted">À savoir : la Direction voit tes révisions, tes résultats et ton temps passé, pour t'aider.</p></form>`);
+    <p class="center small muted">Version bêta : pour améliorer le site, tes commentaires, tes avis, ton temps passé et tes résultats sont visibles uniquement par la Direction.</p></form>`);
   $('#f').onsubmit = async (e) => {
     e.preventDefault(); const email = $('#em').value.trim(), pw = $('#pw').value;
     if (!email) { $('#err').textContent = 'Saisis ton identifiant.'; return; }
