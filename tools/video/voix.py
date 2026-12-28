@@ -1,15 +1,16 @@
 import sherpa_onnx as s,soundfile as sf,numpy as np,json,re,difflib,glob
 from say import sup
-S=[["Examens blancs.","Voici les règles du vrai examen."],
-["Dans ton sac, il te faut :","ton passeport de vie scolaire,","deux stylos,","et une montre simple."],
+S=[["Examens blancs.","Les consignes à connaître."],
+["Dans ton sac, il te faut :","ton passeport de vie scolaire,","une trousse complète, avec deux stylos à bille,","au cas où l'un des deux te lâche,","et une montre simple."],
 ["Sois devant ta salle, trente minutes avant."],
-["Éteins ton téléphone et ta montre connectée.","Range-les dans ton sac.","Dans ta poche, même éteint, c'est une fraude."],
+["Éteins ton téléphone.","Le mode avion ne suffit pas.","Range-le dans ton sac, avec ta montre connectée.","Tous les sacs restent à l'avant de la salle.","Un téléphone dans ta poche, même éteint, c'est une fraude."],
 ["Avant de lire le sujet, remplis l'en-tête.","Ton nom s'écrit ici,","et nulle part ailleurs."],
-["Utilise un stylo bleu foncé ou noir.","Jamais de stylo effaçable.","Une erreur ? Barre d'un seul trait."],
+["Utilise un stylo bille bleu foncé ou noir.","Jamais de stylo effaçable.","Une erreur ? Barre d'un seul trait."],
 ["La calculatrice ? Seulement si le sujet l'autorise.","Le mode examen ? Seulement quand on te le demande."],
-["Tu as fini ? Relis-toi.","On reste dans la salle jusqu'à la fin."],
+["Tu as fini ? Relis-toi.","Le français compte pour au moins deux points, dans chaque matière.","Et avec trop de fautes dans une épreuve rédigée, tu peux ne pas avoir la moyenne."],
+["On reste dans la salle jusqu'à la fin de l'épreuve."],
 ["Pense à numéroter toutes tes pages,","même les annexes."],
-["Remets ta copie, même si elle est blanche.","Puis signe la liste."],
+["Remets ta copie, même si elle est blanche.","Ensuite, signe la feuille d'émargement."],
 ["Un doute ? Lève la main.","Respire, tu es prêt.","Bonne chance à toutes et à tous !"]]
 w=glob.glob('sherpa-onnx-whisper-small/*'); f=lambda a:next(x for x in w if a in x)
 r=s.OfflineRecognizer.from_whisper(encoder=f('encoder.int8'),decoder=f('decoder.int8'),tokens=f('tokens'),language='fr',num_threads=2)

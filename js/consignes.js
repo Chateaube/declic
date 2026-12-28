@@ -6,7 +6,7 @@ let to = null, touche = null;
 // Copie à toucher : chaque ligne explique quoi écrire
 const COPIE = (k) => {
   const [, ex, se, sp, ep] = CLASSES[k], b = (i, l, v) => `<button data-c="${i}"><span>${l}</span><b>${v || '<i>vide</i>'}</b></button>`;
-  return `<div class="cp-p"><button class="cp-m" data-c="10">Ne rien écrire</button><div><div class="cp-h">${b(0, 'Académie', 'LA RÉUNION')}${b(1, 'Session', '2027')}${b(2, 'Examen', ex)}${b(3, 'Série', se)}${b(4, 'Spécialité', sp)}${b(5, 'Repère', '<i>code du sujet</i>')}${b(6, 'Épreuve', ep)}${b(7, 'Nom, prénoms, né(e) le', 'RABE<br>Lina Marie<br>14/03/2009')}${b(8, 'N° de candidat', '0274816')}</div><p class="cp-s">✂ retiré avant la correction</p><button class="cp-b" data-c="9"><span>Deuxième cadre</span><b>${ex}<br>${se}${sp ? '<br>' + sp : ''}<br>${ep}</b><span>Et pas de nom !</span></button></div></div>`;
+  return `<div class="cp-p"><button class="cp-m" data-c="10">Ne rien écrire</button><div><div class="cp-h">${b(0, 'Académie', 'LA RÉUNION')}${b(1, 'Session', '2027')}${b(2, 'Examen', ex)}${b(3, 'Série', se)}${b(4, 'Spécialité', sp)}${b(5, 'Repère', '<i>code du sujet</i>')}${b(6, 'Épreuve', ep)}${b(7, 'Nom, prénoms, né(e) le', 'CHATEAU<br>Lina Marie<br>14/03/2009')}${b(8, 'N° de candidat', '0274816')}</div><p class="cp-s">✂ retiré avant la correction</p><button class="cp-b" data-c="9"><span>Deuxième cadre</span><b>${ex}<br>${se}${sp ? '<br>' + sp : ''}<br>${ep}</b><span>Et pas de nom !</span></button></div></div>`;
 };
 function copie(el, f) {
   let k = { stmg1: 'premieret', stmg: 'tlet', generale: 'tleg' }[f] || 'premieret';
