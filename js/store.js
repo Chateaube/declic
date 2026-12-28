@@ -90,6 +90,14 @@ async function supabaseStore() {
     },
     async getActivites() { if (!user) return []; return q(sb.from('declic_activites').select('id,chapter_id,type,exo,score,total,fini,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false }).limit(500)); },
     async ajouterTemps(items) { if (!user || !items.length) return 0; return q(sb.rpc('declic_temps_ajouter', { p: items })); },
+    // Avis en un clic (declic-avis.sql) : l'élève voit les siens, la Direction des totaux sans les noms
+    async mesAvis() { return user ? q(sb.rpc('declic_avis_moi')) : {}; },
+    async donnerAvis(page, avis) { need(); return q(sb.rpc('declic_avis_donner', { p_page: page, p_avis: avis })); },
+    async avisRecus() {
+      const { data: avis, error } = await sb.rpc('declic_avis_resume');
+      if (error) fail(/PGRST202|could not find|42883/i.test(`${error.code} ${error.message}`) ? 'Les avis ne sont pas encore installés : lance le fichier declic-avis.sql dans Supabase.' : frError(error));
+      return { avis, signalements: await tout('declic_signalements', 'chapter_id,rubrique,message,created_at', 'created_at') };
+    },
     // Direction : tous les élèves, leurs résultats et le temps passé (les règles de la base refusent tout autre compte)
     async suivi() {
       const [eleves, progress, quiz, activites, temps] = await Promise.all([q(sb.rpc('declic_eleves')), tout('declic_progres', 'user_id,chapter_id,rubrique,done_at', 'done_at'),

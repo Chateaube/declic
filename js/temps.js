@@ -17,7 +17,7 @@ export function clePage(hash) {
   if (!p) return 'autre';
   return p[2] ? `${p[1]}:${p[2]}` : p[1];
 }
-const propre = (k) => k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9:_-]/g, '-').slice(0, 120);
+export const propre = (k) => k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9:_-]/g, '-').slice(0, 120);
 const jourMada = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
 
 export function suivreTemps(S) {

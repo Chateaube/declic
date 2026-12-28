@@ -817,3 +817,9 @@ button.mnt-t{border:0;background:none;color:var(--ink);font:inherit;text-align:l
 main:focus,main:focus-visible{outline:none;box-shadow:none}
 @media(min-width:1200px){.ex-g{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:400px){main :not(.tbl)>table{display:block;overflow-x:auto;max-width:100%}}
+/* Avis en un clic */
+.avis{max-width:760px;margin:0 auto 24px;text-align:center}.avis p{margin:0 0 8px}.avis-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}
+.avis-b [aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.avis[hidden],.jeu-on:not(:has(.jx-fin)) .avis{display:none!important}
+.jeu-on:has(.jx-fin) .jx{min-height:0}.jeu-on .avis{margin-top:18px}
+@media(max-width:760px){.avis{margin:0 14px 90px}}

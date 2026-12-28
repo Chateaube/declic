@@ -168,3 +168,4 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Temps passé : `js/temps.js` (envoi), page Direction `#temps` (`js/suivi.js`).
 - Minuteur : bouton du haut, `minuteur` dans `js/app.js`. Méthode en trois parties, Fiches par classe et matière.
 - Ne pas afficher de lien DÉCLIC dans l'ENT pour l'instant.
+- Avis en un clic (28/12/2026) : `js/avis.js` (bloc `#avis` d'index.html, sous les rubriques de chapitre et à la fin des jeux), page Direction `#avis` (`pageAvis` dans `js/suivi.js`, totaux sans les noms), SQL `supabase/declic-avis.sql` à lancer après `ent-declic.sql`. Sans ce SQL, rien ne s'affiche côté élève.

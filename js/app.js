@@ -5,6 +5,7 @@
 // =====================================================================
 import { createStore, RUBRIQUES, filiereDeClasse } from './store.js';
 import { suivreTemps } from './temps.js';
+import { poserAvis } from './avis.js';
 import { deVoie, voieDe, CHAPTERS, META, loadChapters, SUBJECTS, FILIERES, subjectOf } from './content/subjects.js';
 import { SCHEMAS, GAMES } from './widgets.js';
 import { QUALITE, SOURCES_OFFICIELLES } from './content/qualite.js';
@@ -1781,7 +1782,8 @@ function pageConnexion() {
     <label class="field"><span>Identifiant</span><input id="em" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required></label>
     ${pwField('pw', 'Code', 'current-password')}
     <p class="err" id="err" role="alert"></p><button class="btn big wide" id="sub">Me connecter</button>
-    <p class="center small muted">Code oublié ? Adresse-toi à la Direction.</p></form>`);
+    <p class="center small muted">Code oublié ? Adresse-toi à la Direction.</p>
+    <p class="center small muted">À savoir : la Direction voit tes révisions, tes résultats et ton temps passé, pour t'aider.</p></form>`);
   $('#f').onsubmit = async (e) => {
     e.preventDefault(); const email = $('#em').value.trim(), pw = $('#pw').value;
     if (!email) { $('#err').textContent = 'Saisis ton identifiant.'; return; }
@@ -1838,8 +1840,9 @@ async function pageConsignes() {
   try { CS = await import('./consignes.js'); } catch (e) { return notFound(); }
   if (location.hash === at) CS.pageConsignes(main(), S.filiere);
 }
-const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageSuivi'), temps: () => pageEquipe('pageTemps'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageSuivi'), temps: () => pageEquipe('pageTemps'), avis: () => pageEquipe('pageAvis'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
+  setTimeout(() => poserAvis(S, toast), 0);
   if (JX) JX.stop();
   if (CS) CS.stop();
   TIMERS.forEach(clearInterval); TIMERS = []; minuteur.dessin(); hush(); try { if (REC && REC.state !== 'inactive') REC.stop(); } catch (e) { /* rien */ }

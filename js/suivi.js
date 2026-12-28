@@ -2,6 +2,8 @@
 import { esc } from './util.js';
 import { analyser } from './analyse-suivi.js';
 import { PHILO_TITRES } from './content/philo.js';
+import { AVIS } from './avis.js';
+import { HISTOIRES } from './content/histoires.js';
 let data = null, C = null;
 const F = { classe: '', matiere: '', jours: 0 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -21,7 +23,7 @@ async function charger(ctx, force) {
 }
 const an = (o = F) => analyser(data, { ...o, subjectOf: C.subjectOf });
 const demo = () => '';
-const onglets = (x) => `<div class="row-btns noprint sv-tabs"><a class="btn sm ${x === 1 ? '' : 'ghost'}" href="#suivi">Suivi</a><a class="btn sm ${x === 3 ? '' : 'ghost'}" href="#temps">Temps passé</a><a class="btn sm ghost" href="#matieres">Voir les cours</a></div>`;
+const onglets = (x) => `<div class="row-btns noprint sv-tabs"><a class="btn sm ${x === 1 ? '' : 'ghost'}" href="#suivi">Suivi</a><a class="btn sm ${x === 3 ? '' : 'ghost'}" href="#temps">Temps passé</a><a class="btn sm ${x === 4 ? '' : 'ghost'}" href="#avis">Avis</a><a class="btn sm ghost" href="#matieres">Voir les cours</a></div>`;
 
 export async function pageSuivi(ctx) {
   if (!await charger(ctx)) return;
@@ -123,11 +125,13 @@ export async function pageComptes(ctx) {
 const T = { classe: '', jours: 30 };
 const RUB = { cours: 'Cours', fiche: 'Fiche', carte: 'Carte mentale', schema: 'Schéma', quiz: 'Quiz', sujet: 'Sujet type bac', methode: 'Méthode', guide: 'Exercice guidé', essentiel: 'L\'essentiel bac', plus: 'Pour aller plus loin' };
 const PAGES = { accueil: 'Accueil', matieres: 'Liste des matières', jeux: 'Jouer', 'jour-j': 'Le jour J', philo: 'Philosophie', 'fiches-methode': 'Fiches méthode', espagnol: 'Espagnol', etlv: 'ETLV', dossiers: 'Mes fiches d\'examen', recherche: 'Recherche', espace: 'Mon espace', favoris: 'Favoris', culture: 'Culture générale', 'apres-bac': 'Après le bac', 'sans-panique': 'Sans panique', automatismes: 'Automatismes de maths', 'grand-oral': 'Grand oral', outils: 'Logiciels utiles', ia: 'Bien utiliser l\'IA' };
+const JEUX = { jour: 'Le défi du jour', sur: 'Sûr de toi ?', defs: 'Le bon mot', defi: 'Défie un ami', minutes: 'J\'ai un petit moment', calcul: 'Calcul éclair', temps: 'Avant ou après ?', ...Object.fromEntries(HISTOIRES.map((h) => [h.id, h.nom])) };
 export const duree = (s) => { const m = Math.round(s / 60); return m < 1 ? (s > 0 ? '< 1 min' : '0 min') : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; };
 function lirePage(page) {
   const [type, a, b] = page.split(':');
   if (type === 'chapitre') { const m = C.subjectOf(a); return { mat: m?.nom || 'Autre', chap: a, rub: RUB[b] || b }; }
   if (['matiere', 'examen', 'epreuve', 'programme', 'carte'].includes(type)) { const m = C.SUBJECTS?.find((x) => x.id === a); return { mat: m?.nom || a, autre: { matiere: 'Page de la matière', examen: 'Révision d\'examen', epreuve: 'L\'épreuve', programme: 'Programme', carte: 'Carte de la matière' }[type] }; }
+  if (type === 'jeux' && JEUX[a]) return { autre: 'Jeu › ' + JEUX[a] };
   if (type === 'philo') return { mat: 'Philosophie', autre: a ? 'Notion : ' + (PHILO_TITRES[a] || a) : 'Philosophie' };
   if (type === 'espagnol') return { mat: 'Espagnol', autre: 'Espagnol' };
   if (type === 'etlv') return { mat: 'Anglais (ETLV)', autre: 'ETLV' };
@@ -166,5 +170,33 @@ export async function pageTemps(ctx) {
   $('#tc').onchange = (e) => { T.classe = e.target.value; pageTemps(C); };
   $('#tj').onchange = (e) => { T.jours = +e.target.value; pageTemps(C); };
   $('#maj').onclick = async () => { if (await charger(C, true)) pageTemps(C); };
+  $('#imp').onclick = () => window.print();
+}
+
+// ---------------------------------------------------------------------
+// Avis des élèves : ce qui plaît, ce qui est à revoir, les erreurs signalées (sans les noms)
+// ---------------------------------------------------------------------
+const MINI = 3; // en dessous de 3 avis, on ne classe pas encore une page
+export async function pageAvis(ctx) {
+  if (!await charger(ctx)) return;
+  const at = location.hash, tete = `<section class="page-head"><h1>${C.icon('star')} Avis des élèves</h1><p class="lead">Un avis par élève et par page. Les noms ne sont pas affichés.</p></section>${onglets(4)}`;
+  let r; try { r = await C.S.store.avisRecus(); } catch (e) { if (location.hash === at) C.main.innerHTML = `${tete}<section class="card"><p>${esc(e.message)}</p></section>`; return; }
+  if (location.hash !== at) return;
+  const sec = new Map(); (data.temps || []).forEach((t) => sec.set(t.page, [...(sec.get(t.page) || []), t]));
+  const L = r.avis.map((a) => {
+    const p = lirePage(a.page), t = sec.get(a.page) || [], n = AVIS.reduce((s, [k]) => s + a[k], 0), eleves = new Set(t.map((x) => x.user_id)).size;
+    return { ...a, n, part: a.utile / n, nom: p.chap ? `${titre(p.chap)} › ${p.rub}` : p.autre, mat: p.mat || '', href: a.page.startsWith('chapitre:') ? `#chapitre-${a.page.slice(9).replace(':', '--')}` : `#${a.page.replace(':', '--')}`, moyen: eleves ? t.reduce((s, x) => s + x.secondes, 0) / eleves : 0 };
+  });
+  const li = (a) => `<li><div class="sv-bt"><b><a href="${esc(a.href)}">${esc(a.nom)}</a></b><span>${pl(a.n, 'réponse')}</span></div>
+    <p class="small">${AVIS.filter(([k]) => a[k]).map(([k, i, l]) => `${i} ${l} : <b>${a[k]}</b>`).join(' · ')}</p><p class="small muted">${[a.mat && esc(a.mat), a.moyen && `${duree(a.moyen)} en moyenne par élève`].filter(Boolean).join(' · ')}</p></li>`;
+  const bloc = (ic, t, sous, X) => `<section class="card"><h2>${C.icon(ic)} ${t}</h2><p class="small muted">${sous}</p>${X.length ? `<ol class="sv-bl">${X.slice(0, 20).map(li).join('')}</ol>` : '<p class="muted">Rien pour l\'instant.</p>'}</section>`;
+  const sur = L.filter((a) => a.n >= MINI);
+  C.main.innerHTML = `${tete}
+  ${bloc('star', 'Ce qui plaît', `Au moins 6 élèves sur 10 répondent « Utile » (à partir de ${MINI} réponses).`, sur.filter((a) => a.part >= 0.6).sort((a, b) => b.part - a.part || b.n - a.n))}
+  ${bloc('target', 'À revoir', 'Trop long, trop difficile ou ennuyeux pour beaucoup d\'élèves.', sur.filter((a) => a.part < 0.6).sort((a, b) => a.part - b.part || b.n - a.n))}
+  ${bloc('clock', 'Pas encore assez de réponses', `Moins de ${MINI} réponses : trop tôt pour conclure.`, L.filter((a) => a.n < MINI).sort((a, b) => b.n - a.n))}
+  <section class="card"><h2>${C.icon('file')} Erreurs signalées</h2>${r.signalements.length ? `<ol class="sv-bl">${r.signalements.slice(0, 50).map((s) => `<li><div class="sv-bt"><b><a href="#chapitre-${esc(s.chapter_id)}">${esc(titre(s.chapter_id))}</a></b><span>${new Date(s.created_at).toLocaleDateString('fr-FR')}</span></div><p>${esc(s.message)}</p></li>`).join('')}</ol>` : '<p class="muted">Aucune erreur signalée.</p>'}</section>
+  <div class="row-btns noprint"><button class="btn ghost" id="maj">Actualiser</button><button class="btn ghost" id="imp">Imprimer</button></div>`;
+  $('#maj').onclick = async () => { if (await charger(C, true)) pageAvis(C); };
   $('#imp').onclick = () => window.print();
 }
