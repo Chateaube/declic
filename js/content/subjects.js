@@ -28,6 +28,7 @@ export function loadChapters(ids) {
 // pour ne pas casser les comptes déjà créés).
 export const FILIERES = {
   stmg1: { nom: '1re STMG', court: '1re STMG', desc: 'Management, sciences de gestion et numérique, droit, économie' },
+  generale1: { nom: '1re générale', court: '1re générale', desc: 'Mathématiques, EMC, français, langues ; les autres matières arrivent' },
   stmg: { nom: 'Terminale STMG', court: 'Tle STMG', desc: 'Sciences et technologies du management et de la gestion' },
   generale: { nom: 'Terminale générale', court: 'Tle générale', desc: 'Enseignements de spécialité' },
 };
@@ -58,7 +59,10 @@ export const SUBJECTS = [
     auBacTitre: 'Attention, deux écrits en fin de 1re :', auBac: "1) l'épreuve anticipée : 2 heures, coefficient 2, <b>sans calculatrice</b> (6 points d'automatismes, 14 points d'exercices). 2) l'évaluation de l'année des candidats individuels : 2 heures, coefficient 3. Entraîne-toi aussi avec la page Automatismes.", auBacUrl: 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622640N', auBacLien: 'Texte officiel de l\'épreuve anticipée',
     manuel: 'Mathématiques 1re séries technologiques, Hachette Technique, éd. 2025',
     chapitres: L([["Les suites : calculer, dessiner, comparer", "math1-suites"], ["Suites arithmétiques et géométriques", "math1-arith-geo"], ["Les fonctions et le taux de variation", "math1-fonctions"], ["Fonctions du second et du troisième degré", "math1-degre-2-3"], ["La dérivation", "math1-derivation"], ["Tableaux croisés et probabilités conditionnelles", "math1-conditionnelles"], ["Nuages de points et droite d'ajustement", "math1-ajustement"], ["Épreuves répétées et variables aléatoires", "math1-variables-aleatoires"], ["Ensembles et logique : le vocabulaire", "math1-ensembles-logique"]]) },
-  { id: 'emc1', filiere: 'stmg1', nom: 'EMC', couleur: 'menthe', icon: 'scale', manuel: 'Histoire-Géographie-EMC 1re séries technologiques, Hachette Technique, éd. 2025',
+  { id: 'maths1g', filiere: 'generale1', nom: 'Mathématiques (spécialité)', couleur: 'bleu', icon: 'sigma',
+    auBacTitre: 'En fin de 1re :', auBac: "1) l'épreuve anticipée, pour tout le monde : 2 heures, coefficient 2, sans calculatrice (6 points d'automatismes, 14 points d'exercices). 2) si tu arrêtes la spécialité maths : un écrit de 2 heures sur tout le programme de 1re, coefficient 8. Entraîne-toi aussi avec la page Automatismes.", auBacUrl: 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622640N', auBacLien: 'Texte officiel de l\'épreuve anticipée',
+    chapitres: L([["Les suites : générer, étudier, imaginer la suite", "m1g-suites"], ["Suites arithmétiques et géométriques", "m1g-arith-geo"], ["Le second degré : trois formes, un discriminant", "m1g-second-degre"], ["Nombre dérivé et tangente", "m1g-nombre-derive"], ["Fonction dérivée, variations et optimisation", "m1g-derivees-variations"], ["La fonction exponentielle", "m1g-exponentielle"], ["Le cercle trigonométrique", "m1g-trigonometrie"], ["Le produit scalaire", "m1g-produit-scalaire"], ["Géométrie repérée : droites et cercles", "m1g-geometrie-reperee"], ["Probabilités conditionnelles et indépendance", "m1g-conditionnelles"], ["Variables aléatoires : espérance, variance, simulation", "m1g-variables-aleatoires"], ["Raisonner et programmer : logique et listes", "m1g-logique-python"]]) },
+  { id: 'emc1', filiere: 'stmg1', commune: ['stmg1', 'generale1'], voie: { nom: 'Première générale et technologique', court: '1re' }, nom: 'EMC', couleur: 'menthe', icon: 'scale', manuel: 'Histoire-Géographie-EMC 1re séries technologiques, Hachette Technique, éd. 2025',
     livre: ['p. 270', 'p. 272', 'p. 274', 'p. 276', 'axe 2, après la p. 279', 'axe 2, après la p. 279'],
     auBacTitre: 'Pour toi, candidat individuel :', auBac: "en fin de 1re, un écrit d'une heure, noté sur 20 (coefficient 1) : une seule question sur le programme de 1re, sans document. Il faut un exemple, les valeurs en jeu, plusieurs positions et ton avis argumenté.", auBacUrl: 'https://www.education.gouv.fr/bo/2026/Hebdo35/MENE2622365N', auBacLien: 'Texte officiel, septembre 2026',
     fiches: [['consigne', 'Comprendre la consigne']],
@@ -141,4 +145,4 @@ const PHILO = { id: 'philo', nom: 'Philosophie', couleur: 'corail', icon: 'brain
 export const subjectOf = (chapterId) => (String(chapterId).startsWith('philo-') ? PHILO : null) || SUBJECTS.find((s) => s.chapitres.some((c) => c.id === chapterId));
 
 export const deVoie = (s, f) => (s.commune ? s.commune.includes(f) : s.filiere === f);
-export const voieDe = (s) => (s.commune ? { nom: 'Terminale générale et technologique', court: 'Tle' } : FILIERES[s.filiere]);
+export const voieDe = (s) => (s.voie ? s.voie : s.commune ? { nom: 'Terminale générale et technologique', court: 'Tle' } : FILIERES[s.filiere]);

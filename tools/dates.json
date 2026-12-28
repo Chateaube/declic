@@ -858,5 +858,53 @@
  "math1-ensembles-logique": {
   "h": "5e127dd97c46",
   "maj": "2026-12-27"
+ },
+ "m1g-suites": {
+  "h": "ea4a06dee090",
+  "maj": "2026-12-28"
+ },
+ "m1g-arith-geo": {
+  "h": "bcf8c8327ab6",
+  "maj": "2026-12-28"
+ },
+ "m1g-second-degre": {
+  "h": "b5970c29c7df",
+  "maj": "2026-12-28"
+ },
+ "m1g-nombre-derive": {
+  "h": "d74258ec81bc",
+  "maj": "2026-12-28"
+ },
+ "m1g-derivees-variations": {
+  "h": "3aa9c9faaad2",
+  "maj": "2026-12-28"
+ },
+ "m1g-exponentielle": {
+  "h": "25a5becbc2ae",
+  "maj": "2026-12-28"
+ },
+ "m1g-trigonometrie": {
+  "h": "eb6ad214f473",
+  "maj": "2026-12-28"
+ },
+ "m1g-produit-scalaire": {
+  "h": "a56c44ce216f",
+  "maj": "2026-12-28"
+ },
+ "m1g-geometrie-reperee": {
+  "h": "fdb32ce3a341",
+  "maj": "2026-12-28"
+ },
+ "m1g-conditionnelles": {
+  "h": "fe9b3fd09351",
+  "maj": "2026-12-28"
+ },
+ "m1g-variables-aleatoires": {
+  "h": "81451db4e12f",
+  "maj": "2026-12-28"
+ },
+ "m1g-logique-python": {
+  "h": "af320aa9513a",
+  "maj": "2026-12-28"
  }
 }

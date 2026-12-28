@@ -9,7 +9,7 @@
 create table if not exists public.profiles (
   id          uuid primary key references auth.users(id) on delete cascade,
   pseudo      text not null default 'Élève' check (char_length(pseudo) between 1 and 40),
-  filiere     text not null default 'stmg' check (filiere in ('stmg1','stmg','generale')),
+  filiere     text not null default 'stmg' check (filiere in ('stmg1','generale1','stmg','generale')),
   couleur     text not null default 'lavande' check (couleur in ('lavande','corail','menthe','bleu','peche')),
   mode        text not null default 'colore' check (mode in ('colore','sobre')),
   created_at  timestamptz not null default now(),
@@ -103,7 +103,7 @@ create policy "fiches: tout sur les siennes" on public.fiches for all
 -- ---------------------------------------------------------------------
 create table if not exists public.codes_classe (
   code     text primary key check (code = upper(code) and char_length(code) between 4 and 30),
-  filiere  text not null check (filiere in ('stmg1','stmg','generale')),
+  filiere  text not null check (filiere in ('stmg1','generale1','stmg','generale')),
   classe   text not null default '',
   actif    boolean not null default true
 );
@@ -142,7 +142,7 @@ begin
     new.id,
     coalesce(nullif(left(new.raw_user_meta_data->>'pseudo', 40), ''), nullif(left(new.raw_user_meta_data->>'full_name', 40), ''), 'Élève'),
     coalesce(v_filiere,
-      case when new.raw_user_meta_data->>'filiere' in ('stmg1','stmg','generale') then new.raw_user_meta_data->>'filiere' else 'stmg' end)
+      case when new.raw_user_meta_data->>'filiere' in ('stmg1','generale1','stmg','generale') then new.raw_user_meta_data->>'filiere' else 'stmg' end)
   );
   return new;
 end;
@@ -168,7 +168,7 @@ create trigger fiches_touch before update on public.fiches for each row execute 
 -- (sans effet sur une base neuve)
 -- ---------------------------------------------------------------------
 alter table public.profiles drop constraint if exists profiles_filiere_check;
-alter table public.profiles add constraint profiles_filiere_check check (filiere in ('stmg1','stmg','generale'));
+alter table public.profiles add constraint profiles_filiere_check check (filiere in ('stmg1','generale1','stmg','generale'));
 
 
 -- ---------------------------------------------------------------------
@@ -207,7 +207,7 @@ create table if not exists public.invitations (
   email           text primary key check (email = lower(email)),
   nom             text not null default '',
   classe          text not null default '',
-  filiere         text not null default 'generale' check (filiere in ('stmg1','stmg','generale')),
+  filiere         text not null default 'generale' check (filiere in ('stmg1','generale1','stmg','generale')),
   role            text not null default 'eleve' check (role in ('eleve','prof','direction')),
   classes_suivies text[] not null default '{}'
 );
@@ -300,7 +300,7 @@ begin
     raise exception 'inscription_refusee';
   end if;
   insert into public.profiles (id, pseudo, filiere, nom)
-  values (new.id, v_pseudo, case when new.raw_user_meta_data->>'filiere' in ('stmg1','stmg','generale') then new.raw_user_meta_data->>'filiere' else 'stmg' end, v_pseudo);
+  values (new.id, v_pseudo, case when new.raw_user_meta_data->>'filiere' in ('stmg1','generale1','stmg','generale') then new.raw_user_meta_data->>'filiere' else 'stmg' end, v_pseudo);
   return new;
 end; $$;
 

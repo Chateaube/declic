@@ -1275,6 +1275,90 @@ export const META = {
   "file": "maths-1re-techno.js",
   "maj": "2026-12-27"
  },
+ "m1g-suites": {
+  "title": "Les suites : générer, étudier, imaginer la suite",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "maths-1re-g.js",
+  "maj": "2026-12-28"
+ },
+ "m1g-arith-geo": {
+  "title": "Suites arithmétiques et géométriques",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "maths-1re-g.js",
+  "maj": "2026-12-28"
+ },
+ "m1g-second-degre": {
+  "title": "Le second degré : trois formes, un discriminant",
+  "duree": "Environ 2 h",
+  "nq": 7,
+  "file": "maths-1re-g.js",
+  "maj": "2026-12-28"
+ },
+ "m1g-nombre-derive": {
+  "title": "Nombre dérivé et tangente",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "maths-1re-g.js",
+  "maj": "2026-12-28"
+ },
+ "m1g-derivees-variations": {
+  "title": "Fonction dérivée, variations et optimisation",
+  "duree": "Environ 2 h",
+  "nq": 7,
+  "file": "maths-1re-g.js",
+  "maj": "2026-12-28"
+ },
+ "m1g-exponentielle": {
+  "title": "La fonction exponentielle",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "maths-1re-g.js",
+  "maj": "2026-12-28"
+ },
+ "m1g-trigonometrie": {
+  "title": "Le cercle trigonométrique",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "maths-1re-g-2.js",
+  "maj": "2026-12-28"
+ },
+ "m1g-produit-scalaire": {
+  "title": "Le produit scalaire",
+  "duree": "Environ 1 h 45",
+  "nq": 7,
+  "file": "maths-1re-g-2.js",
+  "maj": "2026-12-28"
+ },
+ "m1g-geometrie-reperee": {
+  "title": "Géométrie repérée : droites et cercles",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "maths-1re-g-2.js",
+  "maj": "2026-12-28"
+ },
+ "m1g-conditionnelles": {
+  "title": "Probabilités conditionnelles et indépendance",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "maths-1re-g-2.js",
+  "maj": "2026-12-28"
+ },
+ "m1g-variables-aleatoires": {
+  "title": "Variables aléatoires : espérance, variance, simulation",
+  "duree": "Environ 1 h 45",
+  "nq": 7,
+  "file": "maths-1re-g-2.js",
+  "maj": "2026-12-28"
+ },
+ "m1g-logique-python": {
+  "title": "Raisonner et programmer : logique et listes",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "maths-1re-g-2.js",
+  "maj": "2026-12-28"
+ },
  "emc1-solidarite": {
   "title": "La solidarité, un projet pour la Nation",
   "duree": "Environ 1 h",

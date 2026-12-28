@@ -172,7 +172,7 @@ const CALC = {
     () => { const c = [3, 5, 6][E(0, 2)]; return [`Un son revient ${c * 2} s après avoir touché une falaise (340 m/s). Distance de la falaise ?`, 340 * c, [680 * c, 340 / c, 170 * c], (x) => nf(x) + ' m', 'Aller-retour : on divise la durée par deux']; }],
 };
 function calcul() {
-  const G = CALC[X.S.filiere === 'generale' ? 'sciences' : 'gestion'], B = scene('Calcul éclair', '🧮', GR.calcul, ''); let vies = 3, pts = 0, P = [];
+  const G = CALC[X.S.filiere.startsWith('generale') ? 'sciences' : 'gestion'], B = scene('Calcul éclair', '🧮', GR.calcul, ''); let vies = 3, pts = 0, P = [];
   const pose = () => {
     if (!vies) return fin({ id: 'calcul', ico: '🧮', t: pts > 9 ? 'Calculatrice humaine' : 'Plus de vies', grand: `${pts} bonnes réponses`, p: 'Les nombres changent à chaque partie : impossible d\'apprendre les réponses par cœur, seulement les méthodes.', score: pts, rejouer: calcul });
     if (!P.length) P = mix(G); let q, S; do { q = P[P.length - 1](); S = [...new Set([q[1], ...q[2]].map((v) => Math.round(v * 100) / 100))].filter((v) => v !== 0 || q[1] === 0); } while (S.length < 4); P.pop();
@@ -185,7 +185,7 @@ function calcul() {
 
 // ---------- Ligne du temps ----------
 function temps() {
-  const L = X.S.filiere === 'stmg1' ? DATES.stmg1 : DATES.tle, B = scene('Avant ou après ?', '⏳', GR.temps, ''); const P = mix(L); let pose = [P.pop()], vies = 3, pts = 0;
+  const L = /1$/.test(X.S.filiere) ? DATES.stmg1 : DATES.tle, B = scene('Avant ou après ?', '⏳', GR.temps, ''); const P = mix(L); let pose = [P.pop()], vies = 3, pts = 0;
   const tour = (msg = '') => {
     const c = P[P.length - 1]; if (!vies || !c) return fin({ id: 'temps', ico: '⏳', t: vies ? 'La frise est complète !' : 'Le fil est cassé', grand: `${pts} événements placés`, p: 'Voici ta frise :', score: pts, max: L.length - 1, extra: `<div class="jx-fri fixe">${pose.map((e) => `<p><b>${esc(e[1])}</b>${esc(e[2])}</p>`).join('')}</div>`, rejouer: temps });
     $('#jxI').textContent = '❤️'.repeat(vies);

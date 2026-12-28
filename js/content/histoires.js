@@ -1,7 +1,7 @@
 // Jouer : les histoires à vivre. Personnages, situations et messages inventés (DÉCLIC).
 // etapes : { ou, qui, dit, c: [[choix, effets | 1/0, ce qui se passe]] } ; jauges : [clé, icône, nom, départ]
 // Sans jauges : une seule bonne réponse par étape (1), les autres 0. Avec jauges : une jauge à zéro arrête la partie.
-const T = ['stmg1', 'stmg', 'generale'], G = ['stmg1', 'stmg'];
+const T = ['stmg1', 'generale1', 'stmg', 'generale'], G = ['stmg1', 'stmg'];
 export const HISTOIRES = [
   { id: 'gargote', nom: 'Ma gargote', ico: '🍛', mat: 'Gestion', voies: G, fond: ['#ff7a3d', '#c2185b'], acc: 'Un mois, 200 €, une marmite. Tiens jusqu\'au bout.',
     intro: 'Ta tante te prête 200 € et une marmite. Tu ouvres une petite gargote près du lycée. Si la caisse ou la clientèle tombe à zéro, tu fermes.',
@@ -176,7 +176,7 @@ export const HISTOIRES = [
     fins: [[6, '🏆 Prix du meilleur journal', 'Aucune erreur. Tu as une frise dans la tête.'], [4, '🖋️ Bon rédacteur', 'Un ou deux correctifs demain en page 2. Note les dates ratées.'], [0, '🔥 On réimprime tout', 'Rejoue : à la deuxième partie, les dates commencent à rester.']],
     lien: ['matieres', 'Les chapitres d\'histoire-géo'] },
 
-  { id: 'auteurs', nom: 'Le groupe des écrivains', ico: '🪶', mat: 'Français', voies: ['stmg1'], fond: ['#ad1457', '#4a148c'], acc: 'Ils sont dans le même groupe de discussion. Qui parle ?',
+  { id: 'auteurs', nom: 'Le groupe des écrivains', ico: '🪶', mat: 'Français', voies: ['stmg1', 'generale1'], fond: ['#ad1457', '#4a148c'], acc: 'Ils sont dans le même groupe de discussion. Qui parle ?',
     intro: 'Et si les écrivains avaient un groupe de discussion ? Les noms ont disparu. Devine qui parle. (Messages inventés, mais les détails de leur vie et de leurs livres sont vrais.)',
     etapes: [
       { ou: '08:02', qui: 'Inconnu', dit: 'J\'ai passé une semaine chez les mineurs du Nord, carnet à la main. Et vous, vous décrivez la misère depuis votre fauteuil ?', c: [['Émile Zola', 1, 'Il a enquêté à Anzin avant d\'écrire Germinal (1885). Observer le milieu : c\'est le naturalisme.'], ['Jean Racine', 0, 'Racine écrit des tragédies en vers, au XVIIe siècle, avec des rois et des princesses.'], ['André Breton', 0, 'Le chef des surréalistes préfère raconter ses rêves.']] },
