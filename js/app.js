@@ -259,7 +259,7 @@ function pagePhilo(arg) {
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › Philosophie</nav>
   <section class="page-head"><h1>${icon('brain')} Philosophie</h1><p class="lead">${esc(V.nom)} : ${V.notions} notions, 4 heures, coefficient ${V.coef}. Trois sujets au choix : deux dissertations ou une explication de texte.</p></section>
   <section class="card ph-alerte"><h2>⚠️ Nouveau au bac 2027 : la langue peut te coûter la moyenne</h2><p>Une copie dont l'orthographe, la syntaxe, l'organisation et le vocabulaire sont défaillants <b>ne peut pas obtenir la moyenne</b>, même si les idées sont bonnes. Garde 20 minutes pour relire.</p>
-    <details><summary><b>Ma liste de relecture</b></summary><ul>${RELECTURE.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details><p class="small"><a href="${V.url}" target="_blank" rel="noopener">Texte officiel (BO spécial n° 4 du 17 septembre 2026) ↗</a></p></section>
+    <details><summary><b>Ma liste de relecture</b></summary><ul>${RELECTURE.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details></section>
   <section class="card"><h2>${icon('compass')} M'entraîner pas à pas</h2><p class="small muted">Tu construis un vrai sujet de bac, étape par étape, avec des indices et un modèle.</p>
     ${(tech ? ['philo-debattre', 'philo-durkheim', 'philo-heureux'] : ['philo-heureux', 'philo-durkheim', 'philo-debattre']).map((id) => `<a class="sv-e" href="#philo--${id}"><span><b>${esc(GUIDES_PHILO[id][0].titre)}</b><span class="small muted">${esc(GUIDES_PHILO[id][0].source)} · 30 min</span></span>${icon('arrow')}</a>`).join('')}</section>
   <section class="card"><h2>${icon('pen')} Réussir la dissertation</h2>${steps(PH_METHODE.dissertation)}<h3>Les 5 étapes de l'introduction</h3><p>${PH_METHODE.intro.map(([a, b], i) => `<b>${i + 1}. ${esc(a)}</b> : ${esc(b)}`).join('<br>')}</p><h3>À éviter</h3><ul>${PH_METHODE.eviter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
@@ -311,7 +311,7 @@ function pageEpreuve(id) {
   const s = SUBJECTS.find((x) => x.id === id); if (!s || !(s.source || s.methodeEcrit)) return notFound();
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › <a href="#matiere-${s.id}">${esc(s.nom)}</a> › L'épreuve</nav>
   <section class="page-head"><h1>${icon('pen')} ${esc(s.nom)} : l'épreuve</h1></section>
-  ${s.source ? `<div class="card pg-lien" style="margin-top:12px"><p class="small" style="margin:0"><b>Le bac pour toi :</b> ${esc(s.source.epreuve)}</p><p class="small" style="margin:6px 0 0"><a href="${esc(s.source.url)}" target="_blank" rel="noopener">${esc(s.source.titre)} ↗</a></p></div>` : ''}
+  ${s.source ? `<div class="card pg-lien" style="margin-top:12px"><p class="small" style="margin:0"><b>Le bac pour toi :</b> ${esc(s.source.epreuve)}</p></div>` : ''}
   ${s.sujetsBac ? `<section class="pg-sb" style="margin-top:12px"><h2>${icon('target')} Les sujets du bac ${Math.max(...s.sujetsBac.map((x) => x.annee))}</h2>${s.sujetsBac.map((x) => sujetBacCard(s, x, true)).join('')}</section>` : ''}
   ${s.methodeEcrit ? `<section class="card pg-ecrit" style="margin-top:12px"><h2>${icon('target')} Réussir l'écrit de 3 h 30</h2><div class="pg-ecrit-g">${s.methodeEcrit.map((b) => `<div><h3>${esc(b.t)}</h3><ol>${b.etapes.map((e) => `<li>${esc(e)}</li>`).join('')}</ol></div>`).join('')}</div></section>` : ''}
   ${s.argumenter ? argumenterBlock(s.argumenter) : ''}
@@ -324,13 +324,13 @@ function pageMatiere(id) {
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › ${esc(s.nom)}</nav>
   <section class="subj-head" style="--c:${subjColor(s)}"><span class="sicon big">${icon(s.icon)}</span><div><span class="pill">${voieDe(s).nom}</span><h1>${esc(s.nom)}</h1>${majMatiere(s) ? `<p class="small maj">Mis à jour le ${frDate(majMatiere(s))} · session 2027</p>` : ''}</div></section>
   <div class="row-btns" style="margin:12px 0">${s.chapitres.some((c) => c.id && META[c.id]?.nq) ? `<a class="btn" href="#examen-${s.id}">${icon('target')} Examen blanc chronométré</a>` : ''}${s.chapitres.some((c) => c.prog?.liens) ? `<a class="btn ghost" href="#carte-${s.id}">${icon('compass')} Carte des liens entre chapitres</a>` : ''}${s.filiere.startsWith('stmg') && !s.id.startsWith('hg') && !s.id.startsWith('emc') ? `<a class="btn ghost" href="#etlv">${icon('compass')} ETLV : la gestion en anglais</a>` : ''}${s.source || s.methodeEcrit ? `<a class="btn ghost" href="#epreuve-${s.id}">${icon('pen')} L'épreuve : méthode et sujets</a>` : ''}</div>
-  ${s.auBac ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>${esc(s.auBacTitre || 'Au bac 2027 :')}</b> ${esc(s.auBac)}</p><p class="small" style="margin:6px 0 0"><a href="${s.auBacUrl}" target="_blank" rel="noopener">${esc(s.auBacLien || 'Texte officiel du 29 octobre 2026')} ↗</a>${s.auBacLien ? '' : ' · <a href="#grand-oral">Grand oral</a>'}</p></div>` : ''}
+  ${s.auBac ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>${esc(s.auBacTitre || 'Au bac 2027 :')}</b> ${esc(s.auBac)}</p></div>` : ''}
   ${s.fiches ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>Les bases à avoir :</b> ${s.fiches.map(([k, t]) => `<a href="#fiches-methode--${k}">${esc(t)}</a>`).join(' · ')}</p></div>` : ''}
   ${errataBlock(s.id)}
   <ol class="chap-list">${s.chapitres.map((c, i) => c.id ? `<li><a href="#chapitre-${c.id}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${s.livre ? `Livre : ${esc(s.livre[i])}` : `${RUBRIQUES.length} rubriques`} · ${esc(META[c.id].duree)}</span></span>${chapPct(c.id) ? '<span class="vu">Déjà vu</span>' : ''}</a></li>`
     : c.prog ? `<li><a href="#programme-${s.id}-${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${esc(c.prog.partie)}${c.prog.page ? ` · manuel p. ${c.prog.page}` : ''} · ${c.id ? 'chapitre complet' : 'programme et « Je sais… »'}</span></span>${ring(progPct(s.id, i + 1, c.prog), 46)}</a></li>`
     : `<li class="soon"><span><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">Bientôt disponible</span></span></span></li>`).join('')}</ol>
-  <p class="muted small">${s.manuel ? `Chapitres dans l'ordre de ton manuel : ${esc(s.manuel)}. ` : ''}${s.manuelNote ? `Ton manuel : ${esc(s.manuelNote)}. Les leçons suivent l'ordre du programme officiel. ` : ''}${s.manuelUrl ? `<a href="${s.manuelUrl}" target="_blank" rel="noopener">📘 Ouvrir ton manuel numérique ↗</a>` : ''}</p>`;
+  ${s.manuelUrl ? `<p><a class="btn ghost" href="${s.manuelUrl}" target="_blank" rel="noopener">📘 Ouvrir ton manuel numérique</a></p>` : ''}`;
 }
 
 
@@ -516,8 +516,7 @@ function pageEtlv(open) {
     <div class="go-build">${ETLV.presenter.map(([k, t, h, ph]) => `<label class="field"><span><b lang="en">${esc(t)}</b> · <span class="small muted">${esc(h)}</span></span><textarea lang="en" data-ep="${k}" rows="2" placeholder="${esc(ph)}">${esc(pr[k] || '')}</textarea></label>`).join('')}</div>
     <h3>Conseils pour le jour J</h3><ul>${ETLV.conseils.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
   <section class="card" style="margin-top:12px"><h2>Phrases utiles</h2><div class="etlv-ph">${ETLV.phrases.map((g) => `<div><h3>${esc(g.t)}</h3><ul lang="en">${g.l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>
-  <section class="card" style="margin-top:12px"><h2>Méthode : comprendre et écrire en anglais</h2><div class="etlv-ph">${ETLV.methode.map((g) => `<div><h3>${esc(g.t)}</h3><ol>${g.l.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div></section>
-  <p class="small muted">Sources : ${ETLV.sources.map(([t, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t)).join(' · ')}</p>`;
+  <section class="card" style="margin-top:12px"><h2>Méthode : comprendre et écrire en anglais</h2><div class="etlv-ph">${ETLV.methode.map((g) => `<div><h3>${esc(g.t)}</h3><ol>${g.l.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div></section>`;
   $$('[data-an]').forEach((b) => b.onclick = () => { lsSet('etlv-annee', b.dataset.an); pageEtlv(); });
   $$('[data-en]').forEach((b) => b.onclick = (e) => { e.preventDefault(); speakEn(b.dataset.en); });
   if (om) setTimeout(() => $('#ax-' + om[1] + '-' + om[2])?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
@@ -543,8 +542,7 @@ function pageEspagnol(open) {
   <section class="card" style="margin-top:12px"><h2>${icon('book')} Les leçons, axe par axe</h2><div class="etlv-axes">${ESP.annees[an].map(axe).join('')}</div></section>
   <section class="card" style="margin-top:12px"><h2>${icon('pen')} La grammaire qui rapporte</h2>${ESP.gram.map(([t, r, x, q, c]) => `<details class="etlv-mod"><summary><b>${esc(t)}</b></summary><p>${esc(r)}</p><p lang="es"><i>${esc(x)}</i> ${sp(x)}</p><p><b>À toi :</b> ${esc(q)}</p><details><summary class="small">Voir la réponse</summary><p>${esc(c)}</p></details></details>`).join('')}</section>
   <section class="card" style="margin-top:12px"><h2>Phrases utiles</h2><div class="etlv-ph">${ESP.phrases.map(([t, l]) => `<div><h3>${esc(t)}</h3><ul lang="es">${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>
-  <section class="card" style="margin-top:12px"><h2>⚠️ Les pièges classiques</h2><ul>${ESP.pieges.map(([a, b]) => `<li><b>${esc(a)}</b> : ${esc(b)}</li>`).join('')}</ul></section>
-  <p class="small muted">${esc(ESP.manuels)}</p><p class="small muted">Pas encore relu par un enseignant. Sources : ${ESP.sources.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</p>`;
+  <section class="card" style="margin-top:12px"><h2>⚠️ Les pièges classiques</h2><ul>${ESP.pieges.map(([a, b]) => `<li><b>${esc(a)}</b> : ${esc(b)}</li>`).join('')}</ul></section>`;
   $$('[data-esa]').forEach((b) => b.onclick = () => { lsSet('esp-annee', b.dataset.esa); pageEspagnol(); });
   $$('[data-es]').forEach((b) => b.onclick = (e) => { e.preventDefault(); speakEn(b.dataset.es, 'es', 'es-ES'); });
   const k = 'esp-textes-' + (S.user?.id || 'anon'), D = lsGet(k, {}) || {};
@@ -635,7 +633,7 @@ const majSite = () => majMax(Object.keys(META));
 function qualiteBlock(id) {
   const Q = { ...QUALITE.default, ...QUALITE[id], ...(META[id]?.maj ? { maj: META[id].maj } : {}) };
   return `<section class="qual small">
-    <span>${Q.relu ? `${icon('check')} Relu par ${esc(Q.relu.par)} le ${frDate(Q.relu.le)}` : 'Pas encore relu par un enseignant'} · mis à jour le ${frDate(Q.maj)} · <a href="#qualite">en savoir plus</a></span>
+    <span>${Q.relu ? `${icon('check')} Relu par ${esc(Q.relu.par)} le ${frDate(Q.relu.le)}` : ''}${Q.relu ? ' · m' : 'M'}is à jour le ${frDate(Q.maj)}</span>
     <details class="qual-rep"><summary>${icon('target')} Signaler une erreur</summary>
       <form id="repf" novalidate><label class="field"><span>Où ?</span><input id="repw" maxlength="120" placeholder="Ex. : Quiz, question 3"></label>
       <label class="field"><span>Qu'est-ce qui ne va pas ?</span><textarea id="repm" maxlength="2000" rows="3" placeholder="L'erreur et, si tu peux, la bonne réponse."></textarea></label>
@@ -649,14 +647,6 @@ function errataBlock(sid) {
     <ul>${e.faux.map(([o, l, j]) => `<li><b>${esc(o)}</b><br><span class="muted">Le livre :</span> ${esc(l)}<br><span class="er-ok">À retenir :</span> ${esc(j)}</li>`).join('')}</ul>
     ${e.depuis ? `<p style="margin:0 0 4px"><b>Ce qui a changé depuis l'impression</b></p><ul>${e.depuis.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     <p class="small muted">Ton livre reste utile : même un bon manuel contient des coquilles, et l'actualité avance plus vite que lui. Tu en trouves une autre ? Signale-la en bas d'un chapitre.</p></details>`;
-}
-// Sources de la leçon : seulement ce qui a vraiment servi
-function origineBlock(c) {
-  const o = origine(c), li = (t, l) => (l?.length ? `<li><b>${t}</b> ${l.map(esc).join(' ; ')}</li>` : '');
-  return `<section class="card orig noprint"><h2>${icon('book')} Les sources de cette leçon</h2><p class="orig-b">${esc(o.badge)}</p><ul>
-    ${li('Programme :', o.prog && [o.prog])}${li('Cours :', o.profs)}${li('Livres :', o.livres)}${li('Autres sources :', o.autres)}${li('Plan :', o.plan && [o.plan])}</ul>
-    ${ERRATA[subjectOf(c.id).id] ? `<p class="small"><a href="#matiere-${subjectOf(c.id).id}">⚠️ Voir ce qui est à corriger dans ton livre</a></p>` : ''}
-    <p class="small muted">Le texte et les exemples sont propres à DÉCLIC. Une erreur reste possible : si ton livre ou ton professeur dit autre chose, pose la question et signale-le ci-dessous. <a href="#qualite">Notre méthode</a></p></section>`;
 }
 function bindQualite(id, tab) {
   const f = $('#repf'); if (!f) return;
@@ -674,16 +664,24 @@ function bindQualite(id, tab) {
 function pageQualite() {
   main().innerHTML = `<section class="page-head"><h1>${icon('check')} À propos de DÉCLIC</h1><p class="lead">Un site de révision du bac pour les lycéens${AUTEUR ? `, créé par ${esc(AUTEUR)}` : ''}. Il est indépendant : ce n'est pas un service du ministère de l'Éducation nationale.</p><p class="small muted">Dernière mise à jour du site : ${frDate(majSite())} · Contenus prévus pour la session 2027 du bac</p></section>
   <div class="grid2">
-    <section class="card"><h2>Notre méthode</h2><p>Chaque leçon part du programme officiel et des règles de l'examen. Quand nous avons un manuel ou un livre de révision, nous comparons. Tout est écrit avec nos mots et nos exemples : rien n'est recopié.</p><p>Les leçons, fiches et exercices sont préparés avec l'aide d'outils automatiques, puis vérifiés et corrigés. Cela ne veut pas dire que chaque leçon a été validée par un professeur : quand c'est le cas, c'est écrit en bas de la leçon.</p></section>
-    <section class="card"><h2>Nos sources</h2><p>Bulletin officiel, Éduscol, Légifrance, Insee, Banque de France, ONU, et des livres cités avec leur éditeur, leur année et leurs pages. En bas de chaque leçon, tu trouves celles qui ont vraiment servi.</p><p>Une loi ou un chiffre peut changer. Chaque matière et chaque leçon portent donc la date de leur dernière modification.</p><p><a href="#sources">Voir la liste des sources ›</a></p></section>
+    <section class="card"><h2>Notre méthode</h2><p>Chaque leçon part du programme officiel et des règles de l'examen. Quand nous avons un manuel ou un livre de révision, nous comparons. Tout est écrit avec nos mots et nos exemples : rien n'est recopié.</p><p>Les leçons, fiches et exercices sont préparés avec l'aide d'outils automatiques, puis vérifiés et corrigés. Cela ne veut pas dire que chaque leçon a été validée par un professeur : quand c'est le cas, c'est écrit en bas de la leçon. Les corrigés sont des propositions, pas la seule réponse possible.</p></section>
+    <section class="card"><h2>Nos sources</h2><p>Bulletin officiel, Éduscol, Légifrance, Insee, Banque de France, ONU, et des livres cités avec leur éditeur, leur année et leurs pages. La page « Sources » les liste, matière par matière.</p><p>Une loi ou un chiffre peut changer. Chaque matière et chaque leçon portent donc la date de leur dernière modification.</p><p><a href="#sources">Voir la liste des sources ›</a></p></section>
     <section class="card"><h2>Ton livre et le site</h2><p>Quand ton manuel contient une erreur ou une information dépassée, la page de la matière te le dit, avec le numéro de page et ce qu'il faut retenir.</p></section>
     <section class="card"><h2>Signaler une erreur</h2><p>Une erreur reste possible. En bas de chaque leçon, touche « Signaler une erreur », puis indique l'endroit et ce qui ne va pas. Nous corrigeons et nous changeons la date de mise à jour.</p></section>
   </div>`;
 }
 function pageSources() {
-  main().innerHTML = `<section class="page-head"><h1>${icon('file')} Sources officielles</h1><p class="lead">Les textes officiels et les livres sur lesquels DÉCLIC s'appuie. Les sources propres à un chapitre sont dans sa rubrique « Ressources ».</p></section>
+  main().innerHTML = `<section class="page-head"><h1>${icon('file')} Sources officielles</h1><p class="lead">Les textes officiels et les livres sur lesquels DÉCLIC s'appuie.</p></section>
   ${SOURCES_OFFICIELLES.map((g) => `<section class="card" style="margin-bottom:12px"><h2>${esc(g.groupe)}</h2><ul>${g.items.map(([t, u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t)}</li>`).join('')}</ul></section>`).join('')}
-  <p class="small muted">Dates de l'examen : à Madagascar, les écrits de spécialité de la session 2027 ont lieu les 9, 10 et 11 juin 2027. Seule ta convocation fait foi.</p>`;
+  <section class="card" style="margin-bottom:12px"><h2>Examen, langues et orientation</h2><ul>${[...new Map([...SUBJECTS.flatMap((x) => [x.source && [x.source.titre, x.source.url], x.auBacUrl && [x.auBacLien || 'Épreuves du bac 2027 : texte officiel du 29 octobre 2026', x.auBacUrl]]), ['Philosophie : BO spécial n° 4 du 17 septembre 2026', EPREUVE.generale.url], ...ETLV.sources, ...ESP.sources, ...AB_SOURCES].filter(Boolean).map((x) => [x[1] || x[0], x])).values()].map(([t, u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t)}</li>`).join('')}</ul></section>
+  <section class="card"><h2>Par matière</h2><p class="small muted">Ce qui a servi à écrire les leçons.</p>${Object.entries(FILIERES).map(([k, f]) => SUBJECTS.filter((x) => (x.commune ? x.commune[0] : x.filiere) === k).map((x) => `<details class="ph-n" data-src="${x.id}"><summary><b>${esc(x.nom)}</b><span>${esc(voieDe(x).nom || f.nom)}</span></summary><div></div></details>`).join('')).join('')}</section>`;
+  $$('[data-src]').forEach((d) => d.addEventListener('toggle', async () => {
+    const box = d.lastElementChild; if (!d.open || box.textContent) return; box.innerHTML = '<p class="muted">Chargement…</p>';
+    const ids = SUBJECTS.find((x) => x.id === d.dataset.src).chapitres.map((c) => c.id).filter((id) => id && META[id]);
+    try { await loadChapters(ids.filter((id) => !CHAPTERS[id])); } catch (e) { box.innerHTML = '<p>La liste n\'a pas pu être chargée. Vérifie ta connexion.</p>'; return; }
+    const L = new Set(); ids.forEach((id) => { const c = CHAPTERS[id], o = origine(c); [o.prog, ...(o.profs || []), ...(o.livres || []), ...(o.autres || []), o.plan, c.livreLigne && `${c.livreLigne[0]}, en ligne`, ...(c.ressources || []).filter((r) => !/^Vidéo/.test(r[0])).map((r) => r[0])].filter(Boolean).forEach((t) => L.add(String(t).replace(/, ton livre/g, ', manuel des élèves'))); });
+    box.innerHTML = `<ul>${[...L].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  }));
 }
 
 // Carte des liens entre chapitres d'une matière
@@ -750,7 +748,7 @@ function pageChapter(id, tab) {
   <section id="panel" class="panel"></section>
   <nav class="next-bar" aria-label="Suite">${prev ? `<a class="btn ghost" href="#chapitre-${id}--${prev}">← ${RUB[prev][0]}</a>` : '<span></span>'}
     ${nxt ? `<a class="btn" href="#chapitre-${id}--${nxt}">${RUB[nxt][0]} →</a>` : nc ? `<a class="btn" href="#chapitre-${nc.id}">Chapitre suivant : ${esc(nc.t)} →</a>` : `<a class="btn" href="#matiere-${s.id}">Retour aux chapitres →</a>`}</nav>
-  ${tab === 'cours' || tab === 'fiche' || tab === 'essentiel' ? origineBlock(c) : ''}${qualiteBlock(id)}`;
+  ${qualiteBlock(id)}`;
   refreshProgressUI(id);
   $('#favBtn').onclick = () => toggleFav(id);
   ({ essentiel: rEssentiel, guide: rGuide, cours: rCours, fiche: rFiche, carte: rCarte, schema: rSchema, quiz: rQuiz, oral: rOral, videos: rVideos, bac: rBac, methode: rMethode, plus: rPlus })[tab](c, $('#panel'));
@@ -806,7 +804,7 @@ function rGuide(c, el, k = 0) {
   el.innerHTML = `<div class="gd">
   ${all.length > 1 ? `<div class="row-btns">${all.map((g, i) => `<button class="btn small ${i === k ? '' : 'ghost'}" data-ex="${i}">Exercice ${i + 1}</button>`).join('')}</div>` : ''}
   <section class="card"><h2>${esc(G.titre)}</h2><p class="small muted">⏱ ${G.duree} min · ${G.points} points${G.philo || G.redige ? ' d\'entraînement' : ' (comme au bac)'} · meilleur score : <b id="gdBest">${meil >= 0 ? String(meil).replace('.', ',') : '—'}</b></p>
-  ${G.source ? `<p class="small muted">${esc(G.source)}. Correction rédigée pour DÉCLIC : une proposition, pas la seule réponse possible.</p>` : ''}${G.enonce}<p class="small"><b>Notions en jeu :</b> ${G.notions.map(esc).join(' · ')}</p>
+  ${G.source ? `<p class="small muted">${esc(G.source)}</p>` : ''}${G.enonce}<p class="small"><b>Notions en jeu :</b> ${G.notions.map(esc).join(' · ')}</p>
   <p class="small">Mode d'emploi : ${(G.philo || G.redige) && G.questions.some((q) => q.verif.o) ? 'écris d\'abord ta réponse au brouillon, puis choisis ou tape ton résultat.' : 'cherche chaque question sur ton brouillon, tape ton résultat.'} Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. ${G.questions.some((q) => q.verif.o) ? 'Dans les questions à choix, une mauvaise réponse coûte aussi des points. ' : ''}Puis compare ta rédaction avec le modèle.</p>
   <div class="row-btns"><button class="btn" id="gdGo">▶ Lancer le chrono</button><span id="gdChrono" class="pill">0:00</span><span class="pill">Score : <b id="gdScore">0</b> / ${G.points}</span></div></section>
   ${G.questions.map((q, i) => `<section class="card gd-q" data-i="${i}"><h3>Question ${i + 1} <small class="muted">· ${q.points} pt · ≈ ${q.temps} min</small></h3><p>${q.q}</p>
@@ -870,7 +868,7 @@ function rCours(c, el) {
 
 function ficheOpts(c) {
   const s = subjectOf(c.id), num = s.chapitres.findIndex((x) => x.id === c.id) + 1;
-  return { matiere: s.nom, niveau: voieDe(s).nom, num, source: `Sources : ${origine(c).badge.replace('cours du professeur', 'cours').replace('ton livre', 'manuel').replace(/(autres )?livres de révision/, 'révision').replace(/programme officiel/i, 'programme')}`, maths: s.id === 'maths' || s.id === 'mathst' };
+  return { matiere: s.nom, niveau: voieDe(s).nom, num, maths: s.id === 'maths' || s.id === 'mathst' };
 }
 function rFiche(c, el) {
   const F = c.fiche;
@@ -1293,10 +1291,9 @@ function rVideos(c, el) {
   <div class="chaines">${(CHAINES_MAT[s.id] || CHAINES_MAT._).map((k) => { const [n, h, d, l] = CHAINES[k]; return `<div class="chaine"><b>${esc(n)}</b>${l === 'en' ? ' <span class="pill small">🇬🇧 en anglais, sous-titres anglais</span>' : ''}<p class="small">${esc(d)}</p><div class="row-btns"><a class="btn small" href="https://www.youtube.com/${h}/search?query=${encodeURIComponent(strip(c.title))}" target="_blank" rel="noopener">Chercher ce chapitre ↗</a><a class="btn ghost small" href="https://www.youtube.com/${h}" target="_blank" rel="noopener">La chaîne ↗</a></div></div>`; }).join('')}</div>
   ${(CHAINES_MAT[s.id] || CHAINES_MAT._).some((k) => CHAINES[k][3] === 'en') ? '<p class="small">💡 Les vidéos en anglais avec sous-titres anglais : un excellent entraînement pour l\'épreuve d\'anglais, en plus de la matière !</p>' : ''}
   <h3>Bien choisir une vidéo</h3><ul><li>Elle vient d'une source fiable (Lumni, un professeur, un organisme scientifique) et elle est récente : pour le Grand oral, depuis 2023.</li><li>Elle est faite pour ta classe et ta filière.</li><li>Elle utilise le même vocabulaire que ta fiche.</li><li>Elle dure moins de 15 minutes : regarde-la, puis fais le quiz pour vérifier.</li></ul>
-  ${(() => { const man = c.ressources.filter((r) => !r[1] && /^(Planète SVT|Barbazo)/.test(r[0])), web = c.ressources.filter((r) => r[1]), src = c.ressources.filter((r) => !r[1] && !/^(Planète SVT|Barbazo)/.test(r[0]));
+  ${(() => { const man = c.ressources.filter((r) => !r[1] && /^(Planète SVT|Barbazo)/.test(r[0])), web = c.ressources.filter((r) => r[1] && LIENS_UTILES.test(new URL(r[1]).hostname));
     return `${man.length ? `<h3>Dans ton manuel</h3><ul>${man.map((r) => `<li>${esc(r[0])}</li>`).join('')}</ul>` : ''}
-    ${web.length ? `<h3>En ligne</h3><ul>${web.map((r) => `<li><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])} ↗</a></li>`).join('')}</ul>` : ''}
-    ${src.length ? `<details class="small muted"><summary>Sources de ce chapitre</summary><ul>${src.map((r) => `<li>${esc(r[0])}</li>`).join('')}</ul></details>` : ''}`; })()}</div>`;
+    ${web.length ? `<h3>En ligne</h3><ul>${web.map((r) => `<li><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])} ↗</a></li>`).join('')}</ul>` : ''}`; })()}</div>`;
 }
 
 function rBac(c, el) {
@@ -1403,8 +1400,7 @@ function pageApresBac() {
   <section class="card"><h2>${icon('pen')} Écrire ma lettre de motivation</h2><p>Certaines formations la demandent. Tu as <b>1 500 caractères</b> au maximum dans la plupart des cas : quatre petits paragraphes suffisent. N'écris ni ton nom ni ton prénom.</p>
     ${AB_LETTRE.map(([id, t, h, ph]) => `<label class="field"><span><b>${esc(t)}</b><br><span class="small muted">${esc(h)}</span></span><textarea rows="3" data-l="${id}" maxlength="900" placeholder="${esc(ph)}">${esc(D.l[id] || '')}</textarea></label>`).join('')}
     <p><b id="abN">0</b> / 1 500 caractères</p><div id="abA" aria-live="polite"></div><button class="btn" id="abK">Copier ma lettre</button>
-    <p class="small muted">Une lettre par formation : change au moins le premier paragraphe. Fais-la relire par quelqu'un, mais garde tes mots. Le brouillon reste sur cet appareil.</p></section>
-  <p class="small muted">Sources vérifiées en décembre 2026 : ${AB_SOURCES.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</p>`;
+    <p class="small muted">Une lettre par formation : change au moins le premier paragraphe. Fais-la relire par quelqu'un, mais garde tes mots. Le brouillon reste sur cet appareil.</p></section>`;
   $$('[data-c]').forEach((b) => b.onclick = () => { $$('[data-c]').forEach((x) => { x.classList.toggle('ghost', x !== b); x.setAttribute('aria-pressed', x === b); }); $('#abR').innerHTML = `<ol>${AB_CAS.find((x) => x[0] === b.dataset.c)[2].map((t) => `<li>${esc(t)}</li>`).join('')}</ol>`; });
   $$('[data-d]').forEach((b) => b.onchange = () => { D.c[b.dataset.d] = b.checked; save(); });
   const txt = () => AB_LETTRE.map(([id]) => (D.l[id] || '').trim()).filter(Boolean).join('\n\n');
@@ -1473,8 +1469,7 @@ function pageMethode(versFiches) {
   <section class="sec" id="meF"><h2>2. Répondre à l'examen</h2><p class="muted">Dans chaque fiche : une copie faible, une copie solide, et pourquoi.</p><div id="meL"></div></section>
   <section class="sec"><h2>3. Pour aller plus loin</h2><div class="li">${ligne('#sans-panique', 'Le bac sans panique', 'Les idées reçues sur le bac, puis ton objectif.')}${ligne('#apres-bac', 'Après le bac', 'Parcoursup 2027 et les démarches depuis Madagascar.')}${ligne('#ia', 'Réviser avec l\'IA sans se faire avoir', 'Ce qui aide et ce qui piège.')}${ligne('#culture', 'Ouvrir les yeux', 'Une curiosité par semaine et ton carnet d\'actualité.')}</div></section>`;
   const liste = () => {
-    $('#meL').innerHTML = `${pastilles(gs.map((k) => [k, k === 'gestion' && S.filiere.startsWith('generale') ? 'Chiffres et documents' : FM_COURT[k]]), g, 'g')}<div class="li">${FM.filter((x) => x.g === g).map((x) => ligne(`#fiches-methode--${x.id}`, esc(x.t), esc(x.but), x.voie ? esc(x.voie) : '')).join('')}</div>
-    ${g === 'francais' ? '<p class="small muted">Règles des épreuves anticipées passées en juin 2027. <a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622658N" target="_blank" rel="noopener">Texte officiel ↗</a></p>' : g === 'anglais' ? '<p class="small muted">Évaluation des candidats individuels, session 2027 (année de terminale ou fin de cycle). <a href="https://www.education.gouv.fr/bo/2026/Hebdo30/MENE2618195N" target="_blank" rel="noopener">Texte officiel ↗</a></p>' : ''}`;
+    $('#meL').innerHTML = `${pastilles(gs.map((k) => [k, k === 'gestion' && S.filiere.startsWith('generale') ? 'Chiffres et documents' : FM_COURT[k]]), g, 'g')}<div class="li">${FM.filter((x) => x.g === g).map((x) => ligne(`#fiches-methode--${x.id}`, esc(x.t), esc(x.but), x.voie ? esc(x.voie) : '')).join('')}</div>`;
     $$('[data-g]').forEach((b) => b.onclick = () => { g = b.dataset.g; lsSet('fm-groupe', g); liste(); $(`[data-g="${g}"]`).focus({ preventScroll: true }); });
   };
   liste();

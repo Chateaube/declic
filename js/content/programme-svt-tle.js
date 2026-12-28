@@ -333,7 +333,7 @@ export const ARGUMENTER_SVT = {
       ['Développement', "Paragraphes avec titres, un argument par paragraphe, mini-conclusion à la fin de chacun ; schémas titrés et légendés.", "En général deux parties ; partir des documents ET des connaissances ; valeurs chiffrées, comparaison au témoin ; liens de cause, de chronologie, de lieu entre documents ; démarche visible du début à la fin."],
       ['Conclusion', "Bilan (une phrase par partie), réponse au problème, ouverture.", "Bilan, réponse claire au problème, éventuellement un schéma-bilan, ouverture."],
     ],
-    note: "Bac 2027 (note de service du 11 septembre 2026, BO spécial n° 4 du 17 septembre 2026) : écrit de 3 h 30 noté sur 15, dont exercice 1 sur 6 points, exercice 2 sur 7 points et 2 points pour l'orthographe et la syntaxe. Candidats individuels : pas d'ECE, la note d'écrit est ramenée sur 20.",
+    note: "Bac 2027 : écrit de 3 h 30 noté sur 15, dont exercice 1 sur 6 points, exercice 2 sur 7 points et 2 points pour l'orthographe et la syntaxe. Candidats individuels : pas d'ECE, la note d'écrit est ramenée sur 20.",
   },
   credit: "D'après les fiches méthode « Argumenter en SVT » de Y. Bellagha (licence CC BY-NC-SA) et les documents de méthode de ton enseignant de SVT. Cette section est partagée sous la même licence.",
 };

@@ -17,7 +17,7 @@ export const ETLV = {
     ['Le jury', 'Deux professeurs : un d\'anglais et un d\'économie-gestion.'],
     ['Niveau attendu', 'B2 si l\'anglais est ta langue A, B1 si c\'est ta langue B. Note sur 20.'],
   ],
-  epreuveNote: "Format des candidats individuels à partir de la session 2027 (BO n° 30 du 23 juillet 2026, partie C). Les élèves scolarisés dans un lycée sous contrat sont évalués en contrôle continu, mais le même exercice est un très bon entraînement.",
+  epreuveNote: "Format de ton épreuve à partir de la session 2027.",
   presenter: [
     ['intro', 'Introduction', 'Annonce l\'organisation choisie et pourquoi tu l\'as choisie (en une ou deux phrases).', 'Ex. : Today I am going to present Patagonia. I chose this company because…'],
     ['identite', 'Identity card', 'Présentation rapide : secteur, statut (for-profit, non-profit, public), taille, pays, date de création, buts.', 'Ex. : Patagonia is an American outdoor clothing company founded in 1973…'],
