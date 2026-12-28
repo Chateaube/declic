@@ -249,8 +249,7 @@ function pageHome() {
     <div class="grid4">${orderMine(mine.length ? mine : pilots).slice(0, 8).map(chapterCard).join('')}</div></section>
   <section class="sec grid2">
     <a class="card cta lav" href="#fiches">${icon('file')}<div><b>Les fiches de révision</b><span>Une fiche illustrée par chapitre (carte mentale, schémas, exemples), 2 pages maximum.</span></div></a>
-    <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Apprendre à réviser</b><span>La méthode DÉCLIC en 3 étapes et un minuteurision.</span></div></a>
-    <a class="card cta mint" href="#fiches-methode">${icon('pen')}<div><b>Les fiches méthode</b><span>Copie faible, copie solide : comment répondre pour gagner des points.</span></div></a>
+    <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Méthode</b><span>Réviser en 3 étapes, puis comment répondre pour gagner des points.</span></div></a>
     <a class="card cta mint" href="#jour-j">${icon('target')}<div><b>Le jour J</b><span>Chaque épreuve : déroulé, coefficient, et ce que regarde le jury.</span></div></a>
     <a class="card cta lav" href="#culture">${icon('eye')}<div><b>La curiosité de la semaine</b><span>${esc(CURIOSITES[curioIdx()][0])}</span></div></a>
   </section>`;
