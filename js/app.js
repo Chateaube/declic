@@ -185,8 +185,7 @@ function chapterCard(id) {
   return `<a class="ccard" href="#chapitre-${id}" style="--c:${subjColor(s)}">
     <span class="ccard-top"><span class="chip-s">${icon(s.icon)}${esc(s.nom)}</span><span class="muted small">${voieDe(s).court}</span></span>
     <b>${esc(c.title)}</b>
-    <span class="bar"><span style="width:${pct}%"></span></span>
-    <span class="muted small">${pct ? `${pct} % terminé` : 'Pas encore commencé'} · ${esc(c.duree)}</span></a>`;
+    <span class="muted small" style="margin-top:auto">${pct ? 'Déjà vu · ' : ''}${esc(c.duree)}</span></a>`;
 }
 
 // Ouverts à tous, sans connexion : un chapitre par classe et un jeu
@@ -224,8 +223,7 @@ function pageHome() {
     ['Réussir un quiz (70 % ou plus)', S.quiz.some((q) => isToday(q.created_at) && q.score / q.total >= 0.7)],
     ['Faire un défi chrono ou un quiz', S.quiz.some((q) => isToday(q.created_at))],
   ];
-  const latest = {}; S.quiz.forEach((q) => { if (!latest[q.chapter_id]) latest[q.chapter_id] = q; });
-  const revoir = Object.values(latest).flatMap((q) => q.wrong_notions.map((n) => [q.chapter_id, n]));
+  const revoir = aRevoir();
   const mine = pilots.filter((id) => deVoie(subjectOf(id), S.filiere));
   main().innerHTML = `
   <section class="dash-head">
@@ -339,7 +337,7 @@ function pageMatiere(id) {
   ${s.auBac ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>${esc(s.auBacTitre || 'Au bac 2027 :')}</b> ${esc(s.auBac)}</p><p class="small" style="margin:6px 0 0"><a href="${s.auBacUrl}" target="_blank" rel="noopener">${esc(s.auBacLien || 'Texte officiel du 29 octobre 2026')} ↗</a>${s.auBacLien ? '' : ' · <a href="#grand-oral">Grand oral</a>'}</p></div>` : ''}
   ${s.fiches ? `<div class="card pg-lien" style="margin:0 0 12px"><p class="small" style="margin:0"><b>Les bases à avoir :</b> ${s.fiches.map(([k, t]) => `<a href="#fiches-methode--${k}">${esc(t)}</a>`).join(' · ')}</p></div>` : ''}
   ${errataBlock(s.id)}
-  <ol class="chap-list">${s.chapitres.map((c, i) => c.id ? `<li><a href="#chapitre-${c.id}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${s.livre ? `Livre : ${esc(s.livre[i])}` : `${RUBRIQUES.length} rubriques`} · ${esc(META[c.id].duree)}</span></span>${ring(chapPct(c.id), 46)}</a></li>`
+  <ol class="chap-list">${s.chapitres.map((c, i) => c.id ? `<li><a href="#chapitre-${c.id}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${s.livre ? `Livre : ${esc(s.livre[i])}` : `${RUBRIQUES.length} rubriques`} · ${esc(META[c.id].duree)}</span></span>${chapPct(c.id) ? '<span class="vu">Déjà vu</span>' : ''}</a></li>`
     : c.prog ? `<li><a href="#programme-${s.id}-${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${esc(c.prog.partie)}${c.prog.page ? ` · manuel p. ${c.prog.page}` : ''} · ${c.id ? 'chapitre complet' : 'programme et « Je sais… »'}</span></span>${ring(progPct(s.id, i + 1, c.prog), 46)}</a></li>`
     : `<li class="soon"><span><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">Bientôt disponible</span></span></span></li>`).join('')}</ol>
   <p class="muted small">${s.manuel ? `Chapitres dans l'ordre de ton manuel : ${esc(s.manuel)}. ` : ''}${s.manuelNote ? `Ton manuel : ${esc(s.manuelNote)}. Les leçons suivent l'ordre du programme officiel. ` : ''}${s.manuelUrl ? `<a href="${s.manuelUrl}" target="_blank" rel="noopener">📘 Ouvrir ton manuel numérique ↗</a>` : ''}</p>`;
@@ -771,7 +769,7 @@ function pageChapter(id, tab) {
 function refreshProgressUI(id) {
   const box = $('#chProg'); if (!box) return;
   const n = RUBRIQUES.filter((r) => done(id, r)).length;
-  box.innerHTML = `${ring(chapPct(id), 40)}<span class="small"><b>${n} / ${RUBRIQUES.length}</b> rubriques faites · ${esc(META[id]?.duree || '')}</span>`;
+  box.innerHTML = `<span class="small">${n ? `<b>${n} rubrique${n > 1 ? 's' : ''} vue${n > 1 ? 's' : ''}</b>` : 'Prends seulement ce dont tu as besoin'} · ${esc(META[id]?.duree || '')}</span>`;
   $$('.tabs a').forEach((a) => { const t = a.getAttribute('href').split('--')[1]; a.classList.toggle('done', !!done(id, t)); });
   $$('[data-cnt]').forEach((x) => { const ts = STEPS[+x.dataset.cnt][2].filter((t) => RUBRIQUES.includes(t)); const d = ts.filter((t) => done(id, t)).length; x.textContent = d === ts.length ? '✓' : `${d}/${ts.length}`; x.classList.toggle('ok', d === ts.length); });
 }
@@ -1700,40 +1698,50 @@ function editor(fiche) {
 function needLogin(what) {
   main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Connecte-toi pour accéder à ${what}</h2><p class="muted">Ton compte garde tes résultats, ta progression, tes favoris et tes fiches, sur tous tes appareils.</p><div class="row-btns center"><a class="btn" href="#connexion">Me connecter</a></div></div>`;
 }
-// Ma progression : une ligne par matière de la classe ; les chapitres s'ouvrent au toucher.
+// Notions ratées au dernier quiz de chaque chapitre
+function aRevoir() {
+  const latest = {}; S.quiz.forEach((q) => { if (!latest[q.chapter_id]) latest[q.chapter_id] = q; });
+  return Object.values(latest).filter((q) => META[q.chapter_id]).flatMap((q) => (q.wrong_notions || []).map((n) => [q.chapter_id, n]));
+}
+// Mes révisions : d'abord ce qui bloque, puis les matières de la classe. Rien n'est obligatoire : pas de pourcentage à remplir.
 // La 1re d'un élève de Terminale n'apparaît que s'il y a déjà travaillé.
-function progressionBloc() {
-  const F = [S.filiere, ...filieresOuvertes().filter((f) => f !== S.filiere)];
+function revisionsBloc() {
+  const F = [S.filiere, ...filieresOuvertes().filter((f) => f !== S.filiere)], bloque = aRevoir();
   const vus = new Set(), M = F.flatMap((f) => SUBJECTS.filter((s) => deVoie(s, f) && !vus.has(s.id) && vus.add(s.id)).map((s) => {
-    const ids = s.chapitres.map((c) => c.id).filter((id) => id && META[id]), n = ids.filter((id) => chapPct(id) > 0).length;
-    return { s, ids, n, pct: ids.length ? Math.round(ids.reduce((a, id) => a + chapPct(id), 0) / ids.length) : 0, autre: f !== S.filiere };
+    const ids = s.chapitres.map((c) => c.id).filter((id) => id && META[id]); return { s, ids, n: ids.filter((id) => chapPct(id) > 0).length, autre: f !== S.filiere };
   })).filter((m) => m.ids.length && (!m.autre || m.n));
-  return `<section class="card"><h2>${icon('chart')} Ma progression</h2><p class="small muted">Touche une matière pour voir ses chapitres.</p>
-    ${M.map(({ s, ids, n, pct, autre }) => `<details class="mp" style="--c:${subjColor(s)}"><summary>${ring(pct, 48)}<span><b>${esc(s.nom)}${autre ? ` · ${esc(voieDe(s).court)}` : ''}</b><span class="muted small">${n ? `${n} chapitre${n > 1 ? 's' : ''} commencé${n > 1 ? 's' : ''} sur ${ids.length}` : `Pas encore commencé · ${ids.length} chapitres`}</span></span><i aria-hidden="true">›</i></summary>
-      ${ids.map((id) => `<a href="#chapitre-${id}"><span>${esc(META[id].title)}${bestQuiz(id) >= 0 ? `<small>Meilleur quiz : ${Math.round(bestQuiz(id) * 100)} %</small>` : ''}</span><b>${chapPct(id)} %</b></a>`).join('')}</details>`).join('')}</section>`;
+  const etat = (id) => (bestQuiz(id) >= 0 ? `Quiz ${Math.round(bestQuiz(id) * 100)} %` : chapPct(id) ? 'Déjà vu' : '');
+  return `<section class="card"><h2>${icon('book')} Mes révisions</h2><p class="muted">Rien n'est obligatoire : va là où tu bloques, ou là où tu veux réviser.</p>
+    ${bloque.length ? `<h3>Ce qui bloque encore</h3><ul class="links">${bloque.slice(0, 5).map(([c, n]) => `<li><a href="#chapitre-${c}--cours">${esc(n)}</a><span class="muted small">${esc(subjectOf(c).nom)}</span></li>`).join('')}</ul><h3>Mes matières</h3>` : ''}
+    ${M.map(({ s, ids, n, autre }) => `<details class="mp" style="--c:${subjColor(s)}"><summary><span class="mp-i">${icon(s.icon)}</span><span><b>${esc(s.nom)}${autre ? ` · ${esc(voieDe(s).court)}` : ''}</b>${n ? `<span class="muted small">${n} chapitre${n > 1 ? 's' : ''} déjà vu${n > 1 ? 's' : ''}</span>` : ''}</span><i aria-hidden="true">›</i></summary>
+      ${ids.map((id) => `<a href="#chapitre-${id}"><span>${esc(META[id].title)}</span><b>${etat(id)}</b></a>`).join('')}</details>`).join('')}</section>`;
 }
 function pageEspace() {
   if (!S.user) return needLogin('ton espace');
   const P = S.profile || {}, xp = xpOf(), lv = levelOf(xp);
   main().innerHTML = `<section class="page-head prof"><span class="avatar xl">${esc((P.pseudo || '?').charAt(0).toUpperCase())}</span><div><h1>${esc(P.nom || P.pseudo || 'Mon espace')}</h1><p class="muted">${esc(P.classe || FILIERES[P.filiere || S.filiere].nom)} · Niveau ${lv.n} ${lv.name} (${xp} XP)</p></div></section>
-  <div class="row-btns" style="margin-bottom:14px">${['generale', 'stmg', 'stmg1'].includes(filiereDeClasse(P.classe) || P.filiere) ? `<a class="btn" href="#dossiers">${icon('file')} Mes fiches d'examen (${(filiereDeClasse(P.classe) || P.filiere) === 'stmg1' ? 'oral de SGN' : 'Grand oral'})</a>` : ''}<a class="btn ghost" href="#favoris">${icon('star')} Mes favoris</a></div>
-  <div class="grid2">
-    ${voicePanel()}
-    ${progressionBloc()}
-    <section class="card"><h2>${icon('check')} Historique des quiz</h2>${S.quiz.length ? `<div class="tbl"><table><thead><tr><th>Date</th><th>Chapitre</th><th>Score</th></tr></thead><tbody>${S.quiz.slice(0, 12).map((q) => `<tr><td>${dateFr(q.created_at)}</td><td>${esc(META[q.chapter_id]?.title || q.chapter_id)}</td><td><b>${q.score}/${q.total}</b></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Aucun quiz pour l\'instant.</p>'}</section>
-    <section class="card"><h2>${icon('file')} Mes fiches</h2>${S.fiches.length ? `<ul class="flist">${S.fiches.map((f) => `<li><span><b>${esc(f.titre)}</b><span class="muted small">${esc(SUBJECTS.find((s) => s.id === f.matiere)?.nom || f.matiere || 'Sans matière')} · ${dateFr(f.updated_at)}</span></span><span class="row-btns"><button class="btn ghost sm" data-open="${esc(f.id)}">Ouvrir</button><button class="btn ghost sm danger" data-del="${esc(f.id)}">Supprimer</button></span></li>`).join('')}</ul>` : '<p class="muted">Aucune fiche. <a href="#generateur">Crée ta première fiche</a>.</p>'}</section>
+  <div class="row-btns" style="margin-bottom:14px">${['generale', 'stmg', 'stmg1'].includes(filiereDeClasse(P.classe) || P.filiere) ? `<a class="btn" href="#dossiers">${icon('file')} Mes fiches d'examen (${(filiereDeClasse(P.classe) || P.filiere) === 'stmg1' ? 'oral de SGN' : 'Grand oral'})</a>` : ''}</div>
+  ${revisionsBloc()}
+  <div class="grid2 es-2">
     <section class="card"><h2>${icon('star')} Mes favoris</h2>${S.fav.size ? `<ul class="links">${[...S.fav].filter((id) => META[id]).map((id) => `<li><a href="#chapitre-${id}">${esc(META[id].title)}</a></li>`).join('')}</ul>` : '<p class="muted">Aucun favori.</p>'}</section>
-    <section class="card"><h2>${icon('palette')} Mon profil</h2>
+    <section class="card"><h2>${icon('file')} Mes fiches</h2>${S.fiches.length ? `<ul class="flist">${S.fiches.map((f) => `<li><span><b>${esc(f.titre)}</b><span class="muted small">${esc(SUBJECTS.find((s) => s.id === f.matiere)?.nom || f.matiere || 'Sans matière')} · ${dateFr(f.updated_at)}</span></span><span class="row-btns"><button class="btn ghost sm" data-open="${esc(f.id)}">Ouvrir</button><button class="btn ghost sm danger" data-del="${esc(f.id)}">Supprimer</button></span></li>`).join('')}</ul>` : '<p class="muted">Aucune fiche. <a href="#generateur">Crée ta première fiche</a>.</p>'}</section>
+  </div>
+  ${S.quiz.length ? `<section class="card"><h2>${icon('check')} Mes derniers quiz</h2><ul class="flist">${S.quiz.slice(0, 60).map((q, k) => `<li ${k > 4 ? 'hidden' : ''}><span><a href="#chapitre-${q.chapter_id}--quiz">${esc(META[q.chapter_id]?.title || q.chapter_id)}</a><span class="muted small">${dateFr(q.created_at)}</span></span><b>${q.score}/${q.total}</b></li>`).join('')}</ul>${S.quiz.length > 5 ? '<button class="btn ghost sm" id="qTout" style="margin-top:10px">Voir tout</button>' : ''}</section>` : ''}
+  <details class="card es-reg"><summary><b>Réglages</b><span class="muted small">Voix, couleur, affichage</span></summary>
+    ${voicePanel()}
+    <section class="card"><h2>${icon('palette')} Couleur et affichage</h2>
       <form id="pf" novalidate>
         ${filieresOuvertes().length < 2 ? '' : `<fieldset class="field"><legend>Classe affichée</legend><div class="radios">${Object.entries(FILIERES).filter(([k]) => filieresOuvertes().includes(k)).map(([k, f]) => `<label><input type="radio" name="pfil" value="${k}" ${(P.filiere || S.filiere) === k ? 'checked' : ''}> ${f.nom}</label>`).join('')}</div></fieldset>`}
         <fieldset class="field"><legend>Couleur préférée</legend><div class="swatches">${['lavande', 'corail', 'menthe', 'bleu', 'peche'].map((c) => `<label class="sw" style="--c:var(--${c})"><input type="radio" name="pcol" value="${c}" ${(P.couleur || 'lavande') === c ? 'checked' : ''}><span>${c === 'peche' ? 'Pêche' : c.charAt(0).toUpperCase() + c.slice(1)}</span></label>`).join('')}</div></fieldset>
         <fieldset class="field"><legend>Affichage</legend><div class="radios"><label><input type="radio" name="pmode" value="colore" ${(P.mode || 'colore') === 'colore' ? 'checked' : ''}> Coloré</label><label><input type="radio" name="pmode" value="sobre" ${P.mode === 'sobre' ? 'checked' : ''}> Sobre</label></div></fieldset>
-        <p class="err" id="perr" role="alert"></p><button class="btn">Enregistrer mon profil</button></form></section>
+        <p class="err" id="perr" role="alert"></p><button class="btn">Enregistrer</button></form></section>
+  </details>
     <section class="card"><h2>${icon('lock')} Mon compte</h2>
       <p class="small">Tu te connectes avec ton identifiant et ton code de l'<b>ENT</b>. Pour changer ton code, va dans l'ENT ; en cas d'oubli, adresse-toi à la Direction.</p>
       <p class="small muted">DÉCLIC est en version bêta. Pour améliorer le site, tes commentaires, tes avis, le temps passé sur chaque page et tes résultats sont enregistrés. Ils sont visibles uniquement par la Direction.</p>
       <hr><button class="btn ghost" id="logout">${icon('logout')} Me déconnecter</button></section>
-  </div>`;
+  `;
+  if ($('#qTout')) $('#qTout').onclick = (e) => { $$('.flist li[hidden]').forEach((x) => { x.hidden = false; }); e.target.remove(); };
   $('#pf').onsubmit = async (e) => {
     e.preventDefault();
     const patch = { filiere: $('[name=pfil]:checked')?.value || S.filiere, couleur: $('[name=pcol]:checked').value, mode: $('[name=pmode]:checked').value };
