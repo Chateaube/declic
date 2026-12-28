@@ -1,6 +1,6 @@
 // Espace professeur et direction : suivi des classes, page d'un élève, comptes.
 import { esc } from './util.js';
-import { analyser } from './analyse-suivi.js';
+import { analyser, niveau, NIVEAUX } from './analyse-suivi.js';
 import { PHILO_TITRES } from './content/philo.js';
 import { AVIS } from './avis.js';
 import { HISTOIRES } from './content/histoires.js';
@@ -23,7 +23,7 @@ async function charger(ctx, force) {
 }
 const an = (o = F) => analyser(data, { ...o, subjectOf: C.subjectOf });
 const demo = () => '';
-const onglets = (x) => `<div class="row-btns noprint sv-tabs"><a class="btn sm ${x === 1 ? '' : 'ghost'}" href="#suivi">Suivi</a><a class="btn sm ${x === 3 ? '' : 'ghost'}" href="#temps">Temps passé</a><a class="btn sm ${x === 4 ? '' : 'ghost'}" href="#avis">Avis</a><a class="btn sm ghost" href="#matieres">Voir les cours</a></div>`;
+const onglets = (x) => `<div class="row-btns noprint sv-tabs"><a class="btn sm ${x === 1 ? '' : 'ghost'}" href="#suivi">Suivi</a><a class="btn sm ${x === 5 ? '' : 'ghost'}" href="#maitrise">Maîtrise</a><a class="btn sm ${x === 3 ? '' : 'ghost'}" href="#temps">Temps passé</a><a class="btn sm ${x === 4 ? '' : 'ghost'}" href="#avis">Avis</a><a class="btn sm ghost" href="#matieres">Voir les cours</a></div>`;
 
 export async function pageSuivi(ctx) {
   if (!await charger(ctx)) return;
@@ -199,4 +199,38 @@ export async function pageAvis(ctx) {
   <div class="row-btns noprint"><button class="btn ghost" id="maj">Actualiser</button><button class="btn ghost" id="imp">Imprimer</button></div>`;
   $('#maj').onclick = async () => { if (await charger(C, true)) pageAvis(C); };
   $('#imp').onclick = () => window.print();
+}
+
+// ---------------------------------------------------------------------
+// Maîtrise : par chapitre et par élève, d'après le dernier quiz de chacun
+// ---------------------------------------------------------------------
+export async function pageMaitrise(ctx) {
+  if (!await charger(ctx)) return;
+  const classes = [...new Set(data.profils.map((p) => p.classe).filter(Boolean))].sort();
+  const mats = [...new Map(data.quiz.map((r) => C.subjectOf(r.chapter_id)).filter(Boolean).map((m) => [m.id, m])).values()];
+  if (F.matiere && !mats.some((m) => m.id === F.matiere)) F.matiere = '';
+  const A = an(), T0 = tempsFiltre(F.classe, F.jours), M = new Map();
+  const tps = (L) => L.reduce((a, r) => a + r.secondes, 0), deMat = (r) => { const [t, id] = r.page.split(':'); return !F.matiere || (t === 'chapitre' ? C.subjectOf(id)?.id : id) === F.matiere; };
+  A.eleves.forEach((e) => { e.niv = { ok: 0, mo: 0, ko: 0 }; Object.values(e.derQuiz).forEach((q) => {
+    if (!(q.total > 0)) return; const n = niveau(q.score, q.total); e.niv[n]++;
+    if (!M.has(q.chapter_id)) M.set(q.chapter_id, { id: q.chapter_id, ok: 0, mo: 0, ko: 0, not: new Map() });
+    const m = M.get(q.chapter_id); m[n]++; new Set(q.wrong_notions || []).forEach((x) => m.not.set(x, (m.not.get(x) || 0) + 1)); }); });
+  const L = [...M.values()].map((m) => ({ ...m, n: m.ok + m.mo + m.ko, top: [...m.not.entries()].sort((a, b) => b[1] - a[1])[0], t: tps(T0.filter((r) => r.page.startsWith(`chapitre:${m.id}:`))) })).sort((a, b) => b.ko - a.ko || b.mo - a.mo || b.n - a.n);
+  const E = A.eleves.map((e) => ({ ...e, t: tps(T0.filter((r) => r.user_id === e.id && deMat(r))) })).sort((a, b) => b.niv.ko - a.niv.ko || b.niv.mo - a.niv.mo || a.nom.localeCompare(b.nom));
+  const bar = (m) => `<span class="mt-b" aria-hidden="true">${['ok', 'mo', 'ko'].map((k) => (m[k] ? `<i class="mtb-${k}" style="flex:${m[k]}"></i>` : '')).join('')}</span>`;
+  C.main.innerHTML = `<section class="page-head"><h1>${C.icon('target')} Maîtrise</h1><p class="lead">Ce que les élèves savent et ce qui est à revoir, d'après le dernier quiz de chacun.</p></section>${onglets(5)}
+  <div class="sv-f noprint">
+    <label>Classe<select id="mc"><option value="">Toutes</option>${classes.map((c) => `<option ${c === F.classe ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+    <label>Matière<select id="mm"><option value="">Toutes</option>${mats.map((m) => `<option value="${m.id}" ${m.id === F.matiere ? 'selected' : ''}>${esc(m.nom)} (${esc(C.FILIERES[m.filiere]?.nom || 'toutes')})</option>`).join('')}</select></label>
+    <label>Période<select id="mj">${[[7, '7 jours'], [30, '30 jours'], [0, 'Depuis le début']].map(([v, l]) => `<option value="${v}" ${v === F.jours ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+  <section class="card"><h2>Par chapitre</h2>${L.length ? `<ul class="sv-bl">${L.map((m, i) => `<li class="${i > 14 ? 'plus' : ''}"><b><a href="#chapitre-${esc(m.id)}">${esc(titre(m.id))}</a></b> <span class="small muted">${esc(C.subjectOf(m.id)?.nom || '')}</span>${bar(m)}<p class="small">${m.ok} maîtrise${m.ok > 1 ? 'nt' : ''} · ${m.mo} presque · <b>${m.ko} à revoir</b>${m.top ? `<br>Bloque le plus : ${esc(m.top[0])} (${pl(m.top[1], 'élève')})` : ''}<br>Temps passé : ${duree(m.t)}</p></li>`).join('')}</ul>${L.length > 15 ? '<button class="btn ghost sm noprint" id="plus">Voir plus</button>' : ''}` : '<p class="muted">Aucun quiz pour ce choix. Le tableau se remplit dès qu\'un élève termine un quiz.</p>'}</section>
+  <section class="card"><h2>Par élève</h2>${E.length ? E.map((e) => `<a class="sv-e" href="#suivi--${e.id}"><span><b>${esc(e.nom)}</b><span class="small muted">${F.classe ? '' : esc(e.classe) + ' · '}${duree(e.t)} · ${quand(e)}</span></span><span class="mt-n">${['ok', 'mo', 'ko'].map((k) => `<span class="mt-t mt-${k}" title="${NIVEAUX[k]}" aria-label="${NIVEAUX[k]} : ${e.niv[k]}">${e.niv[k]}</span>`).join('')}</span></a>`).join('') : '<p class="muted">Aucun élève.</p>'}</section>
+  <p class="small muted">Vert : maîtrisé, 80 % ou plus. Orange : presque, de 50 à 79 %. Rouge : à revoir, moins de 50 %. Un quiz vérifie la connaissance du cours, pas la rédaction.</p>
+  <div class="row-btns noprint"><button class="btn ghost" id="maj">Actualiser</button><button class="btn ghost" id="imp">Imprimer</button></div>`;
+  $('#mc').onchange = (e) => { F.classe = e.target.value; pageMaitrise(C); };
+  $('#mm').onchange = (e) => { F.matiere = e.target.value; pageMaitrise(C); };
+  $('#mj').onchange = (e) => { F.jours = +e.target.value; pageMaitrise(C); };
+  $('#maj').onclick = async () => { if (await charger(C, true)) pageMaitrise(C); };
+  $('#imp').onclick = () => window.print();
+  if ($('#plus')) $('#plus').onclick = (e) => { $$('.sv-bl .plus').forEach((l) => l.classList.remove('plus')); e.target.remove(); };
 }

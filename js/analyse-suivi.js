@@ -3,6 +3,10 @@ export const JOUR = 864e5;
 const pct = (s, t) => (t > 0 ? Math.round((s / t) * 100) : 0);
 const moy = (a) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null);
 
+// Maîtrise d'un chapitre, d'après le dernier quiz : 80 % ou plus, de 50 à 79 %, moins de 50 %
+export const NIVEAUX = { ok: 'Maîtrisé', mo: 'Presque', ko: 'À revoir' };
+export const niveau = (score, total) => { const p = total > 0 ? score / total : 0; return p >= 0.8 ? 'ok' : p >= 0.5 ? 'mo' : 'ko'; };
+
 // Difficulté : correction affichée, question jamais réussie, ou au moins 2 essais faux avant de réussir.
 export const difficile = (d) => !!d.vu || (!d.ok && (d.fx?.length > 0 || d.ind > 0)) || (d.fx?.length || 0) >= 2;
 

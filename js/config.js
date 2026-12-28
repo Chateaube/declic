@@ -17,3 +17,5 @@ export const RESERVE_ELEVES = true;
 export const ETABLISSEMENT = '';
 // Signature du site.
 export const AUTEUR = 'Sheena LO THION KAO';
+// Page « Le jour J » (et « Les consignes ») : false = masquée pour les élèves, visible par la Direction.
+export const JOUR_J_ELEVES = false;

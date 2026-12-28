@@ -43,7 +43,8 @@ import { EXPERIENCES } from './content/experiences.js';
 import { generateFiche, ficheToText, EXEMPLE_COURS } from './generator.js';
 import { icon, mascot } from './icons.js';
 import { esc, strip, norm, lsGet, lsSet, dateFr } from './util.js';
-import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR } from './config.js';
+import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, JOUR_J_ELEVES } from './config.js';
+import { niveau, NIVEAUX } from './analyse-suivi.js';
 
 Object.assign(GUIDES, { automatismes: AUTOMATISMES }, GUIDES_MERCATIQUE, GUIDES_MSGN, GUIDES_MATHS_TECHNO, GUIDES_PC, GUIDES_SGN);
 const $ = (s, r = document) => r.querySelector(s);
@@ -85,6 +86,20 @@ async function markDone(ch, r) {
   if (!S.user) { nudge(); return; }
   try { await S.store.markDone(ch, r); } catch (e) { toast(e.message, 'error'); }
 }
+// Élèves et visiteurs : un lien vers un site officiel ne sert qu'à citer la source, on garde le texte sans le lien.
+// Restent cliquables : vidéos, manuel en ligne, annales, outils, Parcoursup. Pages « Sources » et « À propos » : inchangées.
+const LIENS_UTILES = /(^|\.)(youtube\.com|youtu\.be|lumni\.fr|calameo\.com|hatier-clic\.fr|apmep\.fr|geogebra\.org|libmol\.org|anagene\.app|phet\.colorado\.edu|basthon\.fr|numworks\.com|libreoffice\.org|sqliteonline\.com|ganttproject\.biz|coopmaths\.fr|trends\.google\.fr|populationpyramid\.net|gapminder\.org|parcoursup\.gouv\.fr|campusfrance\.org|onisep\.fr|culturetheque\.com|wa\.me|acces\.ens-lyon\.fr|cosphilog\.fr)$/;
+function allegerLiens() {
+  if (equipe() || /^#(sources|qualite)/.test(location.hash)) return;
+  document.querySelectorAll('#main a[href^="http"]').forEach((a) => {
+    let h = ''; try { h = new URL(a.href).hostname; } catch (e) { return; }
+    if (h === location.hostname || LIENS_UTILES.test(h)) return;
+    const t = a.textContent.replace(/\s*↗\s*/g, '').trim(), x = document.createElement('span'); x.className = 'src';
+    if (!/^(texte officiel|voir|ouvrir|en savoir plus|source)\s*$/i.test(t)) x.textContent = t;
+    const P = a.parentElement; a.replaceWith(x);
+    if (P && /^(P|LI)$/.test(P.tagName) && !P.textContent.trim() && !P.querySelector('img,svg,input,button')) P.remove();
+  });
+}
 let nudged = false;
 function nudge() { if (nudged) return; nudged = true; toast('Connecte-toi pour garder ta progression.', 'info'); }
 
@@ -120,9 +135,7 @@ function badges() {
     ['Premier pas', 'Terminer une première rubrique', total >= 1, 'flame'],
     ['Quiz réussi', 'Obtenir au moins 70 % à un quiz', S.quiz.some((q) => q.score / q.total >= 0.7), 'check'],
     ['Sans faute', 'Obtenir 100 % à un quiz', S.quiz.some((q) => q.score === q.total), 'trophy'],
-    ['Créateur', 'Enregistrer une fiche avec le générateur', S.fiches.length > 0, 'sparkle'],
     ['Explorateur', 'Commencer 4 chapitres', started >= 4, 'compass'],
-    ['Chapitre complet', 'Terminer toutes les rubriques d\'un chapitre', Object.keys(META).some((c) => chapPct(c) === 100), 'star'],
   ];
 }
 const ring = (pct, size = 56) => `<span class="ring" style="--p:${pct};width:${size}px;height:${size}px"><b>${pct}%</b></span>`;
@@ -191,6 +204,7 @@ function chapterCard(id) {
 // Ouverts à tous, sans connexion : un chapitre par classe et un jeu
 const EXEMPLES = ['ec1-intro', 'es1-elements', 'droit-contrat', 'svt-genetique'], JEU_EXEMPLE = 'gargote';
 const ouvertATous = (page, arg) => (page === 'chapitre' && EXEMPLES.includes(arg?.[0])) || (page === 'jeux' && arg === JEU_EXEMPLE);
+const jourJOuvert = () => JOUR_J_ELEVES || equipe();
 function pageHome() {
   if (equipe()) return go('suivi');
   const pilots = Object.keys(META);
@@ -215,42 +229,18 @@ function pageHome() {
     $('#voirEx').onclick = (e) => { e.preventDefault(); $('#exemples').scrollIntoView({ behavior: 'smooth' }); };
     return;
   }
-  const xp = xpOf(), lv = levelOf(xp), B = badges();
-  const prog = [...S.progress.entries()].flatMap(([c, m]) => [...m.entries()].map(([r, d]) => ({ c, r, d }))).sort((a, b) => b.d.localeCompare(a.d));
-  const last = prog[0]?.c;
-  const quests = [
-    ['Lire un cours en entier', prog.some((x) => x.r === 'cours' && isToday(x.d))],
-    ['Réussir un quiz (70 % ou plus)', S.quiz.some((q) => isToday(q.created_at) && q.score / q.total >= 0.7)],
-    ['Faire un défi chrono ou un quiz', S.quiz.some((q) => isToday(q.created_at))],
-  ];
-  const revoir = aRevoir();
-  const mine = pilots.filter((id) => deVoie(subjectOf(id), S.filiere));
-  main().innerHTML = `
-  <section class="dash-head">
-    <div><p class="muted">Bonjour</p><h1>${esc(S.profile?.pseudo || 'toi')} !</h1><p class="lead">${last ? 'Prêt à reprendre là où tu t\'es arrêté ?' : 'Commence par un chapitre : 20 minutes suffisent pour un premier déclic.'}</p>
-    ${last ? `<a class="btn" href="#chapitre-${last}">${icon('play')} Continuer : ${esc(META[last].title)}</a>` : `<a class="btn" href="#matieres">${icon('play')} Choisir un chapitre</a>`}</div>
-    <div class="level card"><div class="lv-top">${icon('trophy')}<div><b>Niveau ${lv.n} · ${lv.name}</b><span class="muted small">${xp} XP${lv.next ? ` · encore ${lv.next} XP pour le niveau suivant` : ''}</span></div></div><span class="bar big"><span style="width:${lv.pct}%"></span></span></div>
-  </section>
-  <a class="jh-jour" href="#jeux"><span class="jh-f">🎮</span><span><b>Jouer</b><small>Le défi du jour, des histoires à vivre, un ami à battre.</small></span></a>
-  <section class="grid3 dash">
-    <div class="card"><h3>${icon('flame')} Quêtes du jour</h3><ul class="quests">${quests.map((q) => `<li class="${q[1] ? 'ok' : ''}">${icon(q[1] ? 'check' : 'clock')}<span>${q[0]}</span></li>`).join('')}</ul></div>
-    ${(() => { const D = fcDue(), ids = Object.keys(D).filter((k) => META[k]); return ids.length ? `<div class="card"><h3>${icon('layers')} Flashcards à revoir aujourd'hui</h3><ul class="links">${ids.map((k) => `<li><a href="#chapitre-${k}--fiche">${esc(META[k].title)}</a><span class="muted small">${D[k]} carte${D[k] > 1 ? 's' : ''}</span></li>`).join('')}</ul></div>` : ''; })()}
-    <div class="card"><h3>${icon('brain')} Notions à revoir</h3>${revoir.length ? `<ul class="links">${revoir.slice(0, 6).map(([c, n]) => `<li><a href="#chapitre-${c}--cours">${esc(n)}</a><span class="muted small">${esc(subjectOf(c).nom)}</span></li>`).join('')}</ul>` : '<p class="muted">Rien pour l\'instant. Fais un quiz : les notions ratées apparaîtront ici.</p>'}</div>
-    ${(() => { const o = lsGet(objKey(), null), j = o ? jourJ(o.d) : -1; return `<div class="card"><h3>${icon('target')} Mon objectif</h3>${j >= 0 ? `<p><b>${esc(o.m)} : ${String(o.b).replace('.', ',')}/20</b><br><span class="muted">${j ? `encore ${j} jour${j > 1 ? 's' : ''}` : 'c\'est aujourd\'hui'} · ${o.s} séances par semaine</span></p><a href="#sans-panique">Voir mon plan</a>` : '<p class="muted">Une matière, une note, une date.</p><a href="#sans-panique">Me fixer un objectif</a>'}</div>`; })()}
-    <div class="card"><h3>${icon('star')} Badges</h3><div class="badges">${B.map((b) => `<span class="badge ${b[2] ? 'on' : ''}" title="${esc(b[1])}">${icon(b[3])}<small>${b[0]}</small></span>`).join('')}</div></div>
-  </section>
-  <section class="sec"><div class="sec-head"><h2>Mes chapitres · ${FILIERES[S.filiere].nom}</h2><a href="#matieres">Toutes les matières →</a></div>
-    <div class="grid4">${orderMine(mine.length ? mine : pilots).slice(0, 8).map(chapterCard).join('')}</div></section>
-  <section class="sec grid2">
-    <a class="card cta lav" href="#fiches">${icon('file')}<div><b>Les fiches de révision</b><span>Une fiche illustrée par chapitre (carte mentale, schémas, exemples), 2 pages maximum.</span></div></a>
-    <a class="card cta mint" href="#methode">${icon('compass')}<div><b>Méthode</b><span>Réviser en 3 étapes, puis comment répondre pour gagner des points.</span></div></a>
-    <a class="card cta mint" href="#jour-j">${icon('target')}<div><b>Le jour J</b><span>Chaque épreuve : déroulé, coefficient, et ce que regarde le jury.</span></div></a>
-    <a class="card cta lav" href="#culture">${icon('eye')}<div><b>La curiosité de la semaine</b><span>${esc(CURIOSITES[curioIdx()][0])}</span></div></a>
-  </section>`;
+  const prog = [...S.progress.entries()].flatMap(([c, m]) => [...m.entries()].map(([r, d]) => ({ c, r, d }))).filter((x) => META[x.c] && matiereOuverte(subjectOf(x.c))).sort((a, b) => b.d.localeCompare(a.d));
+  const last = prog[0]?.c, bloque = aRevoir().slice(0, 3), D = fcDue(), cartes = Object.keys(D).filter((k) => META[k]);
+  main().innerHTML = `<div class="ac">
+  <section class="page-head"><h1>Bonjour ${esc(S.profile?.pseudo || 'toi')}</h1><p class="lead">Rien n'est obligatoire. Tu bloques où ?</p>
+    <form id="acS" class="ac-s" role="search">${icon('search')}<input id="acQ" type="search" aria-label="Rechercher une notion ou un chapitre" placeholder="Une notion…"><button class="btn sm">Chercher</button></form></section>
+  <section class="sec"><h2>À revoir en priorité</h2>${bloque.length || cartes.length ? `<div class="li ac-li">${bloque.map(([c, n]) => ligne(`#chapitre-${c}--cours`, esc(n), esc(subjectOf(c).nom))).join('')}${cartes.length ? ligne(`#chapitre-${cartes[0]}--fiche`, 'Tes flashcards du jour', esc(META[cartes[0]].title)) : ''}</div>` : '<div class="card"><p style="margin:0">Rien pour l\'instant. Fais un quiz de 5 minutes sur un chapitre : les notions ratées s\'afficheront ici.</p></div>'}</section>
+  <section class="sec"><h2>${last ? 'Continuer' : 'Commencer'}</h2>
+    <a class="ac-go" href="${last ? `#chapitre-${last}` : '#matieres'}"><span><small>${last ? `${esc(subjectOf(last).nom)} · dernière leçon ouverte` : 'Choisis seulement ce dont tu as besoin'}</small><b>${last ? esc(META[last].title) : 'Voir mes matières'}</b></span><i aria-hidden="true">›</i></a>
+    <a class="jh-jour" href="#jeux"><span class="jh-f">🎮</span><span><b>Jouer</b><small>Le défi du jour et les jeux par matière.</small></span></a></section></div>`;
+  $('#acS').onsubmit = (e) => { e.preventDefault(); const v = $('#acQ').value.trim(); if (!v) return $('#acQ').focus(); S.query = v; go('recherche'); };
 }
 
-// Chapitres commencés d'abord, puis l'ordre du manuel
-function orderMine(ids) { return [...ids].sort((a, b) => (chapPct(b) > 0) - (chapPct(a) > 0)); }
 
 async function chooseFiliere(f) {
   S.filiere = f; lsSet('filiere', f);
@@ -289,7 +279,7 @@ function pageMatieres() {
   main().innerHTML = `<section class="page-head"><h1>Les matières</h1>
     ${filieresOuvertes().length < 2 ? '' : `<div class="seg" role="tablist">${Object.entries(FILIERES).filter(([k]) => filieresOuvertes().includes(k)).map(([k, f]) => `<button role="tab" aria-selected="${k === S.filiere}" data-f="${k}">${f.nom}</button>`).join('')}</div>`}</section>
   ${prem() ? `<a class="card cta lav" href="#automatismes" style="margin-bottom:14px">${icon('pen')}<div><b>Maths : les automatismes sans QCM</b><span>Cinq séries pour l'épreuve anticipée du 4 juin 2027.</span></div></a>` : ''}
-  <a class="card cta mint" href="#jour-j" style="margin-bottom:14px">${icon('target')}<div><b>Le jour J : à quoi m'attendre ?</b><span>Coefficients, déroulé et notation de chaque épreuve.</span></div></a>
+  ${jourJOuvert() ? `<a class="card cta mint" href="#jour-j" style="margin-bottom:14px">${icon('target')}<div><b>Le jour J : à quoi m'attendre ?</b><span>Coefficients, déroulé et notation de chaque épreuve.</span></div></a>` : ''}
   <div class="grid3">${SUBJECTS.filter((s) => deVoie(s, S.filiere)).map((s) => {
     const ready = s.chapitres.filter((c) => c.id).length;
     return `<a class="scard" href="#matiere-${s.id}" style="--c:${subjColor(s)}"><span class="sicon">${icon(s.icon)}</span><b>${esc(s.nom)}</b><span class="muted small">${s.chapitres.length} chapitres · ${ready} disponible${ready > 1 ? 's' : ''}</span>${majMatiere(s) ? `<span class="muted small">Mis à jour le ${frDate(majMatiere(s))}</span>` : ''}</a>`;
@@ -410,7 +400,7 @@ function pageDossiers(arg) {
   const D = lsGet(key, {}) || {};
   const save = () => lsSet(key, D);
   const ouv = filieresOuvertes(), tabs = [['go', 'Grand oral', 'Terminale'], ['sgn', 'Fiche d\'étude SGN', '1re STMG']].filter(([k]) => (k === 'go' ? ouv.some((f) => !f.endsWith('1')) : ouv.includes('stmg1')));
-  if (!tabs.length) { main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Pas de fiche d'examen à préparer cette année</h2><p class="muted">En 1re générale, tes épreuves sont écrites, sauf l'oral de français.</p><a class="btn" href="#jour-j">Le jour J</a></div>`; return; }
+  if (!tabs.length) { main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Pas de fiche d'examen à préparer cette année</h2><p class="muted">En 1re générale, tes épreuves sont écrites, sauf l'oral de français.</p><a class="btn" href="#matieres">Mes matières</a></div>`; return; }
   const cur = tabs.some((t) => t[0] === arg) ? arg : tabs[0][0];
   main().innerHTML = `<section class="page-head noprint"><h1>${icon('file')} Mes fiches d'examen</h1>
     <p class="lead">Prépare ici le brouillon des fiches que le centre d'examen demande avant les oraux. Tout est enregistré au fur et à mesure ; tu peux ensuite imprimer ton brouillon et le recopier sur la fiche officielle.</p>
@@ -1424,7 +1414,7 @@ function pageApresBac() {
 }
 // Automatismes de l'épreuve anticipée de maths (1re) : cinq séries sans QCM
 function pageAutomatismes() {
-  main().innerHTML = `<nav class="crumb"><a href="#jour-j--${S.filiere === 'stmg1' ? 'stmg1' : 'generale1'}">Le jour J</a> › Automatismes de maths</nav>
+  main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › Automatismes de maths</nav>
   <section class="page-head"><h1>Automatismes de maths, fin de 1re</h1><p class="lead">Pour l'épreuve anticipée : 6 points sur 20, réponses à écrire, sans calculatrice.</p></section>
   <p class="card small"><b>Pour les deux voies, générale et STMG.</b> Depuis cette année, ce n'est plus un QCM : personne ne te propose de réponse. Fais une série par semaine, puis la série mélangée.</p><div id="ph"></div>`;
   rGuide({ id: 'automatismes' }, $('#ph'));
@@ -1553,7 +1543,7 @@ function buildIndex() {
   FM.forEach((f) => INDEX.push({ href: `#fiches-methode--${f.id}`, title: f.t, sub: 'Fiche méthode', text: f.but + ' ' + f.etapes.flat().join(' '), w: 3 }));
   CURIOSITES.forEach((c) => INDEX.push({ href: '#culture', title: c[0], sub: 'Curiosité', text: c[1], w: 2 }));
   INDEX.push({ href: '#automatismes', title: 'Automatismes de maths (1re)', sub: 'Cinq séries sans QCM, sans calculatrice', text: 'épreuve anticipée mathématiques calcul mental pourcentages fractions fonctions probabilités première', w: 3 });
-  Object.entries(JOURJ).forEach(([k, J]) => INDEX.push({ href: `#jour-j--${k}`, title: `Le jour J : ${J.nom}`, sub: 'Coefficients, déroulé, notation', text: 'examen épreuve coefficient jury grille convocation bac ' + J.ep.map((e) => e.t + ' ' + e.d).join(' '), w: 3 }));
+  if (jourJOuvert()) Object.entries(JOURJ).forEach(([k, J]) => INDEX.push({ href: `#jour-j--${k}`, title: `Le jour J : ${J.nom}`, sub: 'Coefficients, déroulé, notation', text: 'examen épreuve coefficient jury grille convocation bac ' + J.ep.map((e) => e.t + ' ' + e.d).join(' '), w: 3 }));
   NOTIONS.forEach((n) => INDEX.push({ href: `#philo--${n.k}`, title: n.nom, sub: 'Philosophie · Terminale', text: [n.q, n.def, ...n.dist, ...n.auteurs.flat(), ...n.sujets].join(' '), w: 3 }));
   SUBJECTS.forEach((s) => { INDEX.push({ href: `#matiere-${s.id}`, title: s.nom, sub: voieDe(s).nom, text: s.chapitres.map((c) => c.t).join(' '), w: 3 }); s.chapitres.filter((c) => !c.id).forEach((c) => INDEX.push({ href: `#matiere-${s.id}`, title: c.t, sub: `${s.nom} · bientôt`, text: '', w: 1 })); });
 }
@@ -1599,8 +1589,7 @@ function pageFiches() {
   const V = voiesFiches(); let v = lsGet('fiches-voie', V[0]); if (!V.includes(v)) v = V[0];
   main().innerHTML = `<section class="page-head"><h1>${icon('file')} Fiches</h1><p class="lead">Une fiche par chapitre, à lire ou à imprimer.</p></section><div id="fiL"></div>
   <details class="card"><summary><b>Faire une bonne fiche soi-même</b></summary><ul>${[['Une page maximum', 'si ça ne tient pas sur une page, c\'est que tu recopies le cours.'], ['Avec tes mots', 'reformuler oblige à comprendre ; recopier, non.'], ['Des couleurs qui ont un sens', 'une pour les définitions, une pour les exemples, une pour les pièges.'], ['Trois questions au dos', 'pour te tester plus tard.']].map(([t, d]) => `<li><b>${t} :</b> ${d}</li>`).join('')}</ul></details>
-  <details class="card"><summary><b>Comprendre les symboles des fiches</b></summary>${legendeHtml()}</details>
-  <div class="li">${ligne('#generateur', 'Créer ma fiche', 'À partir de ton cours.')}${ligne('#espace', 'Mes fiches enregistrées', 'Les relire, les modifier.')}</div>`;
+  <details class="card"><summary><b>Comprendre les symboles des fiches</b></summary>${legendeHtml()}</details>`;
   const liste = () => {
     const M = SUBJECTS.filter((s) => deVoie(s, v) && s.chapitres.some((c) => c.id && META[c.id])); let m = lsGet('fiches-matiere', ''); if (!M.some((s) => s.id === m)) m = M[0].id;
     const s = M.find((x) => x.id === m);
@@ -1627,6 +1616,7 @@ function pageFicheIllustree(id) {
 // ---------------------------------------------------------------------
 const GEN_SECTIONS = [['plan', 'Plan du cours'], ['definitions', 'Définitions'], ['importants', 'À retenir'], ['formules', 'Formules et règles'], ['exemples', 'Exemples'], ['questions', 'Je me teste']];
 function pageGenerateur() {
+  if (!S.editFiche) return go('fiches'); // plus de création de fiche : seulement relire une fiche déjà enregistrée
   const editing = S.editFiche;
   main().innerHTML = `<section class="page-head"><h1>${icon('sparkle')} Générateur de fiches</h1><p class="lead">Colle ton cours ou importe un fichier texte. DÉCLIC repère les titres, les définitions, les formules, les exemples et les points importants, puis te propose une fiche que tu vérifies et corriges.</p></section>
   <div class="gen ${editing ? 'has-result' : ''}">
@@ -1703,30 +1693,42 @@ function aRevoir() {
   const latest = {}; S.quiz.forEach((q) => { if (!latest[q.chapter_id]) latest[q.chapter_id] = q; });
   return Object.values(latest).filter((q) => META[q.chapter_id]).flatMap((q) => (q.wrong_notions || []).map((n) => [q.chapter_id, n]));
 }
-// Mes révisions : d'abord ce qui bloque, puis les matières de la classe. Rien n'est obligatoire : pas de pourcentage à remplir.
-// La 1re d'un élève de Terminale n'apparaît que s'il y a déjà travaillé.
-function revisionsBloc() {
-  const F = [S.filiere, ...filieresOuvertes().filter((f) => f !== S.filiere)], bloque = aRevoir();
-  const vus = new Set(), M = F.flatMap((f) => SUBJECTS.filter((s) => deVoie(s, f) && !vus.has(s.id) && vus.add(s.id)).map((s) => {
-    const ids = s.chapitres.map((c) => c.id).filter((id) => id && META[id]); return { s, ids, n: ids.filter((id) => chapPct(id) > 0).length, autre: f !== S.filiere };
-  })).filter((m) => m.ids.length && (!m.autre || m.n));
-  const etat = (id) => (bestQuiz(id) >= 0 ? `Quiz ${Math.round(bestQuiz(id) * 100)} %` : chapPct(id) ? 'Déjà vu' : '');
-  return `<section class="card"><h2>${icon('book')} Mes révisions</h2><p class="muted">Rien n'est obligatoire : va là où tu bloques, ou là où tu veux réviser.</p>
-    ${bloque.length ? `<h3>Ce qui bloque encore</h3><ul class="links">${bloque.slice(0, 5).map(([c, n]) => `<li><a href="#chapitre-${c}--cours">${esc(n)}</a><span class="muted small">${esc(subjectOf(c).nom)}</span></li>`).join('')}</ul><h3>Mes matières</h3>` : ''}
-    ${M.map(({ s, ids, n, autre }) => `<details class="mp" style="--c:${subjColor(s)}"><summary><span class="mp-i">${icon(s.icon)}</span><span><b>${esc(s.nom)}${autre ? ` · ${esc(voieDe(s).court)}` : ''}</b>${n ? `<span class="muted small">${n} chapitre${n > 1 ? 's' : ''} déjà vu${n > 1 ? 's' : ''}</span>` : ''}</span><i aria-hidden="true">›</i></summary>
-      ${ids.map((id) => `<a href="#chapitre-${id}"><span>${esc(META[id].title)}</span><b>${etat(id)}</b></a>`).join('')}</details>`).join('')}</section>`;
+// Où j'en suis : les chapitres testés, d'après le dernier quiz. Les autres ne comptent pas contre l'élève.
+function maitrise() {
+  const der = new Map(); S.quiz.forEach((q) => { if (!der.has(q.chapter_id)) der.set(q.chapter_id, q); });
+  const rang = { ko: 0, mo: 1, ok: 2 };
+  return [...der.values()].filter((q) => META[q.chapter_id] && q.total > 0 && matiereOuverte(subjectOf(q.chapter_id)))
+    .map((q) => ({ id: q.chapter_id, s: subjectOf(q.chapter_id), n: niveau(q.score, q.total), score: q.score, total: q.total, rate: [...new Set(q.wrong_notions || [])] })).sort((a, b) => rang[a.n] - rang[b.n] || a.score / a.total - b.score / b.total);
+}
+let mtMat = '', mtTout = false;
+function maitriseBloc() {
+  const L = maitrise();
+  if (!L.length) return `<h2>${icon('target')} Où j'en suis</h2><p class="muted">Rien n'est obligatoire. Fais un quiz de 5 minutes sur un chapitre : tu verras ici ce que tu maîtrises et ce qui est à revoir.</p><a class="btn" href="#matieres">Choisir un chapitre</a>`;
+  const mats = [...new Map(L.map((x) => [x.s.id, x.s])).values()]; if (!mats.some((m) => m.id === mtMat)) mtMat = '';
+  const V = L.filter((x) => !mtMat || x.s.id === mtMat), nb = (n) => V.filter((x) => x.n === n).length;
+  return `<h2>${icon('target')} Où j'en suis</h2><p class="muted">D'après ton dernier quiz de chaque chapitre. Refais-le, et ça change tout de suite.</p>
+    <div class="mt-k">${[['ok', 'Maîtrisé'], ['mo', 'Presque'], ['ko', 'À revoir']].map(([k, l]) => `<div class="mt-${k}"><b>${nb(k)}</b>${l}${k === 'ok' && nb(k) > 1 ? 's' : ''}</div>`).join('')}</div>
+    ${mats.length > 1 ? pastilles([['', 'Toutes'], ...mats.map((m) => [m.id, m.id === 'msgn' ? 'Gestion' : m.nom.replace(' (spécialité)', '')])], mtMat, 'mt') : ''}
+    <div class="mt-l">${(mtTout ? V : V.slice(0, 6)).map((x) => `<a href="#chapitre-${x.id}--${x.n === 'ok' ? 'quiz' : 'cours'}"><span><b>${esc(META[x.id].title)}</b><small>${x.rate.length ? 'À revoir : ' + esc(x.rate.slice(0, 3).join(', ')) : `Quiz : ${x.score} sur ${x.total}`}</small></span><span class="mt-t mt-${x.n}">${NIVEAUX[x.n]}</span></a>`).join('')}</div>
+    ${V.length > 6 && !mtTout ? '<button class="btn ghost sm" id="mtT">Voir tout</button>' : ''}
+    <p class="small muted">Maîtrisé : 80 % ou plus. Presque : de 50 à 79 %. À revoir : moins de 50 %. Un quiz vérifie si tu connais ton cours ; pour l'examen, entraîne-toi aussi à rédiger. Les chapitres sans quiz ne comptent pas contre toi.</p>`;
+}
+function poserMaitrise() {
+  const el = $('#mt'); if (!el) return; el.innerHTML = maitriseBloc();
+  $$('[data-mt]', el).forEach((b) => b.onclick = () => { mtMat = b.dataset.mt; mtTout = false; poserMaitrise(); });
+  if ($('#mtT')) $('#mtT').onclick = () => { mtTout = true; poserMaitrise(); };
 }
 function pageEspace() {
   if (!S.user) return needLogin('ton espace');
   const P = S.profile || {}, xp = xpOf(), lv = levelOf(xp);
-  main().innerHTML = `<section class="page-head prof"><span class="avatar xl">${esc((P.pseudo || '?').charAt(0).toUpperCase())}</span><div><h1>${esc(P.nom || P.pseudo || 'Mon espace')}</h1><p class="muted">${esc(P.classe || FILIERES[P.filiere || S.filiere].nom)} · Niveau ${lv.n} ${lv.name} (${xp} XP)</p></div></section>
+  main().innerHTML = `<section class="page-head prof"><span class="avatar xl">${esc((P.pseudo || '?').charAt(0).toUpperCase())}</span><div><h1>${esc(P.nom || P.pseudo || 'Mon espace')}</h1><p class="muted">${esc(P.classe || FILIERES[P.filiere || S.filiere].nom)}</p></div></section>
   <div class="row-btns" style="margin-bottom:14px">${['generale', 'stmg', 'stmg1'].includes(filiereDeClasse(P.classe) || P.filiere) ? `<a class="btn" href="#dossiers">${icon('file')} Mes fiches d'examen (${(filiereDeClasse(P.classe) || P.filiere) === 'stmg1' ? 'oral de SGN' : 'Grand oral'})</a>` : ''}</div>
-  ${revisionsBloc()}
+  <section class="card" id="mt"></section>
   <div class="grid2 es-2">
     <section class="card"><h2>${icon('star')} Mes favoris</h2>${S.fav.size ? `<ul class="links">${[...S.fav].filter((id) => META[id]).map((id) => `<li><a href="#chapitre-${id}">${esc(META[id].title)}</a></li>`).join('')}</ul>` : '<p class="muted">Aucun favori.</p>'}</section>
-    <section class="card"><h2>${icon('file')} Mes fiches</h2>${S.fiches.length ? `<ul class="flist">${S.fiches.map((f) => `<li><span><b>${esc(f.titre)}</b><span class="muted small">${esc(SUBJECTS.find((s) => s.id === f.matiere)?.nom || f.matiere || 'Sans matière')} · ${dateFr(f.updated_at)}</span></span><span class="row-btns"><button class="btn ghost sm" data-open="${esc(f.id)}">Ouvrir</button><button class="btn ghost sm danger" data-del="${esc(f.id)}">Supprimer</button></span></li>`).join('')}</ul>` : '<p class="muted">Aucune fiche. <a href="#generateur">Crée ta première fiche</a>.</p>'}</section>
+    ${S.fiches.length ? `<section class="card"><h2>${icon('file')} Mes fiches</h2>${S.fiches.length ? `<ul class="flist">${S.fiches.map((f) => `<li><span><b>${esc(f.titre)}</b><span class="muted small">${esc(SUBJECTS.find((s) => s.id === f.matiere)?.nom || f.matiere || 'Sans matière')} · ${dateFr(f.updated_at)}</span></span><span class="row-btns"><button class="btn ghost sm" data-open="${esc(f.id)}">Ouvrir</button><button class="btn ghost sm danger" data-del="${esc(f.id)}">Supprimer</button></span></li>`).join('')}</ul>` : ''}</section>` : ''}
+    <section class="card"><h2>${icon('trophy')} Niveau ${lv.n} · ${lv.name}</h2><div class="badges">${badges().map((b) => `<span class="badge ${b[2] ? 'on' : ''}" title="${esc(b[1])}">${icon(b[3])}<small>${b[0]}</small></span>`).join('')}</div></section>
   </div>
-  ${S.quiz.length ? `<section class="card"><h2>${icon('check')} Mes derniers quiz</h2><ul class="flist">${S.quiz.slice(0, 60).map((q, k) => `<li ${k > 4 ? 'hidden' : ''}><span><a href="#chapitre-${q.chapter_id}--quiz">${esc(META[q.chapter_id]?.title || q.chapter_id)}</a><span class="muted small">${dateFr(q.created_at)}</span></span><b>${q.score}/${q.total}</b></li>`).join('')}</ul>${S.quiz.length > 5 ? '<button class="btn ghost sm" id="qTout" style="margin-top:10px">Voir tout</button>' : ''}</section>` : ''}
   <details class="card es-reg"><summary><b>Réglages</b><span class="muted small">Voix, couleur, affichage</span></summary>
     ${voicePanel()}
     <section class="card"><h2>${icon('palette')} Couleur et affichage</h2>
@@ -1741,7 +1743,7 @@ function pageEspace() {
       <p class="small muted">DÉCLIC est en version bêta. Pour améliorer le site, tes commentaires, tes avis, le temps passé sur chaque page et tes résultats sont enregistrés. Ils sont visibles uniquement par la Direction.</p>
       <hr><button class="btn ghost" id="logout">${icon('logout')} Me déconnecter</button></section>
   `;
-  if ($('#qTout')) $('#qTout').onclick = (e) => { $$('.flist li[hidden]').forEach((x) => { x.hidden = false; }); e.target.remove(); };
+  poserMaitrise();
   $('#pf').onsubmit = async (e) => {
     e.preventDefault();
     const patch = { filiere: $('[name=pfil]:checked')?.value || S.filiere, couleur: $('[name=pcol]:checked').value, mode: $('[name=pmode]:checked').value };
@@ -1860,7 +1862,7 @@ async function pageConsignes() {
   try { CS = await import('./consignes.js'); } catch (e) { return notFound(); }
   if (location.hash === at) CS.pageConsignes(main(), S.filiere);
 }
-const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageSuivi'), temps: () => pageEquipe('pageTemps'), avis: () => pageEquipe('pageAvis'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageSuivi'), temps: () => pageEquipe('pageTemps'), maitrise: () => pageEquipe('pageMaitrise'), avis: () => pageEquipe('pageAvis'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   setTimeout(() => poserAvis(S, toast), 0);
   if (JX) JX.stop();
@@ -1907,6 +1909,7 @@ function route() {
   const sujet = page === 'chapitre' ? subjectOf(arg[0]) : ['matiere', 'examen', 'epreuve', 'programme', 'carte'].includes(page) ? SUBJECTS.find((x) => x.id === arg) : null;
   const ouv = filieresOuvertes(), tle = ouv.some((f) => !f.endsWith('1')), pre = ouv.some((f) => f.endsWith('1'));
   if (S.user && ((sujet && !matiereOuverte(sujet)) || (page === 'jour-j' && arg && FILIERES[arg] && !ouv.includes(arg)) || (page === 'philo' && !tle) || (page === 'automatismes' && !pre))) { pageVerrou(); main().focus({ preventScroll: true }); return; }
+  if (['jour-j', 'consignes'].includes(page) && !jourJOuvert()) return go('accueil');
   if (page === 'chapitre') pageChapter(arg[0], arg[1]);
   else if (page === 'matiere') pageMatiere(arg);
   else if (page === 'fiche') pageFicheIllustree(arg);
@@ -1941,6 +1944,7 @@ async function pageEquipe(quoi, arg) {
 async function boot() {
   applyLookEarly();
   S.store = await createStore();
+  new MutationObserver(allegerLiens).observe($('#main'), { childList: true, subtree: true });
   if (S.store.mode !== 'supabase') { $('#demo').hidden = false; $('#demo').innerHTML = 'Connexion au serveur impossible pour le moment. Vérifie ta connexion internet, puis recharge la page.'; }
   suivreTemps(S);
   setTimeout(() => minuteur.start(), 0);

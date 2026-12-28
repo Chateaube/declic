@@ -832,3 +832,13 @@ main:focus,main:focus-visible{outline:none;box-shadow:none}
 .es-reg summary{cursor:pointer}.es-reg summary .muted{margin-left:10px}.es-reg section.card{border:0;box-shadow:none;padding:16px 0 0;margin:0;background:none}
 .es-2{margin-bottom:12px}
 .flist li[hidden]{display:none}
+/* Accueil élève */
+.ac{max-width:760px}.ac .page-head{margin-bottom:8px}.ac-s{display:flex;align-items:center;gap:8px;border:2px solid var(--accent);border-radius:99px;background:var(--card);padding:5px 6px 5px 16px;margin-top:12px}.ac-s input{flex:1;min-width:0;border:0!important;box-shadow:none!important;background:none;color:var(--ink);font:inherit;font-size:16px;outline:none;min-height:42px}
+.ac .li{display:block}.ac .li-a{border-left:0!important}
+.ac-go{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:20px;background:var(--accent);color:#fff;text-decoration:none;margin-bottom:12px}.ac-go span{display:flex;flex-direction:column}.ac-go small{opacity:.9}.ac-go b{font-size:17px}.ac-go i{font-style:normal;font-size:24px}
+/* Maîtrise */
+.mt-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px;max-width:520px}.mt-k div{border-radius:16px;padding:12px 6px;text-align:center;font-size:14px;font-weight:600}.mt-k b{display:block;font-size:26px}
+.mt-ok{background:#cdeedd;color:#12573a}.mt-mo{background:#ffe9bd;color:#6d4700}.mt-ko{background:#ffd9d3;color:#8c1f12}
+.mt-t{flex:none;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.mt-l{margin-bottom:12px}.mt-l a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.mt-l a>span:first-child{display:flex;flex-direction:column;min-width:0}.mt-l small{color:var(--muted);font-size:13.5px}
+.mt-b{display:flex;gap:2px;height:12px;border-radius:9px;overflow:hidden;margin:8px 0 6px}.mtb-ok{background:#4bb583}.mtb-mo{background:#f2b33d}.mtb-ko{background:#e5604d}.mt-n{display:flex;gap:4px;flex:none}
