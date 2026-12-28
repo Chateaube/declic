@@ -338,7 +338,7 @@ function pageMatiere(id) {
   <ol class="chap-list">${s.chapitres.map((c, i) => c.id ? `<li><a href="#chapitre-${c.id}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${s.livre ? `Livre : ${esc(s.livre[i])}` : `${RUBRIQUES.length} rubriques`} · ${esc(META[c.id].duree)}</span></span>${ring(chapPct(c.id), 46)}</a></li>`
     : c.prog ? `<li><a href="#programme-${s.id}-${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${esc(c.prog.partie)}${c.prog.page ? ` · manuel p. ${c.prog.page}` : ''} · ${c.id ? 'chapitre complet' : 'programme et « Je sais… »'}</span></span>${ring(progPct(s.id, i + 1, c.prog), 46)}</a></li>`
     : `<li class="soon"><span><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">Bientôt disponible</span></span></span></li>`).join('')}</ol>
-  <p class="muted small">${s.manuel ? `Chapitres dans l'ordre de ton manuel : ${esc(s.manuel)}. ` : ''}${s.manuelUrl ? `<a href="${s.manuelUrl}" target="_blank" rel="noopener">📘 Ouvrir ton manuel numérique ↗</a>` : ''}</p>`;
+  <p class="muted small">${s.manuel ? `Chapitres dans l'ordre de ton manuel : ${esc(s.manuel)}. ` : ''}${s.manuelNote ? `Ton manuel : ${esc(s.manuelNote)}. Les leçons suivent l'ordre du programme officiel. ` : ''}${s.manuelUrl ? `<a href="${s.manuelUrl}" target="_blank" rel="noopener">📘 Ouvrir ton manuel numérique ↗</a>` : ''}</p>`;
 }
 
 

@@ -55,6 +55,10 @@ export const ERRATA = {
     ['p. 207, arbre des boules', 'R porte 0,4 et son contraire 0,6.', "C'est l'inverse : P(R) = 0,6. Le tableau de la loi, lui, est juste."],
     ['p. 197, tarif de cinéma', '« Moins de 16 ans » est programmé age<=16.', 'Il faut age<16, puis age<18. Sinon, un élève de 16 ans paie le tarif des moins de 16 ans.'],
     ['p. 61, espérance de vie', '69,2 ans en 1950, + 0,2 an par an, et 85,4 ans en 2017.', 'Ces nombres ne vont pas ensemble : 69,2 + 67 × 0,2 = 82,6. Pour arriver à 85,4, il faut environ + 0,24 par an.']] },
+  maths1g: { livre: 'Barbazo Mathématiques 1re spécialité, Hachette, 2019', faux: [
+    ['Tout le livre', 'La couverture porte la mention « Programme 2019 ».', "Le programme a changé à la rentrée 2026, et c'est lui qui est évalué en juin 2027. Le livre reste utile pour les exercices de suites, de second degré, de dérivation, d'exponentielle et de produit scalaire."],
+    ['Fonctions cosinus et sinus', 'Le programme de 2019 étudiait leurs courbes, leur parité et leur périodicité.', "C'est reporté en Terminale. En 1re, garde le cercle, le radian et les valeurs à connaître."],
+    ['À ajouter', "Le programme de 2019 n'exigeait pas ces points.", "Valeur approchée f(a + h) ≈ f(a) + f′(a)h, linéarité de l'espérance, formule de König-Huygens, et répétition de 3 ou 4 épreuves de Bernoulli : utilise les leçons du site."]] },
   mathst: { livre: 'Calao Mathématiques Tle, 2020', faux: [['p. 19', 'Une raison égale à 8 dans un exemple.', 'La raison est 12.']] },
   maths: { livre: 'Barbazo Terminale spécialité, Hachette, 2020', faux: [['Fin du livre', "Un extrait du Bulletin officiel de 2020 exclut des chapitres de l'écrit (trigonométrie, intégrales…).", "Texte périmé : en 2027, tout le programme peut tomber à l'écrit."], ['Grand oral', 'Règles de 2020.', 'Suis la page Grand oral du site : règles de la session 2027.']] },
   pc: { livre: 'Physique-Chimie Terminale spécialité, Hachette, 2020', faux: [['p. 83', '« v₃₀ »', 'Il faut lire v₂₀.'], ['p. 79', '« tirage »', 'Il faut lire « titrage ».'], ['p. 431', "L'axe de la tension u est gradué en secondes.", 'Une tension se mesure en volts (V).']] },

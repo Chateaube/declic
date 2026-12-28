@@ -906,5 +906,65 @@
  "m1g-logique-python": {
   "h": "af320aa9513a",
   "maj": "2026-12-28"
+ },
+ "hg1g-revolution-empire": {
+  "h": "837c4ba3c154",
+  "maj": "2026-12-28"
+ },
+ "hg1g-restauration-revolutions": {
+  "h": "db5342159466",
+  "maj": "2026-12-28"
+ },
+ "hg1g-republique-empire": {
+  "h": "cd91970916df",
+  "maj": "2026-12-28"
+ },
+ "hg1g-industrialisation": {
+  "h": "29ee5bb263bc",
+  "maj": "2026-12-28"
+ },
+ "hg1g-nouveaux-etats": {
+  "h": "59b61d47f142",
+  "maj": "2026-12-28"
+ },
+ "hg1g-projet-republicain": {
+  "h": "9d3358fb78bc",
+  "maj": "2026-12-28"
+ },
+ "hg1g-societe-1914": {
+  "h": "6caabdaf9883",
+  "maj": "2026-12-28"
+ },
+ "hg1g-metropole-colonies": {
+  "h": "a513ae014edd",
+  "maj": "2026-12-28"
+ },
+ "hg1g-guerre-etapes": {
+  "h": "07dd7089fee1",
+  "maj": "2026-12-28"
+ },
+ "hg1g-societes-guerre": {
+  "h": "2eb5349129ac",
+  "maj": "2026-12-28"
+ },
+ "hg1g-sortir-guerre": {
+  "h": "29c0e8abead0",
+  "maj": "2026-12-28"
+ },
+ "hg1g-metropolisation": {
+  "h": "8bdb79d6384e",
+  "maj": "2026-12-28"
+ },
+ "hg1g-espaces-productifs": {
+  "h": "9f51449e9354",
+  "maj": "2026-12-28"
+ },
+ "hg1g-espaces-ruraux": {
+  "h": "9a3b4a888138",
+  "maj": "2026-12-28"
+ },
+ "hg1g-chine": {
+  "h": "618ef0f3948c",
+  "maj": "2026-12-28"
  }
 }

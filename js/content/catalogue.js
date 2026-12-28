@@ -1359,6 +1359,111 @@ export const META = {
   "file": "maths-1re-g-2.js",
   "maj": "2026-12-28"
  },
+ "hg1g-revolution-empire": {
+  "title": "La Révolution française et l'Empire : une nouvelle conception de la nation",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "hg1-generale.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-restauration-revolutions": {
+  "title": "L'Europe entre restauration et révolution (1814-1848)",
+  "duree": "Environ 1 h 20",
+  "nq": 7,
+  "file": "hg1-generale.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-republique-empire": {
+  "title": "La difficile entrée dans l'âge démocratique (1848-1870)",
+  "duree": "Environ 1 h 20",
+  "nq": 7,
+  "file": "hg1-generale.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-industrialisation": {
+  "title": "L'industrialisation et les transformations de la société (1848-1871)",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "hg1-generale.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-nouveaux-etats": {
+  "title": "La France et la construction de nouveaux États (1859-1871)",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "hg1-generale.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-projet-republicain": {
+  "title": "La mise en œuvre du projet républicain (1870-1914)",
+  "duree": "Environ 1 h 30",
+  "nq": 7,
+  "file": "hg1-generale-2.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-societe-1914": {
+  "title": "Permanences et mutations de la société française jusqu'en 1914",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "hg1-generale-2.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-metropole-colonies": {
+  "title": "Métropole et colonies",
+  "duree": "Environ 1 h 20",
+  "nq": 7,
+  "file": "hg1-generale-2.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-guerre-etapes": {
+  "title": "La Première Guerre mondiale : un embrasement mondial et ses grandes étapes",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "hg1-generale-2.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-societes-guerre": {
+  "title": "Les sociétés en guerre : des civils acteurs et victimes",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "hg1-generale-2.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-sortir-guerre": {
+  "title": "Sortir de la guerre : construire un ordre des nations démocratiques",
+  "duree": "Environ 1 h 15",
+  "nq": 7,
+  "file": "hg1-generale-2.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-metropolisation": {
+  "title": "La métropolisation : un processus mondial différencié",
+  "duree": "Environ 1 h 30",
+  "nq": 10,
+  "file": "hg1-generale-geo.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-espaces-productifs": {
+  "title": "Une diversification des espaces et des acteurs de la production",
+  "duree": "Environ 1 h 30",
+  "nq": 10,
+  "file": "hg1-generale-geo.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-espaces-ruraux": {
+  "title": "Les espaces ruraux : multifonctionnalité ou fragmentation ?",
+  "duree": "Environ 1 h 20",
+  "nq": 11,
+  "file": "hg1-generale-geo.js",
+  "maj": "2026-12-28"
+ },
+ "hg1g-chine": {
+  "title": "La Chine : des recompositions spatiales multiples",
+  "duree": "Environ 1 h 30",
+  "nq": 12,
+  "file": "hg1-generale-geo.js",
+  "maj": "2026-12-28"
+ },
  "emc1-solidarite": {
   "title": "La solidarité, un projet pour la Nation",
   "duree": "Environ 1 h",
