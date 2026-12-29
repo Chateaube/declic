@@ -30,7 +30,7 @@ export function pageConsignes(H, f) {
     $('#csA').onclick = $('.cs-g').onclick = () => va(i - 1); $('#csS').onclick = $('.cs-d').onclick = () => va(i + 1); $('#csP').onclick = pause; window.scrollTo(0, 0); arme(DUR(s));
   };
   const fin = () => {
-    stop(); H.innerHTML = `<nav class="crumb"><a href="#jour-j">Le jour J</a> › Les consignes</nav><section class="page-head"><h1>Les consignes, d'un coup d'œil</h1><p class="lead">À relire la veille, une minute suffit.</p><div class="row-btns"><button class="btn" id="csR">Revoir l'animation</button><a class="btn ghost" href="guide-des-candidats.pdf" target="_blank" rel="noopener">Le guide à imprimer (PDF)</a></div></section>
+    stop(); H.innerHTML = `<nav class="crumb"><a href="#jour-j">Le jour J</a> › Les consignes</nav><section class="page-head"><h1>Les consignes, d'un coup d'œil</h1><p class="lead">À relire la veille, une minute suffit.</p><div class="row-btns"><button class="btn" id="csR">Revoir l'animation</button></div></section>
       <div class="cs-l">${SCENES.map((s) => `<article style="--f:${s.f}">${svg(s)}<div><h2>${esc(s.t)}</h2><p>${esc(s.x)}</p><p class="small">${esc(s.n)}</p></div></article>`).join('')}</div>
       <section class="card cp" id="csC"></section>
       <p class="card small"><b>Vérifié le ${VERIFIE}.</b> Ta convocation et les surveillants ont toujours le dernier mot. ${TEXTES.map(([u, n]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join(' · ')}</p>`;

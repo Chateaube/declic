@@ -23,6 +23,7 @@ import { ESP } from './content/espagnol.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
+import { DEPART, LECONS, PLANS, ABC } from './content/philo-lecons.js';
 import { PLUS } from './content/plus.js';
 import { AUTOMATISMES } from './content/automatismes.js';
 import { FM, FM_GROUPES } from './content/fiches-methode.js';
@@ -260,15 +261,19 @@ function pagePhilo(arg) {
   <section class="page-head"><h1>${icon('brain')} Philosophie</h1><p class="lead">${esc(V.nom)} : ${V.notions} notions, 4 heures, coefficient ${V.coef}. Trois sujets au choix : deux dissertations ou une explication de texte.</p></section>
   <section class="card ph-alerte"><h2>⚠️ Nouveau au bac 2027 : la langue peut te coûter la moyenne</h2><p>Une copie dont l'orthographe, la syntaxe, l'organisation et le vocabulaire sont défaillants <b>ne peut pas obtenir la moyenne</b>, même si les idées sont bonnes. Garde 20 minutes pour relire.</p>
     <details><summary><b>Ma liste de relecture</b></summary><ul>${RELECTURE.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details></section>
+  <section class="card"><h2>${icon('sparkle')} Pour commencer : c'est quoi, la philosophie ?</h2><p>${DEPART.intro}</p>
+    <details class="ph-n"><summary><b>L'essentiel en deux minutes</b></summary>${DEPART.points.map(([t, x]) => `<p><b>${t}</b><br>${x}</p>`).join('')}<h3>Trois grandes périodes</h3><ul>${DEPART.frise.map(([t, x]) => `<li><b>${t} :</b> ${x}</li>`).join('')}</ul></details></section>
+  <section class="card"><h2>${icon('book')} Les ${V.notions} notions</h2><p class="small muted">Lis la question, réponds dans ta tête, puis ouvre. Les idées d'auteurs sont résumées, ce ne sont pas des citations.</p>
+    ${N.map((n) => { const L = LECONS[n.k]; return `<details class="ph-n" id="ph-${n.k}" ${arg === n.k ? 'open' : ''}><summary><b>${esc(n.nom)}</b><span>${esc(n.q)}</span></summary>
+      <p><mark class="ph-m m1">Définition</mark> ${esc(n.def)}</p><p><mark class="ph-m m2">À distinguer</mark></p><ul>${n.dist.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${L ? `<p><mark class="ph-m m3">Le problème</mark> ${L[0]}</p>${L[1].map(([t, x], i) => `<h4 class="ph-e">${i + 1}. ${t}</h4><p>${x}</p>`).join('')}<div class="ph-r"><b>À retenir</b><ul>${L[2].map((x) => `<li>${x}</li>`).join('')}</ul></div>` : `<p><mark class="ph-m m3">Trois idées d'auteurs</mark></p><ul>${n.auteurs.map(([a, i]) => `<li><b>${esc(a)}</b> : ${esc(i)}</li>`).join('')}</ul>`}
+      <p><mark class="ph-m m4">Un exemple à réutiliser</mark> ${esc(n.ex)}</p><p class="small"><b>Déjà tombé :</b><br>${n.sujets.map(esc).join('<br>')}</p></details>`; }).join('')}</section>
+  <section class="card"><h2>${icon('pen')} Des sujets avec leur plan complet</h2><p class="small muted">Cherche ton plan cinq minutes avant d'ouvrir. C'est une proposition : un autre plan peut être aussi bon.</p>
+    ${PLANS.map(([q, pb, P, c]) => `<details class="ph-n"><summary><b>${q}</b></summary><p><mark class="ph-m m3">Le problème</mark> ${pb}</p>${P.map(([t, x, ex], i) => `<h4 class="ph-e">${i + 1}. ${t}</h4><p>${x}<br><b>Exemple :</b> ${ex}</p>`).join('')}<p><mark class="ph-m m1">Conclusion</mark> ${c}</p></details>`).join('')}</section>
   <section class="card"><h2>${icon('compass')} M'entraîner pas à pas</h2><p class="small muted">Tu construis un vrai sujet de bac, étape par étape, avec des indices et un modèle.</p>
     ${(tech ? ['philo-debattre', 'philo-durkheim', 'philo-heureux'] : ['philo-heureux', 'philo-durkheim', 'philo-debattre']).map((id) => `<a class="sv-e" href="#philo--${id}"><span><b>${esc(GUIDES_PHILO[id][0].titre)}</b><span class="small muted">${esc(GUIDES_PHILO[id][0].source)} · 30 min</span></span>${icon('arrow')}</a>`).join('')}</section>
   <section class="card"><h2>${icon('pen')} Réussir la dissertation</h2>${steps(PH_METHODE.dissertation)}<h3>Les 5 étapes de l'introduction</h3><p>${PH_METHODE.intro.map(([a, b], i) => `<b>${i + 1}. ${esc(a)}</b> : ${esc(b)}`).join('<br>')}</p><h3>À éviter</h3><ul>${PH_METHODE.eviter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
-  <section class="card"><h2>${icon('eye')} Réussir l'explication de texte</h2><p>${esc(V.texte)} Tu n'as pas besoin de connaître l'auteur : tout est dans le texte.</p>${steps(PH_METHODE.texte)}</section>
-  <section class="card"><h2>${icon('book')} Les ${V.notions} notions</h2><p class="small muted">Lis la question, réponds dans ta tête, puis ouvre. Les idées d'auteurs sont résumées, ce ne sont pas des citations.</p>
-    ${N.map((n) => `<details class="ph-n" id="ph-${n.k}" ${arg === n.k ? 'open' : ''}><summary><b>${esc(n.nom)}</b><span>${esc(n.q)}</span></summary>
-      <p><mark class="ph-m m1">Définition</mark> ${esc(n.def)}</p><p><mark class="ph-m m2">À distinguer</mark></p><ul>${n.dist.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <p><mark class="ph-m m3">Trois idées d'auteurs</mark></p><ul>${n.auteurs.map(([a, i]) => `<li><b>${esc(a)}</b> : ${esc(i)}</li>`).join('')}</ul>
-      <p><mark class="ph-m m4">Un exemple à réutiliser</mark> ${esc(n.ex)}</p><p class="small"><b>Déjà tombé :</b><br>${n.sujets.map(esc).join('<br>')}</p></details>`).join('')}</section>
+  <section class="card"><h2>${icon('eye')} Réussir l'explication de texte</h2><p>${esc(V.texte)} Tu n'as pas besoin de connaître l'auteur : tout est dans le texte.</p>${tech ? `<h3>Ce qu'on attend dans chaque partie</h3><ul>${ABC.map(([t, d, x]) => `<li><b>${t}.</b> ${d} <span class="muted">${x}</span></li>`).join('')}</ul>` : ''}${steps(PH_METHODE.texte)}</section>
   <section class="card"><h2>${icon('layers')} Les 31 repères du programme : des mots qui débloquent</h2><p class="small muted">Quand tu ne sais pas quoi dire sur un sujet, cherche lequel de ces couples s'applique : il donne souvent le problème ou la troisième partie.</p>
     ${REPERES.map(([t, d, x]) => `<details class="ph-n"><summary><b>${esc(t)}</b></summary><p>${esc(d)}</p><p><mark class="ph-m m4">Exemple</mark> ${esc(x)}</p></details>`).join('')}</section>
   <section class="card"><h2>${icon('user')} Si tu vas au rattrapage</h2><p>20 minutes de préparation, 10 minutes d'exposé au maximum, 10 minutes d'entretien au maximum. Apporte la liste de ce que tu as étudié${tech ? ' (les textes et les questions associées)' : ', avec l\'œuvre'}. Demande à ton professeur de la vérifier avant le mois de juin.</p></section>`;
@@ -1539,7 +1544,7 @@ function buildIndex() {
   CURIOSITES.forEach((c) => INDEX.push({ href: '#culture', title: c[0], sub: 'Curiosité', text: c[1], w: 2 }));
   INDEX.push({ href: '#automatismes', title: 'Automatismes de maths (1re)', sub: 'Cinq séries sans QCM, sans calculatrice', text: 'épreuve anticipée mathématiques calcul mental pourcentages fractions fonctions probabilités première', w: 3 });
   if (jourJOuvert()) Object.entries(JOURJ).forEach(([k, J]) => INDEX.push({ href: `#jour-j--${k}`, title: `Le jour J : ${J.nom}`, sub: 'Coefficients, déroulé, notation', text: 'examen épreuve coefficient jury grille convocation bac ' + J.ep.map((e) => e.t + ' ' + e.d).join(' '), w: 3 }));
-  NOTIONS.forEach((n) => INDEX.push({ href: `#philo--${n.k}`, title: n.nom, sub: 'Philosophie · Terminale', text: [n.q, n.def, ...n.dist, ...n.auteurs.flat(), ...n.sujets].join(' '), w: 3 }));
+  NOTIONS.forEach((n) => INDEX.push({ href: `#philo--${n.k}`, title: n.nom, sub: 'Philosophie · Terminale', text: [n.q, n.def, ...n.dist, ...n.auteurs.flat(), ...n.sujets, ...(LECONS[n.k] ? LECONS[n.k][1].flat() : [])].join(' ').replace(/<[^>]+>/g, ''), w: 3 }));
   SUBJECTS.forEach((s) => { INDEX.push({ href: `#matiere-${s.id}`, title: s.nom, sub: voieDe(s).nom, text: s.chapitres.map((c) => c.t).join(' '), w: 3 }); s.chapitres.filter((c) => !c.id).forEach((c) => INDEX.push({ href: `#matiere-${s.id}`, title: c.t, sub: `${s.nom} · bientôt`, text: '', w: 1 })); });
 }
 function search(q) {
