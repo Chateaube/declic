@@ -23,7 +23,9 @@ import { ESP } from './content/espagnol.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
-import { DEPART, LECONS, PLANS, ABC } from './content/philo-lecons.js';
+import { DEPART, LECONS as LECONS_COMMUNES, PLANS, ABC } from './content/philo-lecons.js';
+import { LECONS_G, DEBATS } from './content/philo-lecons-g.js';
+const LECONS = { ...LECONS_COMMUNES, ...LECONS_G };
 import { PLUS } from './content/plus.js';
 import { AUTOMATISMES } from './content/automatismes.js';
 import { FM, FM_GROUPES } from './content/fiches-methode.js';
@@ -34,6 +36,7 @@ import { GUIDES_MSGN } from './content/msgn-guides.js';
 import { GUIDES_PC } from './content/pc-guides.js';
 import { GUIDES_SGN } from './content/sgn-guides.js';
 import { GUIDES_MERCATIQUE } from './content/mercatique-guides.js';
+import { GUIDES_DROIT_ECO } from './content/droit-eco-guides.js';
 import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
 import { IA_TRI, IA_BESOINS, IA_ERREURS, IA_VERIF } from './content/ia.js';
 import { MYTHES } from './content/mythes.js';
@@ -47,7 +50,7 @@ import { esc, strip, norm, lsGet, lsSet, dateFr } from './util.js';
 import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, JOUR_J_ELEVES } from './config.js';
 import { niveau, NIVEAUX } from './analyse-suivi.js';
 
-Object.assign(GUIDES, { automatismes: AUTOMATISMES }, GUIDES_MERCATIQUE, GUIDES_MSGN, GUIDES_MATHS_TECHNO, GUIDES_PC, GUIDES_SGN);
+Object.assign(GUIDES, { automatismes: AUTOMATISMES }, GUIDES_MERCATIQUE, GUIDES_DROIT_ECO, GUIDES_MSGN, GUIDES_MATHS_TECHNO, GUIDES_PC, GUIDES_SGN);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = () => $('#main');
@@ -267,6 +270,7 @@ function pagePhilo(arg) {
     ${N.map((n) => { const L = LECONS[n.k]; return `<details class="ph-n" id="ph-${n.k}" ${arg === n.k ? 'open' : ''}><summary><b>${esc(n.nom)}</b><span>${esc(n.q)}</span></summary>
       <p><mark class="ph-m m1">Définition</mark> ${esc(n.def)}</p><p><mark class="ph-m m2">À distinguer</mark></p><ul>${n.dist.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       ${L ? `<p><mark class="ph-m m3">Le problème</mark> ${L[0]}</p>${L[1].map(([t, x], i) => `<h4 class="ph-e">${i + 1}. ${t}</h4><p>${x}</p>`).join('')}<div class="ph-r"><b>À retenir</b><ul>${L[2].map((x) => `<li>${x}</li>`).join('')}</ul></div>` : `<p><mark class="ph-m m3">Trois idées d'auteurs</mark></p><ul>${n.auteurs.map(([a, i]) => `<li><b>${esc(a)}</b> : ${esc(i)}</li>`).join('')}</ul>`}
+      ${(([q, A, B]) => `<p><mark class="ph-m m2">Le débat</mark> <b>${q}</b></p><div class="ph-d"><p><b>${A[0]}</b><br>${A[1]}</p><p><b>${B[0]}</b><br>${B[1]}</p></div>`)(DEBATS[n.k])}
       <p><mark class="ph-m m4">Un exemple à réutiliser</mark> ${esc(n.ex)}</p><p class="small"><b>Déjà tombé :</b><br>${n.sujets.map(esc).join('<br>')}</p></details>`; }).join('')}</section>
   <section class="card"><h2>${icon('pen')} Des sujets avec leur plan complet</h2><p class="small muted">Cherche ton plan cinq minutes avant d'ouvrir. C'est une proposition : un autre plan peut être aussi bon.</p>
     ${PLANS.map(([q, pb, P, c]) => `<details class="ph-n"><summary><b>${q}</b></summary><p><mark class="ph-m m3">Le problème</mark> ${pb}</p>${P.map(([t, x, ex], i) => `<h4 class="ph-e">${i + 1}. ${t}</h4><p>${x}<br><b>Exemple :</b> ${ex}</p>`).join('')}<p><mark class="ph-m m1">Conclusion</mark> ${c}</p></details>`).join('')}</section>

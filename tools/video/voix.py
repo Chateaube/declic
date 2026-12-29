@@ -1,7 +1,7 @@
 import sherpa_onnx as s,soundfile as sf,numpy as np,json,re,difflib,glob
 from say import sup
 S=[["Examens blancs.","Les consignes à connaître."],
-["Dans ton sac, il te faut :","ton passeport de vie scolaire,","une trousse complète, avec deux stylos à bille,","au cas où l'un des deux te lâche,","et une montre simple."],
+["Dans ton sac, il te faut :","ton passeport de vie scolaire,","une trousse complète, avec deux stylos à bille,","dont un de secours,","et une montre simple."],
 ["Sois devant ta salle, trente minutes avant."],
 ["Éteins ton téléphone.","Le mode avion ne suffit pas.","Range-le dans ton sac, avec ta montre connectée.","Tous les sacs restent à l'avant de la salle.","Un téléphone dans ta poche, même éteint, c'est une fraude."],
 ["Avant de lire le sujet, remplis l'en-tête.","Ton nom s'écrit ici,","et nulle part ailleurs."],

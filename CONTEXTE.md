@@ -176,3 +176,7 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Accueil élève : recherche, à revoir, continuer, jouer. « Où j'en suis » (`maitriseBloc`) et onglet Direction `#maitrise` (`pageMaitrise`) : dernier quiz, 80 % et plus maîtrisé, 50 à 79 % presque, moins de 50 % à revoir (`niveau` dans `js/analyse-suivi.js`).
 - 29/12/2026 : le guide des candidats (PDF) est RETIRÉ du site à la demande de Sheena, qui n'avait jamais demandé sa mise en ligne. Ne jamais le remettre. Les consignes restent masquées aux élèves. Règle : ne rien mettre en ligne de ses documents sans son accord explicite.
 - Philosophie : `js/content/philo-lecons.js` (point de départ, leçons des 7 notions communes, 4 plans complets, parties A/B/C), écrit après lecture d'un cahier de STMG. Ellul et Kapp ne sont pas dans la liste officielle des auteurs : pas de texte d'eux à l'écrit.
+
+- 29/12/2026 : exercices guidés de droit (8/8) et d'économie Tle (7/7) : `js/content/droit-eco-guides.js`. QCM : la bonne réponse ne doit être ni toujours la plus longue ni toujours la plus courte.
+- Philosophie : les 17 notions ont leur leçon (7 communes dans `philo-lecons.js`, 10 de voie générale dans `philo-lecons-g.js`) et un débat entre deux auteurs (`DEBATS`). Hatier 2020 Tle générale : sommaire et chapitre 1 (L'art) vus en captures ; sert à comparer, rien n'est repris. Sheena enverra ensuite seulement la synthèse de chaque chapitre.
+- Vidéo des consignes : style actuel conservé (sobre et coloré, pas le papier découpé) ; voix corrigée (« dont un de secours »).
