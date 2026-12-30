@@ -1459,7 +1459,7 @@ function pageAutomatismes() {
 }
 // Fiches méthode : liste, puis une page imprimable par fiche
 // Fiches de connaissances rangées avec les méthodes : ce sont des repères, pas des méthodes
-const REPERE_FM = ['marges', 'valeur-volume', 'auteurs-gestion', 'auteurs-eco', 'unites', 'figures', 'registres', 'poesie', 'theatre', 'recit', 'mouvements', 'grammaire', 'classes-fonctions', 'relative-completive'];
+const REPERE_FM = ['marges', 'valeur-volume', 'auteurs-gestion', 'auteurs-eco', 'unites', 'figures', 'registres', 'poesie', 'theatre', 'recit', 'mouvements', 'grammaire', 'classes-fonctions', 'relative-completive', 'phrase-complexe', 'negation', 'valeurs-temps', 'mots-analyse'];
 function pageFichesMethode(id) {
   if (GUIDES_FR[id]) { main().innerHTML = `<nav class="crumb"><a href="#fiches-methode">Les fiches méthode</a> › <a href="#fiches-methode--${id.slice(3)}">${esc((FM.find((x) => x.id === id.slice(3)) || {}).t || '')}</a> › Entraînement guidé</nav><div id="ph"></div>`; return rGuide({ id }, $('#ph')); }
   const f = FM.find((x) => x.id === id);
