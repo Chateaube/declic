@@ -1,6 +1,7 @@
-import {P,T,U,build} from './lib.mjs'; import {ln,R,V,FV,COUV,ITI,SUPPORT,RAISON,EXPOSE,VINGT,JURY,JOURJ} from './carnet.mjs';
-await build('Carnet Grand oral STMG','Carnet de bord, Grand oral STMG',[
-COUV('DÉCLIC · Bac 2027 · Terminale STMG, mercatique','Mon carnet<br>de bord','Grand oral : de mon étude<br>à mes deux questions',['Nom','Mon organisation','Mon professeur']),
+import {P,T,U} from './lib2.mjs'; import {ln,R,V,FV,COUV,ITI,SUPPORT,RAISON,EXPOSE,VINGT,JURY,JOURJ} from './carnet.mjs';
+export const couvrir=prof=>COUV('Terminale STMG','Mon carnet<br>de bord','Grand oral : de mon étude<br>à mes deux questions',['Nom','Mon organisation','Mon professeur'],prof);
+export const pages=[
+couvrir(),
 ITI('En STMG, on ne part pas d’une question : on part d’une <b>étude</b>. Les deux questions sortent de ce que tu as trouvé.',[['1. Choisir','Une organisation réelle','début janvier'],['2. Observer','Sa fiche, ses forces, ses soucis','janvier'],['3. Problème','Une problématique de mercatique','fin janvier'],['4. Enquêter','Des données à moi','février, mars'],['5. Questionner','Deux questions','fin mars'],['6. Raisonner','Deux chaînes d’idées','avril'],['7. Exposer, fabriquer','Mots-clés et support','mai'],['8. Échanger','Des réponses prêtes','mai et juin']],`<div class="pi"><b>Mes deux questions.</b> Elles s’appuient toutes les deux sur management, sciences de gestion et numérique, avec la mercatique. <b>Conseil :</b> dans la deuxième, donne une vraie place au <b>droit</b> ou à l’<b>économie</b>.</div><p class="sm">Le jury ne note pas ton étude. Il note ce que tu sais en dire.</p>`),
 SUPPORT,
 P('m','Étapes 1 et 2 · choisir, observer','Mon organisation',`<div><h2>J’hésite entre trois</h2>${V(['Organisation','Qui puis-je interroger ?','Ce qui m’intrigue'],3,[38,42,0],8.5)}</div><div class="pi"><b>Près de chez toi, c’est mieux :</b> une épicerie, un hôtel, une radio, une association sportive, un atelier d’artisan. Tu peux observer et poser des questions.</div>${R([['Nom, lieu, date de création','',12],['Ce qu’elle propose','biens ou services',14],['Ses clients','qui, combien, pourquoi',16],['Ses concurrents','',14],['Sa façon de se faire connaître','',14]],46)}${FV(['j’ai l’accord d’une personne de l’organisation','je sais expliquer ce qu’elle fait en deux phrases'])}`),
@@ -14,4 +15,4 @@ RAISON(6,1,'Pour chaque preuve, choisis dans tes données de la page 8.',['chaqu
 RAISON(6,2,'Une des deux idées doit s’appuyer sur le droit ou l’économie, avec la règle ou la notion précise.',['je cite une règle de droit ou une notion d’économie','je sais dire la limite de mon raisonnement']),
 EXPOSE(7),VINGT(7),
 JURY(8,['Pourquoi cette organisation ?','Combien de personnes avez-vous interrogées ?','Que conseillez-vous au responsable ?','Combien cela coûterait-il ?','Quelle notion de droit est en jeu ?','Et si un concurrent fait pareil ?']),
-JOURJ('Règles : note de service MENE2622701N (Bulletin officiel spécial n° 4 du 17 septembre 2026) et foire aux questions du Grand oral, Éduscol (2026). Méthode, exemples et exercices créés pour DÉCLIC. L’Épicerie Tiana est inventée.')]);
+JOURJ()];
