@@ -24,6 +24,8 @@ import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
 import { DEPART, LECONS as LECONS_COMMUNES, PLANS, ABC } from './content/philo-lecons.js';
+import { RICHE } from './content/riche.js';
+import { friseHtml, friseInit, lexiqueHtml, leconPrint, ficheR, ficheRInit } from './frise.js';
 import { LECONS_G, DEBATS } from './content/philo-lecons-g.js';
 const LECONS = { ...LECONS_COMMUNES, ...LECONS_G };
 import { PLUS } from './content/plus.js';
@@ -853,7 +855,9 @@ function rGuide(c, el, k = 0) {
   });
 }
 function rCours(c, el) {
-  el.innerHTML = `<div class="why card">${mascot(70)}<div><h3>Pourquoi c'est important</h3>${c.intro}</div></div>
+  const R = RICHE[c.id];
+  el.innerHTML = `${R ? `<div class="lp-bar noprint"><span>Imprimer la leçon, marge pour écrire :</span>${[['g', 'à gauche'], ['d', 'à droite'], ['0', 'sans marge']].map(([k, t]) => `<button class="btn ghost small" data-lp="${k}">${t}</button>`).join('')}</div>` : ''}<div class="why card">${mascot(70)}<div><h3>Pourquoi c'est important</h3>${c.intro}</div></div>
+  ${R ? friseHtml(R.frise) : ''}
   <div class="toc">${c.sections.map((s, i) => `<a href="#s${i}" data-s="${i}">${i + 1}. ${esc(s.t)}</a>`).join('')}</div>
   ${c.sections.map((s, i) => `<article class="lesson" id="s${i}"><h2><span class="num">${i + 1}</span>${esc(s.t)}${canSpeak() ? `<button class="listen" data-l="${i}" aria-label="Écouter cette partie" title="Écouter">🔊</button>` : ''}</h2>${s.html}
     <details class="alt"><summary>${icon('sparkle')} Autrement dit</summary><p>${esc(s.autrement)}</p></details></article>`).join('')}
@@ -865,11 +869,12 @@ function rCours(c, el) {
   ${c.chezNous ? `<aside class="chez"><h2>🌍 Et chez nous ?</h2><p>${c.chezNous}</p></aside>` : ''}
   ${c.livreLigne ? `<aside class="card"><p><b>📘 Un manuel conforme au programme, à lire en ligne</b><br>${esc(c.livreLigne[0])}, page ${c.livreLigne[1]}. <a href="${esc(c.livreLigne[2])}" target="_blank" rel="noopener">Ouvrir le manuel ↗</a></p></aside>` : ''}
   ${PLUS[c.id] ? `<a class="card cta lav" href="#chapitre-${c.id}--plus" style="margin-top:14px">${icon('eye')}<div><b>Déclic + : ${esc(PLUS[c.id].cu[0])}</b><span>Une histoire vraie, deux défis de cinq minutes et des idées d'études.</span></div></a>` : ''}
-  <section class="card defs"><h2>${icon('book')} Les définitions à connaître</h2><dl>${c.defs.map((d) => `<div><dt>${esc(d[0])}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></section>
+  ${R ? lexiqueHtml(R.lexique, R.expressions) : `<section class="card defs"><h2>${icon('book')} Les définitions à connaître</h2><dl>${c.defs.map((d) => `<div><dt>${esc(d[0])}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></section>`}
   ${c.english ? `<aside class="card etlv-box"><h2>🇬🇧 In English</h2><p class="small muted">Les mots clés du chapitre, utiles aussi pour l'ETLV.</p><p class="etlv-mots">${c.english.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p></aside>` : ''}
   ${ETLV_CHAPITRES[c.id] ? `<aside class="card etlv-box"><h2>🇬🇧 En anglais (ETLV)</h2><p class="etlv-mots">${ETLV_CHAPITRES[c.id].mots.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p>
     <p class="small"><b>Pour l'oral d'ETLV :</b> ${ETLV_CHAPITRES[c.id].axes.map((n) => { const A = ETLV.annees['1re'].find((x) => x.n === n), L = LECONS_1RE[n]; return `<a class="pill small" href="#etlv--1re-${n}">${esc(A.fr)}${L ? ' · ' + esc(L.org) : ''}</a>`; }).join(' ')}</p></aside>` : ''}
   <div class="end-row"><button class="btn big ${done(c.id, 'cours') ? 'ghost' : ''}" id="understood">${icon('check')} ${done(c.id, 'cours') ? 'Cours terminé' : 'J\'ai compris ce cours'}</button></div>`;
+  if (R) { friseInit(el); $$('[data-lp]', el).forEach((b) => b.onclick = () => { $('.lp', el)?.remove(); el.insertAdjacentHTML('beforeend', leconPrint(c, R, b.dataset.lp)); try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } }); }
   $$('.toc a').forEach((a) => a.onclick = (e) => { e.preventDefault(); $('#s' + a.dataset.s).scrollIntoView({ behavior: 'smooth' }); });
   $$('.listen', el).forEach((b) => b.onclick = () => { const on = b.classList.toggle('on'); $$('.listen', el).forEach((x) => { if (x !== b) { x.classList.remove('on'); x.textContent = '🔊'; } }); if (!on) { hush(); b.textContent = '🔊'; return; } const sec = c.sections[+b.dataset.l]; speak(sec.t + '. ' + strip(sec.html)); if (!lsGet('voix-tip', 0)) { lsSet('voix-tip', 1); toast('Voix trop robotique ? Choisis-en une plus naturelle dans « Mon espace ».', 'info'); } b.textContent = '⏹'; });
   if (S.scrollTo != null) { const k = S.scrollTo; S.scrollTo = null; setTimeout(() => { const t = $('#s' + k); if (t) { t.scrollIntoView({ block: 'start' }); t.classList.add('flash-sec'); } }, 60); }
@@ -882,6 +887,12 @@ function ficheOpts(c) {
 }
 function rFiche(c, el) {
   const F = c.fiche;
+  if (RICHE[c.id]) {
+    el.innerHTML = `<div class="row-btns noprint" style="margin-bottom:10px"><button class="btn" id="frC" aria-pressed="false">Cacher pour me tester</button><button class="btn ghost" id="pr">${icon('file')} Imprimer comme affichée</button><span class="small muted" id="frN" aria-live="polite"></span></div>
+    ${ficheR(c, RICHE[c.id].fiche)}<section class="noprint" style="margin-top:18px"><h2>${icon('layers')} Flashcards : révision espacée</h2><div id="fc"></div></section>`;
+    markDone(c.id, 'fiche'); ficheRInit(el); $('#pr').onclick = () => { try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } };
+    return flashcards($('#fc'), c.defs, c.id);
+  }
   el.innerHTML = `<div class="row-btns noprint" style="margin-bottom:10px"><button class="btn" id="pr">${icon('file')} Imprimer (A4, 2 pages max.)</button><button class="btn ghost" id="cp">Copier le texte</button></div>
   ${ficheHtml(c, ficheOpts(c))}
   <section class="noprint" style="margin-top:18px"><h2>${icon('layers')} Flashcards : révision espacée</h2><div id="fc"></div></section>`;
