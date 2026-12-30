@@ -219,3 +219,4 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - L'onglet Vidéos n'existe que si le chapitre a ses propres vidéos (`c.videos`). Lumni et les chaînes sont dans Méthode (`#methode--videos`).
 - Pas d'icône devant les titres h1 et h2.
 - 30/12/2026 : style « Sobre » supprimé, le coloré est le seul. Restent le thème clair, sombre ou crépuscule et la couleur préférée.
+- Icône du site (30/12/2026) : un cahier violet avec le « d », `img/icone*` ; image de partage `img/partage.jpg` ; `site.webmanifest`. Sheena ne veut PAS d'ampoule comme icône.

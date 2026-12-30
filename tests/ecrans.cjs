@@ -41,6 +41,7 @@ let BASE = '';
   const b = await chromium.launch();
   await Promise.all([
     profil(b, 'visiteur', { role: '' }, true, async ({ p, va, ok, avis, photo }) => {
+      await va('accueil'); ok('icône du site', await p.evaluate(async () => (await Promise.all([...document.querySelectorAll('link[rel*=icon],link[rel=manifest]')].map((l) => fetch(l.href).then((r) => r.ok)))).every(Boolean) && document.querySelectorAll('link[rel*=icon]').length > 2));
       ok('accueil vide', (await va('accueil')).length > 200);
       for (const h of ['matieres', 'chapitre-msgn-besoins--bac', 'suivi', 'acces', 'dossiers']) ok(`#${h} ouvert sans compte`, /réservé/i.test(await va(h)));
       await p.setViewportSize({ width: 1400, height: 900 }); await va('accueil'); await va('connexion'); await photo('connexion'); await va('dossiers'); await p.setViewportSize({ width: 390, height: 844 });
