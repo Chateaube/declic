@@ -474,7 +474,7 @@ function pageDossiers(arg) {
         <label class="field"><span>Libellé de la question</span><textarea data-qt="${k}" rows="3" maxlength="300" placeholder="Ex. : Pourquoi le stress chronique fragilise-t-il notre organisme ?">${esc(G.q[k].t)}</textarea></label>
         <label class="field"><span>Mon plan en 2 ou 3 parties (pour moi, pas pour la fiche)</span><textarea data-qp="${k}" rows="3" placeholder="I. … II. … III. …">${esc(G.q[k].plan)}</textarea></label></section>`).join('')}
       <section class="card dos-check"><h2>${icon('check')} Vérifications</h2><ul id="gochk"></ul>
-        <p class="small muted">La fiche officielle porte aussi la signature des professeurs de spécialité et le cachet de l'établissement. Pour les candidats individuels, les deux questions ne sont pas validées à l'avance par un établissement ; elles doivent être présentes et conformes le jour de l'épreuve, sinon le candidat est convoqué à la session de remplacement. Suis les consignes de ta convocation.</p></section>
+        <p class="small muted">La fiche officielle porte aussi la signature des professeurs de spécialité et le cachet de l'établissement. Comme pour les élèves scolaires, tes professeurs et la Direction la signent. Elle doit être présente et conforme le jour de l'épreuve, sinon le candidat est convoqué à la session de remplacement. Suis les consignes de ta convocation.</p></section>
     </div>
     <div class="dos-print"></div>${printBtn}`;
     const check = () => {
