@@ -224,3 +224,4 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 ## Un objet = un écran (30/12/2026)
 - `rSchema` montre un seul objet à la fois (pastilles, ou liste s'il y en a plus de 4) ; `ajuster()` limite la hauteur des figures. Figure à gauche, texte et boutons à droite (`.ix`). En-tête de chapitre réduit (`.court`) hors cours et essentiel.
 - Carte mentale : `js/carte.js`, mot au centre, notions cachées, survol pour voir, clic pour garder.
+- Page Sources : titres simples, jamais de lien ni de référence de BO. Auteur affiché : « Sheena LO » ; site « pour les collégiens et lycéens ».

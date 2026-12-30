@@ -148,27 +148,22 @@ export const QUALITE = {
   'svt-reproduction-plantes', 'svt-domestication', 'svt-climats-passes', 'svt-rechauffement', 'svt-systeme-nerveux',
   'svt-muscle-energie', 'svt-stress'].forEach((id) => { QUALITE[id] ||= { maj: MAJ_SVT, relu: null }; });
 
+// Titres simples, sans lien ni référence de Bulletin officiel (demande de Sheena, 30/12/2026).
 export const SOURCES_OFFICIELLES = [
   { groupe: 'Programmes', items: [
-    ['Programme de SVT, enseignement de spécialité de Terminale générale (BO spécial n° 8 du 25 juillet 2019)', 'https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/11/4/spe252_annexe_1159114.pdf'],
+    'Programmes du lycée, voie générale et voie technologique, par le ministère de l\'Éducation nationale (France)',
+    'Programmes et ressources par matière, par Éduscol',
   ] },
-  { groupe: 'Épreuves, session 2027', items: [
-    ['Épreuve de spécialité SVT, note de service du 11 septembre 2026 (BO spécial n° 4 du 17 septembre 2026)', 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622653N'],
-    ['Grand oral, note de service du 10 septembre 2026 (BO spécial n° 4 du 17 septembre 2026)', 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622694N'],
-    ['Évaluations ponctuelles d\'enseignement scientifique, candidats individuels (BO n° 3 du 15 janvier 2026)', 'https://www.education.gouv.fr/bo/2026/Hebdo3/MENE2534911N'],
-    ['Dates des examens 2027 (Éduscol, d\'après le BO spécial n° 2 du 25 août 2026)', 'https://eduscol.education.gouv.fr/5697/dates-des-examens-2027'],
-    ['Calendrier 2027 dans les centres ouverts à l\'étranger (BO n° 40 du 22 octobre 2026)', 'https://www.education.gouv.fr/bo/2026/Hebdo40/MENE2625294N'],
+  { groupe: 'Examens', items: [
+    'Épreuves du bac 2027, par le ministère de l\'Éducation nationale (France)',
+    'Évaluations des candidats individuels 2027, par le ministère de l\'Éducation nationale (France)',
+    'Grand oral 2027, par le ministère de l\'Éducation nationale (France)',
+    'Dates des examens 2027, par Éduscol',
+    'Calendrier des centres étrangers 2027, par le ministère de l\'Éducation nationale (France)',
   ] },
-  { groupe: 'Sujets de bac', items: [
-    ['Banque de sujets de bac SVT spécialité, académie de Besançon', 'https://svt.site.ac-besancon.fr/sujets-spe-svt/'],
+  { groupe: 'Livres', items: [
+    'Objectif Bac 1re STMG : management, sciences de gestion, droit, économie (Hachette, 2025)', 'Histoire-géographie-EMC 1re séries technologiques (Hachette, 2025)', 'Réflexe Droit, Économie et MSGN Tle STMG (Nathan, 2026)', 'Réseaux STMG Mercatique Tle (Delagrave, 2026)', 'Mathématiques 1re séries technologiques (Hachette, 2025)', 'Calao Mathématiques Tle tronc commun (2020)', 'Histoire-géographie Tle générale et STMG (Hachette, 2020)', 'Barbazo Mathématiques Tle spécialité (Hachette, 2020)', 'Physique-Chimie Tle spécialité (Hachette, 2020)', 'Planète SVT Tle spécialité (Hachette, 2020)', 'Enseignement scientifique 1re (Lelivrescolaire, 2023)', 'Annabac SVT (Hatier, 2024)', 'Prépabac Enseignement scientifique Tle (Hatier, 2025)', 'Les fiches SVT Tle (Bordas, 2021)', 'Fiches Spécial Bac SVT (Magnard, 2022)',
   ] },
-  { groupe: 'Livres utilisés (contenus reformulés, pages citées dans chaque chapitre)', items: [
-    ['Planète SVT Terminale spécialité (Hachette, 2020)', ''],
-    ['Annabac 2024 SVT Terminale générale, spécialité (Hatier)', ''],
-    ['Fiches bac SVT Tle, spécialité (Hatier, Bac 2024)', ''],
-    ['Mes années BAC, Les fiches SVT Tle (Bordas, 2021)', ''],
-    ['Fiches Spécial Bac SVT Tle (Magnard, 2022)', ''],
-    ['Prépabac Enseignement scientifique Tle générale (Hatier, Bac 2025)', ''],
-    ['Objectif Bac Management 1re STMG (Hachette, 2025)', ''],
-  ] },
+  { groupe: 'Lois, chiffres et sciences', items: ['Légifrance', 'Service-Public', 'Vie publique', 'Insee', 'Banque de France', 'Banque mondiale', 'ONU et Unesco', 'Organisation mondiale du commerce', 'Organisation mondiale de la santé', 'Cnil', 'GIEC', 'IPBES', 'Institut Pasteur', 'RTE'] },
+  { groupe: 'Orientation', items: ['Parcoursup', 'Onisep', 'Campus France Madagascar'] },
 ];

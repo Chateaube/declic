@@ -16,6 +16,6 @@ export const RESERVE_ELEVES = true;
 // Nom de l'établissement affiché sur l'accueil (laisser vide pour ne pas l'afficher).
 export const ETABLISSEMENT = '';
 // Signature du site.
-export const AUTEUR = 'Sheena LO THION KAO';
+export const AUTEUR = 'Sheena LO';
 // Page « Le jour J » (et « Les consignes ») : false = masquée pour les élèves, visible par la Direction.
 export const JOUR_J_ELEVES = false;

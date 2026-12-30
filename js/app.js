@@ -252,7 +252,7 @@ function pageHome() {
     main().innerHTML = `
     <section class="une une-v">
       <div class="une-t"><h1>Comprendre, apprendre, réussir <em>à ta manière</em></h1>
-        <p class="lead">Des leçons expliquées, des fiches, des jeux et de vrais sujets, pour réviser le bac là où tu bloques.</p>
+        <p class="lead">Des leçons expliquées, des fiches, des jeux et de vrais sujets, pour réviser là où tu bloques.</p>
         <div class="row-btns center"><a class="btn big" href="#connexion">Me connecter</a><a class="btn ghost big" href="#accueil" id="voirEx">Essayer sans compte</a></div>
         <p class="small muted">Avec ton identifiant et ton code de l'ENT.${AUTEUR ? ' Un site de ' + esc(AUTEUR) + '.' : ''}</p></div>
       <div class="ev ev-v" aria-hidden="true">${['svt', 'hg', 'maths', 'philo', 'mercatique', 'droit'].map((id, i) => cahier({ id, nom: { svt: 'SVT', hg: 'Histoire-géo', maths: 'Maths', philo: 'Philosophie', mercatique: 'Mercatique', droit: 'Droit' }[id] }, 'div').replace('style="', `style="--i:${i};--p:${pente(i) * 2}deg;`)).join('')}</div>
@@ -615,9 +615,9 @@ function pageJourJ(cl) {
     ${e.n ? `<p class="small"><b>Les niveaux du correcteur, sur 20 :</b> ${e.n.map(([a, b]) => `${esc(a)} : ${esc(b.toLowerCase())}`).join(' · ')}</p>` : ''}
     <p class="jj-piege"><b>Le piège :</b> ${esc(e.p)}</p>
     ${e.h ? `<p><a class="btn small" href="${e.h[0]}">${esc(e.h[1])}</a></p>` : ''}
-    <p class="small muted">${esc(e.gr)}. <a href="${e.s[0]}" target="_blank" rel="noopener">${esc(e.s[1])} ↗</a></p></details>`).join('')}</section>
+    <p class="small muted">${esc(e.gr)}. Source : ministère de l'Éducation nationale (France).</p></details>`).join('')}</section>
   <section class="sec"><h2>Quand ?</h2><div class="card"><h3>Ton centre d'examen est à Madagascar</h3><ul class="jj-d">${ligne(D)}</ul></div>
-    <p class="card small"><b>Seule ta convocation fait foi</b> : date, heure et lieu. Les dates des autres épreuves (oraux, EPS, évaluations de l'année) sont fixées par l'académie. ${JJ_DATES.sources.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</p></section>
+    <p class="card small"><b>Seule ta convocation fait foi</b> : date, heure et lieu. Les dates des autres épreuves (oraux, EPS, évaluations de l'année) sont fixées par l'académie. Source : ${JJ_DATES.source}.</p></section>
   <section class="sec"><h2>De la veille à la dernière minute</h2><div class="grid2">${JJ_CONSEILS.map(([t, l]) => `<div class="card"><h3>${esc(t)}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
     <p class="card small"><b>Et si je suis absent ?</b> ${esc(JJ_ABSENCE)}</p></section>
   <section class="card"><h2>Comment se calcule ta note du bac</h2><p>Chaque note est multipliée par son coefficient. On additionne tout, puis on divise par 100. Exemple : 14 en EPS (coefficient 6) rapporte 84 points.</p><ul class="jj-d">${ligne(JJ_CALCUL)}</ul>
@@ -640,7 +640,7 @@ function pageGrandOral() {
     <p class="small muted">Ce format (10 + 10 minutes, sans temps sur l'orientation) existe depuis 2023. Les livres et vidéos plus anciens parlent encore d'un exposé de 5 minutes et d'un échange sur le projet d'orientation.</p></section>
   <div class="grid2" style="margin-top:12px">${GO.voies.map((v) => `<section class="card"><h2>${esc(v.v)}</h2><p><span class="pill">Coefficient ${v.coef}</span></p><p>${esc(v.q)}</p></section>`).join('')}</div>
   <section class="card" style="margin-top:12px"><h2>Candidats individuels</h2><p>Tu passes l'épreuve dans les mêmes conditions que les élèves des lycées. La différence : tes deux questions ne sont pas validées à l'avance par un établissement. Prépare-les avec soin et apporte-les le jour de l'épreuve, selon les consignes de ta convocation.</p>
-    <p class="small"><a href="https://www.education.gouv.fr/reussir-au-lycee/baccalaureat-comment-se-passe-le-grand-oral-100028" target="_blank" rel="noopener">Comment se passe le Grand oral (ministère de l'Éducation nationale) ↗</a> · <a href="https://www.lumni.fr/programme/les-petits-tutos-du-grand-oral" target="_blank" rel="noopener">Les petits tutos du Grand oral (Lumni) ↗</a></p></section>
+    <p class="small"><a href="https://www.lumni.fr/programme/les-petits-tutos-du-grand-oral" target="_blank" rel="noopener">Les petits tutos du Grand oral (Lumni) ↗</a></p></section>
   <section class="card" style="margin-top:12px"><h2>${icon('compass')} Construire ma question pas à pas</h2><p class="small muted">Remplis chaque étape : tout est enregistré. Commence par la carte mentale de ton thème, sur une feuille blanche en format paysage.</p>
     <div class="go-build">${GO.construire.map(([k, t, h, ph]) => `<label class="field"><span><b>${esc(t)}</b> · <span class="small muted">${esc(h)}</span></span><textarea data-gb="${k}" rows="2" placeholder="${esc(ph)}">${esc(bq[k] || '')}</textarea></label>`).join('')}</div>
     <h3>Ma question est-elle une bonne question ?</h3><ul class="go-fia">${GO.bonneQuestion.map((x, i) => `<li><label><input type="checkbox" data-bq="${i}" ${bq['c' + i] ? 'checked' : ''}> ${esc(x)}</label></li>`).join('')}</ul><p id="bqr" class="small"></p></section>
@@ -713,26 +713,16 @@ function bindQualite(id, tab) {
 }
 { const m = document.getElementById('majsite'); if (m) m.textContent = `Dernière mise à jour : ${frDate(majSite())}. `; }
 function pageQualite() {
-  main().innerHTML = `<section class="page-head"><h1>${icon('check')} À propos de DÉCLIC</h1><p class="lead">Un site de révision du bac pour les lycéens${AUTEUR ? `, créé par ${esc(AUTEUR)}` : ''}. Il est indépendant : ce n'est pas un service du ministère de l'Éducation nationale.</p><p class="small muted">Dernière mise à jour du site : ${frDate(majSite())} · Contenus prévus pour la session 2027 du bac</p></section>
+  main().innerHTML = `<section class="page-head"><h1>${icon('check')} À propos de DÉCLIC</h1><p class="lead">Un site de révision pour les collégiens et lycéens${AUTEUR ? `, créé par ${esc(AUTEUR)}` : ''}. Il est indépendant : ce n'est pas un service du ministère de l'Éducation nationale.</p><p class="small muted">Dernière mise à jour du site : ${frDate(majSite())} · Contenus prévus pour la session 2027 du bac</p></section>
   <div class="grid2">
     <section class="card"><h2>Notre méthode</h2><p>Chaque leçon part du programme officiel et des règles de l'examen. Quand nous avons un manuel ou un livre de révision, nous comparons. Tout est écrit avec nos mots et nos exemples : rien n'est recopié.</p><p>Les leçons, fiches et exercices sont préparés avec l'aide d'outils automatiques, puis vérifiés et corrigés. Cela ne veut pas dire que chaque leçon a été validée par un professeur : quand c'est le cas, c'est écrit en bas de la leçon. Les corrigés sont des propositions, pas la seule réponse possible.</p></section>
-    <section class="card"><h2>Nos sources</h2><p>Bulletin officiel, Éduscol, Légifrance, Insee, Banque de France, ONU, et des livres cités avec leur éditeur, leur année et leurs pages. La page « Sources » les liste, matière par matière.</p><p>Une loi ou un chiffre peut changer. Chaque matière et chaque leçon portent donc la date de leur dernière modification.</p><p><a href="#sources">Voir la liste des sources ›</a></p></section>
+    <section class="card"><h2>Nos sources</h2><p>Bulletin officiel, Éduscol, Légifrance, Insee, Banque de France, ONU, et des livres cités avec leur éditeur, leur année et leurs pages. La page « Sources » en donne la liste.</p><p>Une loi ou un chiffre peut changer. Chaque matière et chaque leçon portent donc la date de leur dernière modification.</p><p><a href="#sources">Voir la liste des sources ›</a></p></section>
     <section class="card"><h2>Ton livre et le site</h2><p>Quand ton manuel contient une erreur ou une information dépassée, la page de la matière te le dit, avec le numéro de page et ce qu'il faut retenir.</p></section>
     <section class="card"><h2>Signaler une erreur</h2><p>Une erreur reste possible. En bas de chaque leçon, touche « Signaler une erreur », puis indique l'endroit et ce qui ne va pas. Nous corrigeons et nous changeons la date de mise à jour.</p></section>
   </div>`;
 }
 function pageSources() {
-  main().innerHTML = `<section class="page-head"><h1>${icon('file')} Sources officielles</h1><p class="lead">Les textes officiels et les livres sur lesquels DÉCLIC s'appuie.</p></section>
-  ${SOURCES_OFFICIELLES.map((g) => `<section class="card" style="margin-bottom:12px"><h2>${esc(g.groupe)}</h2><ul>${g.items.map(([t, u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t)}</li>`).join('')}</ul></section>`).join('')}
-  <section class="card" style="margin-bottom:12px"><h2>Examen, langues et orientation</h2><ul>${[...new Map([...SUBJECTS.flatMap((x) => [x.source && [x.source.titre, x.source.url], x.auBacUrl && [x.auBacLien || 'Épreuves du bac 2027 : texte officiel du 29 octobre 2026', x.auBacUrl]]), ['Philosophie : BO spécial n° 4 du 17 septembre 2026', EPREUVE.generale.url], ...ETLV.sources, ...ESP.sources, ...AB_SOURCES].filter(Boolean).map((x) => [x[1] || x[0], x])).values()].map(([t, u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t)}</li>`).join('')}</ul></section>
-  <section class="card"><h2>Par matière</h2><p class="small muted">Ce qui a servi à écrire les leçons.</p>${Object.entries(FILIERES).map(([k, f]) => SUBJECTS.filter((x) => (x.commune ? x.commune[0] : x.filiere) === k).map((x) => `<details class="ph-n" data-src="${x.id}"><summary><b>${esc(x.nom)}</b><span>${esc(voieDe(x).nom || f.nom)}</span></summary><div></div></details>`).join('')).join('')}</section>`;
-  $$('[data-src]').forEach((d) => d.addEventListener('toggle', async () => {
-    const box = d.lastElementChild; if (!d.open || box.textContent) return; box.innerHTML = '<p class="muted">Chargement…</p>';
-    const ids = SUBJECTS.find((x) => x.id === d.dataset.src).chapitres.map((c) => c.id).filter((id) => id && META[id]);
-    try { await loadChapters(ids.filter((id) => !CHAPTERS[id])); } catch (e) { box.innerHTML = '<p>La liste n\'a pas pu être chargée. Vérifie ta connexion.</p>'; return; }
-    const L = new Set(); ids.forEach((id) => { const c = CHAPTERS[id], o = origine(c); [o.prog, ...(o.profs || []), ...(o.livres || []), ...(o.autres || []), o.plan, c.livreLigne && `${c.livreLigne[0]}, en ligne`, ...(c.ressources || []).filter((r) => !/^Vidéo/.test(r[0])).map((r) => r[0])].filter(Boolean).forEach((t) => L.add(String(t).replace(/, ton livre/g, ', manuel des élèves'))); });
-    box.innerHTML = `<ul>${[...L].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
-  }));
+  main().innerHTML = `<section class="page-head"><h1>Sources</h1><p class="lead">Ce qui a servi à écrire Déclic.</p></section><div class="src-l">${SOURCES_OFFICIELLES.map((g) => `<section><h2>${esc(g.groupe)}</h2><ul>${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>`;
 }
 
 // Carte des liens entre chapitres d'une matière
@@ -1417,7 +1407,7 @@ function pagePanique() {
 function pageIA() {
   const E = IA_ERREURS.filter((x) => !x.pour || x.pour === S.filiere); let bes = 0;
   main().innerHTML = `<section class="page-head"><h1>Réviser avec l'IA sans se faire avoir</h1><p class="lead">Elle peut t'aider à apprendre, ou apprendre à ta place. La différence, c'est ce que tu lui demandes.</p></section>
-  <section class="card ph-alerte"><h2>Les 3 règles</h2><ol><li><b>Ton professeur décide.</b> Un devoir fait par une IA sans son accord, c'est une fraude.</li><li><b>Rien de personnel.</b> Ni nom, ni photo, ni adresse, ni note.</li><li><b>Tu vérifies.</b> Une IA peut se tromper avec beaucoup d'assurance.</li></ol><p class="small"><a href="https://www.education.gouv.fr/cadre-ia" target="_blank" rel="noopener">Cadre d'usage du ministère ↗</a></p></section>
+  <section class="card ph-alerte"><h2>Les 3 règles</h2><ol><li><b>Ton professeur décide.</b> Un devoir fait par une IA sans son accord, c'est une fraude.</li><li><b>Rien de personnel.</b> Ni nom, ni photo, ni adresse, ni note.</li><li><b>Tu vérifies.</b> Une IA peut se tromper avec beaucoup d'assurance.</li></ol><p class="small muted">Source : cadre d'usage de l'IA, par le ministère de l'Éducation nationale (France).</p></section>
   <h2>Bonne idée ou mauvais plan ?</h2>
   <div class="my-l">${IA_TRI.map((m, i) => `<section class="my" data-i="${i}" style="--r:${[-.8, .9, -1, .6][i % 4]}deg"><span class="my-n">${i + 1}</span><p class="my-t">${esc(m[0])}</p><div class="row-btns center"><button class="btn sm ghost" data-v="1">Bonne idée</button><button class="btn sm ghost" data-v="0">Mauvais plan</button></div><div class="my-r" aria-live="polite"></div></section>`).join('')}</div>
   <section class="card"><h2>${icon('sparkle')} Fabrique ta demande</h2><p>Choisis ce dont tu as besoin, écris ton chapitre, puis copie la phrase dans l'IA que tu as le droit d'utiliser.</p>

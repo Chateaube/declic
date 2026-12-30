@@ -66,7 +66,7 @@ const ORAUX = 'Date fixée par l\'académie de La Réunion : regarde ta convocat
 export const JJ_DATES = {
   T: [['Mardi 8 juin 2027', 'Philosophie'], ['Du 9 au 11 juin', 'Spécialités : deux journées sur les trois, une spécialité par jour'], ['Grand oral', ORAUX], ['Du 6 au 9 septembre', 'Écrits de remplacement, si tu étais absent pour une raison grave']],
   P: [['Jeudi 3 juin 2027', 'Français, écrit'], ['Vendredi 4 juin', 'Maths, épreuve anticipée'], ['Oral de français', ORAUX], ['9 et 10 septembre', 'Remplacement : français le 9, maths le 10']],
-  sources: [BO('2026/Hebdo40/MENE2625294N', 'Calendrier officiel des centres à l\'étranger (octobre 2026)')],
+  source: 'Calendrier des centres étrangers 2027, par le ministère de l\'Éducation nationale (France)',
 };
 export const JJ_CONSEILS = [
   ['La veille', ['Prépare ton sac : convocation, pièce d\'identité, stylos, règle, montre simple, eau.', 'Vérifie ta calculatrice : piles, mode examen.', 'Repère le trajet. Prévois la pluie, la coupure et le taxi en retard.', 'Relis tes fiches une fois, puis dors.']],
