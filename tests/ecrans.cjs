@@ -25,7 +25,10 @@ async function profil(b, nom, opts, mobile, suite) {
   p.on('pageerror', (e) => bilan.push(`${nom} : erreur ${e.message}`));
   const x = {
     p, ok: (quoi, v) => verifie(nom, quoi, v),
-    va: async (h) => { await p.goto(`${BASE}/#${h}`); await p.waitForFunction(() => !document.querySelector('#boot, #main .loading')); await p.waitForTimeout(250); const large = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); verifie(nom, `#${h} déborde de ${large}px`, large <= 2); return (await p.locator('main').innerText()).replace(/\s+/g, ' '); },
+    va: async (h) => { await p.goto(`${BASE}/#${h}`); await p.waitForFunction(() => !document.querySelector('#boot, #main .loading')); await p.waitForTimeout(250); const large = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); verifie(nom, `#${h} déborde de ${large}px`, large <= 2);
+      // texte écrasé ou qui dépasse de son lien : il se superpose à la suite
+      const serre = await p.evaluate(() => [...document.querySelectorAll('#main a:not(.cah), #main p, #main li')].filter((e) => e.offsetParent && e.innerText.trim().length > 12 && getComputedStyle(e).display !== 'inline' && (e.clientWidth < 40 || (e.matches('a') && e.scrollHeight > e.clientHeight + 8))).map((e) => e.innerText.slice(0, 40)).slice(0, 3)); verifie(nom, `#${h} texte qui se chevauche : ${serre}`, !serre.length);
+      return (await p.locator('main').innerText()).replace(/\s+/g, ' '); },
     avis: () => p.locator('#avis').isVisible(),
     photo: async (n) => { if (process.env.CAPTURES) await p.screenshot({ path: path.join(process.env.CAPTURES, `${n}.png`) }); },
   };
@@ -37,9 +40,10 @@ let BASE = '';
   await new Promise((f) => { srv.listen(0, f); }); BASE = `http://localhost:${srv.address().port}`;
   const b = await chromium.launch();
   await Promise.all([
-    profil(b, 'visiteur', { role: '' }, true, async ({ va, ok, avis }) => {
+    profil(b, 'visiteur', { role: '' }, true, async ({ p, va, ok, avis, photo }) => {
       ok('accueil vide', (await va('accueil')).length > 200);
       for (const h of ['matieres', 'chapitre-msgn-besoins--bac', 'suivi', 'acces', 'dossiers']) ok(`#${h} ouvert sans compte`, /réservé/i.test(await va(h)));
+      await p.setViewportSize({ width: 1400, height: 900 }); await va('accueil'); await va('connexion'); await photo('connexion'); await va('dossiers'); await p.setViewportSize({ width: 390, height: 844 });
       ok('connexion', /identifiant/i.test(await va('connexion'))); ok('avis sans compte', !await avis());
     }),
     profil(b, 'élève de 1re STMG', { role: 'eleve', classe: '1re STMG' }, true, async ({ p, va, ok, avis, photo }) => {

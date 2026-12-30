@@ -30,7 +30,7 @@ export function cahier(x, tag = 'a') {
   return `<${tag} class="cah" ${tag === 'a' ? `href="${x.href}"` : 'aria-hidden="true"'} style="--cb:${b};--cd:${d}"><span class="cah-c">${relief(x.img || img)}<span class="cah-e"><b>${esc(nomCourt(x.nom))}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></span></${tag}>`;
 }
 // Une étagère en verre : un titre et ses cahiers sur une même rangée. x.dit = une phrase sous la couverture
-export const etagere = (titre, note, L) => `<section class="etag" style="--n:${L.length}"><h2>${esc(titre)}</h2>${note ? `<p class="etag-n">${esc(note)}</p>` : ''}<div class="etag-g${L.length < 5 ? ' peu' : ''}">${L.map((x) => (x.dit ? `<div>${cahier(x)}<p>${esc(x.dit)}</p></div>` : cahier(x))).join('')}</div></section>`;
+export const etagere = (titre, note, L) => `<section class="etag" style="--n:${L.length}">${titre ? `<h2>${esc(titre)}</h2>` : ''}${note ? `<p class="etag-n">${esc(note)}</p>` : ''}<div class="etag-g${L.length < 5 ? ' peu' : ''}">${L.map((x) => (x.dit ? `<div>${cahier(x)}<p>${esc(x.dit)}</p></div>` : cahier(x))).join('')}</div></section>`;
 export const rang = (P, html) => `<div class="rang" style="--g:${P.map((n) => `minmax(0,${n}fr)`).join(' ')}">${html}</div>`;
 // Inclinaisons fixes, pour un rangement vivant mais stable
 const PENTE = [-5, 3, -2, 4, -4, 2, 5, -3];

@@ -210,3 +210,4 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 
 ## Voir comme un élève (30/12/2026)
 - `js/vue-eleve.js` : bouton « Vue élève » en haut (Direction seulement) et dans les onglets du suivi (`#apercu`). Choix de la classe dans la barre du haut, « Quitter » pour revenir. Le vrai compte est mis de côté, un élève inventé (`id: 'apercu'`) et un stockage en mémoire le remplacent : rien n'est envoyé à la base. Toute nouvelle fonction ajoutée à `store.js` doit avoir son double sans envoi dans `fauxStore`.
+- Sans connexion, tout est centré (`.vis`, `.auth`). Avant d'inventer un nom de classe CSS, vérifier qu'il n'existe pas déjà dans `styles.css` (`.lg` et `.sw` ont déjà causé des chevauchements). `tests/ecrans.cjs` repère maintenant le texte écrasé.

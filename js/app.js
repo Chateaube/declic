@@ -262,10 +262,9 @@ function pageHome() {
         <p class="small muted">Avec ton identifiant et ton code de l'ENT.${AUTEUR ? ' Un site de ' + esc(AUTEUR) + '.' : ''}</p></div>
       <div class="ev ev-v" aria-hidden="true">${['svt', 'hg', 'maths', 'philo', 'mercatique', 'droit'].map((id, i) => cahier({ id, nom: { svt: 'SVT', hg: 'Histoire-géo', maths: 'Maths', philo: 'Philosophie', mercatique: 'Mercatique', droit: 'Droit' }[id] }, 'div').replace('style="', `style="--i:${i};--p:${pente(i) * 2}deg;`)).join('')}</div>
     </section>
-    <section class="sec" id="exemples"><h2>Essaie tout de suite, sans compte</h2><p class="muted">Un chapitre complet par classe et un jeu, ouverts à tous.</p>
-      <div class="lg-g">${EXEMPLES.map((id) => { const c = META[id], x = subjectOf(id); return `<a class="lg" href="#chapitre-${id}"><small>${esc(x.nom)}, ${voieDe(x).court}</small><b>${esc(c.title)}</b></a>`; }).join('')}
-      <a class="lg" href="#jeux--${JEU_EXEMPLE}"><small>Un jeu de 5 minutes</small><b>Ma gargote : un mois, 200 €, une marmite</b></a></div></section>
-    <section class="sec"><h2>Avec ton compte, tout s'ouvre</h2>
+    <section class="sec vis" id="exemples"><h2>Essaie tout de suite, sans compte</h2><p class="muted">Un chapitre complet par classe et un jeu, ouverts à tous.</p>
+      ${rang([1], etagere('', '', [...EXEMPLES.map((id) => { const x = subjectOf(id); return { id: x.id, nom: x.nom, note: voieDe(x).court, href: `#chapitre-${id}`, dit: META[id].title }; }), { t: 'merca', img: 'marmite', nom: 'Ma gargote', note: 'un jeu', href: `#jeux--${JEU_EXEMPLE}`, dit: 'Un mois, 200 €, une marmite.' }]))}</section>
+    <section class="sec vis"><h2>Avec ton compte, tout s'ouvre</h2>
       <div class="ver-g">${Object.entries(FILIERES).map(([k, f]) => { const L = SUBJECTS.filter((x) => deVoie(x, k)); return `<a class="ver" href="#connexion"><span class="ver-i">${icon('lock')}</span><span><b>${f.nom}</b><span class="muted small">${L.length} matières · ${L.reduce((a, x) => a + x.chapitres.filter((c) => c.id).length, 0)} chapitres</span></span></a>`; }).join('')}</div>
       <p class="muted">Cours, fiches, quiz, sujets type bac, jeux et suivi de ta progression.</p><a class="btn big" href="#connexion">${icon('user')} Me connecter</a></section>`;
     eventail($('.ev'));
@@ -279,7 +278,7 @@ function pageHome() {
     <form id="acS" class="ac-s" role="search">${icon('search')}<input id="acQ" type="search" aria-label="Rechercher une notion ou un chapitre" placeholder="Une notion, une date…"><button class="btn sm">Chercher</button></form>
     ${last ? `<p class="une-r">Tu étais sur <a href="#chapitre-${last}">${esc(META[last].title)}</a></p>` : '<p class="une-r">Rien n\'est obligatoire. Ouvre le cahier dont tu as besoin.</p>'}</div>
     ${eventailHtml(L)}</section>
-  ${bloque.length || cartes.length ? `<section class="sec duo"><h2>À revoir en priorité</h2><div class="lg-g un">${bloque.map(([c, n]) => `<a class="lg" href="#chapitre-${c}--cours"><small>${esc(subjectOf(c).nom)}</small><b>${esc(n)}</b></a>`).join('')}${cartes.length ? `<a class="lg" href="#chapitre-${cartes[0]}--fiche"><small>Tes flashcards du jour</small><b>${esc(META[cartes[0]].title)}</b></a>` : ''}</div></section>` : ''}
+  ${bloque.length || cartes.length ? `<section class="sec duo"><h2>À revoir en priorité</h2><div class="lgn-g un">${bloque.map(([c, n]) => `<a class="lgn" href="#chapitre-${c}--cours"><small>${esc(subjectOf(c).nom)}</small><b>${esc(n)}</b></a>`).join('')}${cartes.length ? `<a class="lgn" href="#chapitre-${cartes[0]}--fiche"><small>Tes flashcards du jour</small><b>${esc(META[cartes[0]].title)}</b></a>` : ''}</div></section>` : ''}
   ${jour.length ? `<section class="sec duo"><div><h2>Vrai ou faux ?</h2><p class="lead">Cinq cartes aujourd'hui, cinq autres demain. Fais glisser.</p><p><a href="#jeux">Tous les jeux</a></p></div><div class="gls" id="jourC" tabindex="0" style="--cf:var(--accent-soft)" aria-label="Cartes : flèche gauche pour faux, flèche droite pour vrai"></div></section>` : ''}`;
   if (jour.length) swipeInit($('#jourC'), jour);
   eventail($('.ev'));
