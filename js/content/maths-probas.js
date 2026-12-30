@@ -25,7 +25,7 @@ const binomiale = {
 <p class="def"><b>Formule des probabilités totales</b> : si A et Ā sont les deux premières branches, <b>P(B) = P(A ∩ B) + P(Ā ∩ B)</b> : on additionne tous les chemins qui mènent à B.</p>
 <p class="def"><b>Indépendance</b> : A et B sont indépendants si et seulement si <b>P(A ∩ B) = P(A) × P(B)</b>.</p>
 <p>Exemple : 30 % des élèves viennent en bus, et parmi eux 10 % arrivent en retard ; parmi les autres, 4 %. P(R) = 0,3 × 0,1 + 0,7 × 0,04 = 0,03 + 0,028 = <b>0,058</b>. Un élève est en retard : la probabilité qu'il soit venu en bus est P<sub>R</sub>(Bus) = 0,03/0,058 ≈ <b>0,52</b>.</p>
-<p>⚠️ P<sub>A</sub>(B) et P<sub>B</sub>(A) sont deux nombres différents. Repère le mot « sachant », « parmi » ou « il est… » : il donne ce qu'on sait déjà, donc l'indice.</p>`,
+<p><b>Attention.</b> P<sub>A</sub>(B) et P<sub>B</sub>(A) sont deux nombres différents. Repère le mot « sachant », « parmi » ou « il est… » : il donne ce qu'on sait déjà, donc l'indice.</p>`,
       autrement: "« Parmi les élèves du bus, combien sont en retard ? » et « Parmi les retardataires, combien viennent en bus ? » : ce n'est pas la même question. Tout dépend du groupe qu'on regarde au départ.",
     },
     {
@@ -45,7 +45,7 @@ const binomiale = {
 <ul><li>l'expérience n'a que <b>deux issues</b> ; le succès (à nommer !) a la probabilité <i>p</i> ;</li>
 <li>elle est <b>répétée <i>n</i> fois</b>, de façon identique et indépendante ;</li>
 <li>X <b>compte le nombre de succès</b>.</li></ul>
-<p>⚠️ Tirages <b>sans remise</b> : les épreuves ne sont pas indépendantes, ce n'est pas une loi binomiale (sauf si l'énoncé dit qu'on assimile à des tirages avec remise, pour une très grande population).</p>`,
+<p><b>Attention.</b> Tirages <b>sans remise</b> : les épreuves ne sont pas indépendantes, ce n'est pas une loi binomiale (sauf si l'énoncé dit qu'on assimile à des tirages avec remise, pour une très grande population).</p>`,
       autrement: "Un schéma de Bernoulli, c'est la même question posée n fois, chacun répondant sans regarder les autres : « oui » (succès) ou « non » (échec). On compte les « oui ».",
     },
     {

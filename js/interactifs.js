@@ -552,7 +552,7 @@ function legende(el, o) {
   el.innerHTML = `<div class="ix ix-leg" style="grid-template-columns:1fr">
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.titreSchema || 'Schéma à compléter')}"></svg>
     <div class="leg-bank" role="list">${bank.map((l, i) => `<button class="btn ghost small" role="listitem" data-l="${i}">${esc(l)}</button>`).join('')}</div>
-    <div class="row-btns"><button class="btn small" id="lgv">Vérifier</button><button class="btn ghost small" id="lgr">Recommencer</button><button class="btn ghost small" id="lgs">Voir la solution</button><button class="btn ghost small" id="lgm">🧠 De mémoire sur papier</button></div>
+    <div class="row-btns"><button class="btn small" id="lgv">Vérifier</button><button class="btn ghost small" id="lgr">Recommencer</button><button class="btn ghost small" id="lgs">Voir la solution</button><button class="btn ghost small" id="lgm">De mémoire sur papier</button></div>
     <div class="lg-mem" hidden></div>
     <div class="ix-info" aria-live="polite">Touche une étiquette, puis la case où elle va.</div>
     <p class="small muted">${E.some((e) => e[2] === 'nerf') ? '— message nerveux ' : E.some((e) => e[2] === 'etape') ? '→ étapes successives ' : ''}${E.some((e) => e[2] === 'sang') ? ' · - - - transport par le sang ' : ''}${E.some((e) => e[2] === 'inhib') ? ' · <span style="color:#d64545">⊖ rétrocontrôle négatif</span>' : ''}</p></div>`;
@@ -587,7 +587,7 @@ function legende(el, o) {
     svg.style.display = 'none'; el.querySelector('.leg-bank').style.display = 'none'; box.hidden = false;
     box.innerHTML = `<div class="card"><p><b>Défi mémoire :</b> prends une feuille et refais ce schéma <b>sans regarder</b> : ${S.length} cases à retrouver, avec les flèches. Quand tu as fini, corrige-toi.</p><button class="btn small" id="lgc">J'ai fini, je corrige</button></div>`;
     box.querySelector('#lgc').onclick = () => { N.forEach((n) => { if (!n.fixe) ans[n.id] = n.label; }); svg.style.display = ''; draw(); box.innerHTML = `<div class="card"><p><b>Coche ce que tu avais juste sur ta feuille :</b></p><ul class="go-fia">${S.map((n) => `<li><label><input type="checkbox"> ${esc(n.label)}</label></li>`).join('')}</ul><p class="small" id="lgsc"></p></div>`;
-      const upd = () => { const k = box.querySelectorAll('input:checked').length; box.querySelector('#lgsc').innerHTML = `<b>${k} / ${S.length}</b>. ${k === S.length ? 'Schéma maîtrisé, bravo ! 🎉' : k >= S.length / 2 ? 'Presque : refais-le demain pour le fixer.' : 'Relis-le, puis réessaie : c\'est en le refaisant qu\'on le retient.'}`; };
+      const upd = () => { const k = box.querySelectorAll('input:checked').length; box.querySelector('#lgsc').innerHTML = `<b>${k} / ${S.length}</b>. ${k === S.length ? 'Schéma maîtrisé, bravo !' : k >= S.length / 2 ? 'Presque : refais-le demain pour le fixer.' : 'Relis-le, puis réessaie : c\'est en le refaisant qu\'on le retient.'}`; };
       box.querySelectorAll('input').forEach((i) => i.onchange = upd); upd(); };
   };
   el.querySelector('#lgs').onclick = () => { N.forEach((n) => { if (!n.fixe) ans[n.id] = n.label; }); used(); draw(true); info.innerHTML = esc(o.conclusion || ''); };
@@ -671,7 +671,7 @@ function contraction(el) {
   el.innerHTML = `<div class="ix ix-anim" style="display:block">
     <canvas width="640" height="300" aria-label="Animation du cycle de contraction : têtes de myosine et filament d'actine"></canvas>
     <div class="anim-cap" aria-live="polite"><b id="acT"></b> <span id="acD"></span></div>
-    <div class="row-btns"><button class="btn small" id="acP">⏸ Pause</button><button class="btn ghost small" id="acN">Étape suivante →</button>
+    <div class="row-btns"><button class="btn small" id="acP">Pause</button><button class="btn ghost small" id="acN">Étape suivante →</button>
       <label class="small anim-v">Vitesse <input type="range" id="acV" min="0.4" max="2" step="0.1" value="1"></label></div>
     <div class="row-btns"><label class="small"><input type="checkbox" id="acA" checked> ATP présent</label><label class="small"><input type="checkbox" id="acC" checked> Ca²⁺ présent</label></div>
     <div class="anim-steps">${PH.map((p, i) => `<span data-i="${i}">${i + 1}. ${esc(p[0])}</span>`).join('')}</div></div>`;
@@ -723,8 +723,8 @@ function contraction(el) {
     if (ph === 1 && !ca()) el.querySelector('#acD').textContent = 'Sans Ca²⁺, les sites restent masqués : aucun pont ne se forme, le muscle reste relâché.';
     raf = requestAnimationFrame(loop);
   };
-  el.querySelector('#acP').onclick = (ev) => { run = !run; ev.target.textContent = run ? '⏸ Pause' : '▶ Lecture'; };
-  el.querySelector('#acN').onclick = () => { run = false; el.querySelector('#acP').textContent = '▶ Lecture'; t = PH[ph][1]; draw(); next(); t = PH[ph][1]; draw(); };
+  el.querySelector('#acP').onclick = (ev) => { run = !run; ev.target.textContent = run ? 'Pause' : 'Lecture'; };
+  el.querySelector('#acN').onclick = () => { run = false; el.querySelector('#acP').textContent = 'Lecture'; t = PH[ph][1]; draw(); next(); t = PH[ph][1]; draw(); };
   el.querySelector('#acV').oninput = (ev) => { speed = +ev.target.value; };
   el.querySelectorAll('#acA,#acC').forEach((c) => c.onchange = () => { ph = 0; t = 0; });
   raf = requestAnimationFrame(loop);
@@ -757,7 +757,7 @@ function graphe(el, o) {
     read.innerHTML = vals.map(([s, p]) => `<b style="color:${s.col}">${esc(s.nom)}</b> : ${esc(o.xlabel.split('(')[0].trim())} = ${fr(p[0])} → ${fr(p[1])} ${esc(o.yunit || '')}`).join(' · '); };
   svg.addEventListener('mousemove', move); svg.addEventListener('touchstart', move, { passive: true }); svg.addEventListener('touchmove', move, { passive: true });
   el.querySelectorAll('.gr-q li').forEach((li) => { const q = o.questions[+li.dataset.i], fb = li.querySelector('.rv-fb');
-    const res = (good, extra) => { fb.className = 'rv-fb small ' + (good ? 'good' : 'bad'); fb.innerHTML = `<b>${good ? 'Bien lu ! 🎯' : 'Pas tout à fait.'}</b> ${esc(extra)}`; };
+    const res = (good, extra) => { fb.className = 'rv-fb small ' + (good ? 'good' : 'bad'); fb.innerHTML = `<b>${good ? 'Bien lu !' : 'Pas tout à fait.'}</b> ${esc(extra)}`; };
     if (q.type === 'num') li.querySelector('button').onclick = () => { const v = parseFloat(String(li.querySelector('input').value).replace(',', '.')); if (isNaN(v)) return; res(Math.abs(v - q.rep) <= (q.tol ?? Math.abs(q.rep) * 0.05), `${Math.abs(v - q.rep) <= (q.tol ?? Math.abs(q.rep) * 0.05) ? '' : `Réponse attendue : environ ${fr(q.rep)} ${q.unit || ''}. `}${q.e}`); };
     else li.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { const good = +b.dataset.k === q.a; b.classList.add(good ? 'good' : 'bad'); res(good, q.e); }); });
 }
@@ -852,7 +852,7 @@ function sommation(el) {
     if (!go) return;
     const on = N.filter((n) => st[n.id]), exc = on.filter((n) => n.a > 0), inh = on.filter((n) => n.a < 0);
     let txt = !on.length ? 'Aucun neurone actif : le motoneurone reste au repos.'
-      : `Le corps cellulaire monte au plus à <b>${Math.round(-70 + peak)} mV</b>. ` + (pa.length ? `Le seuil (−50 mV) est atteint : <b>${pa.length} PA</b> ${pa.length > 1 ? 'partent' : 'part'} dans l'axone, le muscle <b>se contracte</b> 💪.` : 'Le seuil (−50 mV) n\'est pas atteint : <b>aucun PA</b> dans l\'axone, le muscle reste relâché.');
+      : `Le corps cellulaire monte au plus à <b>${Math.round(-70 + peak)} mV</b>. ` + (pa.length ? `Le seuil (−50 mV) est atteint : <b>${pa.length} PA</b> ${pa.length > 1 ? 'partent' : 'part'} dans l'axone, le muscle <b>se contracte</b>.` : 'Le seuil (−50 mV) n\'est pas atteint : <b>aucun PA</b> dans l\'axone, le muscle reste relâché.');
     if (exc.length === 1 && !inh.length && st[exc[0].id] > 1 && pa.length) txt += ' Un seul neurone, mais des PA rapprochés qui s\'additionnent : <b>sommation temporelle</b>.';
     if (exc.length >= 2 && pa.length) txt += ' Deux synapses actives en même temps additionnent leurs effets : <b>sommation spatiale</b>.';
     if (inh.length && exc.length) txt += ' La synapse inhibitrice (GABA) <b>hyperpolarise</b> le motoneurone et retire de la somme.';

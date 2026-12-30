@@ -3,9 +3,10 @@
 // Un élève = un avis par page, modifiable. La Direction voit des totaux, sans les noms.
 // Rien ne s'affiche pour la Direction, sans connexion, ou si declic-avis.sql n'est pas installé.
 // =====================================================================
+import { icon } from './icons.js';
 import { clePage, propre } from './temps.js';
 
-export const AVIS = [['utile', '👍', 'Utile'], ['long', '⏳', 'Trop long'], ['difficile', '🧗', 'Trop difficile'], ['ennuyeux', '🥱', 'Ennuyeux']];
+export const AVIS = [['utile', 'pouce', 'Utile'], ['long', 'sablier', 'Trop long'], ['difficile', 'sommet', 'Trop difficile'], ['ennuyeux', 'dodo', 'Ennuyeux']];
 let miens = null, qui = null, indispo = false;
 
 // Page notée : la rubrique vraiment affichée (sans rubrique dans l'adresse, le chapitre choisit la sienne)
@@ -25,7 +26,7 @@ export async function poserAvis(S, toast) {
   if (!miens) { try { miens = (await S.store.mesAvis()) || {}; } catch (e) { indispo = true; return; } }
   const page = pageNotee(); if (location.hash !== at || !page) return;
   const dessin = () => {
-    el.innerHTML = `<p><b>Comment as-tu trouvé cette page ?</b></p><div class="avis-b">${AVIS.map(([k, i, l]) => `<button type="button" class="btn ghost sm" data-a="${k}" aria-pressed="${miens[page] === k}"><span aria-hidden="true">${i}</span> ${l}</button>`).join('')}</div><p class="small muted">${miens[page] ? 'Merci ! Tu peux changer d\'avis. ' : ''}La Direction voit les totaux, pas ton nom.</p>`;
+    el.innerHTML = `<p><b>Comment as-tu trouvé cette page ?</b></p><div class="avis-b">${AVIS.map(([k, i, l]) => `<button type="button" class="btn ghost sm" data-a="${k}" aria-pressed="${miens[page] === k}">${icon(i)} ${l}</button>`).join('')}</div><p class="small muted">${miens[page] ? 'Merci ! Tu peux changer d\'avis. ' : ''}La Direction voit les totaux, pas ton nom.</p>`;
     el.querySelectorAll('[data-a]').forEach((b) => b.onclick = async () => {
       const a = b.dataset.a; if (miens[page] === a) return;
       el.querySelectorAll('button').forEach((x) => { x.disabled = true; });

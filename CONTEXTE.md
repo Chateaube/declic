@@ -200,3 +200,10 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Fichiers : `css/cahier.css` (chargé après styles.css, tout le nouveau style), `js/cahiers.js` (couvertures dessinées, une par matière, `teinte(id)`), `js/mouvement.js` (passage d'une page à l'autre avec View Transitions, cahier qui devient l'en-tête, surligneur, apparitions, éventail), `js/content/cartes-accueil.js` (vrai ou faux de l'accueil, voie générale ; en STMG, cartes tirées des cas réels).
 - Principes : presque pas de boîtes (un trait et de l'air), très grands titres, couleur de la matière en lavis en haut de page (`data-teinte`, `--tb --td --tl`), couleurs mates. Tout marche sans animation (réglage du téléphone respecté).
 - `#apercu` : la Direction voit l'accueil des élèves (son accueil à elle reste le suivi).
+
+## Verre, étagères et icônes en relief (30/12/2026, demandé par Sheena)
+- **Jamais d'emoji** sur le site. Petits repères : `icon('nom')` (js/icons.js, au trait). Grandes images : `relief('nom')` → `img/3d/*.webp` (35 images, 320 px, 330 Ko en tout), modélisées pour DÉCLIC dans l'esprit de 3dicons (le serveur d'images de 3dicons n'était pas accessible). Source pour en refaire : `outils/icones3d/` (three.js : `scene.html`, `rendre.mjs`).
+- Une seule famille d'objets : `cahier()` sert aux matières ET aux jeux (`t` = teinte, `img` = image). `etagere(titre, note, liste)` = panneau de verre avec ses cahiers ; `rang([4, 2], html)` = deux étagères côte à côte.
+- Matières : spécialités, enseignement commun, langues, plus « À côté des cours ». Tient sans défiler sur un écran de 1366 × 680.
+- Largeur unique : `--pad` (contenu de 1180 px au plus, même bord que la barre du haut). Ne pas remettre de `max-width` sur les paragraphes : Sheena veut que le texte aille jusqu'au bout.
+- Verre : `--verre`, `--reflet`, `--fil`. Barre du bas mobile : 5 entrées, fond plein, « Mon espace » est dans le rond en haut.

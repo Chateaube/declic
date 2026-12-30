@@ -45,7 +45,11 @@ let BASE = '';
     profil(b, 'élève de 1re STMG', { role: 'eleve', classe: '1re STMG' }, true, async ({ p, va, ok, avis, photo }) => {
       ok('accueil', /Tu bloques où/.test(await va('accueil')) && await p.locator('.ev a.cah').count() > 5 && await p.locator('#jourC .gls-c').count() === 1);
       ok('matières', /Management/.test(await va('matieres')));
-      await p.locator('a.cah').first().click(); await p.locator('.mat-t').waitFor();
+      ok('trois groupes de cahiers', await p.locator('.etag .etag-g').count() === 3);
+      const sansEmoji = async (h) => ok(`emoji ou code visible sur #${h}`, !/\$\{|[\u{1F000}-\u{1FAFF}]/u.test(await va(h)));
+      for (const h of ['jeux', 'methode', 'jeux--sur', 'jeux--calcul', 'chapitre-ec1-intro--quiz', 'chapitre-ec1-intro--cours']) await sansEmoji(h);
+      await va('jeux'); ok('jeux en cahiers', await p.locator('.etag a.cah').count() > 8); ok('image en relief', await p.locator('.cah img').first().evaluate((i) => i.decode().then(() => i.naturalWidth > 0, () => false)));
+      await va('matieres'); await p.locator('a.cah').first().click(); await p.locator('.mat-t').waitFor();
       ok('cas réel de SGN', /Cas réel : Airbus/.test(await va('chapitre-sgn1-outils--cours')));
       ok('cours', (await va('chapitre-ec1-intro--cours')).length > 500); ok('question absente sous un cours', await avis());
       await p.locator('#avis [data-a=utile]').click(); await p.locator('#avis [data-a=utile][aria-pressed=true]').waitFor();

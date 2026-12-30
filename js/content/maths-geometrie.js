@@ -36,7 +36,7 @@ const denombrement = {
     {
       t: 'Parties d\'un ensemble et combinaisons',
       html: `<p class="def">F est une <b>partie</b> (ou sous-ensemble) de E, noté F ⊂ E, si tous les éléments de F sont dans E. Exemple : {a ; c} et ∅ sont des parties de {a ; b ; c}.</p>
-<p>⚠️ Une partie n'a <b>pas d'ordre</b> : {1 ; 2} = {2 ; 1} (même partie), alors que (1 ; 2) et (2 ; 1) sont deux couples différents.</p>
+<p><b>Attention.</b> Une partie n'a <b>pas d'ordre</b> : {1 ; 2} = {2 ; 1} (même partie), alors que (1 ; 2) et (2 ; 1) sont deux couples différents.</p>
 <p class="def">Un ensemble à <i>n</i> éléments a <b>2<sup><i>n</i></sup> parties</b>. Raison : pour chaque élément, on répond « dedans » (1) ou « dehors » (0) : une partie correspond à un <i>n</i>-uplet de {0 ; 1}.</p>
 <p class="def">Une <b>combinaison</b> de <i>k</i> éléments de E est une partie de E à <i>k</i> éléments : <b>pas d'ordre, pas de répétition</b>. Leur nombre se note ${binom('<i>n</i>', '<i>k</i>')} (« <i>k</i> parmi <i>n</i> ») :
 <br><b>${binom('<i>n</i>', '<i>k</i>')} = <i>n</i>(<i>n</i> − 1)…(<i>n</i> − <i>k</i> + 1) / <i>k</i>! = <i>n</i>! / (<i>k</i>!(<i>n</i> − <i>k</i>)!)</b>.</p>
@@ -393,7 +393,7 @@ const orthogonalite = {
       t: 'Orthogonalité dans l\'espace',
       html: `<p class="def">${v('u')} et ${v('v')} sont <b>orthogonaux</b> si ${ps('u', 'v')} = 0. Le vecteur nul est orthogonal à tout vecteur.</p>
 <p class="def"><b>Deux droites</b> sont <b>orthogonales</b> si un vecteur directeur de l'une est orthogonal à un vecteur directeur de l'autre. Elles sont <b>perpendiculaires</b> si, en plus, elles sont sécantes.</p>
-<p>⚠️ Deux droites orthogonales ne se coupent pas forcément. Dans le cube ABCDEFGH, (AB) et (CG) sont orthogonales, mais non coplanaires. Perpendiculaires ⇒ orthogonales, mais pas l'inverse.</p>
+<p><b>Attention.</b> Deux droites orthogonales ne se coupent pas forcément. Dans le cube ABCDEFGH, (AB) et (CG) sont orthogonales, mais non coplanaires. Perpendiculaires ⇒ orthogonales, mais pas l'inverse.</p>
 <ul><li>Si deux droites sont parallèles, toute droite orthogonale à l'une est orthogonale à l'autre.</li>
 <li>Si deux droites sont orthogonales, toute droite parallèle à l'une est orthogonale à l'autre.</li></ul>
 <p class="def"><b>Droite et plan</b> : une droite d (vecteur directeur ${v('w')}) est <b>orthogonale</b> au plan 𝒫 de base (${v('u')}, ${v('v')}) si ${v('w')} est orthogonal à ${v('u')} <b>et</b> à ${v('v')}.</p>

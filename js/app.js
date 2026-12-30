@@ -48,7 +48,7 @@ import { envoyer, vider } from './envoi.js';
 import { CAS as CAS_MERCA } from './content/cas-reels.js';
 import { CAS_SGN } from './content/cas-reels-sgn.js';
 import { casHtml, swipeInit } from './cas.js';
-import { cahier, pente, teinte } from './cahiers.js';
+import { cahier, pente, teinte, etagere, rang } from './cahiers.js';
 import { changerPage, animer, eventail } from './mouvement.js';
 import { CARTES } from './content/cartes-accueil.js';
 import { EXPERIENCES } from './content/experiences.js';
@@ -294,7 +294,7 @@ function pagePhilo(arg) {
   const bloque = (L) => `<h3>Je bloque…</h3>${L.map(([t, x, ex]) => `<details class="ph-n"><summary><b>${t}</b></summary><p>${x}</p><p><mark class="ph-m m4">Exemple</mark> ${ex}</p></details>`).join('')}`;
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › Philosophie</nav>
   <section class="page-head"><h1>${icon('brain')} Philosophie</h1><p class="lead">${esc(V.nom)} : ${V.notions} notions, 4 heures, coefficient ${V.coef}. Trois sujets au choix : deux dissertations ou une explication de texte.</p></section>
-  <section class="card ph-alerte"><h2>⚠️ Nouveau au bac 2027 : la langue peut te coûter la moyenne</h2><p>Une copie dont l'orthographe, la syntaxe, l'organisation et le vocabulaire sont défaillants <b>ne peut pas obtenir la moyenne</b>, même si les idées sont bonnes. Garde 20 minutes pour relire.</p>
+  <section class="card ph-alerte"><h2>${icon('warn')} Nouveau au bac 2027 : la langue peut te coûter la moyenne</h2><p>Une copie dont l'orthographe, la syntaxe, l'organisation et le vocabulaire sont défaillants <b>ne peut pas obtenir la moyenne</b>, même si les idées sont bonnes. Garde 20 minutes pour relire.</p>
     <details><summary><b>Ma liste de relecture</b></summary><ul>${RELECTURE.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details></section>
   <section class="card"><h2>${icon('sparkle')} Pour commencer : c'est quoi, la philosophie ?</h2><p>${DEPART.intro}</p>
     <details class="ph-n"><summary><b>L'essentiel en deux minutes</b></summary>${DEPART.points.map(([t, x]) => `<p><b>${t}</b><br>${x}</p>`).join('')}<h3>Trois grandes périodes</h3><ul>${DEPART.frise.map(([t, x]) => `<li><b>${t} :</b> ${x}</li>`).join('')}</ul></details></section>
@@ -316,12 +316,17 @@ function pagePhilo(arg) {
   if (arg && $('#ph-' + arg)) setTimeout(() => $('#ph-' + arg).scrollIntoView(), 60);
 }
 const prem = () => S.filiere === 'stmg1' || S.filiere === 'generale1';
+// Trois étagères : spécialités (le plus gros coefficient), enseignement commun, langues
+const LANGUES = ['etlv', 'anglais', 'espagnol'], COMMUN = /^(hg|emc|es\d?$|philo|francais)/;
 function pageMatieres() {
-  main().innerHTML = `<section class="page-head"><h1>Tes cahiers</h1>
+  const L = cahiersDe(S.filiere), st = S.filiere.startsWith('stmg'), lang = L.filter((x) => LANGUES.includes(x.id)), com = L.filter((x) => COMMUN.test(x.id) || (st && /^maths/.test(x.id))), spe = L.filter((x) => !lang.includes(x) && !com.includes(x));
+  const aussi = [...(prem() ? [['automatismes', 'pen', 'Maths : les automatismes', 'Épreuve anticipée du 4 juin 2027']] : []), ...(jourJOuvert() ? [['jour-j', 'target', 'Le jour J', 'Coefficients, déroulé, notation']] : []),
+    ['fiches', 'file', 'Toutes les fiches', 'À relire ou à imprimer'], ['methode', 'compass', 'Les méthodes', 'Dissertation, étude de cas, oral']].slice(0, 3);
+  main().innerHTML = `<section class="page-head mt-h"><h1>Tes cahiers</h1>
     ${filieresOuvertes().length < 2 ? '' : `<div class="seg" role="tablist">${Object.entries(FILIERES).filter(([k]) => filieresOuvertes().includes(k)).map(([k, f]) => `<button role="tab" aria-selected="${k === S.filiere}" data-f="${k}">${f.nom}</button>`).join('')}</div>`}</section>
-  ${prem() ? `<a class="card cta lav" href="#automatismes" style="margin-bottom:14px">${icon('pen')}<div><b>Maths : les automatismes sans QCM</b><span>Cinq séries pour l'épreuve anticipée du 4 juin 2027.</span></div></a>` : ''}
-  ${jourJOuvert() ? `<a class="card cta mint" href="#jour-j" style="margin-bottom:14px">${icon('target')}<div><b>Le jour J : à quoi m'attendre ?</b><span>Coefficients, déroulé et notation de chaque épreuve.</span></div></a>` : ''}
-  <div class="cah-g">${cahiersDe(S.filiere).map((x) => cahier(x)).join('')}</div>`;
+  ${rang([spe.length, 6 - spe.length], etagere(st ? 'Gestion, droit et économie' : spe.length > 1 ? 'Spécialités' : 'Spécialité', spe.length > 1 ? 'Le plus gros coefficient' : '', spe)
+    + `<section class="etag"><h2>À côté des cours</h2><p class="etag-n">Pour préparer l'examen</p><div class="etag-l">${aussi.map(([h, i, t, d]) => `<a href="#${h}">${icon(i)}<span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div></section>`)}
+  ${rang([com.length, lang.length], etagere('Enseignement commun', '', com) + etagere('Langues', '', lang))}`;
   $$('.seg button').forEach((b) => b.onclick = async () => { S.filiere = b.dataset.f; lsSet('filiere', S.filiere); if (S.user && S.profile) { S.profile.filiere = S.filiere; try { await S.store.updateProfile({ filiere: S.filiere }); } catch (e) { /* non bloquant */ } } pageMatieres(); });
 }
 
@@ -331,14 +336,14 @@ function argumenterBlock(A) {
   return `<section class="card arg" id="argumenter" style="margin-top:12px"><h2>${icon('pen')} Argumenter : la clé de l'écrit</h2>
   <p class="arg-def"><b>Définition.</b> ${esc(A.intro)}</p>
   <h3>Les 4 types d'arguments</h3>
-  <div class="arg-types">${A.types.map((t) => `<div class="arg-type arg-${t.k}"><div class="arg-ico" aria-hidden="true">${t.ico}</div><h4>${esc(t.t)}</h4><p class="small">${esc(t.d)}</p><p class="arg-ex">${t.ex}</p></div>`).join('')}</div>
+  <div class="arg-types">${A.types.map((t) => `<div class="arg-type arg-${t.k}"><div class="arg-ico" aria-hidden="true">${icon(t.ico)}</div><h4>${esc(t.t)}</h4><p class="small">${esc(t.d)}</p><p class="arg-ex">${t.ex}</p></div>`).join('')}</div>
   <p class="arg-alert"><b>Attention :</b> ${esc(A.attention)}</p>
   <h3>Rédiger un argument : 3 éléments</h3>
   <ol class="arg-struct">${A.structure.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
   <p class="arg-ex big">${A.structureEx}</p>
   <h3>Les connecteurs logiques, par famille</h3>
   <div class="arg-fam">${A.familles.map((f) => `<div class="cxb cx-${f.k}"><b>${esc(f.t)}</b><span>${esc(f.l)}</span></div>`).join('')}</div>
-  <p class="arg-retenir"><b>❗ À retenir.</b> ${esc(A.retenir)}</p>
+  <p class="arg-retenir"><b>${icon('warn')} À retenir.</b> ${esc(A.retenir)}</p>
   <h3>Exercice 1 ou exercice 2 : ce qui change</h3>
   <div class="tbl"><table><thead><tr><th></th>${A.consignes.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${A.consignes.rows.map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
   <p class="small muted">${esc(A.consignes.note)}</p>
@@ -368,7 +373,7 @@ function pageMatiere(id) {
   <ol class="chap-list">${s.chapitres.map((c, i) => c.id ? `<li><a href="#chapitre-${c.id}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${s.livre ? `Livre : ${esc(s.livre[i])}` : `${RUBRIQUES.length} rubriques`} · ${esc(META[c.id].duree)}</span></span>${chapPct(c.id) ? '<span class="vu">Déjà vu</span>' : ''}</a></li>`
     : c.prog ? `<li><a href="#programme-${s.id}-${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">${esc(c.prog.partie)}${c.prog.page ? ` · manuel p. ${c.prog.page}` : ''} · ${c.id ? 'chapitre complet' : 'programme et « Je sais… »'}</span></span>${ring(progPct(s.id, i + 1, c.prog), 46)}</a></li>`
     : `<li class="soon"><span><span class="num">${i + 1}</span><span class="t"><b>${esc(c.t)}</b><span class="muted small">Bientôt disponible</span></span></span></li>`).join('')}</ol>
-  ${s.manuelUrl ? `<p><a class="btn ghost" href="${s.manuelUrl}" target="_blank" rel="noopener">📘 Ouvrir ton manuel numérique</a></p>` : ''}`;
+  ${s.manuelUrl ? `<p><a class="btn ghost" href="${s.manuelUrl}" target="_blank" rel="noopener">${icon('book')} Ouvrir ton manuel numérique</a></p>` : ''}`;
 }
 
 
@@ -529,12 +534,12 @@ function pageEtlv(open) {
   const kb = 'etlv-pres-' + (S.user?.id || 'anon'), pr = lsGet(kb, {}) || {};
   let an = lsGet('etlv-annee', S.filiere === 'stmg' ? 'Tle' : '1re'); const om = /^(1re|Tle)-(\d)$/.exec(open || ''); if (om) { an = om[1]; lsSet('etlv-annee', an); } if (!ETLV.annees[an]) an = '1re';
   const lien = ([t, id]) => id && META[id] ? `<a class="pill small" href="#chapitre-${id}">${esc(t)}</a>` : `<span class="pill small">${esc(t)}</span>`;
-  const sp = canSpeak() ? (txt) => `<button class="listen" data-en="${esc(txt)}" aria-label="Écouter en anglais" title="Écouter en anglais">🔊</button>` : () => '';
-  const lecon = (L) => !L ? '' : `<div class="etlv-lecon"><p class="pill">📖 Lesson</p><h3 lang="en">${esc(L.titre)} ${sp(L.texte.join(' '))}</h3>
+  const sp = canSpeak() ? (txt) => `<button class="listen" data-en="${esc(txt)}" aria-label="Écouter en anglais" title="Écouter en anglais">${icon('son')}</button>` : () => '';
+  const lecon = (L) => !L ? '' : `<div class="etlv-lecon"><p class="pill">${icon('book')} Lesson</p><h3 lang="en">${esc(L.titre)} ${sp(L.texte.join(' '))}</h3>
     <div lang="en" class="etlv-txt">${L.texte.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
     <div class="etlv-focus"><h4 lang="en">${esc(L.focus.t)}</h4><div lang="en">${L.focus.html}</div>${META[L.focus.chap] ? `<p class="small"><a href="#chapitre-${L.focus.chap}">→ Revoir le chapitre en français : ${esc(META[L.focus.chap].title)}</a></p>` : ''}</div>
     <h4>Comprehension questions</h4><ol lang="en" class="etlv-q">${L.questions.map(([q, r]) => `<li>${esc(q)}<details><summary>Answer</summary><p>${esc(r)}</p></details></li>`).join('')}</ol>
-    <details class="etlv-mod"><summary><b>🎤 Exemple de présentation de 5 minutes sur ${esc(L.org)}</b></summary><p class="small muted">Un modèle pour voir ce qu'on attend de toi. Ne l'apprends pas par cœur : fais la même chose avec ton organisation.</p>
+    <details class="etlv-mod"><summary><b>${icon('micro')} Exemple de présentation de 5 minutes sur ${esc(L.org)}</b></summary><p class="small muted">Un modèle pour voir ce qu'on attend de toi. Ne l'apprends pas par cœur : fais la même chose avec ton organisation.</p>
       ${L.modele.map(([s, x]) => `<p lang="en"><b>${esc(s)}.</b> ${esc(x)} ${sp(x)}</p>`).join('')}</details></div>`;
   const axe = (a) => `<details class="card etlv-axe" id="ax-${an}-${a.n}" ${om && +om[2] === a.n ? 'open' : ''}><summary><span class="etlv-n">${a.n}</span><span><b>${esc(a.fr)}</b><span class="muted small"> · <i lang="en">${esc(a.en)}</i></span><br><span class="small">${esc(a.sens)}</span></span></summary>
     <p class="small"><b>Chapitres liés :</b> ${a.liens.map(lien).join(' ')}</p>
@@ -542,7 +547,7 @@ function pageEtlv(open) {
     <h3>Vocabulary</h3><div class="tbl"><table class="etlv-voc"><tbody>${a.vocab.map(([e, f]) => `<tr><td lang="en"><b>${esc(e)}</b></td><td>${esc(f)}</td></tr>`).join('')}</tbody></table></div>
     ${an === '1re' && LECONS_1RE[a.n] ? '' : `<h3 lang="en">Case study: ${esc(a.cas.t)}</h3>${a.cas.html}`}
     <h3>Questions d'oral</h3><ul lang="en">${a.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
-    <p class="etlv-mise"><b>🎭 Mise en situation :</b> ${esc(a.mise)} <span class="muted small">(à faire en anglais)</span></p>
+    <p class="etlv-mise"><b>${icon('user')} Mise en situation :</b> ${esc(a.mise)} <span class="muted small">(à faire en anglais)</span></p>
     <p class="small"><b>Autres pistes :</b> ${a.pistes.map(esc).join(' · ')}</p></details>`;
   main().innerHTML = `<section class="page-head"><h1>${icon('compass')} ETLV : la gestion en anglais</h1><p class="lead">${esc(ETLV.intro)}</p></section>
   <section class="card"><h2>${icon('target')} L'épreuve orale d'ETLV</h2><ol class="go-steps">${ETLV.epreuve.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol><p class="small muted">${esc(ETLV.epreuveNote)}</p></section>
@@ -564,15 +569,15 @@ function pageEtlv(open) {
 // Espagnol (LVB) : une page, deux années, une leçon par axe évalué
 function pageEspagnol(open) {
   const om = /^(1re|Tle)-(\d)$/.exec(open || ''), an = om ? om[1] : lsGet('esp-annee', prem() ? '1re' : 'Tle') === '1re' ? '1re' : 'Tle', E = ESP.epreuve[an];
-  const sp = canSpeak() ? (t) => `<button class="listen" data-es="${esc(t)}" aria-label="Écouter en espagnol" title="Écouter en espagnol">🔊</button>` : () => '';
+  const sp = canSpeak() ? (t) => `<button class="listen" data-es="${esc(t)}" aria-label="Écouter en espagnol" title="Écouter en espagnol">${icon('son')}</button>` : () => '';
   const axe = (a) => `<details class="card etlv-axe" id="es-${an}-${a.n}" ${om && +om[2] === a.n ? 'open' : ''}><summary><span class="etlv-n">${a.n}</span><span><b>${esc(a.fr)}</b><br><i lang="es" class="small">${esc(a.es)}</i><br><span class="pill small">${esc(a.tag)}</span></span></summary>
     <p lang="es"><b>${esc(a.q)}</b></p>
-    <div class="etlv-lecon"><p class="pill">📖 Lección</p><h3 lang="es">${esc(a.titre)}</h3><div lang="es" class="etlv-txt">${a.texte.map((p) => `<p>${esc(p)} ${sp(p)}</p>`).join('')}</div>
+    <div class="etlv-lecon"><p class="pill">${icon('book')} Lección</p><h3 lang="es">${esc(a.titre)}</h3><div lang="es" class="etlv-txt">${a.texte.map((p) => `<p>${esc(p)} ${sp(p)}</p>`).join('')}</div>
     <h4>¿Has entendido?</h4><ol lang="es" class="etlv-q">${a.qs.map(([q, r]) => `<li>${esc(q)}<details><summary>Ver la respuesta</summary><p>${esc(r)}</p></details></li>`).join('')}</ol></div>
     <h3>Vocabulario</h3><div class="tbl"><table class="etlv-voc"><tbody>${a.voc.map(([e, f]) => `<tr><td lang="es"><b>${esc(e)}</b> ${sp(e.replace(/ \/ /g, ', '))}</td><td>${esc(f)}</td></tr>`).join('')}</tbody></table></div>
-    ${a.oral ? `<details class="etlv-mod"><summary><b>🎤 Un modèle d'oral : comparer deux documents</b></summary><p class="small muted">Documents imaginés. Ne l'apprends pas par cœur : garde la construction.</p>${a.oral.map((x, i) => `<p lang="es"><b>${i + 1}.</b> ${esc(x)} ${sp(x)}</p>`).join('')}</details>` : ''}
+    ${a.oral ? `<details class="etlv-mod"><summary><b>${icon('micro')} Un modèle d'oral : comparer deux documents</b></summary><p class="small muted">Documents imaginés. Ne l'apprends pas par cœur : garde la construction.</p>${a.oral.map((x, i) => `<p lang="es"><b>${i + 1}.</b> ${esc(x)} ${sp(x)}</p>`).join('')}</details>` : ''}
     <h3>À toi d'écrire</h3><p lang="es">${esc(a.sujet)}</p><label class="field"><span class="small muted">Écris environ dix lignes avant de regarder le modèle. Ton texte reste sur cet appareil.</span><textarea lang="es" rows="5" data-ese="${an}-${a.n}"></textarea></label>
-    <details class="etlv-mod"><summary><b>✍️ Voir un modèle</b></summary><p lang="es">${esc(a.modele)} ${sp(a.modele)}</p></details>
+    <details class="etlv-mod"><summary><b>${icon('pen')} Voir un modèle</b></summary><p lang="es">${esc(a.modele)} ${sp(a.modele)}</p></details>
     <p class="small"><b>D'autres exemples à connaître :</b> <span lang="es">${a.autres.map(esc).join(' · ')}</span></p></details>`;
   main().innerHTML = `<section class="page-head"><h1>${icon('compass')} Espagnol</h1><p class="lead">Un texte court par axe, du vocabulaire, un modèle d'oral et un modèle d'écrit. Choisis un axe et prends vingt minutes.</p></section>
   <div class="seg" role="tablist">${[['1re', 'Première'], ['Tle', 'Terminale']].map(([k, t]) => `<button role="tab" aria-selected="${k === an}" data-esa="${k}">${t}</button>`).join('')}</div>
@@ -580,7 +585,7 @@ function pageEspagnol(open) {
   <section class="card" style="margin-top:12px"><h2>${icon('book')} Les leçons, axe par axe</h2><div class="etlv-axes">${ESP.annees[an].map(axe).join('')}</div></section>
   <section class="card" style="margin-top:12px"><h2>${icon('pen')} La grammaire qui rapporte</h2>${ESP.gram.map(([t, r, x, q, c]) => `<details class="etlv-mod"><summary><b>${esc(t)}</b></summary><p>${esc(r)}</p><p lang="es"><i>${esc(x)}</i> ${sp(x)}</p><p><b>À toi :</b> ${esc(q)}</p><details><summary class="small">Voir la réponse</summary><p>${esc(c)}</p></details></details>`).join('')}</section>
   <section class="card" style="margin-top:12px"><h2>Phrases utiles</h2><div class="etlv-ph">${ESP.phrases.map(([t, l]) => `<div><h3>${esc(t)}</h3><ul lang="es">${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>
-  <section class="card" style="margin-top:12px"><h2>⚠️ Les pièges classiques</h2><ul>${ESP.pieges.map(([a, b]) => `<li><b>${esc(a)}</b> : ${esc(b)}</li>`).join('')}</ul></section>`;
+  <section class="card" style="margin-top:12px"><h2>${icon('warn')} Les pièges classiques</h2><ul>${ESP.pieges.map(([a, b]) => `<li><b>${esc(a)}</b> : ${esc(b)}</li>`).join('')}</ul></section>`;
   $$('[data-esa]').forEach((b) => b.onclick = () => { lsSet('esp-annee', b.dataset.esa); pageEspagnol(); });
   $$('[data-es]').forEach((b) => b.onclick = (e) => { e.preventDefault(); speakEn(b.dataset.es, 'es', 'es-ES'); });
   const k = 'esp-textes-' + (S.user?.id || 'anon'), D = lsGet(k, {}) || {};
@@ -681,7 +686,7 @@ function qualiteBlock(id) {
 // Erreurs et points périmés du manuel de l'élève
 function errataBlock(sid) {
   const e = ERRATA[sid]; if (!e) return '';
-  return `<details class="card orig errata" id="errata"><summary><b>⚠️ À corriger dans ton livre</b> <span class="small muted">${esc(e.livre)}</span></summary>
+  return `<details class="card orig errata" id="errata"><summary><b>${icon('warn')} À corriger dans ton livre</b> <span class="small muted">${esc(e.livre)}</span></summary>
     <ul>${e.faux.map(([o, l, j]) => `<li><b>${esc(o)}</b><br><span class="muted">Le livre :</span> ${esc(l)}<br><span class="er-ok">À retenir :</span> ${esc(j)}</li>`).join('')}</ul>
     ${e.depuis ? `<p style="margin:0 0 4px"><b>Ce qui a changé depuis l'impression</b></p><ul>${e.depuis.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     <p class="small muted">Ton livre reste utile : même un bon manuel contient des coquilles, et l'actualité avance plus vite que lui. Tu en trouves une autre ? Signale-la en bas d'un chapitre.</p></details>`;
@@ -818,13 +823,13 @@ function rEssentiel(c, el) {
     <p class="es-quand"><b>Quand ?</b> ${esc(m.quand)}</p>
     <ol class="es-steps">${m.etapes.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
     <div class="es-ex"><p><b>Exemple corrigé.</b> ${esc(m.exemple.enonce)}</p><ol class="es-sol">${m.exemple.solution.map((s, j) => `<li ${j ? 'hidden' : ''}>${esc(s)}</li>`).join('')}</ol><button class="btn ghost small" data-next>Étape suivante</button></div>
-    <details class="es-autre"><summary><b>🔀 Autre façon de faire</b> (ton prof ou ton cours de soutien fait peut-être comme ça)</summary><p>${esc(m.autre)}</p></details>
-    <div class="es-atoi"><p class="pill">✏️ À toi</p>${qHtml(m.atoi, reg(m.atoi))}</div></section>`).join('')}
+    <details class="es-autre"><summary><b>${icon('melange')} Autre façon de faire</b> (ton prof ou ton cours de soutien fait peut-être comme ça)</summary><p>${esc(m.autre)}</p></details>
+    <div class="es-atoi"><p class="pill">${icon('pen')} À toi</p>${qHtml(m.atoi, reg(m.atoi))}</div></section>`).join('')}
   <p class="small muted">Ton professeur, ton manuel ou ton cours de soutien n'utilisent pas toujours la même méthode : c'est normal. Au bac, toute méthode correcte et bien justifiée rapporte les points. Garde celle que tu comprends le mieux.</p></div>`;
   $$('[data-next]', el).forEach((b) => b.onclick = () => { const h = b.previousElementSibling.querySelector('li[hidden]'); if (h) h.hidden = false; if (!b.previousElementSibling.querySelector('li[hidden]')) b.remove(); });
   const note = suivre(c, 'essentiel'), vus = new Map();
   const fb = (box, ok, q, rep) => { const k = +box.dataset.k, v = vus.get(k) || { n: q.pre ? 'Base de 1re' : 'Méthode', q: q.q.slice(0, 140), ok: false, fx: [] }; v.ok = ok; if (!ok) v.fx = [...v.fx, String(rep).slice(0, 60)].slice(-4); vus.set(k, v); const V = [...vus.values()]; note(V.filter((x) => x.ok).length, Q.length, vus.size === Q.length, V);
-    box.querySelector('.es-fb').innerHTML = `<p class="${ok ? 'ok' : 'ko'}">${ok ? '✅ Bravo !' : '❌ Pas tout à fait.'} ${esc(q.e)}</p>${!ok && q.rappel ? `<p class="es-rappel">📌 <b>Rappel :</b> ${esc(q.rappel)}</p>` : ''}`; };
+    box.querySelector('.es-fb').innerHTML = `<p class="${ok ? 'ok' : 'ko'}">${ok ? icon('check') + ' Bravo !' : icon('x') + ' Pas tout à fait.'} ${esc(q.e)}</p>${!ok && q.rappel ? `<p class="es-rappel">${icon('epingle')} <b>Rappel :</b> ${esc(q.rappel)}</p>` : ''}`; };
   $$('.es-q', el).forEach((box) => { const q = Q[+box.dataset.k];
     box.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => { box.querySelectorAll('[data-i]').forEach((x) => x.disabled = true); b.classList.add(+b.dataset.i === q.a ? 'on' : 'ko'); fb(box, +b.dataset.i === q.a, q, q.o[+b.dataset.i]); });
     const nb = box.querySelector('[data-num]'); if (nb) nb.onclick = () => { const v = parseFloat(box.querySelector('.es-in').value.replace(',', '.').replace('−', '-')); fb(box, Math.abs(v - q.rep) <= (q.tol || 0.01), q, box.querySelector('.es-in').value); };
@@ -840,15 +845,15 @@ function rGuide(c, el, k = 0) {
   const total = () => G.questions.reduce((a, q, i) => a + pts(q, st[i]), 0);
   el.innerHTML = `<div class="gd">
   ${all.length > 1 ? `<div class="row-btns">${all.map((g, i) => `<button class="btn small ${i === k ? '' : 'ghost'}" data-ex="${i}">Exercice ${i + 1}</button>`).join('')}</div>` : ''}
-  <section class="card"><h2>${esc(G.titre)}</h2><p class="small muted">⏱ ${G.duree} min · ${G.points} points${G.philo || G.redige ? ' d\'entraînement' : ' (comme au bac)'} · meilleur score : <b id="gdBest">${meil >= 0 ? String(meil).replace('.', ',') : '—'}</b></p>
+  <section class="card"><h2>${esc(G.titre)}</h2><p class="small muted">${icon('clock')} ${G.duree} min · ${G.points} points${G.philo || G.redige ? ' d\'entraînement' : ' (comme au bac)'} · meilleur score : <b id="gdBest">${meil >= 0 ? String(meil).replace('.', ',') : '—'}</b></p>
   ${G.source ? `<p class="small muted">${esc(G.source)}</p>` : ''}${G.enonce}<p class="small"><b>Notions en jeu :</b> ${G.notions.map(esc).join(' · ')}</p>
   <p class="small">Mode d'emploi : ${(G.philo || G.redige) && G.questions.some((q) => q.verif.o) ? 'écris d\'abord ta réponse au brouillon, puis choisis ou tape ton résultat.' : 'cherche chaque question sur ton brouillon, tape ton résultat.'} Un indice enlève 25 % des points de la question, deux indices 50 %, voir la correction 100 %. ${G.questions.some((q) => q.verif.o) ? 'Dans les questions à choix, une mauvaise réponse coûte aussi des points. ' : ''}Puis compare ta rédaction avec le modèle.</p>
   <div class="row-btns"><button class="btn" id="gdGo">▶ Lancer le chrono</button><span id="gdChrono" class="pill">0:00</span><span class="pill">Score : <b id="gdScore">0</b> / ${G.points}</span></div></section>
   ${G.questions.map((q, i) => `<section class="card gd-q" data-i="${i}"><h3>Question ${i + 1} <small class="muted">· ${q.points} pt · ≈ ${q.temps} min</small></h3><p>${q.q}</p>
     ${q.verif.type === 'qcm' ? `<div class="es-opts">${q.verif.o.map((o, j) => [o, j]).sort(() => (q.verif.o.length > 2 ? Math.random() - .5 : 0)).map(([o, j]) => `<button class="btn ghost small" data-o="${j}">${esc(o)}</button>`).join('')}</div>` : `<div class="row-btns"><input type="text" inputmode="decimal" class="es-in" aria-label="Ton résultat"><button class="btn ghost small" data-sgn aria-label="Changer le signe">±</button><button class="btn small" data-chk>Vérifier</button></div>`}
     <div class="gd-fb" aria-live="polite"></div>
-    <div class="row-btns"><button class="btn ghost small" data-ind>💡 Indice</button><button class="btn ghost small" data-sol>Voir la rédaction modèle</button></div>
-    <div class="gd-ind"></div><div class="gd-sol" hidden><p class="small"><b>✍️ Rédaction modèle</b></p><div class="gd-red">${q.redaction}</div>${q.piege ? `<p class="es-rappel">⚠️ <b>Piège :</b> ${esc(q.piege)}</p>` : ''}</div></section>`).join('')}
+    <div class="row-btns"><button class="btn ghost small" data-ind>${icon('idee')} Indice</button><button class="btn ghost small" data-sol>Voir la rédaction modèle</button></div>
+    <div class="gd-ind"></div><div class="gd-sol" hidden><p class="small"><b>${icon('pen')} Rédaction modèle</b></p><div class="gd-red">${q.redaction}</div>${q.piege ? `<p class="es-rappel">${icon('warn')} <b>Piège :</b> ${esc(q.piege)}</p>` : ''}</div></section>`).join('')}
   <section class="card" id="gdFin" hidden></section>
   ${VRAIS_SUJETS[c.id] ? `<section class="card"><h2>${icon('pen')} De vrais sujets de bac sur ce thème</h2><ul>${VRAIS_SUJETS[c.id].map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">Cherche la date dans les <a href="https://www.apmep.fr/Annales-Terminale-Generale" target="_blank" rel="noopener">annales de l'APMEP</a> : énoncés et corrigés gratuits.</p></section>` : ''}</div>`;
   $$('[data-ex]', el).forEach((b) => b.onclick = () => rGuide(c, el, +b.dataset.ex));
@@ -863,11 +868,11 @@ function rGuide(c, el, k = 0) {
       f.innerHTML = `<h2>Bilan : ${String(s).replace('.', ',')} / ${G.points}</h2><p>${s >= G.points * 0.8 ? G.redige ? 'Très bien : tu maîtrises ces notions.' : 'Très bien : tu es prêt pour ce type d\'exercice au bac.' : s >= G.points / 2 ? 'Bon début. Refais l\'exercice dans quelques jours sans indice.' : G.redige ? 'Relis le cours, puis recommence.' : G.philo ? 'Relis la méthode et les notions, puis recommence.' : 'Revois « L\'essentiel bac » de ce chapitre, puis recommence : la 2e fois va beaucoup plus vite.'}</p>${G.fin ? `<p>${esc(G.fin)}</p>` : G.philo ? '<p>Maintenant, rédige l\'introduction complète sur ta copie, puis relis la langue : c\'est là que se joue la moyenne.</p>' : '<p class="small">Pour t\'entraîner sur de vrais sujets : <a href="https://www.apmep.fr/Annales-Terminale-Generale" target="_blank" rel="noopener">annales corrigées de l\'APMEP</a>.</p>'}`;
     }
   };
-  $('#gdGo', el).onclick = () => { if (timer) return; t0 = Date.now(); timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); const ch = $('#gdChrono', el); if (!ch) return clearInterval(timer); ch.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}${s > G.duree * 60 ? ' ⚠️' : ''}`; }, 1000); };
+  $('#gdGo', el).onclick = () => { if (timer) return; t0 = Date.now(); timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); const ch = $('#gdChrono', el); if (!ch) return clearInterval(timer); ch.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}${s > G.duree * 60 ? ', temps dépassé' : ''}`; }, 1000); };
   $$('.gd-q', el).forEach((box) => {
     const i = +box.dataset.i, q = G.questions[i], s = st[i], fb = $('.gd-fb', box);
-    const good = () => { s.ok = true; fb.innerHTML = `<p class="ok">✅ Juste ! ${s.vu ? '' : `(+${String(pts(q, s)).replace('.', ',')} pt)`} Compare maintenant ta rédaction avec le modèle.</p>`; $('.gd-sol', box).hidden = false; box.querySelectorAll('input,[data-o],[data-chk],[data-ind]').forEach((x) => x.disabled = true); upd(); };
-    const bad = (rep) => { s.fx.push(String(rep).slice(0, 60)); trace(); fb.innerHTML = `<p class="ko">❌ Ce n'est pas ça. ${G.philo || G.redige ? 'Relis la question' : 'Vérifie ton calcul'} ou prends un indice.</p>`; };
+    const good = () => { s.ok = true; fb.innerHTML = `<p class="ok">${icon('check')} Juste ! ${s.vu ? '' : `(+${String(pts(q, s)).replace('.', ',')} pt)`} Compare maintenant ta rédaction avec le modèle.</p>`; $('.gd-sol', box).hidden = false; box.querySelectorAll('input,[data-o],[data-chk],[data-ind]').forEach((x) => x.disabled = true); upd(); };
+    const bad = (rep) => { s.fx.push(String(rep).slice(0, 60)); trace(); fb.innerHTML = `<p class="ko">${icon('x')} Ce n'est pas ça. ${G.philo || G.redige ? 'Relis la question' : 'Vérifie ton calcul'} ou prends un indice.</p>`; };
     box.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { if (+b.dataset.o === q.verif.a) { b.classList.add('on'); good(); } else { b.classList.add('ko'); b.disabled = true; s.err++; bad(q.verif.o[+b.dataset.o]); } });
     const sg = $('[data-sgn]', box); if (sg) sg.onclick = () => { const i = $('.es-in', box); if (!i.disabled) i.value = /^[-−]/.test(i.value) ? i.value.slice(1) : '-' + i.value; };
     const chk = $('[data-chk]', box); if (chk) chk.onclick = () => {
@@ -875,7 +880,7 @@ function rGuide(c, el, k = 0) {
       const m = raw.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/); const val = m ? parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(raw);
       if (!isNaN(val) && Math.abs(val - q.verif.rep) <= q.verif.tol) good(); else if (raw) bad($('.es-in', box).value.trim());
     };
-    $('[data-ind]', box).onclick = () => { if (s.ind >= q.indices.length) return; $('.gd-ind', box).insertAdjacentHTML('beforeend', `<p class="es-rappel">💡 ${esc(q.indices[s.ind])}</p>`); s.ind++; trace(); if (s.ind >= q.indices.length) $('[data-ind]', box).disabled = true; };
+    $('[data-ind]', box).onclick = () => { if (s.ind >= q.indices.length) return; $('.gd-ind', box).insertAdjacentHTML('beforeend', `<p class="es-rappel">${icon('idee')} ${esc(q.indices[s.ind])}</p>`); s.ind++; trace(); if (s.ind >= q.indices.length) $('[data-ind]', box).disabled = true; };
     $('[data-sol]', box).onclick = () => { if (!s.ok) { s.vu = true; fb.innerHTML = '<p class="small muted">Correction affichée : 0 point pour cette question. Lis-la, puis refais la question seul(e) sur ton brouillon.</p>'; box.querySelectorAll('input,[data-o],[data-chk],[data-ind]').forEach((x) => x.disabled = true); } $('.gd-sol', box).hidden = false; upd(); };
   });
 }
@@ -884,25 +889,25 @@ function rCours(c, el) {
   el.innerHTML = `${R ? `<div class="lp-bar noprint"><span>Imprimer la leçon, marge pour écrire :</span>${[['g', 'à gauche'], ['d', 'à droite'], ['0', 'sans marge']].map(([k, t]) => `<button class="btn ghost small" data-lp="${k}">${t}</button>`).join('')}</div>` : ''}<div class="why">${c.intro}</div>
   ${R ? friseHtml(R.frise) : ''}${CAS[c.id] ? casHtml(CAS[c.id]) : ''}
   <div class="toc">${c.sections.map((s, i) => `<a href="#s${i}" data-s="${i}">${i + 1}. ${esc(s.t)}</a>`).join('')}</div>
-  ${c.sections.map((s, i) => `<article class="lesson" id="s${i}"><h2><span class="num">${i + 1}</span>${esc(s.t)}${canSpeak() ? `<button class="listen" data-l="${i}" aria-label="Écouter cette partie" title="Écouter">🔊</button>` : ''}</h2>${s.html}
+  ${c.sections.map((s, i) => `<article class="lesson" id="s${i}"><h2><span class="num">${i + 1}</span>${esc(s.t)}${canSpeak() ? `<button class="listen" data-l="${i}" aria-label="Écouter cette partie" title="Écouter">${icon('son')}</button>` : ''}</h2>${s.html}
     <details class="alt"><summary>${icon('sparkle')} Autrement dit</summary><p>${esc(s.autrement)}</p></details></article>`).join('')}
-  ${(EXPERIENCES[c.id] || []).map((x) => `<aside class="xp card"><h2>🧪 À tester toi-même : ${esc(x.titre)}</h2><p><span class="pill">${x.ou === 'maison' ? '🏠 À la maison, avec un adulte' : '🏫 En classe, avec ton professeur'}</span></p>
+  ${(EXPERIENCES[c.id] || []).map((x) => `<aside class="xp card"><h2>${icon('flask')} À tester toi-même : ${esc(x.titre)}</h2><p><span class="pill">${x.ou === 'maison' ? 'À la maison, avec un adulte' : 'En classe, avec ton professeur'}</span></p>
     <p><b>Matériel :</b> ${esc(x.materiel)}</p><ol>${x.etapes.map((e) => `<li>${esc(e)}</li>`).join('')}</ol>
     <details><summary><b>Ce que tu vas observer, et pourquoi</b></summary><p>${esc(x.observe)}</p><p>${esc(x.explication)}</p></details>
-    <p class="small xp-sec">⚠️ ${esc(x.securite)}</p></aside>`).join('')}
-  ${/€|euros/.test(JSON.stringify([c.sections, c.bac, c.quiz])) ? `<p class="small muted euro">💶 <b>Pourquoi en euros ?</b> Parce que les sujets d'examen sont en euros. Repère simple : <b>1 € = 5 000 Ar</b>. Multiplie par 5 000 pour passer en ariary, divise par 5 000 pour revenir en euros. Exemple : 20 € = 100 000 Ar. Le vrai taux change chaque jour.</p>` : ''}
-  ${c.chezNous ? `<aside class="chez"><h2>🌍 Et chez nous ?</h2><p>${c.chezNous}</p></aside>` : ''}
-  ${c.livreLigne ? `<aside class="card"><p><b>📘 Un manuel conforme au programme, à lire en ligne</b><br>${esc(c.livreLigne[0])}, page ${c.livreLigne[1]}. <a href="${esc(c.livreLigne[2])}" target="_blank" rel="noopener">Ouvrir le manuel ↗</a></p></aside>` : ''}
+    <p class="small xp-sec">${icon('warn')} ${esc(x.securite)}</p></aside>`).join('')}
+  ${/€|euros/.test(JSON.stringify([c.sections, c.bac, c.quiz])) ? `<p class="small muted euro">${icon('euro')} <b>Pourquoi en euros ?</b> Parce que les sujets d'examen sont en euros. Repère simple : <b>1 € = 5 000 Ar</b>. Multiplie par 5 000 pour passer en ariary, divise par 5 000 pour revenir en euros. Exemple : 20 € = 100 000 Ar. Le vrai taux change chaque jour.</p>` : ''}
+  ${c.chezNous ? `<aside class="chez"><h2>${icon('globe')} Et chez nous ?</h2><p>${c.chezNous}</p></aside>` : ''}
+  ${c.livreLigne ? `<aside class="card"><p><b>${icon('book')} Un manuel conforme au programme, à lire en ligne</b><br>${esc(c.livreLigne[0])}, page ${c.livreLigne[1]}. <a href="${esc(c.livreLigne[2])}" target="_blank" rel="noopener">Ouvrir le manuel ↗</a></p></aside>` : ''}
   ${PLUS[c.id] ? `<a class="card cta lav" href="#chapitre-${c.id}--plus" style="margin-top:14px">${icon('eye')}<div><b>Déclic + : ${esc(PLUS[c.id].cu[0])}</b><span>Une histoire vraie, deux défis de cinq minutes et des idées d'études.</span></div></a>` : ''}
   ${R ? lexiqueHtml(R.lexique, R.expressions) : `<section class="card defs"><h2>${icon('book')} Les définitions à connaître</h2><dl>${c.defs.map((d) => `<div><dt>${esc(d[0])}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></section>`}
-  ${c.english ? `<aside class="card etlv-box"><h2>🇬🇧 In English</h2><p class="small muted">Les mots clés du chapitre, utiles aussi pour l'ETLV.</p><p class="etlv-mots">${c.english.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p></aside>` : ''}
-  ${ETLV_CHAPITRES[c.id] ? `<aside class="card etlv-box"><h2>🇬🇧 En anglais (ETLV)</h2><p class="etlv-mots">${ETLV_CHAPITRES[c.id].mots.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p>
+  ${c.english ? `<aside class="card etlv-box"><h2>In English</h2><p class="small muted">Les mots clés du chapitre, utiles aussi pour l'ETLV.</p><p class="etlv-mots">${c.english.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p></aside>` : ''}
+  ${ETLV_CHAPITRES[c.id] ? `<aside class="card etlv-box"><h2>En anglais (ETLV)</h2><p class="etlv-mots">${ETLV_CHAPITRES[c.id].mots.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p>
     <p class="small"><b>Pour l'oral d'ETLV :</b> ${ETLV_CHAPITRES[c.id].axes.map((n) => { const A = ETLV.annees['1re'].find((x) => x.n === n), L = LECONS_1RE[n]; return `<a class="pill small" href="#etlv--1re-${n}">${esc(A.fr)}${L ? ' · ' + esc(L.org) : ''}</a>`; }).join(' ')}</p></aside>` : ''}
   <div class="end-row"><button class="btn big ${done(c.id, 'cours') ? 'ghost' : ''}" id="understood">${icon('check')} ${done(c.id, 'cours') ? 'Cours terminé' : 'J\'ai compris ce cours'}</button></div>`;
   if (CAS[c.id]) swipeInit($('.gls', el), CAS[c.id].swipe);
   if (R) { friseInit(el); $$('[data-lp]', el).forEach((b) => b.onclick = () => { $('.lp', el)?.remove(); el.insertAdjacentHTML('beforeend', leconPrint(c, R, b.dataset.lp)); try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } }); }
   $$('.toc a').forEach((a) => a.onclick = (e) => { e.preventDefault(); $('#s' + a.dataset.s).scrollIntoView({ behavior: 'smooth' }); });
-  $$('.listen', el).forEach((b) => b.onclick = () => { const on = b.classList.toggle('on'); $$('.listen', el).forEach((x) => { if (x !== b) { x.classList.remove('on'); x.textContent = '🔊'; } }); if (!on) { hush(); b.textContent = '🔊'; return; } const sec = c.sections[+b.dataset.l]; speak(sec.t + '. ' + strip(sec.html)); if (!lsGet('voix-tip', 0)) { lsSet('voix-tip', 1); toast('Voix trop robotique ? Choisis-en une plus naturelle dans « Mon espace ».', 'info'); } b.textContent = '⏹'; });
+  $$('.listen', el).forEach((b) => b.onclick = () => { const on = b.classList.toggle('on'); $$('.listen', el).forEach((x) => { if (x !== b) { x.classList.remove('on'); x.innerHTML = icon('son'); } }); if (!on) { hush(); b.innerHTML = icon('son'); return; } const sec = c.sections[+b.dataset.l]; speak(sec.t + '. ' + strip(sec.html)); if (!lsGet('voix-tip', 0)) { lsSet('voix-tip', 1); toast('Voix trop robotique ? Choisis-en une plus naturelle dans « Mon espace ».', 'info'); } b.innerHTML = icon('stop'); });
   if (S.scrollTo != null) { const k = S.scrollTo; S.scrollTo = null; setTimeout(() => { const t = $('#s' + k); if (t) { t.scrollIntoView({ block: 'start' }); t.classList.add('flash-sec'); } }, 60); }
   $('#understood').onclick = () => { markDone(c.id, 'cours'); $('#understood').classList.add('ghost'); $('#understood').innerHTML = icon('check') + ' Cours terminé'; toast('Cours validé : +10 XP', 'success'); };
 }
@@ -1019,7 +1024,7 @@ function speak(txt) {
 }
 function voicePanel() {
   if (!canSpeak()) return '';
-  return `<section class="card"><h2>🔊 Voix de lecture</h2>
+  return `<section class="card"><h2>${icon('son')} Voix de lecture</h2>
     <label class="field"><span>Voix</span><select id="vxN"><option value="">Choix automatique</option>${frVoices().map((v) => `<option ${lsGet('voix-nom', '') === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>
     <label class="field"><span>Vitesse</span><input type="range" id="vxR" min="0.7" max="1.3" step="0.05" value="${lsGet('voix-vitesse', 0.95)}"></label>
     <button class="btn ghost small" id="vxT">${icon('play')} Tester</button>
@@ -1036,7 +1041,7 @@ function bindVoicePanel() {
 const hush = () => { try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) { /* rien */ } };
 const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const ROUND = 10, EXAM = 30;
-const DUREES = [['recre', '☕', 'Récré', 5, '≈ 3 min'], ['dej', '🥪', 'Pause déj', 10, '≈ 7 min'], ['maison', '🏠', 'À la maison', 20, '≈ 15 min']];
+const DUREES = [['recre', 'tasse', 'Récré', 5, '≈ 3 min'], ['dej', 'repas', 'Pause déj', 10, '≈ 7 min'], ['maison', 'home', 'À la maison', 20, '≈ 15 min']];
 
 function bankOf(c) {
   const B = [];
@@ -1116,12 +1121,12 @@ function rQuiz(c, el) {
   el.innerHTML = `<div class="card qz-start">
     <h2>${icon('check')} Quiz du chapitre</h2>
     <p class="small">Combien de temps as-tu ?</p>
-    <div class="qz-dur">${DUREES.map(([k, ic, t, n, m], i) => `<button data-d="${i}" class="${i === dur ? 'on' : ''}"><b>${ic} ${t}</b><span>${Math.min(n, bank.length)} questions · ${m}</span></button>`).join('')}</div>
+    <div class="qz-dur">${DUREES.map(([k, ic, t, n, m], i) => `<button data-d="${i}" class="${i === dur ? 'on' : ''}"><b>${icon(ic)} ${t}</b><span>${Math.min(n, bank.length)} questions · ${m}</span></button>`).join('')}</div>
     <p class="small muted">Les questions ratées reviennent à la partie suivante ; les autres laissent la place à de nouvelles.</p>
     <div class="qz-bank"><b>Ton chemin : ${nOk} / ${bank.length} questions réussies</b>${nKo ? ` · <span class="ko-t">${nKo} à revoir</span>` : ''}${chemin(bank.map((q, i) => ({ cls: stState(st[q.key]), label: i + 1, title: q.n })))}${LEGENDE}</div>
     ${nOk === bank.length ? '<p class="ok-t"><b>Toutes les questions sont réussies, bravo !</b> Rejoue pour les garder en mémoire.</p>' : ''}
     <div class="row-btns"><button class="btn big" id="qzT">${icon('play')} S'entraîner</button><button class="btn big defi-btn" id="qzC">${icon('flame')} Défi chrono</button></div>
-    <div class="qz-jx"><a href="#jeux--sur~${c.id}">😎 Sûr de toi ?</a><a href="#jeux--defs~${c.id}">⚡ Le bon mot</a><a href="#jeux--defi~${Math.random().toString(36).slice(2, 7)}~${c.id}">⚔️ Défier un ami</a></div>
+    <div class="qz-jx"><a href="#jeux--sur~${c.id}">${icon('target')} Sûr de toi ?</a><a href="#jeux--defs~${c.id}">${icon('eclair')} Le bon mot</a><a href="#jeux--defi~${Math.random().toString(36).slice(2, 7)}~${c.id}">${icon('gens')} Défier un ami</a></div>
     ${canSpeak() ? `<label class="defi-opt"><input type="checkbox" id="dv" ${voixPref ? 'checked' : ''}> ${icon('play')} Lire les questions à voix haute</label>` : ''}
     ${best ? `<p class="muted small">Record au défi chrono : <b>${best}</b> points.</p>` : ''}</div>`;
   const start = (chrono) => {
@@ -1163,7 +1168,7 @@ function runQuiz(el, o) {
       ${chrono ? `<div class="defi-time"><div id="dbar"></div><b id="dsec">${T}</b></div>` : ''}
       <div class="card defi-q">${q.pre ? `<span class="small muted">${esc(q.pre)}</span><br>` : ''}${esc(q.q)}</div>
       <div class="defi-grid">${q.o.map((x, k) => `<button class="defi-opt-b ${SHAPES[k][1]}" data-k="${k}" aria-pressed="false"><span class="defi-sh" aria-hidden="true">${SHAPES[k][0]}</span>${esc(x)}</button>`).join('')}</div>
-      <div class="row-btns center">${multi ? '<button class="btn big" id="dval" disabled>Valider</button>' : ''}${si >= 0 ? `<button class="btn ghost small" id="dhint">💡 Indice${chrono ? ' (moitié des points)' : ''}</button>` : ''}</div>
+      <div class="row-btns center">${multi ? '<button class="btn big" id="dval" disabled>Valider</button>' : ''}${si >= 0 ? `<button class="btn ghost small" id="dhint">${icon('idee')} Indice${chrono ? ' (moitié des points)' : ''}</button>` : ''}</div>
       <p id="dhintt" class="hint small" hidden></p>
       <div id="dfb" aria-live="polite"></div></div>`;
     if (i === 0 || window.innerWidth < 900) el.scrollIntoView({ block: 'start' });
@@ -1179,7 +1184,7 @@ function runQuiz(el, o) {
       $$('.defi-opt-b', el).forEach((b) => { b.disabled = true; const k = +b.dataset.k, right = q.a.includes(k); (right ? (multi && !sel.has(k) ? ['good', 'missed'] : ['good']) : sel.has(k) ? ['bad'] : ['dim']).forEach((x) => b.classList.add(x)); });
       const v = $('#dval', el); if (v) v.remove(); const hb = $('#dhint', el); if (hb) hb.remove();
       const titre = good ? (chrono ? `Bonne réponse ! +${gain} points` : 'Bonne réponse !') : timeout && !sel.size ? 'Temps écoulé.' : multi ? 'Pas tout à fait.' : 'Raté.';
-      $('#dfb', el).innerHTML = `<div class="card defi-fb ${good ? 'ok' : 'ko'}"><p><b>${titre}</b> ${multi && !good ? `Il fallait cocher : ${q.a.map((k) => '« ' + esc(q.o[k]) + ' »').join(', ')}. ` : !good ? `La bonne réponse : « ${esc(q.o[q.a[0]])} ». ` : ''}${esc(q.e)}</p>${!good ? '<p class="small">Cette question reviendra à ta prochaine partie.</p>' : ''}<div class="row-btns"><button class="btn" id="dnx">${i + 1 < Q.length ? 'Question suivante →' : 'Voir mon résultat'}</button>${!good && si >= 0 ? `<a class="btn ghost" href="#chapitre-${q.cid}--cours" data-sec="${si}">📖 Revoir : ${esc(secT)}</a>` : ''}</div></div>`;
+      $('#dfb', el).innerHTML = `<div class="card defi-fb ${good ? 'ok' : 'ko'}"><p><b>${titre}</b> ${multi && !good ? `Il fallait cocher : ${q.a.map((k) => '« ' + esc(q.o[k]) + ' »').join(', ')}. ` : !good ? `La bonne réponse : « ${esc(q.o[q.a[0]])} ». ` : ''}${esc(q.e)}</p>${!good ? '<p class="small">Cette question reviendra à ta prochaine partie.</p>' : ''}<div class="row-btns"><button class="btn" id="dnx">${i + 1 < Q.length ? 'Question suivante →' : 'Voir mon résultat'}</button>${!good && si >= 0 ? `<a class="btn ghost" href="#chapitre-${q.cid}--cours" data-sec="${si}">${icon('book')} Revoir : ${esc(secT)}</a>` : ''}</div></div>`;
       $$('[data-sec]', el).forEach((x) => x.onclick = () => { S.scrollTo = +x.dataset.sec; });
       $('#dnx', el).onclick = () => { i++; show(); }; $('#dnx', el).focus({ preventScroll: true }); $('#dfb', el).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     };
@@ -1230,17 +1235,17 @@ function kholleQuestions(c) {
 }
 let REC = null;
 function rOral(c, el) {
-  const Q = kholleQuestions(c), D = [[3, '☕ 3 min', 'récré'], [5, '🥪 5 min', 'pause'], [10, '🎤 10 min', 'entraînement'], [15, '🏛️ 15 min', 'khôlle complète']];
+  const Q = kholleQuestions(c), D = [[3, '3 min', 'récré'], [5, '5 min', 'pause'], [10, '10 min', 'entraînement'], [15, '15 min', 'khôlle complète']];
   let q = Q[Math.floor(Math.random() * Q.length)], d = 1, timer = null, left = 0, chunks = [], rec = null;
   const canRec = (() => { try { return !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder); } catch (e) { return false; } })();
   const checks = c.fiche.essentiel.map((x) => strip(x));
   el.innerHTML = `<div class="card ko-box">
     <h2>${icon('user')} Khôlle : entraîne-toi à l'oral</h2>
     <p>Tire une question, prépare-toi 1 minute au brouillon, puis parle <b>sans tes notes</b>, à voix haute, comme devant un jury. Tu peux t'enregistrer pour te réécouter.</p>
-    <div class="ko-q card"><span class="rv-lbl">🎲 Ta question</span><p id="koQ">${esc(q)}</p><button class="btn ghost small" id="koN">Autre question</button></div>
+    <div class="ko-q card"><span class="rv-lbl">${icon('de')} Ta question</span><p id="koQ">${esc(q)}</p><button class="btn ghost small" id="koN">Autre question</button></div>
     <p class="small">Durée :</p><div class="qz-dur" style="grid-template-columns:repeat(4,1fr)">${D.map(([m, t, s], i) => `<button data-k="${i}" class="${i === d ? 'on' : ''}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>
     <div class="ko-clock" id="koC">—</div>
-    <div class="row-btns center"><button class="btn" id="koP">⏳ 1 min de préparation</button><button class="btn big" id="koS">🎤 Je commence à parler</button><button class="btn ghost" id="koX" hidden>⏹ J'ai fini</button></div>
+    <div class="row-btns center"><button class="btn" id="koP">${icon('sablier')} 1 min de préparation</button><button class="btn big" id="koS">${icon('micro')} Je commence à parler</button><button class="btn ghost" id="koX" hidden>${icon('stop')} J'ai fini</button></div>
     ${canRec ? '<label class="small"><input type="checkbox" id="koR" checked> M\'enregistrer pour me réécouter (l\'enregistrement reste sur ton appareil, il n\'est envoyé nulle part)</label>' : '<p class="small muted">L\'enregistrement n\'est pas disponible sur ce navigateur : demande à quelqu\'un de t\'écouter.</p>'}
     <div id="koA"></div>
     <div id="koE" hidden><h3>As-tu parlé de… ?</h3><p class="small muted">Coche honnêtement ce que tu as expliqué.</p><ul class="go-fia">${checks.map((x, i) => `<li><label><input type="checkbox" data-c="${i}"> ${esc(x)}</label></li>`).join('')}</ul>
@@ -1263,7 +1268,7 @@ function rOral(c, el) {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); chunks = []; rec = new MediaRecorder(stream); REC = rec;
         rec.ondataavailable = (e) => chunks.push(e.data);
-        rec.onstop = () => { stream.getTracks().forEach((t) => t.stop()); const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' })); $('#koA', el).innerHTML = `<div class="card"><b>🎧 Réécoute-toi</b><audio controls src="${url}" style="width:100%;margin-top:8px"></audio><p class="small muted">Écoute : parles-tu clairement ? Trop vite ? Fais-tu des silences trop longs ?</p></div>`; };
+        rec.onstop = () => { stream.getTracks().forEach((t) => t.stop()); const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' })); $('#koA', el).innerHTML = `<div class="card"><b>${icon('casque')} Réécoute-toi</b><audio controls src="${url}" style="width:100%;margin-top:8px"></audio><p class="small muted">Écoute : parles-tu clairement ? Trop vite ? Fais-tu des silences trop longs ?</p></div>`; };
         rec.start();
       } catch (e) { $('#koA', el).innerHTML = '<p class="small muted">Micro refusé ou indisponible : la khôlle continue sans enregistrement.</p>'; }
     }
@@ -1271,7 +1276,7 @@ function rOral(c, el) {
   };
   $('#koX', el).onclick = finish;
   const score = () => { const n = $$('[data-c]:checked', el).length, f = $$('[data-f]:checked', el).length, p = Math.round(100 * n / checks.length);
-    $('#koScore', el).innerHTML = `Fond : <b>${n} / ${checks.length}</b> idées essentielles · Forme : <b>${f} / 5</b>. ${p >= 80 ? 'Superbe, tu es prêt(e) pour le jury ! 🎉' : p >= 50 ? 'Bonne base : relis la fiche pour les idées oubliées, puis recommence.' : 'C\'est en s\'entraînant qu\'on progresse : relis la fiche, puis retente une khôlle courte.'}`; };
+    $('#koScore', el).innerHTML = `Fond : <b>${n} / ${checks.length}</b> idées essentielles · Forme : <b>${f} / 5</b>. ${p >= 80 ? 'Superbe, tu es prêt(e) pour le jury !' : p >= 50 ? 'Bonne base : relis la fiche pour les idées oubliées, puis recommence.' : 'C\'est en s\'entraînant qu\'on progresse : relis la fiche, puis retente une khôlle courte.'}`; };
   $$('#koE input', el).forEach((i) => i.onchange = score);
   $('#koAgain', el).onclick = () => rOral(c, el);
 }
@@ -1331,12 +1336,12 @@ function rVideos(c, el) {
   el.innerHTML = `<div class="card"><h2>${icon('video')} Vidéos</h2>
   <div class="lumni"><b>Commence par Lumni</b><p class="small">Lumni est l'offre éducative gratuite de l'audiovisuel public : des vidéos de cours faites par des professeurs, conformes aux programmes, sans publicité.</p>
     <div class="row-btns">${(LUMNI[s.id] || LUMNI._).map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>
-  ${c.videos?.length ? `<div class="vids-prof"><b>⭐ Les vidéos choisies par ton professeur</b><ul>${c.videos.map(([t, u, l, d]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>${l === 'en' ? ' <span class="pill small">🇬🇧 en anglais</span>' : ''}${d ? `<br><span class="small muted">${esc(d)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
+  ${c.videos?.length ? `<div class="vids-prof"><b>${icon('star')} Les vidéos choisies par ton professeur</b><ul>${c.videos.map(([t, u, l, d]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>${l === 'en' ? ' <span class="pill small">en anglais</span>' : ''}${d ? `<br><span class="small muted">${esc(d)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
   <p class="small muted">Pas trouvé sur Lumni ?</p>
   <a class="btn ghost" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Chercher une vidéo sur ce chapitre ↗</a>
   <h3>Des chaînes fiables pour aller plus loin</h3>
-  <div class="chaines">${(CHAINES_MAT[s.id] || CHAINES_MAT._).map((k) => { const [n, h, d, l] = CHAINES[k]; return `<div class="chaine"><b>${esc(n)}</b>${l === 'en' ? ' <span class="pill small">🇬🇧 en anglais, sous-titres anglais</span>' : ''}<p class="small">${esc(d)}</p><div class="row-btns"><a class="btn small" href="https://www.youtube.com/${h}/search?query=${encodeURIComponent(strip(c.title))}" target="_blank" rel="noopener">Chercher ce chapitre ↗</a><a class="btn ghost small" href="https://www.youtube.com/${h}" target="_blank" rel="noopener">La chaîne ↗</a></div></div>`; }).join('')}</div>
-  ${(CHAINES_MAT[s.id] || CHAINES_MAT._).some((k) => CHAINES[k][3] === 'en') ? '<p class="small">💡 Les vidéos en anglais avec sous-titres anglais : un excellent entraînement pour l\'épreuve d\'anglais, en plus de la matière !</p>' : ''}
+  <div class="chaines">${(CHAINES_MAT[s.id] || CHAINES_MAT._).map((k) => { const [n, h, d, l] = CHAINES[k]; return `<div class="chaine"><b>${esc(n)}</b>${l === 'en' ? ' <span class="pill small">en anglais, sous-titres anglais</span>' : ''}<p class="small">${esc(d)}</p><div class="row-btns"><a class="btn small" href="https://www.youtube.com/${h}/search?query=${encodeURIComponent(strip(c.title))}" target="_blank" rel="noopener">Chercher ce chapitre ↗</a><a class="btn ghost small" href="https://www.youtube.com/${h}" target="_blank" rel="noopener">La chaîne ↗</a></div></div>`; }).join('')}</div>
+  ${(CHAINES_MAT[s.id] || CHAINES_MAT._).some((k) => CHAINES[k][3] === 'en') ? '<p class="small">Les vidéos en anglais avec sous-titres anglais : un excellent entraînement pour l\'épreuve d\'anglais, en plus de la matière !</p>' : ''}
   <h3>Bien choisir une vidéo</h3><ul><li>Elle vient d'une source fiable (Lumni, un professeur, un organisme scientifique) et elle est récente : pour le Grand oral, depuis 2023.</li><li>Elle est faite pour ta classe et ta filière.</li><li>Elle utilise le même vocabulaire que ta fiche.</li><li>Elle dure moins de 15 minutes : regarde-la, puis fais le quiz pour vérifier.</li></ul>
   ${(() => { const man = c.ressources.filter((r) => !r[1] && /^(Planète SVT|Barbazo)/.test(r[0])), web = c.ressources.filter((r) => r[1] && LIENS_UTILES.test(new URL(r[1]).hostname));
     return `${man.length ? `<h3>Dans ton manuel</h3><ul>${man.map((r) => `<li>${esc(r[0])}</li>`).join('')}</ul>` : ''}
@@ -1451,7 +1456,7 @@ function pageApresBac() {
   $$('[data-c]').forEach((b) => b.onclick = () => { $$('[data-c]').forEach((x) => { x.classList.toggle('ghost', x !== b); x.setAttribute('aria-pressed', x === b); }); $('#abR').innerHTML = `<ol>${AB_CAS.find((x) => x[0] === b.dataset.c)[2].map((t) => `<li>${esc(t)}</li>`).join('')}</ol>`; });
   $$('[data-d]').forEach((b) => b.onchange = () => { D.c[b.dataset.d] = b.checked; save(); });
   const txt = () => AB_LETTRE.map(([id]) => (D.l[id] || '').trim()).filter(Boolean).join('\n\n');
-  const maj = () => { const t = txt(), n = t.length, a = AB_CLICHES.filter(([m]) => t.toLowerCase().includes(m)); $('#abN').textContent = n; $('#abN').style.color = n > 1500 ? '#b3261e' : ''; $('#abA').innerHTML = (n > 1500 ? `<p class="es-rappel">⚠️ Il y a ${n - 1500} caractère${n > 1501 ? 's' : ''} de trop.</p>` : '') + a.map(([m, c]) => `<p class="es-rappel">« ${esc(m)} » : ${esc(c)}</p>`).join(''); };
+  const maj = () => { const t = txt(), n = t.length, a = AB_CLICHES.filter(([m]) => t.toLowerCase().includes(m)); $('#abN').textContent = n; $('#abN').style.color = n > 1500 ? '#b3261e' : ''; $('#abA').innerHTML = (n > 1500 ? `<p class="es-rappel">${icon('warn')} Il y a ${n - 1500} caractère${n > 1501 ? 's' : ''} de trop.</p>` : '') + a.map(([m, c]) => `<p class="es-rappel">« ${esc(m)} » : ${esc(c)}</p>`).join(''); };
   $$('[data-l]').forEach((x) => x.oninput = () => { D.l[x.dataset.l] = x.value; save(); maj(); }); maj();
   $('#abK').onclick = async () => { if (!txt()) { toast('Écris d\'abord un paragraphe.', 'info'); return; } try { await navigator.clipboard.writeText(txt()); toast('Copié !', 'success'); } catch (e) { toast('La copie n\'a pas marché sur cet appareil.', 'info'); } };
 }
@@ -1476,7 +1481,7 @@ function pageFichesMethode(id) {
   ${f.table ? `<section class="card"><h2>${icon('book')} À garder sous les yeux</h2><div class="tbl"><table><thead><tr>${f.table.h.map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${f.table.l.map((r) => `<tr>${r.map((x, j) => (j ? `<td>${esc(x)}</td>` : `<td><b>${esc(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
   <section class="card"><h2>${icon('pen')} Un exemple corrigé</h2><p>${esc(f.texte ? f.ex.replace('@TEXTE', f.texte) : f.ex)}</p>
     <p class="small" style="margin:12px 0 4px"><b>Copie faible</b></p><p class="fm-ko">${esc(f.faible)}</p><p class="small" style="margin:12px 0 4px"><b>Copie solide</b></p><p class="gd-red">${esc(f.solide)}</p><p><b>Pourquoi ?</b> ${esc(f.pourquoi)}</p></section>
-  <section class="card"><h2>${icon('file')} Des débuts de phrase</h2><ul>${f.phrases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="es-rappel">⚠️ <b>Le piège :</b> ${esc(f.piege)}</p></section>
+  <section class="card"><h2>${icon('file')} Des débuts de phrase</h2><ul>${f.phrases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="es-rappel">${icon('warn')} <b>Le piège :</b> ${esc(f.piege)}</p></section>
   <section class="card"><h2>${icon('check')} À toi</h2><p>${esc(f.essai.q)}</p><label class="field noprint"><span class="small muted">Écris d'abord ta réponse</span><textarea rows="3" id="fmT"></textarea></label><button class="btn noprint" id="fmB">Comparer avec une réponse possible</button><div id="fmR" aria-live="polite"></div></section>
   ${GUIDES_FR['fr-' + f.id] ? `<a class="card cta lav noprint" href="#fiches-methode--fr-${f.id}">${icon('pen')}<div><b>S'entraîner pas à pas : ${esc(GUIDES_FR['fr-' + f.id].map((g) => g.source.split(',')[0]).join(', '))}</b><span>${GUIDES_FR['fr-' + f.id][0].duree} min, indices et rédaction modèle</span></div></a>` : ''}
   <div class="row-btns noprint"><button class="btn ghost" id="fmP">${icon('file')} Imprimer</button><a class="btn ghost" href="#fiches-methode--${nx.id}">Fiche suivante : ${esc(nx.t)}</a></div>`;
@@ -1998,9 +2003,9 @@ async function boot() {
   await loadUserData();
   $('#modeBtn').onclick = (e) => {
     e.stopPropagation(); const old = $('.look-pop'); if (old) { old.remove(); return; }
-    const T = [['auto', '📱', 'Comme le téléphone'], ['light', '☀️', 'Clair'], ['dark', '🌙', 'Sombre'], ['crepuscule', '🌅', 'Crépuscule']], M = [['colore', '🎨', 'Coloré'], ['sobre', '⬜', 'Sobre']];
+    const T = [['auto', 'tel', 'Comme le téléphone'], ['light', 'soleil', 'Clair'], ['dark', 'lune', 'Sombre'], ['crepuscule', 'aube', 'Crépuscule']], M = [['colore', 'palette', 'Coloré'], ['sobre', 'carre', 'Sobre']];
     const t = lsGet('theme', 'auto'), m = document.documentElement.dataset.mode || 'colore';
-    document.body.insertAdjacentHTML('beforeend', `<div class="look-pop" role="dialog" aria-label="Apparence"><h3>Apparence</h3><div class="look-grid">${T.map(([k, i, l]) => `<button data-t="${k}" class="${k === t ? 'on' : ''}">${i} ${l}</button>`).join('')}</div><h3>Style</h3><div class="look-grid">${M.map(([k, i, l]) => `<button data-m="${k}" class="${k === m ? 'on' : ''}">${i} ${l}</button>`).join('')}</div><p class="small muted" style="margin:0">Le mode Crépuscule, aux couleurs chaudes et douces, repose les yeux le soir.</p></div>`);
+    document.body.insertAdjacentHTML('beforeend', `<div class="look-pop" role="dialog" aria-label="Apparence"><h3>Apparence</h3><div class="look-grid">${T.map(([k, i, l]) => `<button data-t="${k}" class="${k === t ? 'on' : ''}">${icon(i)} ${l}</button>`).join('')}</div><h3>Style</h3><div class="look-grid">${M.map(([k, i, l]) => `<button data-m="${k}" class="${k === m ? 'on' : ''}">${icon(i)} ${l}</button>`).join('')}</div><p class="small muted" style="margin:0">Le mode Crépuscule, aux couleurs chaudes et douces, repose les yeux le soir.</p></div>`);
     const pop = $('.look-pop');
     pop.onclick = (ev) => ev.stopPropagation();
     $$('[data-t]', pop).forEach((b) => b.onclick = () => { lsSet('theme', b.dataset.t); applyTheme(); $$('[data-t]', pop).forEach((x) => x.classList.toggle('on', x === b)); });

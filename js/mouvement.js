@@ -21,7 +21,7 @@ export function animer(racine) {
   vue?.disconnect(); if (calme() || !('IntersectionObserver' in window)) return;
   vue = new IntersectionObserver((L) => L.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('vu-i'); vue.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
   const H = innerHeight;
-  $$('.ap, .lesson, .cas, .chap-list > li, .cah-g > .cah, .sec, .defs, .chez, .xp', racine).forEach((x) => { if (x.getBoundingClientRect().top > H * 0.96) { x.classList.add('ap-a'); vue.observe(x); } });
+  $$('.ap, .lesson, .cas, .chap-list > li, .etag, .sec, .defs, .chez, .xp', racine).forEach((x) => { if (x.getBoundingClientRect().top > H * 0.96) { x.classList.add('ap-a'); vue.observe(x); } });
   $$('.lesson p b, .lesson li b, .why p b, .cas-c > p b', racine).forEach((x) => { x.classList.add('sl'); vue.observe(x); });
 }
 // Éventail de l'accueil : suit doucement la souris ; sur téléphone, on fait défiler du doigt
