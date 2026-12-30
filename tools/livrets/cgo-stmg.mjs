@@ -14,4 +14,4 @@ RAISON(6,1,'Pour chaque preuve, choisis dans tes données de la page 8.',['chaqu
 RAISON(6,2,'Une des deux idées doit s’appuyer sur le droit ou l’économie, avec la règle ou la notion précise.',['je cite une règle de droit ou une notion d’économie','je sais dire la limite de mon raisonnement']),
 EXPOSE(7),VINGT(7),
 JURY(8,['Pourquoi cette organisation ?','Combien de personnes avez-vous interrogées ?','Que conseillez-vous au responsable ?','Combien cela coûterait-il ?','Quelle notion de droit est en jeu ?','Et si un concurrent fait pareil ?']),
-JOURJ('Rédigé avec une IA. Règles : note de service MENE2622701N (Bulletin officiel spécial n° 4 du 17 septembre 2026) et foire aux questions du Grand oral, Éduscol (2026). Méthode, exemples et exercices créés pour DÉCLIC. L’Épicerie Tiana est inventée.')]);
+JOURJ('Règles : note de service MENE2622701N (Bulletin officiel spécial n° 4 du 17 septembre 2026) et foire aux questions du Grand oral, Éduscol (2026). Méthode, exemples et exercices créés pour DÉCLIC. L’Épicerie Tiana est inventée.')]);

@@ -118,7 +118,7 @@ P('','La veille et le matin','Le jour J',`
 <div class="box"><h2>Mes trois phrases</h2><ol><li>« Je pars tranquille, je finis fort. »</li><li>« Je ne marche jamais. »</li><li>« J’arbitre comme je joue : sérieusement. »</li></ol></div>
 <div class="two"><div class="pi"><b>Date et heure</b><div class="ln"></div></div><div class="pi"><b>Lieu</b><div class="ln"></div></div></div>
 <div class="pi"><b>Un souci ce jour-là ?</b> Retard, maladie, blessure : appelle l’école tout de suite. Numéro :<div class="ln"></div></div>
-<p style="font-size:9pt;line-height:1.3;color:#444a56">Rédigé avec une IA à partir des textes officiels : note de service MENE2531948N et référentiel national (Bulletin officiel n° 9 du 26 février 2026) ; livrets des candidats des académies de Clermont-Ferrand (sessions 2026 et 2027) et de Bordeaux (session 2027). Le plan d’entraînement, les conseils et les exemples (prénoms inventés) ont été créés pour DÉCLIC.</p>`)];
+<p style="font-size:9pt;line-height:1.3;color:#444a56">Rédigé à partir des textes officiels : note de service MENE2531948N et référentiel national (Bulletin officiel n° 9 du 26 février 2026) ; livrets des candidats des académies de Clermont-Ferrand (sessions 2026 et 2027) et de Bordeaux (session 2027). Le plan d’entraînement, les conseils et les exemples (prénoms inventés) ont été créés pour DÉCLIC.</p>`)];
 if(pages.length!==16)throw pages.length;
 const pg=n=>`<section class="pg ${pages[n-1].cls}" data-n="${n}">${pages[n-1].h}${ft(n)}</section>`;
 const doc=a=>`<!doctype html><html lang="fr"><meta charset="utf-8"><title>Livret EPS, bac 2027</title><style>${css}</style>${a.map(([l,r])=>`<div class="sheet">${pg(l)}${pg(r)}</div>`).join('')}</html>`;

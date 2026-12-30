@@ -15,4 +15,4 @@ RAISON(5,1,'Remplis de haut en bas. Chaque « donc » doit répondre à la quest
 RAISON(5,2,'Même méthode. Essaie un autre type de preuve : un cas réel, une expérience.',['chaque idée a une preuve','je sais dire la limite de mon raisonnement']),
 EXPOSE(6),VINGT(7),
 JURY(8,['Pourquoi cette question ?','Pouvez-vous redéfinir ce mot ?','D’où vient ce chiffre ?','Que se passe-t-il si votre hypothèse est fausse ?','Quel lien avec votre autre spécialité ?','Et un autre chapitre du programme ?']),
-JOURJ('Rédigé avec une IA. Règles : note de service MENE2622694N (Bulletin officiel spécial n° 4 du 17 septembre 2026) et foire aux questions du Grand oral, Éduscol (2026). Pistes, méthode et exercices créés pour DÉCLIC.')]);
+JOURJ('Règles : note de service MENE2622694N (Bulletin officiel spécial n° 4 du 17 septembre 2026) et foire aux questions du Grand oral, Éduscol (2026). Pistes, méthode et exercices créés pour DÉCLIC.')]);
