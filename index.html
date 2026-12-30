@@ -10,18 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Caveat:wght@600;700&family=Kalam:wght@700&family=Patrick+Hand&display=swap">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/cahier.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <p id="demo" class="demo" hidden></p>
 <header class="top">
   <a class="logo" href="#accueil" aria-label="DÉCLIC, accueil"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-6 0-10 4.4-10 9.7 0 3.6 2 6 3.7 7.7 1 1 1.3 2 1.3 3V25h10v-1.6c0-1 .3-2 1.3-3 1.7-1.7 3.7-4.1 3.7-7.7C26 7.4 22 3 16 3z" fill="currentColor"/><rect x="11" y="26.5" width="10" height="3" rx="1.5" fill="currentColor"/><path d="M12 13l3 3 5-6" stroke="var(--mark-ink)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="logo-txt">DÉCLIC</span></a>
-  <form id="topSearch" class="top-search" role="search"><label class="sr" for="topQ">Rechercher</label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="topQ" type="search" placeholder="Rechercher une notion…"></form>
-  <button id="mntBtn" class="mode-btn" aria-label="Minuteur"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span class="lbl">Minuteur</span></button>
-  <button id="modeBtn" class="mode-btn" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-2 0-3h2a5 5 0 0 0 5-5c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg><span class="lbl">Apparence</span></button>
-  <a id="accountBtn" class="account" href="#connexion">Connexion</a>
-</header>
-<div class="shell">
   <nav class="nav" aria-label="Navigation principale">
     <a href="#accueil" data-nav="accueil"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Accueil</span></a>
     <a href="#matieres" data-nav="matieres"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg><span>Matières</span></a>
@@ -33,6 +28,12 @@
     <a href="#dossiers" data-nav="dossiers" class="nav-extra"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a1 1 0 0 1 1 1v1H8V4a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M9 12l2 2 4-4"/></svg><span>Fiches d'examen</span></a>
     <a href="#espace" data-nav="espace"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Mon espace</span></a>
   </nav>
+  <form id="topSearch" class="top-search" role="search"><label class="sr" for="topQ">Rechercher</label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="topQ" type="search" placeholder="Rechercher"></form>
+  <button id="mntBtn" class="mode-btn" aria-label="Minuteur"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span class="lbl">Minuteur</span></button>
+  <button id="modeBtn" class="mode-btn" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-2 0-3h2a5 5 0 0 0 5-5c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg><span class="lbl">Apparence</span></button>
+  <a id="accountBtn" class="account" href="#connexion">Connexion</a>
+</header>
+<div class="shell">
   <main id="main" tabindex="-1"><p id="boot" class="boot">Chargement de DÉCLIC…</p></main>
 </div>
 <section id="avis" class="card avis noprint" aria-label="Ton avis sur cette page" hidden></section>

@@ -23,7 +23,7 @@ async function charger(ctx, force) {
 }
 const an = (o = F) => analyser(data, { ...o, subjectOf: C.subjectOf });
 const demo = () => '';
-const onglets = (x) => `<div class="row-btns noprint sv-tabs"><a class="btn sm ${x === 1 ? '' : 'ghost'}" href="#suivi">Suivi</a><a class="btn sm ${x === 5 ? '' : 'ghost'}" href="#maitrise">Maîtrise</a><a class="btn sm ${x === 3 ? '' : 'ghost'}" href="#temps">Temps passé</a><a class="btn sm ${x === 4 ? '' : 'ghost'}" href="#avis">Avis</a><a class="btn sm ${x === 6 ? '' : 'ghost'}" href="#acces">Accès</a><a class="btn sm ghost" href="#matieres">Voir les cours</a></div>`;
+const onglets = (x) => `<div class="row-btns noprint sv-tabs"><a class="btn sm ${x === 1 ? '' : 'ghost'}" href="#suivi">Suivi</a><a class="btn sm ${x === 5 ? '' : 'ghost'}" href="#maitrise">Maîtrise</a><a class="btn sm ${x === 3 ? '' : 'ghost'}" href="#temps">Temps passé</a><a class="btn sm ${x === 4 ? '' : 'ghost'}" href="#avis">Avis</a><a class="btn sm ${x === 6 ? '' : 'ghost'}" href="#acces">Accès</a><a class="btn sm ghost" href="#matieres">Voir les cours</a><a class="btn sm ghost" href="#apercu">Accueil des élèves</a></div>`;
 
 export async function pageSuivi(ctx) {
   if (!await charger(ctx)) return;

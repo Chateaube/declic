@@ -43,7 +43,9 @@ let BASE = '';
       ok('connexion', /identifiant/i.test(await va('connexion'))); ok('avis sans compte', !await avis());
     }),
     profil(b, 'élève de 1re STMG', { role: 'eleve', classe: '1re STMG' }, true, async ({ p, va, ok, avis, photo }) => {
+      ok('accueil', /Tu bloques où/.test(await va('accueil')) && await p.locator('.ev a.cah').count() > 5 && await p.locator('#jourC .gls-c').count() === 1);
       ok('matières', /Management/.test(await va('matieres')));
+      await p.locator('a.cah').first().click(); await p.locator('.mat-t').waitFor();
       ok('cas réel de SGN', /Cas réel : Airbus/.test(await va('chapitre-sgn1-outils--cours')));
       ok('cours', (await va('chapitre-ec1-intro--cours')).length > 500); ok('question absente sous un cours', await avis());
       await p.locator('#avis [data-a=utile]').click(); await p.locator('#avis [data-a=utile][aria-pressed=true]').waitFor();
@@ -65,7 +67,7 @@ let BASE = '';
       ok('page ouverte', /réservé/i.test(await va('matieres'))); ok('session non refermée', await p.evaluate(() => window.SORTIE === true));
     }),
     profil(b, 'Direction', { role: 'direction' }, false, async ({ p, va, ok, avis, photo }) => {
-      for (const [h, t] of [['suivi', 'Suivi des élèves'], ['maitrise', 'aîtrise'], ['temps', 'Temps'], ['avis', 'Ce qui plaît'], ['matieres', 'Management']]) ok(`#${h}`, (await va(h)).includes(t));
+      for (const [h, t] of [['suivi', 'Suivi des élèves'], ['maitrise', 'aîtrise'], ['temps', 'Temps'], ['avis', 'Ce qui plaît'], ['matieres', 'Tes cahiers'], ['apercu', 'Tu bloques où']]) ok(`#${h}`, (await va(h)).includes(t));
       await va('chapitre-ec1-intro--cours'); ok('question posée à la Direction', !await avis());
       ok('page accès', /Élèves de 2de.*Classe pas encore connue/.test(await va('acces')));
       await p.locator('.sv-c').first().check(); await p.getByText('1 élève avec accès sur 3').waitFor(); await photo('acces');

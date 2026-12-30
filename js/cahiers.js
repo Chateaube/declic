@@ -1,0 +1,36 @@
+// Les cahiers : une couverture dessinée par matière. Utilisés sur l'accueil, la page des matières et en tête d'une matière.
+import { esc } from './util.js';
+const s = (d, w = 3) => `fill="none" stroke="${d}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const f = (d, c, w = 3) => `fill="${c}" stroke="${d}" stroke-width="${w}" stroke-linejoin="round"`;
+const lv = (d, l, x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C12-26 44-30 60-8 40 12 14 14 0 0z" ${f(d, l)}/><path d="M4 0C22-6 38-8 54-8" ${s(d, 2)}/></g>`;
+const n = (k, g) => Array.from({ length: k }, (_, i) => g(i)).join('');
+// clé : [base, foncé, clair, dessin(foncé, clair)]
+const C = {
+  hist: ['#D79A7E', '#7A3F2A', '#F3D9C9', (d, l) => `<circle cx="104" cy="84" r="54" ${f(d, l)}/><path d="M70 62q18-18 34-6t-6 22-22 8zM114 92q22-10 26 6t-16 20z" fill="${d}" opacity=".45"/><g ${s(d)}><ellipse cx="104" cy="84" rx="24" ry="54"/><path d="M50 84h108M58 58h92M58 110h92M104 138v16M76 156h56"/></g>`],
+  philo: ['#BFA6DB', '#4E3678', '#E9DFF5', (d, l) => `<path d="M42 34h84a14 14 0 0 1 14 14v38a14 14 0 0 1-14 14H82l-20 20v-20H42a14 14 0 0 1-14-14V48a14 14 0 0 1 14-14z" ${f(d, l)}/><path d="M104 86h62a12 12 0 0 1 12 12v30a12 12 0 0 1-12 12h-8v18l-18-18h-36a12 12 0 0 1-12-12V98a12 12 0 0 1 12-12z" fill="${d}"/><path d="M72 58q2-13 14-12 13 2 11 13-2 8-12 11v7M85 86v1" ${s(d, 5)}/><g fill="${l}"><circle cx="118" cy="113" r="5"/><circle cx="136" cy="113" r="5"/><circle cx="154" cy="113" r="5"/></g>`],
+  maths: ['#8FA9D3', '#2C4678', '#DCE6F6', (d, l) => `<path d="M40 144h126L40 34z" ${f(d, l)}/><path d="M64 122h44L64 82z" ${s(d)}/><path d="M40 54h8M40 74h12M40 94h8M40 114h12M60 144v-8M80 144v-12M120 144v-12M140 144v-8" ${s(d, 2.5)}/><path d="M30 120C72 150 90 24 172 32" ${s(d, 5)}/><circle cx="106" cy="77" r="8" ${f(d, '#fff')}/>`],
+  svt: ['#92BA9C', '#2C5A40', '#DCEDDF', (d, l) => `<g transform="translate(18 26) scale(.83)"><path d="M106 156C98 116 112 84 104 34" ${s(d, 4)}/>${lv(d, l, 103, 122, -8)}${lv(d, l, 106, 84, -30)}<g transform="translate(208 0) scale(-1 1)">${lv(d, l, 101, 140, -14)}${lv(d, l, 100, 100, -26)}</g>${lv(d, l, 104, 40, -62)}<path d="M72 156h70" ${s(d, 4)}/></g>`],
+  pc: ['#E2C27C', '#6E4E12', '#F8EBC9', (d, l) => `<path d="M88 34v42L52 136a14 14 0 0 0 12 20h76a14 14 0 0 0 12-20L116 76V34z" fill="${l}"/><path d="M68 112q17-12 34 0t34 2l16 24a13 13 0 0 1-12 18H64a13 13 0 0 1-12-18z" fill="${d}" opacity=".5"/><path d="M80 34h44M88 34v42L52 136a14 14 0 0 0 12 20h76a14 14 0 0 0 12-20L116 76V34" ${s(d)}/><g fill="#fff"><circle cx="88" cy="132" r="6"/><circle cx="112" cy="142" r="4"/><circle cx="104" cy="122" r="3.5"/></g>`],
+  es: ['#84B7BA', '#1F5458', '#D8ECEC', (d, l) => `<circle cx="134" cy="64" r="30" ${f(d, l)}/><path d="M134 18v8M170 32l-6 6M184 64h-8M98 32l6 6" ${s(d)}/><path d="M24 154l44-66 26 34 18-22 54 54z" fill="${d}" opacity=".6"/><path d="M68 88l-12 18 12-4 8 8 6-8z" fill="#fff"/><path d="M24 154h152" ${s(d, 4)}/>`],
+  esp: ['#E0A3A0', '#7C3338', '#F8DFDC', (d, l) => `${n(6, (i) => { const a = -1.02 + 0.34 * i, p = (r, t) => `${(104 + r * Math.sin(t)).toFixed(0)} ${(140 - r * Math.cos(t)).toFixed(0)}`; return `<path d="M104 140L${p(100, a)}Q${p(116, a + 0.17)} ${p(100, a + 0.34)}z" ${f(d, i % 2 ? '#B06A6C' : l)}/>`; })}<circle cx="104" cy="142" r="9" fill="${d}"/>`],
+  emc: ['#B3B78A', '#4C5226', '#E9EBD5', (d, l) => `${[[34, 5], [56, 8], [78, 11]].map(([r, k]) => n(k + 1, (i) => `<circle cx="${(104 + r * Math.cos(Math.PI * i / k)).toFixed(0)}" cy="${(140 - r * Math.sin(Math.PI * i / k)).toFixed(0)}" r="7" ${f(d, (i + k) % 3 ? l : '#fff', 2.5)}/>`)).join('')}<path d="M92 152v-18h24v18z" fill="${d}"/>`],
+  droit: ['#B4A3C9', '#43345E', '#E8E0F1', (d, l) => `<path d="M104 30v118M70 150h68M46 54h116" ${s(d, 4)}/><circle cx="104" cy="30" r="7" fill="${d}"/><path d="M46 54L26 100M46 54l20 46M162 54l-20 46M162 54l20 46" ${s(d, 2.5)}/><path d="M20 100h52a26 20 0 0 1-52 0zM136 100h52a26 20 0 0 1-52 0z" ${f(d, l)}/>`],
+  eco: ['#D9B48F', '#694321', '#F4E4D3', (d, l) => `${[2, 4, 6].map((h, k) => n(h, (i) => `<ellipse cx="${46 + k * 56}" cy="${142 - i * 14}" rx="24" ry="8" ${f(d, i % 2 ? '#fff' : l, 2.5)}/>`)).join('')}<path d="M26 92L82 66l58-32M124 30l18 3-5 17" ${s(d, 4)}/>`],
+  mgt: ['#8FBBAE', '#235446', '#DAEDE7', (d, l) => `<circle cx="104" cy="88" r="56" ${f(d, l)}/><path d="M130 58l-14 42-38 18 14-42z" ${f(d, '#fff')}/><path d="M130 58l-14 42-24-24z" fill="${d}"/><path d="M104 38v8M104 130v8M54 88h8M146 88h8" ${s(d, 4)}/>`],
+  sgn: ['#96AFC9', '#294563', '#DEE8F2', (d, l) => `<rect x="30" y="34" width="148" height="92" rx="8" ${f(d, l)}/><path d="M88 126v22M120 126v22M70 150h68" ${s(d, 4)}/>${[24, 40, 32, 58].map((h, i) => `<rect x="${46 + i * 22}" y="${112 - h}" width="14" height="${h}" rx="3" fill="${i === 3 ? d : '#fff'}" stroke="${d}" stroke-width="2.5"/>`).join('')}<circle cx="152" cy="68" r="14" ${f(d, '#fff')}/><path d="M152 68V54M152 68l11 8" ${s(d)}/>`],
+  merca: ['#E3A78F', '#7C3B25', '#F8DFD4', (d, l) => `<path d="M46 62h116l10 90H36z" ${f(d, l)}/><path d="M74 78V54a30 30 0 0 1 60 0v24" ${s(d, 4)}/><path d="M104 132c-22-14-26-26-18-34 7-6 15-2 18 5 3-7 11-11 18-5 8 8 4 20-18 34z" fill="${d}"/>`],
+  fr: ['#D8A6B8', '#6F2F49', '#F5DFE7', (d, l) => `<path d="M104 58C82 42 52 42 28 50v92c24-8 54-8 76 8 22-16 52-16 76-8V50c-24-8-54-8-76 8z" ${f(d, l)}/><path d="M104 58v92M44 70q22-5 44 4M44 90q22-5 44 4M44 110q22-5 44 4" ${s(d, 2.5)}/><path d="M122 118c2-40 22-70 50-88-2 40-18 66-44 78zM122 118l-6 14" ${f(d, '#fff', 2.5)}/>`],
+  ang: ['#9DA6D0', '#333C72', '#E1E4F3', (d, l) => `<path d="M34 92a70 62 0 0 1 140 0q-12-12-24 0-11-12-23 0-12-12-23 0-12-12-23 0-11-12-23 0-12-12-24 0z" ${f(d, l)}/><path d="M104 30v-8M104 92v46a14 14 0 0 0 28 0" ${s(d, 4)}/><path d="M104 30q-22 26-23 62M104 30q22 26 23 62" ${s(d, 2.5)}/>`],
+};
+const CLE = (id) => (/^(hg|hist)/.test(id) ? 'hist' : /^maths/.test(id) ? 'maths' : /^svt/.test(id) ? 'svt' : /^pc/.test(id) ? 'pc' : /^es\d?$/.test(id) ? 'es' : /^emc/.test(id) ? 'emc' : /^droit/.test(id) ? 'droit' : /^eco/.test(id) ? 'eco' : /^merca/.test(id) ? 'merca' : /^management|^msgn/.test(id) ? 'mgt' : /^sgn/.test(id) ? 'sgn' : /^esp/.test(id) ? 'esp' : /^philo/.test(id) ? 'philo' : /^fran/.test(id) ? 'fr' : 'ang');
+export const teinte = (id) => C[CLE(id)].slice(0, 3);
+const COURT = { 'Management, sciences de gestion et numérique': 'MSGN', 'Sciences de gestion et numérique': 'Sciences de gestion', 'Mathématiques (spécialité)': 'Maths, spécialité', Mathématiques: 'Maths', 'Histoire-géographie': 'Histoire-géo' };
+export const nomCourt = (t) => COURT[t] || t;
+// Une couverture. x = { id, nom, href, note }
+export function cahier(x, tag = 'a') {
+  const [b, d, l, art] = C[CLE(x.id)];
+  return `<${tag} class="cah" ${tag === 'a' ? `href="${x.href}"` : 'aria-hidden="true"'} style="--cb:${b};--cd:${d}"><span class="cah-c"><svg viewBox="0 0 208 180" aria-hidden="true">${art(d, l)}</svg><span class="cah-e"><b>${esc(nomCourt(x.nom))}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></span></${tag}>`;
+}
+// Inclinaisons fixes, pour un rangement vivant mais stable
+const PENTE = [-5, 3, -2, 4, -4, 2, 5, -3];
+export const pente = (i) => PENTE[i % PENTE.length];
