@@ -797,7 +797,7 @@ export const META = {
   "duree": "Environ 3 h",
   "nq": 10,
   "file": "maths-geometrie.js",
-  "maj": "2026-12-23"
+  "maj": "2026-12-30"
  },
  "maths-espace": {
   "title": "Vecteurs, droites et plans de l'espace",
@@ -811,7 +811,7 @@ export const META = {
   "duree": "Environ 4 h",
   "nq": 9,
   "file": "maths-geometrie.js",
-  "maj": "2026-12-23"
+  "maj": "2026-12-30"
  },
  "maths-plans": {
   "title": "Représentations paramétriques et équations cartésiennes",
@@ -825,7 +825,7 @@ export const META = {
   "duree": "Environ 3 h",
   "nq": 10,
   "file": "maths-probas.js",
-  "maj": "2026-12-23"
+  "maj": "2026-12-30"
  },
  "maths-lgn": {
   "title": "Sommes de variables aléatoires et loi des grands nombres",
