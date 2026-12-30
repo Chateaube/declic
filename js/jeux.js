@@ -205,7 +205,7 @@ function temps() {
 const sans = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // Une histoire va avec une matière si son étiquette se retrouve dans le nom de la matière (« Histoire » → Histoire-géographie, « Gestion » → Management, sciences de gestion…)
 const vaAvec = (h, s) => { const a = sans(h.mat), b = sans(s.nom); return b.includes(a) || (a === 'gestion' && /management|gestion/.test(b)) || (a === 'svt' && /svt|vie et de la terre/.test(b)); };
-const calcDe = (s) => (/math/.test(s.id) ? 'maths' : s.id === 'pc' ? 'pc' : /msgn|sgn|management|mercatique/.test(s.id) ? 'gestion' : null);
+const calcDe = (s) => (/math/.test(s.id) ? 'maths' : /^pc/.test(s.id) ? 'pc' : /msgn|sgn|management|mercatique/.test(s.id) ? 'gestion' : null);
 function hub() {
   document.body.classList.remove('jeu-on'); const f = X.S.filiere, best = get('best', {}), s = get('serie', { d: '', n: 0 }), fait = s.d === jour(), hier = new Date(); hier.setDate(hier.getDate() - 1); const n = fait || s.d === jour(hier) ? s.n : 0;
   const M = mats(), Hs = HISTOIRES.filter((h) => h.voies.includes(f));

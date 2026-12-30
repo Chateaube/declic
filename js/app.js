@@ -883,11 +883,11 @@ function rGuide(c, el, k = 0) {
   });
 }
 function rCours(c, el) {
-  const R = RICHE[c.id];
-  el.innerHTML = `${R ? `<div class="lp-bar noprint"><span>Imprimer la leçon, marge pour écrire :</span>${[['g', 'à gauche'], ['d', 'à droite'], ['0', 'sans marge']].map(([k, t]) => `<button class="btn ghost small" data-lp="${k}">${t}</button>`).join('')}</div>` : ''}<div class="why">${c.intro}</div>
+  const R = RICHE[c.id], complet = lsGet('lecon', 'c') !== 'e';
+  el.innerHTML = `${c.detail ? `<div class="lon noprint" role="group" aria-label="Longueur de la leçon"><button data-lon="e" aria-pressed="${!complet}">Essentiel</button><button data-lon="c" aria-pressed="${complet}">Complet</button></div>` : ''}${R ? `<div class="lp-bar noprint"><span>Imprimer la leçon, marge pour écrire :</span>${[['g', 'à gauche'], ['d', 'à droite'], ['0', 'sans marge']].map(([k, t]) => `<button class="btn ghost small" data-lp="${k}">${t}</button>`).join('')}</div>` : ''}<div class="why">${c.intro}</div>
   ${R ? friseHtml(R.frise) : ''}${CAS[c.id] ? casHtml(CAS[c.id]) : ''}
   <div class="toc">${c.sections.map((s, i) => `<a href="#s${i}" data-s="${i}">${i + 1}. ${esc(s.t)}</a>`).join('')}</div>
-  ${c.sections.map((s, i) => `<article class="lesson" id="s${i}"><h2><span class="num">${i + 1}</span>${esc(s.t)}${canSpeak() ? `<button class="listen" data-l="${i}" aria-label="Écouter cette partie" title="Écouter">${icon('son')}</button>` : ''}</h2>${s.html}
+  ${c.sections.map((s, i) => `<article class="lesson" id="s${i}"><h2><span class="num">${i + 1}</span>${esc(s.t)}${canSpeak() ? `<button class="listen" data-l="${i}" aria-label="Écouter cette partie" title="Écouter">${icon('son')}</button>` : ''}</h2>${s.html}${c.detail?.[i] ? `<details class="det"${complet ? ' open' : ''}><summary>En détail</summary><div>${c.detail[i]}</div></details>` : ''}
     <details class="alt"><summary>${icon('sparkle')} Autrement dit</summary><p>${esc(s.autrement)}</p></details></article>`).join('')}
   ${(EXPERIENCES[c.id] || []).map((x) => `<aside class="xp card"><h2>${icon('flask')} À tester toi-même : ${esc(x.titre)}</h2><p><span class="pill">${x.ou === 'maison' ? 'À la maison, avec un adulte' : 'En classe, avec ton professeur'}</span></p>
     <p><b>Matériel :</b> ${esc(x.materiel)}</p><ol>${x.etapes.map((e) => `<li>${esc(e)}</li>`).join('')}</ol>
@@ -902,10 +902,11 @@ function rCours(c, el) {
   ${ETLV_CHAPITRES[c.id] ? `<aside class="card etlv-box"><h2>En anglais (ETLV)</h2><p class="etlv-mots">${ETLV_CHAPITRES[c.id].mots.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p>
     <p class="small"><b>Pour l'oral d'ETLV :</b> ${ETLV_CHAPITRES[c.id].axes.map((n) => { const A = ETLV.annees['1re'].find((x) => x.n === n), L = LECONS_1RE[n]; return `<a class="pill small" href="#etlv--1re-${n}">${esc(A.fr)}${L ? ' · ' + esc(L.org) : ''}</a>`; }).join(' ')}</p></aside>` : ''}
   <div class="end-row"><button class="btn big ${done(c.id, 'cours') ? 'ghost' : ''}" id="understood">${icon('check')} ${done(c.id, 'cours') ? 'Cours terminé' : 'J\'ai compris ce cours'}</button></div>`;
+  $$('[data-lon]', el).forEach((b) => b.onclick = () => { lsSet('lecon', b.dataset.lon); $$('[data-lon]', el).forEach((x) => x.setAttribute('aria-pressed', x === b)); $$('.det', el).forEach((d) => { d.open = b.dataset.lon === 'c'; }); });
   if (CAS[c.id]) swipeInit($('.gls', el), CAS[c.id].swipe);
   if (R) { friseInit(el); $$('[data-lp]', el).forEach((b) => b.onclick = () => { $('.lp', el)?.remove(); const s = subjectOf(c.id), n = s.chapitres.findIndex((x) => x.id === c.id) + 1; el.insertAdjacentHTML('beforeend', feuille({ mat: s.id, code: codeDe(s, `C${String(n).padStart(2, '0')}-L${b.dataset.lp === '0' ? '' : b.dataset.lp}`), ou: [classeDe(s), abrege(s.id), `${themeDe(c, s)}, chap. ${n}`], titre: c.title, extra: `lp lp-${b.dataset.lp}`, corps: leconPrint(c, R, b.dataset.lp) })); imprimer(); }); }
   $$('.toc a').forEach((a) => a.onclick = (e) => { e.preventDefault(); $('#s' + a.dataset.s).scrollIntoView({ behavior: 'smooth' }); });
-  $$('.listen', el).forEach((b) => b.onclick = () => { const on = b.classList.toggle('on'); $$('.listen', el).forEach((x) => { if (x !== b) { x.classList.remove('on'); x.innerHTML = icon('son'); } }); if (!on) { hush(); b.innerHTML = icon('son'); return; } const sec = c.sections[+b.dataset.l]; speak(sec.t + '. ' + strip(sec.html)); if (!lsGet('voix-tip', 0)) { lsSet('voix-tip', 1); toast('Voix trop robotique ? Choisis-en une plus naturelle dans « Mon espace ».', 'info'); } b.innerHTML = icon('stop'); });
+  $$('.listen', el).forEach((b) => b.onclick = () => { const on = b.classList.toggle('on'); $$('.listen', el).forEach((x) => { if (x !== b) { x.classList.remove('on'); x.innerHTML = icon('son'); } }); if (!on) { hush(); b.innerHTML = icon('son'); return; } const sec = c.sections[+b.dataset.l]; speak(sec.t + '. ' + strip(sec.html + (el.querySelectorAll('.lesson')[+b.dataset.l].querySelector('.det')?.open ? ' ' + c.detail[+b.dataset.l] : ''))); if (!lsGet('voix-tip', 0)) { lsSet('voix-tip', 1); toast('Voix trop robotique ? Choisis-en une plus naturelle dans « Mon espace ».', 'info'); } b.innerHTML = icon('stop'); });
   if (S.scrollTo != null) { const k = S.scrollTo; S.scrollTo = null; setTimeout(() => { const t = $('#s' + k); if (t) { t.scrollIntoView({ block: 'start' }); t.classList.add('flash-sec'); } }, 60); }
   $('#understood').onclick = () => { markDone(c.id, 'cours'); $('#understood').classList.add('ghost'); $('#understood').innerHTML = icon('check') + ' Cours terminé'; toast('Cours validé : +10 XP', 'success'); };
 }
@@ -1325,7 +1326,7 @@ const CHAINES = {
   ted: ['TED', '@TED', "Des conférences de 18 minutes maximum, par les meilleurs spécialistes.", 'en'],
   tedx: ['TEDx', '@TEDx', 'Des conférences dans le même format, organisées partout dans le monde.', 'en'],
 };
-const CHAINES_MAT = { svt: ['inserm', 'kurz', 'arte', 'ted'], es: ['kurz', 'arte', 'ted', 'inserm'], es1: ['kurz', 'arte', 'ted', 'inserm'], pc: ['kurz', 'arte', 'ted'], maths: ['ted', 'arte'], _: ['ted', 'tedx', 'arte'] };
+const CHAINES_MAT = { svt: ['inserm', 'kurz', 'arte', 'ted'], es: ['kurz', 'arte', 'ted', 'inserm'], es1: ['kurz', 'arte', 'ted', 'inserm'], pc: ['kurz', 'arte', 'ted'], svt1: ['inserm', 'kurz', 'arte', 'ted'], pc1: ['kurz', 'arte', 'ted'], maths: ['ted', 'arte'], _: ['ted', 'tedx', 'arte'] };
 function rVideos(c, el) {
   el.innerHTML = `<ul class="vids">${(c.videos || []).map(([t, u, l, d]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>${l === 'en' ? ' <span class="small muted">en anglais</span>' : ''}${d ? `<br><span class="small muted">${esc(d)}</span>` : ''}</li>`).join('')}</ul><p><a href="#methode--videos">D'autres chaînes et sites fiables</a></p>`;
 }
@@ -1580,7 +1581,7 @@ function buildIndex() {
   Object.values(CHAPTERS).forEach((c) => {
     const s = subjectOf(c.id);
     INDEX.push({ href: `#chapitre-${c.id}`, title: c.title, sub: s.nom, text: strip(c.intro), w: 3 });
-    c.sections.forEach((x, i) => INDEX.push({ href: `#chapitre-${c.id}--cours`, title: `${c.title} · ${x.t}`, sub: s.nom, text: strip(x.html) + ' ' + x.autrement, w: 2 }));
+    c.sections.forEach((x, i) => INDEX.push({ href: `#chapitre-${c.id}--cours`, title: `${c.title} · ${x.t}`, sub: s.nom, text: strip(x.html + ' ' + (c.detail?.[i] || '')) + ' ' + x.autrement, w: 2 }));
     c.defs.forEach((d) => INDEX.push({ href: `#chapitre-${c.id}--cours`, title: d[0], sub: `Définition · ${s.nom}`, text: strip(d[1]), w: 4 }));
   });
   FM.forEach((f) => INDEX.push({ href: `#fiches-methode--${f.id}`, title: f.t, sub: 'Fiche méthode', text: f.but + ' ' + f.etapes.flat().join(' '), w: 3 }));

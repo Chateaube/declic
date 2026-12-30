@@ -61,7 +61,7 @@ pose('emc1-solidarite emc1-femmes-hommes emc1-discriminations emc1-laicite emc1-
 pose('matht-exponentielles matht-log matht-inverse matht-stat2 matht-probas matht-binomiale', { prog: 'Programme de mathématiques, Terminale technologique (2019)', plan: 'Calao Mathématiques Tle tronc commun (2020), ton livre : ordre des chapitres seulement' });
 
 const LIVRET = { mgt1: ['management', 'Management'], sgn1: ['sciences de gestion et numérique', 'SDGN'], dr1: ['droit et économie', 'Droit'], ec1: ['droit et économie', 'Économie'] };
-const GROUPE = { svt: 'Programme de SVT, spécialité de Terminale (' + BO19 + ')', maths: 'Programme de mathématiques, spécialité de Terminale (' + BO19 + ')', es: "Programme d'enseignement scientifique, Terminale (BO n° 25 du 22 juin 2023)" };
+const GROUPE = { svt1: 'Programme de SVT, spécialité de Première (2019)', pc1: 'Programme de physique-chimie, spécialité de Première (2019)', svt: 'Programme de SVT, spécialité de Terminale (' + BO19 + ')', maths: 'Programme de mathématiques, spécialité de Terminale (' + BO19 + ')', es: "Programme d'enseignement scientifique, Terminale (BO n° 25 du 22 juin 2023)" };
 const LIVRE = /^(Planète SVT|Barbazo|Annabac|Prépabac|Mes années|Fiches )/i, COURS = /^(Cours|Activités)/, VIDEO = /^Vidéo|quiz de l'éditeur/;
 
 export function origine(c) {

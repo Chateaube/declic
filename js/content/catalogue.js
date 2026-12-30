@@ -1,6 +1,230 @@
 // Fichier généré par tools/catalogue.mjs : ne pas modifier à la main.
 // Le contenu complet d'un chapitre n'est téléchargé que lorsqu'on l'ouvre.
 export const META = {
+ "svt1-divisions": {
+  "title": "Les divisions cellulaires des eucaryotes",
+  "duree": "Environ 2 h",
+  "nq": 7,
+  "file": "svt-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-replication": {
+  "title": "La réplication de l'ADN",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "svt-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-mutations": {
+  "title": "Mutations de l'ADN et variabilité génétique",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "svt-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-histoire-humaine": {
+  "title": "L'histoire humaine lue dans son génome",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "svt-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-expression": {
+  "title": "L'expression du patrimoine génétique",
+  "duree": "Environ 2 h 30",
+  "nq": 7,
+  "file": "svt-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-enzymes": {
+  "title": "Les enzymes, des biomolécules catalyseurs",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "svt-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-structure-globe": {
+  "title": "La structure du globe terrestre",
+  "duree": "Environ 2 h 30",
+  "nq": 7,
+  "file": "svt-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-plaques-dorsales": {
+  "title": "La mobilité des plaques et les dorsales",
+  "duree": "Environ 2 h 30",
+  "nq": 6,
+  "file": "svt-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-subduction-collision": {
+  "title": "Les zones de subduction et de collision",
+  "duree": "Environ 2 h 30",
+  "nq": 6,
+  "file": "svt-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-ecosystemes": {
+  "title": "Les écosystèmes : des interactions dynamiques",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "svt-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-services-ecosystemiques": {
+  "title": "L'humanité et les écosystèmes",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "svt-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-genes-sante": {
+  "title": "Mutations, patrimoine génétique et santé",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "svt-1re-3.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-cancer-antibiotiques": {
+  "title": "Cancers et résistance aux antibiotiques",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "svt-1re-3.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-immunite": {
+  "title": "Le système immunitaire : inné et adaptatif",
+  "duree": "Environ 3 h",
+  "nq": 7,
+  "file": "svt-1re-3.js",
+  "maj": "2026-12-30"
+ },
+ "svt1-vaccins": {
+  "title": "Vaccins et immunothérapie",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "svt-1re-3.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-concentration": {
+  "title": "Quantité de matière, concentration et absorbance",
+  "duree": "Environ 2 h 30",
+  "nq": 7,
+  "file": "pc-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-oxydoreduction": {
+  "title": "Oxydoréduction et avancement d'une réaction",
+  "duree": "Environ 3 h",
+  "nq": 6,
+  "file": "pc-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-titrage": {
+  "title": "Le titrage colorimétrique",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-lewis": {
+  "title": "Schémas de Lewis, géométrie et polarité",
+  "duree": "Environ 2 h 30",
+  "nq": 6,
+  "file": "pc-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-cohesion-dissolution": {
+  "title": "Cohésion, dissolution et extraction",
+  "duree": "Environ 3 h",
+  "nq": 6,
+  "file": "pc-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-organique": {
+  "title": "Structure des entités organiques",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-synthese": {
+  "title": "Synthèses organiques et rendement",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-combustions": {
+  "title": "Combustions et énergie",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-1re-1.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-interactions-champs": {
+  "title": "Interactions fondamentales et champs",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-fluides": {
+  "title": "Les fluides au repos",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-mouvement-forces": {
+  "title": "Mouvement et somme des forces",
+  "duree": "Environ 2 h 30",
+  "nq": 6,
+  "file": "pc-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-energie-electrique": {
+  "title": "Aspects énergétiques des phénomènes électriques",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-energie-mecanique": {
+  "title": "Aspects énergétiques des phénomènes mécaniques",
+  "duree": "Environ 3 h",
+  "nq": 6,
+  "file": "pc-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-ondes": {
+  "title": "Les ondes mécaniques",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-lentilles": {
+  "title": "Images et lentilles convergentes",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-couleurs": {
+  "title": "La couleur des objets",
+  "duree": "Environ 1 h 30",
+  "nq": 6,
+  "file": "pc-1re-2.js",
+  "maj": "2026-12-30"
+ },
+ "pc1-lumiere": {
+  "title": "Les modèles de la lumière",
+  "duree": "Environ 2 h",
+  "nq": 6,
+  "file": "pc-1re-2.js",
+  "maj": "2026-12-30"
+ },
  "mgt1-action-collective": {
   "title": "Organiser l'action collective",
   "duree": "Environ 1 h 30",

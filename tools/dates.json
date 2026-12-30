@@ -1022,5 +1022,133 @@
  "es1-esprit-critique": {
   "h": "9be7c09e9f68",
   "maj": "2026-12-28"
+ },
+ "svt1-divisions": {
+  "h": "03c42c3c1c36",
+  "maj": "2026-12-30"
+ },
+ "svt1-replication": {
+  "h": "1cac71484b71",
+  "maj": "2026-12-30"
+ },
+ "svt1-mutations": {
+  "h": "9845e67a3f05",
+  "maj": "2026-12-30"
+ },
+ "svt1-histoire-humaine": {
+  "h": "8d66a93e6ecf",
+  "maj": "2026-12-30"
+ },
+ "svt1-expression": {
+  "h": "c298327c2ec0",
+  "maj": "2026-12-30"
+ },
+ "svt1-enzymes": {
+  "h": "edee561fa21c",
+  "maj": "2026-12-30"
+ },
+ "svt1-structure-globe": {
+  "h": "80c1341ed1cf",
+  "maj": "2026-12-30"
+ },
+ "svt1-plaques-dorsales": {
+  "h": "11d4c6e3c6a1",
+  "maj": "2026-12-30"
+ },
+ "svt1-subduction-collision": {
+  "h": "8f7e49218a01",
+  "maj": "2026-12-30"
+ },
+ "svt1-ecosystemes": {
+  "h": "8b0f398abf91",
+  "maj": "2026-12-30"
+ },
+ "svt1-services-ecosystemiques": {
+  "h": "0c8db0f99979",
+  "maj": "2026-12-30"
+ },
+ "svt1-genes-sante": {
+  "h": "3c055dfb3d36",
+  "maj": "2026-12-30"
+ },
+ "svt1-cancer-antibiotiques": {
+  "h": "defb9be01665",
+  "maj": "2026-12-30"
+ },
+ "svt1-immunite": {
+  "h": "606d7db450af",
+  "maj": "2026-12-30"
+ },
+ "svt1-vaccins": {
+  "h": "de8a54388c0d",
+  "maj": "2026-12-30"
+ },
+ "pc1-concentration": {
+  "h": "1fc7cab96337",
+  "maj": "2026-12-30"
+ },
+ "pc1-oxydoreduction": {
+  "h": "57b2b7fa4dd8",
+  "maj": "2026-12-30"
+ },
+ "pc1-titrage": {
+  "h": "c9f7b45254ba",
+  "maj": "2026-12-30"
+ },
+ "pc1-lewis": {
+  "h": "26200e06521f",
+  "maj": "2026-12-30"
+ },
+ "pc1-cohesion-dissolution": {
+  "h": "d306a0e8ef93",
+  "maj": "2026-12-30"
+ },
+ "pc1-organique": {
+  "h": "73ec97c2b1e6",
+  "maj": "2026-12-30"
+ },
+ "pc1-synthese": {
+  "h": "b2590565d1f8",
+  "maj": "2026-12-30"
+ },
+ "pc1-combustions": {
+  "h": "af59d1238e9f",
+  "maj": "2026-12-30"
+ },
+ "pc1-interactions-champs": {
+  "h": "18577ad8eae2",
+  "maj": "2026-12-30"
+ },
+ "pc1-fluides": {
+  "h": "729184be70e0",
+  "maj": "2026-12-30"
+ },
+ "pc1-mouvement-forces": {
+  "h": "533cabf1300a",
+  "maj": "2026-12-30"
+ },
+ "pc1-energie-electrique": {
+  "h": "50e89491eec7",
+  "maj": "2026-12-30"
+ },
+ "pc1-energie-mecanique": {
+  "h": "e15ce0fbdc13",
+  "maj": "2026-12-30"
+ },
+ "pc1-ondes": {
+  "h": "e4bdd7f28cea",
+  "maj": "2026-12-30"
+ },
+ "pc1-lentilles": {
+  "h": "aec737e61ed8",
+  "maj": "2026-12-30"
+ },
+ "pc1-couleurs": {
+  "h": "75f61a10b01e",
+  "maj": "2026-12-30"
+ },
+ "pc1-lumiere": {
+  "h": "fa32fe33497b",
+  "maj": "2026-12-30"
  }
 }

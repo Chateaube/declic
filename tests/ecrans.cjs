@@ -82,6 +82,9 @@ let BASE = '';
       // Un objet = un écran ; la carte mentale est cachée au départ
       await p.setViewportSize({ width: 1366, height: 700 }); await va('chapitre-svt-genetique--schema');
       for (const t of ["L'ADN en 3D", 'La méiose pas à pas']) { await p.getByRole('button', { name: t }).click(); const bas = await p.evaluate(() => document.querySelector('#obD .ix').getBoundingClientRect().bottom); ok(`${t} dépasse l'écran (${Math.round(bas)} px)`, bas < 760); }
+      // Leçon : le bouton Essentiel / Complet ferme et ouvre les détails ; les sources ne se cliquent pas
+      await va('chapitre-pc1-lentilles--cours'); ok('leçon complète', await p.locator('.det[open]').count() === 3); await p.locator('[data-lon=e]').click(); ok('leçon essentielle', await p.locator('.det[open]').count() === 0); await p.locator('[data-lon=c]').click();
+      await va('sources'); ok('lien dans les sources', await p.locator('main a').count() === 0);
       await va('chapitre-droit-contrat--carte'); ok('carte cachée au départ', await p.locator('.cm-b[aria-expanded=true]').count() === 0); await p.locator('.cm-b').first().click(); ok('branche gardée ouverte', await p.locator('.cm-b[aria-expanded=true]').count() === 1); await p.locator('#cmT').click(); ok('tout afficher', await p.locator('.cm-b[aria-expanded=false]').count() === 0); await p.setViewportSize({ width: 1200, height: 900 });
       // Fiches : contraste des boutons choisis, impression en 2 pages au plus, nom de fichier propre à la fiche
       ok('fiches', /Repères.*Fiches de cours.*Méthodes/.test(await va('fiches')));

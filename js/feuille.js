@@ -9,7 +9,7 @@ import { esc, strip, norm } from './util.js';
 import { relief } from './icons.js';
 import { teinte, image } from './cahiers.js';
 
-const ABR = { management1: 'MGT', sgn1: 'SGN', droit1: 'DROIT', economie1: 'ÉCO', hg1: 'HG', maths1: 'MATHS', maths1g: 'MATHS', hg1g: 'HG', es1: 'ENS. SCI.', emc1: 'EMC', msgn: 'MSGN', droit: 'DROIT', economie: 'ÉCO', mercatique: 'MERCA', mathst: 'MATHS', hgt: 'HG', maths: 'MATHS', pc: 'PC', svt: 'SVT', es: 'ENS. SCI.', hg: 'HG', emc: 'EMC', francais: 'FRANÇAIS', anglais: 'ANGLAIS', methode: 'MÉTHODE', gestion: 'GESTION', sciences: 'SCIENCES' };
+const ABR = { management1: 'MGT', sgn1: 'SGN', droit1: 'DROIT', economie1: 'ÉCO', hg1: 'HG', maths1: 'MATHS', maths1g: 'MATHS', hg1g: 'HG', es1: 'ENS. SCI.', svt1: 'SVT', pc1: 'PC', emc1: 'EMC', msgn: 'MSGN', droit: 'DROIT', economie: 'ÉCO', mercatique: 'MERCA', mathst: 'MATHS', hgt: 'HG', maths: 'MATHS', pc: 'PC', svt: 'SVT', es: 'ENS. SCI.', hg: 'HG', emc: 'EMC', francais: 'FRANÇAIS', anglais: 'ANGLAIS', methode: 'MÉTHODE', gestion: 'GESTION', sciences: 'SCIENCES' };
 const CLS = { stmg1: '1STMG', generale1: '1G', stmg: 'TSTMG', generale: 'TG' };
 const plat = (t) => norm(t).toUpperCase().replace(/[^A-Z0-9]+/g, '');
 export const abrege = (id) => ABR[id] || String(id).toUpperCase();
