@@ -1,7 +1,6 @@
 import {P,T,U,COUV as couv2} from './lib2.mjs';
 const ln=(n=1)=>'<div class="ln"></div>'.repeat(n);
-const svg=`<svg viewBox="0 0 300 130" style="width:100%"><rect x="129" y="8" width="42" height="66" rx="21" fill="#6a4fb3"/><path d="M116 52v4a34 34 0 0 0 68 0v-4M150 90v22M126 114h48" fill="none" stroke="#2f2340" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M92 36q-14 20 0 40" stroke="#3b7a50"/><path d="M68 24q-24 32 0 64" stroke="#3b63ad"/><path d="M208 36q14 20 0 40" stroke="#3b7a50"/><path d="M232 24q24 32 0 64" stroke="#3b63ad"/></g></svg>`;
-export const couvrir=prof=>couv2('Terminale générale et STMG','Grand oral','Deux questions,<br>dix minutes, et ta voix',svg,prof,{taille:42,lignes:['Nom','Classe','Mes spécialités']});
+export const couvrir=prof=>couv2('Terminale générale et STMG','Grand oral','Deux questions,<br>dix minutes, et ta voix','',prof,{taille:42,img:'microgris',sais:'En dix minutes, on prononce environ 1 500 mots.'});
 const fiche=n=>P('m','À remplir',`Ma question ${n}`,`<div class="pi"><b>Ma question, mot pour mot :</b>${ln(2)}</div><table>${[['Spécialité(s)',12],['Pourquoi je l’ai choisie',18],['Accroche',18],['Partie 1 : idée, preuve, exemple',29],['Partie 2 : idée, preuve, exemple',29],['Ma réponse',21],['Mes sources, avec l’année',14]].map(([x,h])=>`<tr><td style="width:36mm;height:${h}mm"><b>${x}</b></td><td></td></tr>`).join('')}</table>`);
 export const pages=[couvrir(),
 P('','Pour commencer','Ton Grand oral',`<div class="bar"><span style="flex:20;background:#e3d8f3">20 min<br>je me prépare</span><span style="flex:10;background:#6a4fb3;color:#fff">10 min<br>je présente</span><span style="flex:10;background:#bfa6db">10 min<br>j’échange</span></div>

@@ -1,5 +1,5 @@
 import {P,T,U} from './lib2.mjs'; import {ln,R,V,FV,COUV,ITI} from './carnet.mjs';
-export const couvrir=prof=>COUV('1re STMG · SGN','Mon carnet<br>de bord','Étude de gestion : du premier choix<br>au dossier, puis à l’oral',['Nom','Mon organisation','Dossier à remettre le'],prof);
+export const couvrir=prof=>COUV('1re STMG · SGN','Étude<br>de gestion','Mon carnet de bord : du premier choix<br>au dossier, puis à l’oral',{taille:34,img:'ecran',sais:'En Mésopotamie, l’écriture a d’abord servi à compter.'},prof);
 export const pages=[
 couvrir(),
 ITI('Une étape à la fois. À la fin du carnet, ton dossier et ton oral sont prêts.',[['1. Choisir','Une organisation réelle','début janvier'],['2. Relier','Une question du programme','janvier'],['3. Problème','Ma problématique','fin janvier'],['4. Prévoir','Mon plan de recherche','début février'],['5. Récolter','Mes informations','février'],['6. Analyser','Des résultats, une réponse','mars'],['7. Rédiger','Le dossier, 10 pages environ','avril'],['8. Présenter','Diaporama et réponses','mai']],`<div class="pi"><b>Coefficient 8 :</b> c’est ta plus grosse note de première. Le travail est <b>personnel et individuel</b>.</div><p class="sm">Les mois sont un conseil. La vraie date est sur ta convocation. Le dossier part <b>au plus tard 5 jours avant</b> : vise deux semaines avant.</p>`),
