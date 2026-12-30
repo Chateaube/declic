@@ -79,6 +79,10 @@ let BASE = '';
       for (const [h, t] of [['suivi', 'Suivi des élèves'], ['maitrise', 'aîtrise'], ['temps', 'Temps'], ['avis', 'Ce qui plaît'], ['matieres', 'Tes cahiers']]) ok(`#${h}`, (await va(h)).includes(t));
       await va('chapitre-ec1-intro--cours'); ok('question posée à la Direction', !await avis());
       await va('matieres'); await p.locator('#modeBtn').click(); ok('choix du thème', await p.locator('.look-pop [data-t]').count() === 4 && !/Sobre/i.test(await p.locator('.look-pop').innerText())); await p.locator('.look-pop [data-t=dark]').click(); ok('thème sombre', await p.evaluate(() => document.documentElement.dataset.theme === 'dark')); await p.locator('.look-pop [data-t=auto]').click(); await p.locator('h1').first().click();
+      // Un objet = un écran ; la carte mentale est cachée au départ
+      await p.setViewportSize({ width: 1366, height: 700 }); await va('chapitre-svt-genetique--schema');
+      for (const t of ["L'ADN en 3D", 'La méiose pas à pas']) { await p.getByRole('button', { name: t }).click(); const bas = await p.evaluate(() => document.querySelector('#obD .ix').getBoundingClientRect().bottom); ok(`${t} dépasse l'écran (${Math.round(bas)} px)`, bas < 760); }
+      await va('chapitre-droit-contrat--carte'); ok('carte cachée au départ', await p.locator('.cm-b[aria-expanded=true]').count() === 0); await p.locator('.cm-b').first().click(); ok('branche gardée ouverte', await p.locator('.cm-b[aria-expanded=true]').count() === 1); await p.locator('#cmT').click(); ok('tout afficher', await p.locator('.cm-b[aria-expanded=false]').count() === 0); await p.setViewportSize({ width: 1200, height: 900 });
       // Fiches : contraste des boutons choisis, impression en 2 pages au plus, nom de fichier propre à la fiche
       ok('fiches', /Repères.*Fiches de cours.*Méthodes/.test(await va('fiches')));
       ok('bouton choisi illisible', await p.locator('.jh-p [aria-pressed=true]').first().evaluate((x) => { const c = getComputedStyle(x); return c.backgroundColor !== c.color && !/^rgba\(255, 255, 255/.test(c.backgroundColor); }));

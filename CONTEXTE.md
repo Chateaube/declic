@@ -220,3 +220,7 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Pas d'icône devant les titres h1 et h2.
 - 30/12/2026 : style « Sobre » supprimé, le coloré est le seul. Restent le thème clair, sombre ou crépuscule et la couleur préférée.
 - Icône du site (30/12/2026, choisie par Sheena) : la touche Entrée de l'ordinateur, en L, violette, avec « d. » dessus, dans le style des images en relief. `img/icone*`, `img/3d/touche.webp`, `img/partage.jpg` ; elle remplace l'ampoule partout. Pour la refaire : `outils/icones3d/`.
+
+## Un objet = un écran (30/12/2026)
+- `rSchema` montre un seul objet à la fois (pastilles, ou liste s'il y en a plus de 4) ; `ajuster()` limite la hauteur des figures. Figure à gauche, texte et boutons à droite (`.ix`). En-tête de chapitre réduit (`.court`) hors cours et essentiel.
+- Carte mentale : `js/carte.js`, mot au centre, notions cachées, survol pour voir, clic pour garder.

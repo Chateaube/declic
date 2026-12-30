@@ -14,19 +14,16 @@ const fr = (x) => (Math.round(x * 1000) / 1000).toString().replace('.', ',').rep
 // Schéma « flux » cliquable (droit, mercatique)
 // ---------------------------------------------------------------------
 export function flow(el, ch, onDone) {
-  const S = ch.schema, seen = new Set();
-  el.innerHTML = `<p class="lead">${esc(S.consigne)}</p>
-  <div class="flow" role="list">${S.steps.map((s, i) => `<button class="flow-step" role="listitem" data-i="${i}" aria-pressed="false"><span class="flow-n">${i + 1}</span><b>${esc(s.t)}</b><small>${esc(s.sub)}</small></button>`).join('<span class="flow-arrow" aria-hidden="true"></span>')}</div>
-  <div class="flow-detail card" id="fd" aria-live="polite"><p class="muted">Choisis une étape.</p></div>
-  <p class="muted small" id="fc">0 / ${S.steps.length} étapes explorées</p>`;
-  el.querySelectorAll('.flow-step').forEach((b) => b.onclick = () => {
-    const i = +b.dataset.i, s = S.steps[i];
-    el.querySelectorAll('.flow-step').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    b.classList.add('seen'); seen.add(i);
-    el.querySelector('#fd').innerHTML = `<h4>${i + 1}. ${esc(s.t)}</h4><p>${esc(s.d)}</p>`;
-    el.querySelector('#fc').textContent = `${seen.size} / ${S.steps.length} étapes explorées`;
-    if (seen.size === S.steps.length) onDone();
-  });
+  const S = ch.schema, n = S.steps.length, seen = new Set(); let k = 0;
+  el.innerHTML = `<div class="flow" role="list">${S.steps.map((s, i) => `<button class="flow-step" role="listitem" data-i="${i}" aria-pressed="false"><span class="flow-n">${i + 1}</span><b>${esc(s.t)}</b><small>${esc(s.sub)}</small></button>`).join('<span class="flow-arrow" aria-hidden="true"></span>')}</div>
+  <div class="flow-detail" id="fd" aria-live="polite"></div>
+  <div class="row-btns"><button class="btn ghost" id="fp">← Précédente</button><button class="btn" id="fn">Étape suivante →</button></div>`;
+  const B = [...el.querySelectorAll('.flow-step')], va = (i) => {
+    k = i; const s = S.steps[i]; B.forEach((x, j) => x.setAttribute('aria-pressed', j === i)); B[i].classList.add('seen'); seen.add(i);
+    el.querySelector('#fd').innerHTML = `<h4>${i + 1}. ${esc(s.t)}</h4><p>${esc(s.d)}</p>`; el.querySelector('#fp').disabled = i === 0; el.querySelector('#fn').disabled = i === n - 1;
+    if (seen.size === n) onDone();
+  };
+  B.forEach((b, i) => { b.onclick = () => va(i); }); el.querySelector('#fp').onclick = () => va(k - 1); el.querySelector('#fn').onclick = () => va(k + 1); va(0);
 }
 
 // ---------------------------------------------------------------------
@@ -121,19 +118,17 @@ export function meiose(el, ch, onDone) {
       });
     }
     el.querySelector('#ms').innerHTML = g;
-    el.querySelector('#mt').innerHTML = `<h4>Étape ${step + 1} / ${ST.length} — ${ST[step][0]}</h4><p>${ST[step][1]}</p>`;
+    el.querySelector('#mt').innerHTML = `<p class="small muted">Étape ${step + 1} sur ${ST.length}</p><h4>${ST[step][0]}</h4><p>${ST[step][1]}</p>`;
     el.querySelector('#prev').disabled = step === 0;
     el.querySelector('#next').disabled = step === ST.length - 1;
     el.querySelector('#flip').hidden = step < 3;
     el.querySelectorAll('.dots span').forEach((d, i) => d.classList.toggle('on', i <= step));
     if (step === ST.length - 1 && !seenAll) { seenAll = true; onDone(); }
   };
-  el.innerHTML = `<p class="lead">${esc(ch.schema.consigne)}</p>
-  <div class="legend"><span><i style="background:var(--coral)"></i>Origine maternelle</span><span><i style="background:var(--violet)"></i>Origine paternelle</span></div>
-  <svg id="ms" class="plot" viewBox="0 0 600 300" role="img" aria-label="Schéma de la méiose"></svg>
-  <div class="dots" aria-hidden="true">${ST.map(() => '<span></span>').join('')}</div>
-  <div class="card" id="mt" aria-live="polite"></div>
-  <div class="row-btns"><button class="btn ghost" id="prev">← Étape précédente</button><button class="btn" id="next">Étape suivante →</button><button class="btn ghost" id="flip">Relancer le hasard</button></div>`;
+  el.innerHTML = `<div class="ix ix-mei"><svg id="ms" class="plot" viewBox="0 0 600 300" role="img" aria-label="Schéma de la méiose"></svg><div>
+  <div id="mt" aria-live="polite"></div><div class="dots" aria-hidden="true">${ST.map(() => '<span></span>').join('')}</div>
+  <div class="row-btns"><button class="btn ghost" id="prev">← Précédente</button><button class="btn" id="next">Étape suivante →</button><button class="btn ghost" id="flip">Relancer le hasard</button></div>
+  <div class="legend"><span><i style="background:var(--coral)"></i>Origine maternelle</span><span><i style="background:var(--violet)"></i>Origine paternelle</span></div></div></div>`;
   el.querySelector('#prev').onclick = () => { step--; draw(); };
   el.querySelector('#next').onclick = () => { step++; draw(); };
   el.querySelector('#flip').onclick = () => { flipB = !flipB; draw(); };

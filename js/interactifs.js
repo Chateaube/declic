@@ -549,13 +549,13 @@ function legende(el, o) {
   const N = o.nodes, E = o.edges || [], W = o.w || 560, H = o.h || 420;
   const ans = {}; let pick = null;
   const bank = N.filter((n) => !n.fixe).map((n) => n.label).sort(() => Math.random() - 0.5);
-  el.innerHTML = `<div class="ix ix-leg" style="grid-template-columns:1fr">
+  el.innerHTML = `<div class="ix ix-leg">
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.titreSchema || 'Schéma à compléter')}"></svg>
-    <div class="leg-bank" role="list">${bank.map((l, i) => `<button class="btn ghost small" role="listitem" data-l="${i}">${esc(l)}</button>`).join('')}</div>
+    <div><div class="leg-bank" role="list">${bank.map((l, i) => `<button class="btn ghost small" role="listitem" data-l="${i}">${esc(l)}</button>`).join('')}</div>
     <div class="row-btns"><button class="btn small" id="lgv">Vérifier</button><button class="btn ghost small" id="lgr">Recommencer</button><button class="btn ghost small" id="lgs">Voir la solution</button><button class="btn ghost small" id="lgm">De mémoire sur papier</button></div>
     <div class="lg-mem" hidden></div>
     <div class="ix-info" aria-live="polite">Touche une étiquette, puis la case où elle va.</div>
-    <p class="small muted">${E.some((e) => e[2] === 'nerf') ? '— message nerveux ' : E.some((e) => e[2] === 'etape') ? '→ étapes successives ' : ''}${E.some((e) => e[2] === 'sang') ? ' · - - - transport par le sang ' : ''}${E.some((e) => e[2] === 'inhib') ? ' · <span style="color:#d64545">⊖ rétrocontrôle négatif</span>' : ''}</p></div>`;
+    <p class="small muted">${E.some((e) => e[2] === 'nerf') ? '— message nerveux ' : E.some((e) => e[2] === 'etape') ? '→ étapes successives ' : ''}${E.some((e) => e[2] === 'sang') ? ' · - - - transport par le sang ' : ''}${E.some((e) => e[2] === 'inhib') ? ' · <span style="color:#d64545">⊖ rétrocontrôle négatif</span>' : ''}</p></div></div>`;
   const svg = el.querySelector('svg'), info = el.querySelector('.ix-info');
   const box = (n) => [n.x - n.w / 2, n.y - 19, n.w, 38];
   const edge = ([f, t, k]) => {
@@ -668,7 +668,7 @@ function contraction(el) {
     ['Fixation d\'un ATP', 1.2, "Un nouvel ATP se fixe sur la tête : le pont se rompt, la tête se détache de l'actine."],
     ['Hydrolyse de l\'ATP', 1.5, "L'ATP est hydrolysé (ATP → ADP + Pi) : l'énergie libérée redresse la tête, prête pour un nouveau cycle un peu plus loin."],
   ];
-  el.innerHTML = `<div class="ix ix-anim" style="display:block">
+  el.innerHTML = `<div class="ix ix-anim">
     <canvas width="640" height="300" aria-label="Animation du cycle de contraction : têtes de myosine et filament d'actine"></canvas>
     <div class="anim-cap" aria-live="polite"><b id="acT"></b> <span id="acD"></span></div>
     <div class="row-btns"><button class="btn small" id="acP">Pause</button><button class="btn ghost small" id="acN">Étape suivante →</button>
@@ -738,10 +738,9 @@ function graphe(el, o) {
   const x0 = o.xmin ?? Math.min(...xs), x1 = o.xmax ?? Math.max(...xs), y0 = o.ymin ?? Math.min(0, ...ys), y1 = o.ymax ?? Math.max(...ys) * 1.1;
   const X = (x) => 60 + (x - x0) / (x1 - x0) * 440, Y = (y) => 250 - (y - y0) / (y1 - y0) * (S.length > 1 ? 210 : 220);
   const fr = (v) => (+v).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
-  el.innerHTML = `<div class="ix ix-gr" style="display:block"><svg viewBox="0 0 520 300" role="img" aria-label="${esc(o.titreGraphe || 'Graphique')}"></svg>
-    <p class="small muted" id="grRead">Touche ou survole le graphique pour lire les valeurs.</p>
-    <ol class="gr-q">${o.questions.map((q, i) => `<li data-i="${i}"><p>${esc(q.q)}</p>${q.type === 'num' ? `<div class="row-btns"><input type="text" inputmode="decimal" class="gr-in" size="7" aria-label="Ta réponse"> <span class="small">${esc(q.unit || '')}</span><button class="btn small">Vérifier</button></div>` : `<div class="row-btns">${q.o.map((x, k) => `<button class="btn ghost small" data-k="${k}">${esc(x)}</button>`).join('')}</div>`}<p class="rv-fb small"></p></li>`).join('')}</ol>
-    ${o.source ? `<p class="small muted">${esc(o.source)}</p>` : ''}</div>`;
+  el.innerHTML = `<div class="ix ix-gr"><div><svg viewBox="0 0 520 300" role="img" aria-label="${esc(o.titreGraphe || 'Graphique')}"></svg>
+    <p class="small muted" id="grRead">Touche ou survole le graphique pour lire les valeurs.</p>${o.source ? `<p class="small muted">${esc(o.source)}</p>` : ''}</div>
+    <ol class="gr-q">${o.questions.map((q, i) => `<li data-i="${i}"><p>${esc(q.q)}</p>${q.type === 'num' ? `<div class="row-btns"><input type="text" inputmode="decimal" class="gr-in" size="7" aria-label="Ta réponse"> <span class="small">${esc(q.unit || '')}</span><button class="btn small">Vérifier</button></div>` : `<div class="row-btns">${q.o.map((x, k) => `<button class="btn ghost small" data-k="${k}">${esc(x)}</button>`).join('')}</div>`}<p class="rv-fb small"></p></li>`).join('')}</ol></div>`;
   const svg = el.querySelector('svg');
   let g = `<rect x="60" y="30" width="440" height="220" fill="none" stroke="#999"/>`;
   const ticks = (a, b, n) => { const st = (b - a) / n; return Array.from({ length: n + 1 }, (_, i) => a + i * st); };

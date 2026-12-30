@@ -51,6 +51,7 @@ import { CAS as CAS_MERCA } from './content/cas-reels.js';
 import { CAS_SGN } from './content/cas-reels-sgn.js';
 import { casHtml, swipeInit } from './cas.js';
 import { entrer, quitter, barre, enVue, vraiUser, memoire, CLASSES } from './vue-eleve.js';
+import { carteMentale } from './carte.js';
 import { cahier, pente, teinte, etagere, rang } from './cahiers.js';
 import { changerPage, animer, eventail } from './mouvement.js';
 import { CARTES } from './content/cartes-accueil.js';
@@ -785,7 +786,7 @@ function pageChapter(id, tab) {
   const step = STEPS.findIndex((x) => x[2].includes(tab));
   const ORD = ORDER.filter((t) => hasTab(id, t)), todo = nextTodo(id), k = ORD.indexOf(tab), nxt = ORD[k + 1], prev = ORD[k - 1], nc = nextChapter(id);
   main().innerHTML = `<nav class="crumb"><a href="#matieres">Matières</a> › <a href="#matiere-${s.id}">${esc(s.nom)}</a> › ${esc(c.title)}</nav>
-  <section class="chap-head">
+  <section class="chap-head ${['cours', 'essentiel'].includes(tab) ? '' : 'court'}">
     <h1>${esc(c.title)}</h1>
     <div class="ch-meta" id="chProg"></div>
     <div class="row-btns">${todo && todo !== tab ? `<a class="btn" href="#chapitre-${id}--${todo}">${icon('play')} ${done(id, 'cours') ? 'Continuer' : 'Commencer'} : ${RUB[todo][0]}</a>` : ''}
@@ -966,27 +967,29 @@ function flashcards(el, defs, cid) {
   draw();
 }
 
-function rCarte(c, el) {
-  el.innerHTML = `<p class="lead">La carte mentale du chapitre. Mode défi : cache les notions et essaie de les retrouver de tête, branche par branche.</p>
-  <div class="row-btns"><button class="btn ghost" id="hide">Mode défi : cacher les notions</button><button class="btn ghost" id="show">Tout afficher</button></div>
-  <div class="mind"><div class="mind-core">${esc(c.title)}</div><div class="mind-br">${c.mind.map((b, i) => `<button class="branch" data-i="${i}" aria-expanded="true" style="--c:var(--${['lavande', 'corail', 'menthe', 'bleu', 'peche'][i % 5]})"><b>${esc(b.t)}</b><ul>${b.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><small class="muted">${b.items.length} notions</small></button>`).join('')}</div></div>
-  <p class="muted small">Astuce : recopie cette carte à la main sur une feuille blanche, sans regarder. C'est une des meilleures façons de mémoriser.</p>`;
-  markDone(c.id, 'carte');
-  const set = (b, o) => { b.setAttribute('aria-expanded', o); b.classList.toggle('hidden', !o); };
-  $$('.branch', el).forEach((b) => b.onclick = () => set(b, b.getAttribute('aria-expanded') !== 'true'));
-  $('#hide', el).onclick = () => $$('.branch', el).forEach((b) => set(b, false));
-  $('#show', el).onclick = () => $$('.branch', el).forEach((b) => set(b, true));
-}
+function rCarte(c, el) { carteMentale(el, c); markDone(c.id, 'carte'); }
 
+// Un objet à la fois, chacun à la taille de l'écran : on passe de l'un à l'autre avec les pastilles
 function rSchema(c, el) {
-  el.innerHTML = `${(c.interactifs || []).map((x, i) => `<section class="ix-wrap"><h2>${icon('target')} ${esc(x.titre)}</h2><p class="muted">${esc(x.consigne)}</p><div id="ix${i}"></div></section>`).join('')}<h2>${esc(c.schema.titre)}</h2><div id="w"></div>`;
-  (c.interactifs || []).forEach((x, i) => INTERACTIFS[x.kind]($('#ix' + i, el), x));
-  const OT = OUTILS_CHAPITRE[c.id];
-  if (OT) el.insertAdjacentHTML('beforeend', `<details class="ix-tools card"><summary><b>${icon('star')} Bonus : t'entraîner comme en TP sur un vrai logiciel</b><span class="small muted"> · facultatif</span></summary>
-    <div class="tools">${OT.map(([k, d]) => { const L = LOGICIELS[k]; return `<div class="card tool"><b>${esc(L.nom)}</b><span class="small muted">${esc(L.role)}</span><p><b>Activité :</b> ${esc(d)}</p><details><summary class="small">Comment faire ?</summary><ol class="small">${L.etapes.map((e) => `<li>${esc(e)}</li>`).join('')}</ol></details><a class="btn ghost small" href="${esc(L.url)}" target="_blank" rel="noopener">Ouvrir ${esc(L.nom)} ↗</a></div>`; }).join('')}</div>
-    <p class="small"><a href="#outils">Tous les logiciels et sites utiles, par matière →</a></p></details>`);
-  SCHEMAS[c.schema.kind]($('#w', el), c, () => markDone(c.id, 'schema'));
-  if (c.game && c.game.kind !== 'classify') { el.insertAdjacentHTML('beforeend', `<section class="ix-wrap"><h2>${icon('target')} ${esc(c.game.titre)}</h2><div id="gx"></div></section>`); GAMES[c.game.kind]($('#gx', el), c, () => {}); }
+  const jeu = c.game && c.game.kind !== 'classify', O = [
+    ...(c.interactifs || []).map((x) => [x.titre, x.consigne, (d) => INTERACTIFS[x.kind](d, x)]),
+    [c.schema.titre, c.schema.consigne, (d) => SCHEMAS[c.schema.kind](d, c, () => markDone(c.id, 'schema'))],
+    ...(jeu ? [[c.game.titre, '', (d) => GAMES[c.game.kind](d, c, () => {})]] : [])];
+  const OT = OUTILS_CHAPITRE[c.id]; let k = 0;
+  el.innerHTML = `<div id="obP"></div><section class="ob"><h2></h2><p class="muted"></p><div id="obD"></div></section>${OT ? `<details class="ix-tools card"><summary><b>S'entraîner comme en TP sur un vrai logiciel</b><span class="small muted"> · facultatif</span></summary>
+    <div class="tools">${OT.map(([q, d]) => { const L = LOGICIELS[q]; return `<div class="card tool"><b>${esc(L.nom)}</b><span class="small muted">${esc(L.role)}</span><p><b>Activité :</b> ${esc(d)}</p><details><summary class="small">Comment faire ?</summary><ol class="small">${L.etapes.map((e) => `<li>${esc(e)}</li>`).join('')}</ol></details><a class="btn ghost small" href="${esc(L.url)}" target="_blank" rel="noopener">Ouvrir ${esc(L.nom)} ↗</a></div>`; }).join('')}</div>
+    <p class="small"><a href="#outils">Tous les logiciels et sites utiles, par matière →</a></p></details>` : ''}`;
+  const montre = () => {
+    const [t, q, f] = O[k], vieux = $('#obD', el), d = vieux.cloneNode(false); vieux.replaceWith(d);
+    $('#obP', el).innerHTML = O.length > 4 ? `<div class="ob-s"><button type="button" class="btn ghost" data-ob="${(k + O.length - 1) % O.length}" aria-label="Objet précédent">←</button><select aria-label="Choisir un objet">${O.map((o, i) => `<option value="${i}" ${i === k ? 'selected' : ''}>${i + 1}. ${esc(o[0])}</option>`).join('')}</select><button type="button" class="btn ghost" data-ob="${(k + 1) % O.length}" aria-label="Objet suivant">→</button><span class="muted">${k + 1} sur ${O.length}</span></div>` : O.length > 1 ? pastilles(O.map((o, i) => [i, o[0]]), k, 'ob') : ''; const sel = $('.ob-s select', el); if (sel) sel.onchange = () => { k = +sel.value; montre(); };
+    $('.ob h2', el).textContent = t; $('.ob h2', el).className = O.length > 1 ? 'sr' : ''; $('.ob>p', el).textContent = q || '';
+    f(d); ajuster(d); $$('[data-ob]', el).forEach((b) => b.onclick = () => { const x = b.textContent; k = +b.dataset.ob; montre(); $$('[data-ob]', el).find((y) => y.textContent === x)?.focus({ preventScroll: true }); });
+  };
+  montre();
+}
+// Figure à la taille de l'écran : la hauteur commande la largeur (les coordonnées de la souris restent justes)
+function ajuster(d) {
+  $$('svg,canvas', d).forEach((x) => { const v = x.viewBox?.baseVal, w = v?.width || +x.getAttribute('width'), h = v?.height || +x.getAttribute('height'); if (w > 200 && h > 90) { x.style.maxWidth = `calc(${x.closest('.ix-leg') ? 'clamp(390px,calc(100vh - 300px),560px)' : 'clamp(230px,calc(100vh - 400px),460px)'}*${(w / h).toFixed(3)})`; x.style.marginInline = 'auto'; x.style.display = 'block'; } });
 }
 
 
@@ -1124,10 +1127,10 @@ function rQuiz(c, el) {
     <h2>${icon('check')} Quiz du chapitre</h2>
     <p class="small">Combien de temps as-tu ?</p>
     <div class="qz-dur">${DUREES.map(([k, ic, t, n, m], i) => `<button data-d="${i}" class="${i === dur ? 'on' : ''}"><b>${icon(ic)} ${t}</b><span>${Math.min(n, bank.length)} questions · ${m}</span></button>`).join('')}</div>
+    <div class="row-btns"><button class="btn big" id="qzT">${icon('play')} S'entraîner</button><button class="btn big defi-btn" id="qzC">${icon('flame')} Défi chrono</button></div>
     <p class="small muted">Les questions ratées reviennent à la partie suivante ; les autres laissent la place à de nouvelles.</p>
     <div class="qz-bank"><b>Ton chemin : ${nOk} / ${bank.length} questions réussies</b>${nKo ? ` · <span class="ko-t">${nKo} à revoir</span>` : ''}${chemin(bank.map((q, i) => ({ cls: stState(st[q.key]), label: i + 1, title: q.n })))}${LEGENDE}</div>
     ${nOk === bank.length ? '<p class="ok-t"><b>Toutes les questions sont réussies, bravo !</b> Rejoue pour les garder en mémoire.</p>' : ''}
-    <div class="row-btns"><button class="btn big" id="qzT">${icon('play')} S'entraîner</button><button class="btn big defi-btn" id="qzC">${icon('flame')} Défi chrono</button></div>
     <div class="qz-jx"><a href="#jeux--sur~${c.id}">${icon('target')} Sûr de toi ?</a><a href="#jeux--defs~${c.id}">${icon('eclair')} Le bon mot</a><a href="#jeux--defi~${Math.random().toString(36).slice(2, 7)}~${c.id}">${icon('gens')} Défier un ami</a></div>
     ${canSpeak() ? `<label class="defi-opt"><input type="checkbox" id="dv" ${voixPref ? 'checked' : ''}> ${icon('play')} Lire les questions à voix haute</label>` : ''}
     ${best ? `<p class="muted small">Record au défi chrono : <b>${best}</b> points.</p>` : ''}</div>`;
@@ -1513,7 +1516,7 @@ function pageCulture() {
 const FM_COURT = { tout: 'Toutes matières', gestion: 'Gestion', eco: 'Économie', droit: 'Droit', sciences: 'Sciences', anglais: 'Anglais', francais: 'Français' };
 const fmGroupes = () => (S.filiere === 'generale1' ? ['tout', 'francais', 'sciences', 'anglais'] : S.filiere === 'generale' ? ['tout', 'sciences', 'anglais', 'gestion', 'francais'] : S.filiere === 'stmg1' ? ['tout', 'francais', 'gestion', 'eco', 'droit', 'anglais', 'sciences'] : ['tout', 'gestion', 'eco', 'droit', 'anglais', 'sciences', 'francais']);
 const ligne = (href, t, d = '', sur = '') => `<a class="li-a" href="${href}"><span>${sur ? `<small>${sur}</small>` : ''}<b>${t}</b>${d ? `<span>${d}</span>` : ''}</span><i aria-hidden="true">›</i></a>`;
-const pastilles = (L, cur, att) => `<div class="jh-p" role="group">${L.map(([k, l]) => `<button aria-pressed="${k === cur}" data-${att}="${k}">${esc(l)}</button>`).join('')}</div>`;
+const pastilles = (L, cur, att) => `<div class="jh-p" role="group">${L.map(([k, l]) => `<button type="button" aria-pressed="${k === cur}" data-${att}="${k}">${esc(l)}</button>`).join('')}</div>`;
 function pageMethode(versFiches) {
   const gs = fmGroupes(); let g = lsGet('fm-groupe', 'tout'); if (!gs.includes(g)) g = 'tout';
   main().innerHTML = `<section class="page-head"><h1>Méthode</h1><p class="lead">Comment réviser, puis comment répondre à l'examen.</p></section>
