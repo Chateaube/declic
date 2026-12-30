@@ -52,6 +52,10 @@ let BASE = '';
       ok('question absente à la fin du jeu', await avis());
       await va('espace'); ok('suivi ouvert à un élève', !/Suivi des élèves/.test(await va('suivi'))); ok('accès ouvert à un élève', !/Accès à DÉCLIC/.test(await va('acces')));
     }),
+    profil(b, 'élève de Tle STMG', { role: 'eleve', classe: 'Tle STMG' }, true, async ({ p, va, ok, photo }) => {
+      ok('cas réel', /Cas réel/.test(await va('chapitre-mercatique-virale--cours'))); ok('lien du cas gardé', await p.locator('.cas a[data-garde]').count() === 1); await photo('cas');
+      await p.locator('.gls [data-v="1"]').click(); await p.locator('.gls-c.ok, .gls-c.ko').waitFor();
+    }),
     ...['3e', '2de'].map((classe) => profil(b, `élève de ${classe} (brevet)`, { role: 'eleve', classe }, true, async ({ va, ok, photo }) => {
       for (const h of ['accueil', 'matieres', 'chapitre-ec1-intro', 'philo', 'jeux']) ok(`#${h} montre des cours du bac`, /espace brevet/.test(await va(h)));
       await photo(`brevet-${classe}`); ok('mon espace', !/Classe affichée|espace brevet/.test(await va('espace')));

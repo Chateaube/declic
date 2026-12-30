@@ -45,6 +45,8 @@ import { MYTHES } from './content/mythes.js';
 import { BANQUE } from './content/banque.js';
 import { ficheHtml, legendeHtml } from './fiche.js';
 import { envoyer, vider } from './envoi.js';
+import { CAS } from './content/cas-reels.js';
+import { casHtml, swipeInit } from './cas.js';
 import { EXPERIENCES } from './content/experiences.js';
 import { generateFiche, ficheToText, EXEMPLE_COURS } from './generator.js';
 import { icon, mascot } from './icons.js';
@@ -97,7 +99,7 @@ async function markDone(ch, r) {
 const LIENS_UTILES = /(^|\.)(youtube\.com|youtu\.be|lumni\.fr|calameo\.com|hatier-clic\.fr|apmep\.fr|geogebra\.org|libmol\.org|anagene\.app|phet\.colorado\.edu|basthon\.fr|numworks\.com|libreoffice\.org|sqliteonline\.com|ganttproject\.biz|coopmaths\.fr|trends\.google\.fr|populationpyramid\.net|gapminder\.org|parcoursup\.gouv\.fr|campusfrance\.org|onisep\.fr|culturetheque\.com|wa\.me|acces\.ens-lyon\.fr|cosphilog\.fr)$/;
 function allegerLiens() {
   if (equipe() || /^#(sources|qualite)/.test(location.hash)) return;
-  document.querySelectorAll('#main a[href^="http"]').forEach((a) => {
+  document.querySelectorAll('#main a[href^="http"]:not([data-garde])').forEach((a) => {
     let h = ''; try { h = new URL(a.href).hostname; } catch (e) { return; }
     if (h === location.hostname || LIENS_UTILES.test(h)) return;
     const t = a.textContent.replace(/\s*↗\s*/g, '').trim(), x = document.createElement('span'); x.className = 'src';
@@ -865,7 +867,7 @@ function rGuide(c, el, k = 0) {
 function rCours(c, el) {
   const R = RICHE[c.id];
   el.innerHTML = `${R ? `<div class="lp-bar noprint"><span>Imprimer la leçon, marge pour écrire :</span>${[['g', 'à gauche'], ['d', 'à droite'], ['0', 'sans marge']].map(([k, t]) => `<button class="btn ghost small" data-lp="${k}">${t}</button>`).join('')}</div>` : ''}<div class="why card">${mascot(70)}<div><h3>Pourquoi c'est important</h3>${c.intro}</div></div>
-  ${R ? friseHtml(R.frise) : ''}
+  ${R ? friseHtml(R.frise) : ''}${CAS[c.id] ? casHtml(CAS[c.id]) : ''}
   <div class="toc">${c.sections.map((s, i) => `<a href="#s${i}" data-s="${i}">${i + 1}. ${esc(s.t)}</a>`).join('')}</div>
   ${c.sections.map((s, i) => `<article class="lesson" id="s${i}"><h2><span class="num">${i + 1}</span>${esc(s.t)}${canSpeak() ? `<button class="listen" data-l="${i}" aria-label="Écouter cette partie" title="Écouter">🔊</button>` : ''}</h2>${s.html}
     <details class="alt"><summary>${icon('sparkle')} Autrement dit</summary><p>${esc(s.autrement)}</p></details></article>`).join('')}
@@ -882,6 +884,7 @@ function rCours(c, el) {
   ${ETLV_CHAPITRES[c.id] ? `<aside class="card etlv-box"><h2>🇬🇧 En anglais (ETLV)</h2><p class="etlv-mots">${ETLV_CHAPITRES[c.id].mots.map(([e, f]) => `<span><b lang="en">${esc(e)}</b> = ${esc(f)}</span>`).join('')}</p>
     <p class="small"><b>Pour l'oral d'ETLV :</b> ${ETLV_CHAPITRES[c.id].axes.map((n) => { const A = ETLV.annees['1re'].find((x) => x.n === n), L = LECONS_1RE[n]; return `<a class="pill small" href="#etlv--1re-${n}">${esc(A.fr)}${L ? ' · ' + esc(L.org) : ''}</a>`; }).join(' ')}</p></aside>` : ''}
   <div class="end-row"><button class="btn big ${done(c.id, 'cours') ? 'ghost' : ''}" id="understood">${icon('check')} ${done(c.id, 'cours') ? 'Cours terminé' : 'J\'ai compris ce cours'}</button></div>`;
+  if (CAS[c.id]) swipeInit($('.gls', el), CAS[c.id].swipe);
   if (R) { friseInit(el); $$('[data-lp]', el).forEach((b) => b.onclick = () => { $('.lp', el)?.remove(); el.insertAdjacentHTML('beforeend', leconPrint(c, R, b.dataset.lp)); try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } }); }
   $$('.toc a').forEach((a) => a.onclick = (e) => { e.preventDefault(); $('#s' + a.dataset.s).scrollIntoView({ behavior: 'smooth' }); });
   $$('.listen', el).forEach((b) => b.onclick = () => { const on = b.classList.toggle('on'); $$('.listen', el).forEach((x) => { if (x !== b) { x.classList.remove('on'); x.textContent = '🔊'; } }); if (!on) { hush(); b.textContent = '🔊'; return; } const sec = c.sections[+b.dataset.l]; speak(sec.t + '. ' + strip(sec.html)); if (!lsGet('voix-tip', 0)) { lsSet('voix-tip', 1); toast('Voix trop robotique ? Choisis-en une plus naturelle dans « Mon espace ».', 'info'); } b.textContent = '⏹'; });

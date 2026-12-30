@@ -1,0 +1,55 @@
+// Cas réels de mercatique : vraies marques, faits vérifiés le 30/12/2026 (adresse de la source dans `liens`).
+// Ambiance = couleurs et dessin ORIGINAUX. Jamais de logo, de mascotte ni de photo de la marque.
+// swipe : [phrase, vrai ?, explication]. relie : [notion du cours, dans ce cas].
+export const CAS = {
+  'mercatique-valorisation': {
+    marque: 'Burger King', titre: 'Montrer son burger moisi, exprès', quand: 'Février 2020, monde entier', fond: '#DCE5CF', fort: '#4B6136', dessin: 'moisi',
+    recit: ["Une publicité pour un burger montre d'habitude un burger parfait. Burger King fait l'inverse : il filme son Whopper pendant 35 jours, jusqu'à ce qu'il soit couvert de moisissure.", "Pourquoi ? Parce qu'un aliment sans conservateur artificiel finit par moisir. Ce qui dégoûte devient la preuve."],
+    chiffres: [['35 jours', 'de moisissure filmés'], ['8,4 milliards', "d'affichages du message"], ['+ 14 %', 'de ventes, selon l\'agence']],
+    relie: [['Promesse', 'Pas de conservateur artificiel dans le Whopper.'], ['Preuve', 'Il moisit : on le voit de nos yeux.'], ['Ton', 'Cru, surprenant, sûr de lui.'], ['Objectif', "Faire connaître et changer l'image. Le directeur marketing a dit que vendre tout de suite n'était pas le but principal."]],
+    swipe: [["La moisissure joue le rôle de la preuve.", true, "Elle montre qu'il n'y a pas de conservateur artificiel."], ["Le but principal était de vendre plus dès le lendemain.", false, "La marque voulait surtout faire connaître son changement de recette."], ["8,4 milliards d'affichages, c'est 8,4 milliards de personnes.", false, "Une même personne peut voir le message plusieurs fois. Et la Terre compte à peu près 8 milliards d'habitants !"], ["« Faire connaître la nouvelle recette » est un objectif cognitif.", true, 'Cognitif : informer, faire savoir.'], ["Une promesse sans preuve convainc autant.", false, "Ici, tout le monde se souvient de l'image, donc de la preuve."]],
+    question: "Aurais-tu osé ? Donne un avantage et un risque pour l'image de la marque.",
+    piste: "Avantage : une preuve que personne n'oublie. Risque : associer la marque au dégoût chez ceux qui voient l'image sans lire le message.",
+    doute: "Les 14 % viennent de l'agence qui a créé la campagne. D'autres causes ont pu jouer sur les ventes.",
+    liens: [["Le cas raconté par le groupe de l'agence (en anglais)", 'https://www.wpp.com/en/case-studies/david---burger-king-moldy-whopper']], cherche: 'Moldy Whopper Burger King' },
+  'mercatique-formes-communication': {
+    marque: 'Decathlon', titre: '45 000 volontaires, 45 000 tenues', quand: 'Paris 2024, Jeux olympiques et paralympiques', fond: '#D5E2F1', fort: '#2F5688', dessin: 'bobs',
+    recit: ["Decathlon devient partenaire officiel des Jeux de Paris 2024. Il conçoit la tenue des 45 000 volontaires, ceux qui accueillent et guident le public.", "Résultat : à la télévision, dans la rue et sur les réseaux, sa tenue est partout. Le bob des volontaires devient même un objet à la mode."],
+    chiffres: [['45 000', 'volontaires habillés'], ['11 000', 'relayeurs de la flamme habillés'], ['200 000', 'visiteurs dans son espace gratuit']],
+    relie: [['Parrainage', "La marque soutient l'événement et gagne une grande visibilité."], ['Hors médias', "La tenue n'est pas un espace publicitaire acheté."], ['Événement', 'Son espace gratuit mêle sport, art et culture.'], ['Média gagné', 'Les photos du bob partagées par le public.']],
+    swipe: [["Habiller les volontaires est du mécénat.", false, "La contrepartie est forte : le monde entier voit la tenue. C'est du parrainage."], ["Une photo du bob postée par un inconnu est un média gagné.", true, "Decathlon ne l'a ni payée ni publiée."], ["Un spot à la télévision pendant les Jeux serait un média payé.", true, "L'espace est acheté."], ["Le parrainage fait partie de la communication hors médias.", true, "Comme l'événement ou la promotion des ventes."], ["Le site de Decathlon est un média gagné.", false, "Il lui appartient : c'est un média possédé."]],
+    question: 'Pourquoi choisir les volontaires plutôt que seulement des champions ?',
+    piste: "Ils sont 45 000, visibles partout et tous les jours. Ils ressemblent au public : cela va bien avec une marque qui veut rendre le sport accessible.",
+    doute: "Ces chiffres viennent des communiqués de Decathlon. Ils montrent la visibilité, pas ce que l'opération a rapporté.",
+    liens: [['Entretien avec la marque (La Réclame, 2024)', 'https://lareclame.fr/decathlon-parole-annonceur-jo-paris2024-301393']], cherche: 'bob volontaires Paris 2024 Decathlon' },
+  'mercatique-fidelisation': {
+    marque: 'Sephora', titre: 'Bronze, Silver, Gold : monter en grade', quand: 'Programme MY SEPHORA, France, 2026', fond: '#EADFD3', fort: '#6B4A2F', dessin: 'marches',
+    recit: ["1 € dépensé donne 1 point. Tu commences Bronze, tu passes Silver à 200 points, puis Gold à 1 000. À chaque marche, les avantages grandissent.", "Mais le compteur regarde seulement les 12 derniers mois. Pour garder ton statut, il faut revenir."],
+    chiffres: [['1 €', '= 1 point'], ['150 points', '= un cadeau à choisir'], ['12 mois', 'pour garder son statut']],
+    relie: [['Récompense', 'Un cadeau tous les 150 points.'], ['Statut', 'Trois niveaux, avec des offres réservées.'], ['Attention', "Une surprise pour l'anniversaire."], ['Données (CRM)', "La marque sait ce que chaque membre achète et quand. Le RGPD s'applique."]],
+    swipe: [["180 € d'achats suffisent toujours pour passer Silver.", false, "180 € = 180 points. Il en faut 200. Des points bonus, comme un avis publié, peuvent combler l'écart."], ["Le statut Gold est gagné pour toute la vie.", false, "Il est recalculé chaque année sur les 12 derniers mois."], ["Un client qui revient seulement pour ses points est vraiment attaché à la marque.", false, "Il rachète, mais sa préférence reste à prouver."], ["Le statut fait partie des outils de fidélisation.", true, "Avec la récompense, le service et l'attention."], ["Donner un avis fait aussi gagner des points.", true, "La marque récompense aussi la participation, pas seulement l'achat."]],
+    question: "Inès dépense 45 € par visite et vient 4 fois dans l'année. Chaque jour d'achat ajoute 5 points bonus. Quel est son statut ?",
+    piste: 'Achats : 4 × 45 = 180 points. Bonus : 4 × 5 = 20 points. Total : 200 points, donc Silver, tout juste.',
+    doute: "Les règles d'un programme changent souvent. Celles-ci ont été lues sur le site de la marque fin décembre 2026.",
+    liens: [['Les règles du programme (site de Sephora)', 'https://www.sephora.fr/Programme-carte-fidelite.html']], cherche: 'refonte programme fidélité My Sephora' },
+  'mercatique-numerique-participative': {
+    marque: 'LEGO', titre: 'Ton idée peut finir en magasin', quand: 'LEGO Ideas, depuis 2008', fond: '#F3E3BC', fort: '#7A5210', dessin: 'blocs',
+    recit: ["Sur LEGO Ideas, un fan propose un modèle. S'il réunit 10 000 soutiens, la marque l'étudie. S'il est choisi, la boîte est vendue dans le monde entier.", "Son créateur reçoit alors 1 % des ventes nettes et son nom est cité. Il faut avoir au moins 16 ans."],
+    chiffres: [['10 000', 'soutiens pour être étudié'], ['1 %', 'des ventes nettes au créateur'], ['16 ans', "l'âge minimum"]],
+    relie: [['Coproduction', 'Le fan imagine, la marque fabrique avec lui.'], ['Communauté', 'Les autres fans votent et commentent.'], ['Bouche à oreille', 'Pour trouver 10 000 soutiens, le créateur parle de la marque partout.'], ['Test gratuit', 'La marque voit ce qui plaît avant de fabriquer.']],
+    swipe: [["10 000 soutiens garantissent la mise en vente.", false, "Ils ouvrent seulement l'étude par la marque, qui peut dire non."], ["Le fan qui cherche des soutiens fait aussi connaître la marque.", true, "Et il le fait gratuitement."], ["Si la boîte rapporte 2 000 000 € de ventes nettes, le créateur touche 20 000 €.", true, "2 000 000 × 1 % = 20 000."], ["Les commentaires des fans n'ont aucune valeur pour l'entreprise.", false, "Ils montrent ce qui plaît avant de dépenser de l'argent en fabrication."], ["Le consommateur devient ici acteur de l'offre.", true, "Il propose, il vote, il améliore."]],
+    question: 'Qui gagne quoi ? Donne un intérêt pour la marque et un pour le fan.',
+    piste: "Marque : des idées, un test avant de fabriquer et une communauté active. Fan : 1 % des ventes nettes, son nom cité et la fierté de voir son modèle en magasin.",
+    doute: "Demande-toi si 1 % est un partage juste. Il n'y a pas une seule bonne réponse : il faut un argument de chaque côté.",
+    liens: [['Le site où les fans proposent leurs modèles (en anglais)', 'https://ideas.lego.com/guidelines']], cherche: 'LEGO Ideas 10 000 votes' },
+  'mercatique-virale': {
+    marque: 'Duolingo', titre: 'Tuer sa mascotte pour faire parler', quand: 'Février 2025, réseaux sociaux', fond: '#D9EBD3', fort: '#33633A', dessin: 'notifs',
+    recit: ["Le 11 février 2025, l'application de langues annonce la mort de Duo, son hibou. Des marques, des fans et des journaux réagissent. Duolingo demande à la place des fleurs… de faire une leçon.", "Deux semaines plus tard, Duo revient : tout était mis en scène. Sauf au Japon, où la marque n'a pas fait mourir sa mascotte, car on y plaisante moins avec la mort."],
+    chiffres: [['2 semaines', 'entre la mort et le retour'], ['1,7 milliard', "d'affichages"], ['1 pays', 'traité à part : le Japon']],
+    relie: [['Viralité', 'Les gens partagent parce que cela les amuse et les intrigue.'], ['Émotion', 'Surprise, humour, fausse tristesse.'], ['Média gagné', 'La presse et les autres marques en parlent sans être payées.'], ['Adaptation', "Le message change selon la culture du pays."]],
+    swipe: [["Quand un journal en parle librement, c'est un média gagné.", true, "Duolingo n'a pas acheté l'article."], ["La campagne a été la même dans tous les pays.", false, "Le Japon a été traité à part, par respect pour sa culture."], ["Un partage prouve que la personne va s'abonner.", false, "On peut rire et partager sans rien acheter."], ["Demander « fais une leçon » transforme l'attention en action.", true, "C'est un appel à l'action : objectif conatif."], ["Une marque contrôle tout ce que les gens feront de son message.", false, "Une fois partagé, il lui échappe : détournements, moqueries, critiques."]],
+    question: 'Une marque peut-elle inventer une fausse mort pour faire parler ? Donne une limite.',
+    piste: "Ici, c'est un personnage et le ton est comique. La limite : ne pas tromper sur un fait grave, et ne pas blesser des gens en deuil. L'exemple du Japon montre que la marque y a pensé.",
+    doute: "Un affichage n'est pas une personne : le même élève peut voir dix fois la publication.",
+    liens: [["Pourquoi le Japon a été épargné (Slate, 2025)", 'https://www.slate.fr/tech-internet/pourquoi-duolingo-tue-mascotte-duo-monde-entier-sauf-japon-marketing-hibou-chouette-application-apprentissage-langues']], cherche: '#RipDuo Duolingo' },
+};
