@@ -1,0 +1,38 @@
+# Contrôles automatiques : à chaque publication, GitHub vérifie le site et envoie un e-mail en cas d'échec.
+name: Contrôles
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: controles-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contenus:
+    name: Fichiers et calculs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Aucun fichier JavaScript cassé
+        run: for f in $(git ls-files 'js/*.js' 'tools/*.mjs'); do node --check "$f" || exit 1; done
+      - name: Calculs des cours refaits
+        run: |
+          for f in tools/verif*.mjs; do node "$f" | tee /tmp/v; if grep -q '^FAUX' /tmp/v; then exit 1; fi; done
+      - name: Catalogue à jour (sinon lancer « node tools/catalogue.mjs »)
+        run: node tools/catalogue.mjs && git diff --exit-code -- js/content/catalogue.js
+  ecrans:
+    name: Écrans
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node tests/ecrans.cjs

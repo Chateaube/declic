@@ -874,3 +874,4 @@ main:focus,main:focus-visible{outline:none;box-shadow:none}
 .fz-axe{top:84px}.fz-e{top:84px}.fz-b{top:auto;bottom:4px;height:28px;border-radius:6px}.fz-c{min-width:100%}.fz-l:not(:has(.fz-b)){height:calc(var(--h) - 26px)}
 .fr2 th,.fr2 td{background:none;border:0}.fr2 td{padding-left:10px}.fr2-n .tr{line-height:1.2;white-space:nowrap}
 @media print{.cache .fr2-q .tr:not(.vu){display:block;width:100%;min-height:5cm;border:1px solid #999;border-radius:4px}}
+.sv-c{width:26px;height:26px;flex:none;accent-color:var(--accent)}label.sv-e{cursor:pointer}

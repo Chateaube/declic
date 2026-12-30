@@ -1,0 +1,75 @@
+// Contrôle des écrans de DÉCLIC avec un faux serveur et des élèves inventés : node tests/ecrans.cjs
+// (demande Playwright). CAPTURES=dossier pour enregistrer des images.
+const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const R = path.resolve(__dirname, '..'), T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml' };
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; try { const b = fs.readFileSync(path.join(R, path.normalize(p))); r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); r.end(b); } catch { r.writeHead(404); r.end(); } });
+
+// Faux client Supabase : role ('' = visiteur), classe, accès (declic_moi répond ou non), sql (avis et accès installés)
+const faux = ({ role, classe = '', acces = true, sql = true }) => `const U={id:'u1',email:'x'};let ses=${role ? '{user:U}' : 'null'};const votes={},coches={};window.APPELS=[];
+const ch=(d)=>{const o={};['select','order','eq','limit','upsert','insert','update','delete','single'].forEach(k=>o[k]=()=>o);o.range=()=>o;o.then=(f)=>Promise.resolve({data:d,error:null}).then(f);return o;};
+const L=[{id:'e2',prenom:'Sacha',nom:'Exemple',classe:'2de'},{id:'e3',prenom:'Lou',nom:'Modele',classe:'2de'},{id:'e4',prenom:'Noa',nom:'Fictif',classe:''}];
+export const createClient=()=>({auth:{getSession:async()=>({data:{session:ses}}),onAuthStateChange(){},signOut:async()=>{ses=null;window.SORTIE=true;return{}},signInWithPassword:async()=>({data:{}})},from:()=>ch([]),
+rpc:async(n,a)=>{window.APPELS.push([n,a]);if(/avis|acces/.test(n)&&!${sql})return{data:null,error:{code:'PGRST202',message:'Could not find the function'}};
+if(n==='declic_moi')return{data:${acces}?{prenom:'Camille',nom:'Essai',classe:${JSON.stringify(classe)},role:'${role}'}:null};
+if(n==='declic_eleves')return{data:[{id:'e1',prenom:'Camille',nom:'Essai',classe:'1re STMG'}]};
+if(n==='declic_avis_moi')return{data:{...votes}};if(n==='declic_avis_donner'){votes[a.p_page]=a.p_avis;return{data:true};}
+if(n==='declic_avis_resume')return{data:[{page:'chapitre:ec1-intro:cours',utile:7,long:1,difficile:0,ennuyeux:0},{page:'jeux:gargote',utile:1,long:0,difficile:0,ennuyeux:0}]};
+if(n==='declic_acces_liste')return{data:L.map((e)=>({...e,autorise:!!coches[e.id]}))};if(n==='declic_acces_donner'){coches[a.p_eleve]=a.p_ok;return{data:a.p_ok};}
+return{data:1,error:null};}});`;
+
+const bilan = []; const verifie = (qui, quoi, ok) => { if (!ok) bilan.push(`${qui} : ${quoi}`); };
+async function profil(b, nom, opts, mobile, suite) {
+  const c = await b.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1200, height: 900 } });
+  await c.route(/^https?:\/\/(?!localhost)/, (r) => (r.request().url().includes('supabase-js') ? r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'text/javascript', body: faux(opts) }) : r.abort()));
+  const p = await c.newPage(); p.setDefaultTimeout(8000);
+  p.on('pageerror', (e) => bilan.push(`${nom} : erreur ${e.message}`));
+  const x = {
+    p, ok: (quoi, v) => verifie(nom, quoi, v),
+    va: async (h) => { await p.goto(`${BASE}/#${h}`); await p.waitForFunction(() => !document.querySelector('#boot, #main .loading')); await p.waitForTimeout(250); const large = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); verifie(nom, `#${h} déborde de ${large}px`, large <= 2); return (await p.locator('main').innerText()).replace(/\s+/g, ' '); },
+    avis: () => p.locator('#avis').isVisible(),
+    photo: async (n) => { if (process.env.CAPTURES) await p.screenshot({ path: path.join(process.env.CAPTURES, `${n}.png`) }); },
+  };
+  try { await suite(x); } catch (e) { bilan.push(`${nom} : ${e.message.split('\n')[0]}`); }
+  await c.close();
+}
+let BASE = '';
+(async () => {
+  await new Promise((f) => { srv.listen(0, f); }); BASE = `http://localhost:${srv.address().port}`;
+  const b = await chromium.launch();
+  await Promise.all([
+    profil(b, 'visiteur', { role: '' }, true, async ({ va, ok, avis }) => {
+      ok('accueil vide', (await va('accueil')).length > 200);
+      for (const h of ['matieres', 'chapitre-msgn-besoins--bac', 'suivi', 'acces', 'dossiers']) ok(`#${h} ouvert sans compte`, /réservé/i.test(await va(h)));
+      ok('connexion', /identifiant/i.test(await va('connexion'))); ok('avis sans compte', !await avis());
+    }),
+    profil(b, 'élève de 1re STMG', { role: 'eleve', classe: '1re STMG' }, true, async ({ p, va, ok, avis, photo }) => {
+      ok('matières', /Management/.test(await va('matieres')));
+      ok('cours', (await va('chapitre-ec1-intro--cours')).length > 500); ok('question absente sous un cours', await avis());
+      await p.locator('#avis [data-a=utile]').click(); await p.locator('#avis [data-a=utile][aria-pressed=true]').waitFor();
+      await va('chapitre-ec1-intro--quiz'); ok('question absente sous un quiz', await avis());
+      await va('jeux--gargote'); ok('question pendant le jeu', !await avis());
+      for (let k = 0; k < 90 && !await p.locator('.jx-fin').count(); k += 1) { const x = p.locator('.jx-o button:not(:disabled), .jx-ret .jx-btn, .jx-intro .jx-btn'); if (await x.count()) await x.first().click({ timeout: 1500 }).catch(() => {}); await p.waitForTimeout(80); }
+      ok('question absente à la fin du jeu', await avis());
+      await va('espace'); ok('suivi ouvert à un élève', !/Suivi des élèves/.test(await va('suivi'))); ok('accès ouvert à un élève', !/Accès à DÉCLIC/.test(await va('acces')));
+    }),
+    ...['3e', '2de'].map((classe) => profil(b, `élève de ${classe} (brevet)`, { role: 'eleve', classe }, true, async ({ va, ok, photo }) => {
+      for (const h of ['accueil', 'matieres', 'chapitre-ec1-intro', 'philo', 'jeux']) ok(`#${h} montre des cours du bac`, /espace brevet/.test(await va(h)));
+      await photo(`brevet-${classe}`); ok('mon espace', !/Classe affichée|espace brevet/.test(await va('espace')));
+    })),
+    profil(b, 'classe sans accès', { role: 'eleve', classe: '6e', acces: false }, true, async ({ p, va, ok }) => {
+      ok('page ouverte', /réservé/i.test(await va('matieres'))); ok('session non refermée', await p.evaluate(() => window.SORTIE === true));
+    }),
+    profil(b, 'Direction', { role: 'direction' }, false, async ({ p, va, ok, avis, photo }) => {
+      for (const [h, t] of [['suivi', 'Suivi des élèves'], ['maitrise', 'aîtrise'], ['temps', 'Temps'], ['avis', 'Ce qui plaît'], ['matieres', 'Management']]) ok(`#${h}`, (await va(h)).includes(t));
+      await va('chapitre-ec1-intro--cours'); ok('question posée à la Direction', !await avis());
+      ok('page accès', /Élèves de 2de.*Classe pas encore connue/.test(await va('acces')));
+      await p.locator('.sv-c').first().check(); await p.getByText('1 élève avec accès sur 3').waitFor(); await photo('acces');
+      ok('coche non envoyée', await p.evaluate(() => window.APPELS.some(([n, a]) => n === 'declic_acces_donner' && a.p_ok === true)));
+    }),
+    profil(b, 'Direction, SQL absent', { role: 'direction', sql: false }, true, async ({ va, ok }) => {
+      ok('avis', /declic-avis\.sql/.test(await va('avis'))); ok('accès', /declic-acces\.sql/.test(await va('acces')));
+    }),
+  ]);
+  await b.close(); srv.close();
+  console.log(bilan.length ? `${bilan.length} problème(s) :\n- ${bilan.join('\n- ')}` : 'Aucun problème.'); process.exit(bilan.length ? 1 : 0);
+})();

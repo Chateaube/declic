@@ -1,6 +1,7 @@
 -- =============================================================================
 --  DÉCLIC dans l'ENT Chateaubriand — à lancer une fois dans Supabase › SQL Editor (projet de l'ENT)
 --  Les élèves se connectent à DÉCLIC avec leur identifiant et leur code de l'ENT : aucun nouveau compte.
+--  ⚠️ Après ce fichier, lancer aussi declic-acces.sql (classes autorisées) : sans lui, tous les élèves entrent.
 --  Ce fichier n'ajoute que des tables « declic_… » : il ne modifie rien de l'ENT.
 --
 --  Qui voit quoi :

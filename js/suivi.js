@@ -23,7 +23,7 @@ async function charger(ctx, force) {
 }
 const an = (o = F) => analyser(data, { ...o, subjectOf: C.subjectOf });
 const demo = () => '';
-const onglets = (x) => `<div class="row-btns noprint sv-tabs"><a class="btn sm ${x === 1 ? '' : 'ghost'}" href="#suivi">Suivi</a><a class="btn sm ${x === 5 ? '' : 'ghost'}" href="#maitrise">Maîtrise</a><a class="btn sm ${x === 3 ? '' : 'ghost'}" href="#temps">Temps passé</a><a class="btn sm ${x === 4 ? '' : 'ghost'}" href="#avis">Avis</a><a class="btn sm ghost" href="#matieres">Voir les cours</a></div>`;
+const onglets = (x) => `<div class="row-btns noprint sv-tabs"><a class="btn sm ${x === 1 ? '' : 'ghost'}" href="#suivi">Suivi</a><a class="btn sm ${x === 5 ? '' : 'ghost'}" href="#maitrise">Maîtrise</a><a class="btn sm ${x === 3 ? '' : 'ghost'}" href="#temps">Temps passé</a><a class="btn sm ${x === 4 ? '' : 'ghost'}" href="#avis">Avis</a><a class="btn sm ${x === 6 ? '' : 'ghost'}" href="#acces">Accès</a><a class="btn sm ghost" href="#matieres">Voir les cours</a></div>`;
 
 export async function pageSuivi(ctx) {
   if (!await charger(ctx)) return;
@@ -233,4 +233,27 @@ export async function pageMaitrise(ctx) {
   $('#maj').onclick = async () => { if (await charger(C, true)) pageMaitrise(C); };
   $('#imp').onclick = () => window.print();
   if ($('#plus')) $('#plus').onclick = (e) => { $$('.sv-bl .plus').forEach((l) => l.classList.remove('plus')); e.target.remove(); };
+}
+
+// ---------------------------------------------------------------------
+// Accès : la Direction coche les élèves de 2de qui passent ou repassent le brevet
+// ---------------------------------------------------------------------
+export async function pageAcces(ctx) {
+  C = ctx; const at = location.hash;
+  const tete = `<section class="page-head"><h1>${C.icon('user')} Accès à DÉCLIC</h1><p class="lead">Les élèves de 3e, de 1re et de Terminale entrent d'office. Coche ici les élèves de 2de qui passent ou repassent le brevet.</p></section>${onglets(6)}`;
+  let L; try { L = await C.S.store.accesListe(); } catch (e) { if (location.hash === at) C.main.innerHTML = `${tete}<section class="card"><p>${esc(e.message)}</p></section>`; return; }
+  if (location.hash !== at) return;
+  L.sort((a, b) => a.classe.localeCompare(b.classe, 'fr') || a.nom.localeCompare(b.nom, 'fr') || a.prenom.localeCompare(b.prenom, 'fr'));
+  const bloc = (t, sous, X) => (X.length ? `<section class="card"><h2>${t}</h2>${sous ? `<p class="small muted">${sous}</p>` : ''}${X.map((e) => `<label class="sv-e"><span><b>${esc(e.nom)} ${esc(e.prenom)}</b><span class="small muted">${esc(e.classe)}</span></span><input type="checkbox" class="sv-c" data-id="${esc(e.id)}" ${e.autorise ? 'checked' : ''}></label>`).join('')}</section>` : '');
+  C.main.innerHTML = `${tete}<p id="acn" role="status"></p>
+  ${bloc('Élèves de 2de', '', L.filter((e) => e.classe))}
+  ${bloc('Classe pas encore connue', 'La fiche de ces élèves n\'est pas encore publiée dans l\'ENT. Publie-la, ou coche l\'élève pour lui ouvrir l\'accès.', L.filter((e) => !e.classe))}
+  ${L.length ? '' : '<section class="card"><p>Aucun élève de 2de n\'a encore de compte dans l\'ENT.</p></section>'}`;
+  const compte = () => { $('#acn').textContent = `${pl(L.filter((e) => e.autorise).length, 'élève')} avec accès sur ${L.length}. Chaque coche est enregistrée tout de suite.`; };
+  compte();
+  $$('.sv-c').forEach((c) => c.onchange = async () => {
+    const e = L.find((x) => x.id === c.dataset.id); c.disabled = true;
+    try { await C.S.store.accesDonner(e.id, c.checked); e.autorise = c.checked; data = null; compte(); } catch (x) { c.checked = e.autorise; C.toast(x.message, 'error'); }
+    c.disabled = false;
+  });
 }

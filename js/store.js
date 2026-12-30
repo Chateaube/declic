@@ -70,7 +70,7 @@ async function supabaseStore() {
       const r = await sb.auth.signInWithPassword({ email: mail, password: code });
       if (r.error) fail(frError(r.error));
       const moi = await q(sb.rpc('declic_moi'));
-      if (!moi) { await sb.auth.signOut(); fail('DÉCLIC est réservé aux élèves du lycée. Ce compte de l\'ENT n\'y a pas accès.'); }
+      if (!moi) { await sb.auth.signOut(); fail('DÉCLIC est ouvert aux élèves de 3e, de 1re et de Terminale, et à ceux de 2de qui passent le brevet. Si c\'est ton cas, demande à la Direction.'); }
     },
     async signOut() { await sb.auth.signOut(); },
     async getProfile() { if (!user) return null; return profil(await q(sb.rpc('declic_moi'))); },
@@ -93,6 +93,13 @@ async function supabaseStore() {
     // Avis en un clic (declic-avis.sql) : l'élève voit les siens, la Direction des totaux sans les noms
     async mesAvis() { return user ? q(sb.rpc('declic_avis_moi')) : {}; },
     async donnerAvis(page, avis) { need(); return q(sb.rpc('declic_avis_donner', { p_page: page, p_avis: avis })); },
+    // Accès (declic-acces.sql) : la Direction coche les élèves de 2de qui passent le brevet
+    async accesListe() {
+      const { data: l, error } = await sb.rpc('declic_acces_liste');
+      if (error) fail(/PGRST202|could not find|42883/i.test(`${error.code} ${error.message}`) ? 'Cette page n\'est pas encore installée : lance le fichier declic-acces.sql dans Supabase.' : frError(error));
+      return l;
+    },
+    async accesDonner(id, ok) { need(); return q(sb.rpc('declic_acces_donner', { p_eleve: id, p_ok: ok })); },
     async avisRecus() {
       const { data: avis, error } = await sb.rpc('declic_avis_resume');
       if (error) fail(/PGRST202|could not find|42883/i.test(`${error.code} ${error.message}`) ? 'Les avis ne sont pas encore installés : lance le fichier declic-avis.sql dans Supabase.' : frError(error));

@@ -157,6 +157,8 @@ async function loadUserData() {
     try {
       await vider(S.store, S.user.id);
       const [act, profile, prog, quiz, fav, fiches] = await Promise.all([S.store.getActivites(), S.store.getProfile(), S.store.getProgress(), S.store.getQuizResults(), S.store.getFavorites(), S.store.listFiches()]);
+      // compte connecté mais classe sans accès (la règle est dans la base) : on referme la session
+      if (!profile) { await S.store.signOut(); S.user = null; toast('DÉCLIC n\'est pas ouvert à ta classe. Si c\'est une erreur, demande à la Direction.', 'error'); applyLook(); renderAccount(); return; }
       S.profile = profile; S.act = act; S.quiz = quiz; S.fav = new Set(fav); S.fiches = fiches;
       prog.forEach((r) => { if (!S.progress.has(r.chapter_id)) S.progress.set(r.chapter_id, new Map()); S.progress.get(r.chapter_id).set(r.rubrique, r.done_at); });
       if (profile?.filiere) S.filiere = profile.filiere;
@@ -172,6 +174,12 @@ function filieresOuvertes() {
   const f = S.user && S.profile && S.profile.role !== 'direction' ? filiereDeClasse(S.profile.classe) : null;
   if (!f) return Object.keys(FILIERES);
   return f === 'stmg' ? ['stmg', 'stmg1'] : f === 'generale' ? ['generale', 'generale1'] : [f];
+}
+// Élève de 3e, ou de 2de qui passe le brevet : les cours du bac ne sont pas pour lui
+const brevet = () => Boolean(S.user && S.profile?.role === 'eleve' && /^\s*[2-6]/.test(S.profile.classe || ''));
+const PAGES_BREVET = ['espace', 'connexion', 'qualite', 'sources', 'ia', 'sans-panique', 'nouveau-mdp', 'mdp-oublie', 'inscription'];
+function pageBrevet() {
+  main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Ton espace brevet se prépare</h2><p class="muted">Les cours et exercices pour le brevet arrivent bientôt ici. Ton compte est déjà ouvert : tu n'auras rien à refaire.</p><a class="btn" href="#sans-panique">Apprendre à réviser sans stress</a></div>`;
 }
 const matiereOuverte = (s) => !s || s.id === 'philo' || filieresOuvertes().some((f) => deVoie(s, f));
 function pageVerrou() {
@@ -1749,7 +1757,7 @@ function pageEspace() {
     ${voicePanel()}
     <section class="card"><h2>${icon('palette')} Couleur et affichage</h2>
       <form id="pf" novalidate>
-        ${filieresOuvertes().length < 2 ? '' : `<fieldset class="field"><legend>Classe affichée</legend><div class="radios">${Object.entries(FILIERES).filter(([k]) => filieresOuvertes().includes(k)).map(([k, f]) => `<label><input type="radio" name="pfil" value="${k}" ${(P.filiere || S.filiere) === k ? 'checked' : ''}> ${f.nom}</label>`).join('')}</div></fieldset>`}
+        ${brevet() || filieresOuvertes().length < 2 ? '' : `<fieldset class="field"><legend>Classe affichée</legend><div class="radios">${Object.entries(FILIERES).filter(([k]) => filieresOuvertes().includes(k)).map(([k, f]) => `<label><input type="radio" name="pfil" value="${k}" ${(P.filiere || S.filiere) === k ? 'checked' : ''}> ${f.nom}</label>`).join('')}</div></fieldset>`}
         <fieldset class="field"><legend>Couleur préférée</legend><div class="swatches">${['lavande', 'corail', 'menthe', 'bleu', 'peche'].map((c) => `<label class="sw" style="--c:var(--${c})"><input type="radio" name="pcol" value="${c}" ${(P.couleur || 'lavande') === c ? 'checked' : ''}><span>${c === 'peche' ? 'Pêche' : c.charAt(0).toUpperCase() + c.slice(1)}</span></label>`).join('')}</div></fieldset>
         <fieldset class="field"><legend>Affichage</legend><div class="radios"><label><input type="radio" name="pmode" value="colore" ${(P.mode || 'colore') === 'colore' ? 'checked' : ''}> Coloré</label><label><input type="radio" name="pmode" value="sobre" ${P.mode === 'sobre' ? 'checked' : ''}> Sobre</label></div></fieldset>
         <p class="err" id="perr" role="alert"></p><button class="btn">Enregistrer</button></form></section>
@@ -1878,7 +1886,7 @@ async function pageConsignes() {
   try { CS = await import('./consignes.js'); } catch (e) { return notFound(); }
   if (location.hash === at) CS.pageConsignes(main(), S.filiere);
 }
-const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageSuivi'), temps: () => pageEquipe('pageTemps'), maitrise: () => pageEquipe('pageMaitrise'), avis: () => pageEquipe('pageAvis'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageSuivi'), temps: () => pageEquipe('pageTemps'), maitrise: () => pageEquipe('pageMaitrise'), avis: () => pageEquipe('pageAvis'), acces: () => pageEquipe('pageAcces'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   setTimeout(() => poserAvis(S, toast), 0);
   if (JX) JX.stop();
@@ -1912,6 +1920,7 @@ function route() {
   $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' || page === 'espagnol' ? 'matieres' : page === 'sans-panique' || page === 'apres-bac' || page === 'culture' || page === 'fiches-methode' || page === 'ia' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
   const OPEN = ['accueil', 'connexion', 'inscription', 'mdp-oublie', 'nouveau-mdp', 'qualite', 'sources'];
   if (RESERVE_ELEVES && !S.user && !OPEN.includes(page) && !ouvertATous(page, arg)) { pageReserve(); main().focus({ preventScroll: true }); return; }
+  if (brevet() && !PAGES_BREVET.includes(page)) { pageBrevet(); main().focus({ preventScroll: true }); return; }
   const need = page === 'chapitre' ? [arg[0]] : page === 'fiche' ? [arg] : page === 'recherche' ? Object.keys(META)
     : page === 'examen' ? (SUBJECTS.find((x) => x.id === arg)?.chapitres || []).map((c) => c.id).filter(Boolean) : [];
   const missing = need.filter((id) => META[id] && !CHAPTERS[id]);
