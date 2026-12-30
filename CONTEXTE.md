@@ -207,3 +207,6 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Matières : spécialités, enseignement commun, langues, plus « À côté des cours ». Tient sans défiler sur un écran de 1366 × 680.
 - Largeur unique : `--pad` (contenu de 1180 px au plus, même bord que la barre du haut). Ne pas remettre de `max-width` sur les paragraphes : Sheena veut que le texte aille jusqu'au bout.
 - Verre : `--verre`, `--reflet`, `--fil`. Barre du bas mobile : 5 entrées, fond plein, « Mon espace » est dans le rond en haut.
+
+## Voir comme un élève (30/12/2026)
+- `js/vue-eleve.js` : bouton « Vue élève » en haut (Direction seulement) et dans les onglets du suivi (`#apercu`). Choix de la classe dans la barre du haut, « Quitter » pour revenir. Le vrai compte est mis de côté, un élève inventé (`id: 'apercu'`) et un stockage en mémoire le remplacent : rien n'est envoyé à la base. Toute nouvelle fonction ajoutée à `store.js` doit avoir son double sans envoi dans `fauxStore`.

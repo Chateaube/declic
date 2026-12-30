@@ -48,6 +48,7 @@ import { envoyer, vider } from './envoi.js';
 import { CAS as CAS_MERCA } from './content/cas-reels.js';
 import { CAS_SGN } from './content/cas-reels-sgn.js';
 import { casHtml, swipeInit } from './cas.js';
+import { entrer, quitter, barre, enVue, vraiUser, memoire, CLASSES } from './vue-eleve.js';
 import { cahier, pente, teinte, etagere, rang } from './cahiers.js';
 import { changerPage, animer, eventail } from './mouvement.js';
 import { CARTES } from './content/cartes-accueil.js';
@@ -206,6 +207,7 @@ function suivre(c, type, exo = 0) {
 const meilleurGuide = (id, k) => S.act.filter((a) => a.type === 'guide' && a.chapter_id === id && a.exo === k && a.fini).reduce((m, a) => Math.max(m, +a.score), -1);
 function renderAccount() {
   const nv = $('.nav-suivi'); if (nv) { nv.hidden = !equipe(); $('.nav-extra').hidden = equipe(); $('.nav-fiches').hidden = equipe(); }
+  const oe = $('#vueBtn'); if (oe) oe.hidden = S.profile?.role !== 'direction';
   const b = $('#accountBtn');
   if (S.user) { const p = S.profile?.pseudo || 'Mon espace'; b.innerHTML = `<span class="avatar">${esc(p.charAt(0).toUpperCase())}</span><span class="lbl">${esc(p)}</span>`; b.href = '#espace'; }
   else { b.innerHTML = `${icon('user')}<span class="lbl">Connexion</span>`; b.href = '#connexion'; }
@@ -240,8 +242,16 @@ function cartesDuJour() {
   const P = S.filiere.startsWith('stmg') ? Object.entries(CAS).filter(([k]) => matiereOuverte(subjectOf(k)) && deVoie(subjectOf(k), S.filiere)).flatMap(([, c]) => c.swipe.filter((x) => !/\b(ici|il lui|la famille|ce choix|elle)\b/i.test(x[0]))) : CARTES[S.filiere] || [];
   const d = Math.floor(Date.now() / 864e5); return P.length ? Array.from({ length: Math.min(5, P.length) }, (_, i) => P[(d * 5 + i * 7) % P.length]).filter((x, i, T) => T.indexOf(x) === i) : [];
 }
-function pageHome(apercu) {
-  if (equipe() && apercu !== true) return go('suivi');
+// La Direction regarde le site comme un élève (js/vue-eleve.js)
+async function voirEleve(classe, vers) {
+  if (!enVue() && S.profile?.role !== 'direction') return notFound();
+  entrer(S, classe, sortirVue); S.guided = null; await loadUserData(); barre(classe, voirEleve, sortirVue);
+  if (vers) { history.replaceState(null, '', '#' + vers); } route();
+}
+async function sortirVue() { quitter(S); S.guided = null; await loadUserData(); if (location.hash === '#suivi') route(); else go('suivi'); }
+const classeIci = () => { const m = /^#(?:chapitre|matiere|epreuve|examen|carte|fiche)-(.+?)(?:--.*)?$/.exec(location.hash), s = m && (META[m[1]] ? subjectOf(m[1]) : SUBJECTS.find((x) => x.id === m[1])), f = s?.filiere || S.filiere; return (CLASSES.find((c) => c[1] === f) || CLASSES[0])[0]; };
+function pageHome() {
+  if (equipe()) return go('suivi');
   const pilots = Object.keys(META);
   if (!S.user) {
     main().innerHTML = `
@@ -1909,7 +1919,7 @@ async function pageConsignes() {
   try { CS = await import('./consignes.js'); } catch (e) { return notFound(); }
   if (location.hash === at) CS.pageConsignes(main(), S.filiere);
 }
-const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageSuivi'), temps: () => pageEquipe('pageTemps'), maitrise: () => pageEquipe('pageMaitrise'), avis: () => pageEquipe('pageAvis'), acces: () => pageEquipe('pageAcces'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, apercu: () => pageHome(true), matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
+const ROUTES = { culture: pageCulture, 'fiches-methode': pageFichesMethode, 'apres-bac': pageApresBac, ia: pageIA, 'sans-panique': pagePanique, suivi: () => pageEquipe('pageSuivi'), comptes: () => pageEquipe('pageSuivi'), temps: () => pageEquipe('pageTemps'), maitrise: () => pageEquipe('pageMaitrise'), avis: () => pageEquipe('pageAvis'), acces: () => pageEquipe('pageAcces'), etlv: pageEtlv, espagnol: pageEspagnol, 'grand-oral': pageGrandOral, outils: pageOutils, qualite: pageQualite, sources: pageSources, accueil: pageHome, apercu: () => (enVue() ? go('accueil') : voirEleve(classeIci(), 'accueil')), matieres: pageMatieres, methode: pageMethode, recherche: pageRecherche, favoris: pageFavoris, generateur: pageGenerateur, fiches: pageFiches, espace: pageEspace, connexion: pageConnexion, inscription: pageInscription, 'mdp-oublie': pageMdpOublie, 'nouveau-mdp': pageNouveauMdp };
 function route() {
   setTimeout(() => poserAvis(S, toast), 0);
   if (JX) JX.stop();
@@ -1999,8 +2009,10 @@ async function boot() {
   if (S.store.mode !== 'supabase') { $('#demo').hidden = false; $('#demo').innerHTML = 'Connexion au serveur impossible pour le moment. Vérifie ta connexion internet, puis recharge la page.'; }
   suivreTemps(S);
   setTimeout(() => minuteur.start(), 0);
-  S.store.onAuth(async (u) => { if ((u && u.id) !== (S.user && S.user.id)) { await loadUserData(); route(); } });
+  S.store.onAuth(async (u) => { const v = vraiUser(S); if ((u && u.id) !== (v && v.id)) { quitter(S); await loadUserData(); route(); } });
   await loadUserData();
+  if (memoire() && S.profile?.role === 'direction') { entrer(S, memoire(), sortirVue); await loadUserData(); barre(memoire(), voirEleve, sortirVue); }
+  $('#vueBtn').onclick = () => voirEleve(classeIci(), /^#?$|^#(accueil|suivi|maitrise|temps|avis|acces|comptes)/.test(location.hash) ? 'accueil' : '');
   $('#modeBtn').onclick = (e) => {
     e.stopPropagation(); const old = $('.look-pop'); if (old) { old.remove(); return; }
     const T = [['auto', 'tel', 'Comme le téléphone'], ['light', 'soleil', 'Clair'], ['dark', 'lune', 'Sombre'], ['crepuscule', 'aube', 'Crépuscule']], M = [['colore', 'palette', 'Coloré'], ['sobre', 'carre', 'Sobre']];

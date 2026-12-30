@@ -224,3 +224,11 @@ th{background:none;border-bottom:2px solid var(--accent)}
 .page-head:has(+.jh-jour){margin-bottom:18px}
 /* ordinateur : barre en vrai verre (sur mobile elle reste pleine, car le menu du bas est dedans) */
 @media(min-width:961px){@supports (backdrop-filter:blur(1px)){.top{background:color-mix(in srgb,var(--bg) 72%,transparent)!important;backdrop-filter:blur(26px) saturate(1.6)}.top::before{background:none}}}
+
+/* ---------- vue élève (Direction) ---------- */
+.vue-b[hidden]{display:none}.vue-b{background:var(--accent-soft)!important;font-weight:600}
+.vue{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;min-height:52px;padding:4px var(--pad);background:#2f2340;color:#fff;font-size:15px}
+.vue label{display:flex;flex-direction:row;align-items:center;gap:10px;white-space:nowrap;margin:0}.vue select{width:auto;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #8d7ba8;background:#443459;color:#fff;font:inherit;font-weight:600}
+.vue small{color:#d9cdea;font-size:14px}.vue button{margin-left:auto;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:#2f2340;font:inherit;font-weight:600;cursor:pointer}.vue :focus-visible{outline-color:#fff}
+:root[data-vue] .top{top:52px}
+@media(max-width:760px){.vue label span,.vue small{display:none}.vue{gap:8px}.vue-b span{display:none}}

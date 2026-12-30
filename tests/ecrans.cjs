@@ -71,8 +71,17 @@ let BASE = '';
       ok('page ouverte', /réservé/i.test(await va('matieres'))); ok('session non refermée', await p.evaluate(() => window.SORTIE === true));
     }),
     profil(b, 'Direction', { role: 'direction' }, false, async ({ p, va, ok, avis, photo }) => {
-      for (const [h, t] of [['suivi', 'Suivi des élèves'], ['maitrise', 'aîtrise'], ['temps', 'Temps'], ['avis', 'Ce qui plaît'], ['matieres', 'Tes cahiers'], ['apercu', 'Tu bloques où']]) ok(`#${h}`, (await va(h)).includes(t));
+      for (const [h, t] of [['suivi', 'Suivi des élèves'], ['maitrise', 'aîtrise'], ['temps', 'Temps'], ['avis', 'Ce qui plaît'], ['matieres', 'Tes cahiers']]) ok(`#${h}`, (await va(h)).includes(t));
       await va('chapitre-ec1-intro--cours'); ok('question posée à la Direction', !await avis());
+      // Vue élève : on voit la classe choisie, et rien ne part vers la base
+      await p.evaluate(() => { window.APPELS.length = 0; }); await p.locator('#vueBtn').click(); await p.locator('#vue').waitFor(); await p.waitForTimeout(400);
+      ok('vue élève : page gardée', (await p.locator('main').innerText()).length > 500 && await p.locator('.nav-suivi').isHidden());
+      await p.locator('#vueC').selectOption('1re générale'); await p.waitForTimeout(400); ok('vue élève : matière fermée', /pas ouverte à ta classe/.test(await p.locator('main').innerText()));
+      await p.locator('#vueC').selectOption('Tle STMG'); await p.evaluate(() => { location.hash = 'chapitre-ec1-intro--quiz'; }); await p.waitForTimeout(700);
+      await p.locator('#avis [data-a=utile]').click(); await p.waitForTimeout(300);
+      await p.evaluate(() => { location.hash = 'suivi'; }); await p.waitForTimeout(400); ok('vue élève : suivi fermé', !/Suivi des élèves/.test(await p.locator('main').innerText()));
+      ok('vue élève : rien envoyé', await p.evaluate(() => !window.APPELS.length));
+      await p.reload(); await p.locator('#vue').waitFor(); await photo('vue-eleve'); await p.locator('#vueX').click(); await p.getByText('Suivi des élèves').first().waitFor(); ok('vue élève quittée', !await p.locator('#vue').count());
       ok('page accès', /Élèves de 2de.*Classe pas encore connue/.test(await va('acces')));
       await p.locator('.sv-c').first().check(); await p.getByText('1 élève avec accès sur 3').waitFor(); await photo('acces');
       ok('coche non envoyée', await p.evaluate(() => window.APPELS.some(([n, a]) => n === 'declic_acces_donner' && a.p_ok === true)));
