@@ -1,8 +1,10 @@
 // Affichage d'un cas réel (données : content/cas-reels.js) et cartes à glisser « Faux / Vrai ».
 import { esc } from './util.js';
+import { DESSINS_SGN } from './cas-dessins.js';
 const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 // Dessins originaux. a = couleur forte.
 const DESSINS = {
+  ...DESSINS_SGN,
   moisi: (a) => `<path d="M70 104C70 52 118 30 170 30s100 22 100 74z" fill="#D9A35B"/><path d="M62 118q18-14 36 0t36 0 36 0 36 0 36 0 36 0v14H62z" fill="#8FAE6A"/><rect x="66" y="132" width="208" height="22" rx="11" fill="#7A4A32"/><path d="M74 158h192c0 22-18 30-34 30H108c-16 0-34-8-34-30z" fill="#D9A35B"/><g fill="#F1F4EA" stroke="${a}" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"><circle cx="128" cy="66" r="21"/><circle cx="206" cy="58" r="15"/><circle cx="232" cy="92" r="19"/><circle cx="98" cy="142" r="14"/><circle cx="214" cy="164" r="17"/></g><g fill="${a}" opacity=".55"><circle cx="124" cy="62" r="7"/><circle cx="136" cy="72" r="4"/><circle cx="208" cy="56" r="5"/><circle cx="230" cy="94" r="7"/><circle cx="98" cy="142" r="5"/><circle cx="216" cy="162" r="6"/></g>`,
   bobs: (a) => rep(3, (r) => rep(5 - (r % 2), (i) => { const x = 20 + i * 62 + (r % 2) * 31, y = 58 + r * 54, c = ['#7FA6CF', '#E9B9A6', '#A9CDB7', '#F0D9A0'][(i + r * 2) % 4]; return `<circle cx="${x + 24}" cy="${y + 16}" r="17" fill="${['#8A5A3C', '#C98E66', '#5E3B28', '#E3B48F'][(i * 3 + r) % 4]}"/><path d="M${x} ${y + 40}q24-16 48 0v26H${x}z" fill="#fff"/><path d="M${x + 6} ${y + 8}q2-22 18-22t18 22l10 8q-28 8-56 0z" fill="${c}" stroke="${a}" stroke-width="2" stroke-linejoin="round"/>`; })),
   marches: (a) => `<g stroke="${a}" stroke-width="2.5" stroke-linejoin="round"><path d="M40 190v-46h80v46z" fill="#C99567"/><path d="M130 190v-84h80v84z" fill="#D3D3D8"/><path d="M220 190V64h80v126z" fill="#E6C766"/></g><g fill="${a}" font-weight="600" font-size="15" text-anchor="middle"><text x="80" y="172">0</text><text x="170" y="172">200</text><text x="260" y="172">1 000</text></g><path d="M66 124c40-6 60-40 92-46s60-34 84-42" fill="none" stroke="${a}" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M260 16l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#fff" stroke="${a}" stroke-width="2.5" stroke-linejoin="round"/>`,
@@ -18,7 +20,7 @@ export function casHtml(x) {
   <h3>À toi</h3><p>${esc(x.question)}</p><details class="cas-p"><summary>Voir une réponse possible</summary><p>${esc(x.piste)}</p></details>
   <p><b>Garde l'esprit critique.</b> ${esc(x.doute)}</p>
   <p class="noprint">${x.liens.map(([t, u]) => `<a data-garde href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('<br>')}<br>Pour chercher les articles et les publications : <b>${esc(x.cherche)}</b></p>
-  <p class="small">DÉCLIC n'est pas lié à cette marque : elle sert d'exemple.</p></div></section>`;
+  <p class="small">DÉCLIC n'est pas lié à cette organisation : elle sert d'exemple.</p></div></section>`;
 }
 // Une carte à la fois ; à la fin, bilan et cartes ratées à revoir. Pas de défilement sans fin.
 export function swipeInit(box, cartes) {

@@ -44,6 +44,7 @@ let BASE = '';
     }),
     profil(b, 'élève de 1re STMG', { role: 'eleve', classe: '1re STMG' }, true, async ({ p, va, ok, avis, photo }) => {
       ok('matières', /Management/.test(await va('matieres')));
+      ok('cas réel de SGN', /Cas réel : Airbus/.test(await va('chapitre-sgn1-outils--cours')));
       ok('cours', (await va('chapitre-ec1-intro--cours')).length > 500); ok('question absente sous un cours', await avis());
       await p.locator('#avis [data-a=utile]').click(); await p.locator('#avis [data-a=utile][aria-pressed=true]').waitFor();
       await va('chapitre-ec1-intro--quiz'); ok('question absente sous un quiz', await avis());

@@ -45,7 +45,8 @@ import { MYTHES } from './content/mythes.js';
 import { BANQUE } from './content/banque.js';
 import { ficheHtml, legendeHtml } from './fiche.js';
 import { envoyer, vider } from './envoi.js';
-import { CAS } from './content/cas-reels.js';
+import { CAS as CAS_MERCA } from './content/cas-reels.js';
+import { CAS_SGN } from './content/cas-reels-sgn.js';
 import { casHtml, swipeInit } from './cas.js';
 import { EXPERIENCES } from './content/experiences.js';
 import { generateFiche, ficheToText, EXEMPLE_COURS } from './generator.js';
@@ -96,6 +97,7 @@ async function markDone(ch, r) {
 }
 // Élèves et visiteurs : un lien vers un site officiel ne sert qu'à citer la source, on garde le texte sans le lien.
 // Restent cliquables : vidéos, manuel en ligne, annales, outils, Parcoursup. Pages « Sources » et « À propos » : inchangées.
+const CAS = { ...CAS_MERCA, ...CAS_SGN };
 const LIENS_UTILES = /(^|\.)(youtube\.com|youtu\.be|lumni\.fr|calameo\.com|hatier-clic\.fr|apmep\.fr|geogebra\.org|libmol\.org|anagene\.app|phet\.colorado\.edu|basthon\.fr|numworks\.com|libreoffice\.org|sqliteonline\.com|ganttproject\.biz|coopmaths\.fr|trends\.google\.fr|populationpyramid\.net|gapminder\.org|parcoursup\.gouv\.fr|campusfrance\.org|onisep\.fr|culturetheque\.com|wa\.me|acces\.ens-lyon\.fr|cosphilog\.fr)$/;
 function allegerLiens() {
   if (equipe() || /^#(sources|qualite)/.test(location.hash)) return;
