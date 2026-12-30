@@ -297,3 +297,4 @@ th{background:none;border-bottom:2px solid var(--accent)}
   :root.tire body>*:not(#tirage){display:none!important}:root.tire body{background:#fff}#tirage{position:static;visibility:visible}
   :root:not(.tire){color-scheme:light}:root:not(.tire) .avis,:root:not(.tire) .next-bar{display:none!important}
 }
+.auth-art .mascot{width:128px;height:128px}

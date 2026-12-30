@@ -1905,6 +1905,7 @@ function notFound() { main().innerHTML = `<div class="empty">${mascot(110, 'calm
 // Routeur
 // ---------------------------------------------------------------------
 function pageReserve() {
+  window.scrollTo(0, 0);
   authShell('Espace réservé aux élèves', `<p>Les cours, fiches, quiz et sujets de DÉCLIC sont réservés aux élèves du lycée.</p>
   <div class="row-btns"><a class="btn big" href="#connexion">Me connecter</a><a class="btn ghost big" href="#accueil">Voir les exemples</a></div>
   <p class="small muted">Avec ton identifiant et ton code de l'ENT.</p>`);

@@ -68,13 +68,5 @@ export const icon = (n, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24
 // Images en relief (img/3d), dessinées pour DÉCLIC : couvertures, jeux et fins de partie. Jamais d'emoji.
 export const relief = (n, cls = '') => `<img class="rel ${cls}" src="img/3d/${n}.webp" alt="" width="320" height="320" decoding="async">`;
 
-// Mascotte « Clic » : une ampoule qui s'allume (le déclic)
-export const mascot = (size = 120, mood = 'joie') => `<svg class="mascot" width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
-<circle cx="60" cy="52" r="44" fill="var(--peach-soft)"/>
-<path d="M60 18c-18 0-30 13-30 29 0 11 6 18 11 23 3 3 4 6 4 9v4h30v-4c0-3 1-6 4-9 5-5 11-12 11-23 0-16-12-29-30-29z" fill="var(--lav)" stroke="var(--violet)" stroke-width="3"/>
-<rect x="46" y="86" width="28" height="7" rx="3.5" fill="var(--violet)"/><rect x="49" y="95" width="22" height="7" rx="3.5" fill="var(--violet)" opacity=".75"/>
-<circle cx="50" cy="48" r="4" fill="var(--ink)"/><circle cx="70" cy="48" r="4" fill="var(--ink)"/>
-${mood === 'joie' ? '<path d="M50 60q10 9 20 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>' : '<path d="M51 62h18" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>'}
-<circle cx="43" cy="57" r="4" fill="var(--coral)" opacity=".5"/><circle cx="77" cy="57" r="4" fill="var(--coral)" opacity=".5"/>
-<path d="M60 4v6M96 16l-4 4M24 16l4 4M108 50h-6M12 50h6" stroke="var(--coral)" stroke-width="3" stroke-linecap="round"/>
-</svg>`;
+// Le signe de Déclic : la touche Entrée « d. » (connexion, pages vides, chargement)
+export const mascot = (size = 120) => `<img class="mascot" src="img/3d/touche.webp" alt="" width="${size}" height="${size}" decoding="async">`;
