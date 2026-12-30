@@ -43,7 +43,9 @@ import { LECONS_1RE, ETLV_CHAPITRES } from './content/etlv-lecons-1re.js';
 import { IA_TRI, IA_BESOINS, IA_ERREURS, IA_VERIF } from './content/ia.js';
 import { MYTHES } from './content/mythes.js';
 import { BANQUE } from './content/banque.js';
-import { ficheHtml, legendeHtml } from './fiche.js';
+import { ficheHtml, ficheSchema, ficheMots, filDe } from './fiche.js';
+import { feuille, imprimer, bloc, tableau, etapes, liste, corpsRepere, codeDe, themeDe, abrege } from './feuille.js';
+import { REPERES as REP } from './content/reperes.js';
 import { envoyer, vider } from './envoi.js';
 import { CAS as CAS_MERCA } from './content/cas-reels.js';
 import { CAS_SGN } from './content/cas-reels-sgn.js';
@@ -461,7 +463,7 @@ function pageDossiers(arg) {
   <div id="dos"></div>`;
   const el = $('#dos');
   const printBtn = `<div class="row-btns noprint" style="margin-top:14px"><button class="btn" id="dprint">${icon('file')} Imprimer mon brouillon</button></div>`;
-  const bindPrint = () => { const b = $('#dprint'); if (b) b.onclick = () => window.print(); };
+  const bindPrint = () => { const b = $('#dprint'); if (b) b.onclick = () => imprimer(); };
 
   if (cur === 'go') {
     const G = (D.go ||= { spe1: '', spe2: '', q: [{ spe: [], t: '', plan: '' }, { spe: [], t: '', plan: '' }] });
@@ -627,9 +629,13 @@ function pageJourJ(cl) {
     <p class="card small"><b>Et si je suis absent ?</b> ${esc(JJ_ABSENCE)}</p></section>
   <section class="card"><h2>Comment se calcule ta note du bac</h2><p>Chaque note est multipliée par son coefficient. On additionne tout, puis on divise par 100. Exemple : 14 en EPS (coefficient 6) rapporte 84 points.</p><ul class="jj-d">${ligne(JJ_CALCUL)}</ul>
     <p class="small muted">Moyenne sur 20, avant les options. Informations vérifiées le 26 décembre 2026.</p></section>
-  <p class="noprint"><button class="btn ghost" id="jjP">${icon('file')} Imprimer cette page</button></p>`;
+  <p class="noprint"><button class="btn ghost" id="jjP">${icon('file')} Imprimer cette page</button></p>
+  ${feuille({ mat: 'methode', img: 'cible', extra: 'papier-seul', code: `${{ stmg1: '1STMG', generale1: '1G', stmg: 'TSTMG', generale: 'TG' }[k]}-JOURJ`, ou: [J.nom, 'EXAMEN', J.an], titre: 'Le jour J, en deux pages', corps:
+    bloc('Mes épreuves', tableau([['Épreuve', 'Coef.', 'Durée', 'Le piège à éviter'], J.ep.map((e) => [esc(e.t), e.c, `${esc(e.k)}, ${esc(e.d)}`, esc(e.p)])]))
+    + bloc('Quand ?', tableau([['Date', 'Épreuve'], D.map(([x, y]) => [esc(x), esc(y)])]) + '<p><b>Seule ta convocation fait foi</b> : date, heure et lieu.</p>')
+    + JJ_CONSEILS.map(([t, l]) => bloc(esc(t), liste(l.map((x) => esc(x))))).join('') + bloc('Et si je suis absent ?', `<p>${esc(JJ_ABSENCE)}</p>`, 'fi-p') })}`;
   $$('[data-jj]').forEach((a) => a.onclick = (ev) => { ev.preventDefault(); const d = $('#jj-' + a.dataset.jj); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  $('#jjP').onclick = () => { $$('.jj-e').forEach((d) => { d.open = true; }); window.print(); };
+  $('#jjP').onclick = imprimer;
 }
 
 function pageGrandOral() {
@@ -774,7 +780,7 @@ const STEPS = [
   ['S\'entraîner', 'target', ['guide', 'quiz', 'oral', 'bac', 'methode', 'plus']],
 ];
 const ORDER = STEPS.flatMap((x) => x[2]);
-const hasTab = (id, t) => t === 'essentiel' ? !!ESSENTIEL[id] : t === 'guide' ? !!GUIDES[id] : t === 'plus' ? !!PLUS[id] : true;
+const hasTab = (id, t) => t === 'essentiel' ? !!ESSENTIEL[id] : t === 'guide' ? !!GUIDES[id] : t === 'plus' ? !!PLUS[id] : t === 'videos' ? !!CHAPTERS[id]?.videos?.length : true;
 const nextTodo = (id) => ORDER.find((t) => RUBRIQUES.includes(t) && !done(id, t));
 function nextChapter(id) {
   const s = subjectOf(id), k = s.chapitres.findIndex((x) => x.id === id);
@@ -914,31 +920,26 @@ function rCours(c, el) {
     <p class="small"><b>Pour l'oral d'ETLV :</b> ${ETLV_CHAPITRES[c.id].axes.map((n) => { const A = ETLV.annees['1re'].find((x) => x.n === n), L = LECONS_1RE[n]; return `<a class="pill small" href="#etlv--1re-${n}">${esc(A.fr)}${L ? ' · ' + esc(L.org) : ''}</a>`; }).join(' ')}</p></aside>` : ''}
   <div class="end-row"><button class="btn big ${done(c.id, 'cours') ? 'ghost' : ''}" id="understood">${icon('check')} ${done(c.id, 'cours') ? 'Cours terminé' : 'J\'ai compris ce cours'}</button></div>`;
   if (CAS[c.id]) swipeInit($('.gls', el), CAS[c.id].swipe);
-  if (R) { friseInit(el); $$('[data-lp]', el).forEach((b) => b.onclick = () => { $('.lp', el)?.remove(); el.insertAdjacentHTML('beforeend', leconPrint(c, R, b.dataset.lp)); try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } }); }
+  if (R) { friseInit(el); $$('[data-lp]', el).forEach((b) => b.onclick = () => { $('.lp', el)?.remove(); const s = subjectOf(c.id), n = s.chapitres.findIndex((x) => x.id === c.id) + 1; el.insertAdjacentHTML('beforeend', feuille({ mat: s.id, code: codeDe(s, `C${String(n).padStart(2, '0')}-L${b.dataset.lp === '0' ? '' : b.dataset.lp}`), ou: [classeDe(s), abrege(s.id), `${themeDe(c, s)}, chap. ${n}`], titre: c.title, extra: `lp lp-${b.dataset.lp}`, corps: leconPrint(c, R, b.dataset.lp) })); imprimer(); }); }
   $$('.toc a').forEach((a) => a.onclick = (e) => { e.preventDefault(); $('#s' + a.dataset.s).scrollIntoView({ behavior: 'smooth' }); });
   $$('.listen', el).forEach((b) => b.onclick = () => { const on = b.classList.toggle('on'); $$('.listen', el).forEach((x) => { if (x !== b) { x.classList.remove('on'); x.innerHTML = icon('son'); } }); if (!on) { hush(); b.innerHTML = icon('son'); return; } const sec = c.sections[+b.dataset.l]; speak(sec.t + '. ' + strip(sec.html)); if (!lsGet('voix-tip', 0)) { lsSet('voix-tip', 1); toast('Voix trop robotique ? Choisis-en une plus naturelle dans « Mon espace ».', 'info'); } b.innerHTML = icon('stop'); });
   if (S.scrollTo != null) { const k = S.scrollTo; S.scrollTo = null; setTimeout(() => { const t = $('#s' + k); if (t) { t.scrollIntoView({ block: 'start' }); t.classList.add('flash-sec'); } }, 60); }
   $('#understood').onclick = () => { markDone(c.id, 'cours'); $('#understood').classList.add('ghost'); $('#understood').innerHTML = icon('check') + ' Cours terminé'; toast('Cours validé : +10 XP', 'success'); };
 }
 
-function ficheOpts(c) {
-  const s = subjectOf(c.id), num = s.chapitres.findIndex((x) => x.id === c.id) + 1;
-  return { matiere: s.nom, niveau: voieDe(s).nom, num, maths: s.id === 'maths' || s.id === 'mathst' };
-}
+const classeDe = (s) => voieDe(s).court;
+const boutonsFiche = (extra = '') => `<div class="row-btns noprint fi-btns"><button class="btn" id="pr">${icon('file')} Imprimer ou enregistrer en PDF</button>${extra}</div>`;
 function rFiche(c, el) {
-  const F = c.fiche;
-  if (RICHE[c.id]) {
-    el.innerHTML = `<div class="row-btns noprint" style="margin-bottom:10px"><button class="btn" id="frC" aria-pressed="false">Cacher pour me tester</button><button class="btn ghost" id="pr">${icon('file')} Imprimer comme affichée</button><span class="small muted" id="frN" aria-live="polite"></span></div>
-    ${ficheR(c, RICHE[c.id].fiche)}<section class="noprint" style="margin-top:18px"><h2>${icon('layers')} Flashcards : révision espacée</h2><div id="fc"></div></section>`;
-    markDone(c.id, 'fiche'); ficheRInit(el); $('#pr').onclick = () => { try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } };
-    return flashcards($('#fc'), c.defs, c.id);
-  }
-  el.innerHTML = `<div class="row-btns noprint" style="margin-bottom:10px"><button class="btn" id="pr">${icon('file')} Imprimer (A4, 2 pages max.)</button><button class="btn ghost" id="cp">Copier le texte</button></div>
-  ${ficheHtml(c, ficheOpts(c))}
-  <section class="noprint" style="margin-top:18px"><h2>${icon('layers')} Flashcards : révision espacée</h2><div id="fc"></div></section>`;
-  markDone(c.id, 'fiche');
-  $('#pr').onclick = () => { try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } };
-  $('#cp').onclick = async () => { try { await navigator.clipboard.writeText([c.title, '', 'En une phrase : ' + F.retenir, '', 'Idées clés :', ...F.essentiel.map((x) => '- ' + strip(x)), '', 'Vocabulaire :', ...c.defs.map(([t, d]) => `${t} : ${strip(d)}`), '', 'Pièges :', ...F.pieges.map((x) => '- ' + x)].join('\n')); toast('Fiche copiée.', 'success'); } catch (e) { toast('Copie impossible : sélectionne le texte à la main.', 'error'); } };
+  const s = subjectOf(c.id), F = c.fiche, R = RICHE[c.id], fc = `<section class="noprint" style="margin-top:34px"><h2>Flashcards : révision espacée</h2><div id="fc"></div></section>`;
+  const autres = `${filDe(c) ? `<a class="btn ghost" href="#fiche-${c.id}--schema">Le schéma</a>` : ''}<a class="btn ghost" href="#fiche-${c.id}--mots">Tous les mots</a>`;
+  if (R) {
+    const n = s.chapitres.findIndex((x) => x.id === c.id) + 1;
+    el.innerHTML = `${boutonsFiche(`<button class="btn ghost" id="frC" aria-pressed="false">Cacher pour me tester</button>${autres}<span class="small muted" id="frN" aria-live="polite"></span>`)}
+    ${feuille({ mat: s.id, code: codeDe(s, `C${String(n).padStart(2, '0')}`), ou: [classeDe(s), abrege(s.id), `${themeDe(c, s)}, chap. ${n}`], titre: c.title, extra: 'fr2', corps: ficheR(R.fiche) })}${fc}`;
+    ficheRInit(el);
+  } else el.innerHTML = `${boutonsFiche(`${autres}<button class="btn ghost" id="cp">Copier le texte</button>`)}${ficheHtml(c, s, classeDe(s))}${fc}`;
+  markDone(c.id, 'fiche'); $('#pr').onclick = imprimer;
+  if ($('#cp')) $('#cp').onclick = async () => { try { await navigator.clipboard.writeText([c.title, '', 'En une phrase : ' + F.retenir, '', 'Idées clés :', ...F.essentiel.map((x) => '- ' + strip(x)), '', 'Vocabulaire :', ...c.defs.map(([t, d]) => `${t} : ${strip(d)}`), '', 'Pièges :', ...F.pieges.map((x) => '- ' + x)].join('\n')); toast('Fiche copiée.', 'success'); } catch (e) { toast('Copie impossible : sélectionne le texte à la main.', 'error'); } };
   flashcards($('#fc'), c.defs, c.id);
 }
 // Flashcards en révision espacée (boîtes de Leitner) : lendemain, 3 jours, 1 semaine, 1 mois
@@ -1341,20 +1342,14 @@ const CHAINES = {
 };
 const CHAINES_MAT = { svt: ['inserm', 'kurz', 'arte', 'ted'], es: ['kurz', 'arte', 'ted', 'inserm'], es1: ['kurz', 'arte', 'ted', 'inserm'], pc: ['kurz', 'arte', 'ted'], maths: ['ted', 'arte'], _: ['ted', 'tedx', 'arte'] };
 function rVideos(c, el) {
-  const s = subjectOf(c.id), q = encodeURIComponent(`${strip(c.title)} ${voieDe(s).nom} ${s.nom}`);
-  el.innerHTML = `<div class="card"><h2>${icon('video')} Vidéos</h2>
-  <div class="lumni"><b>Commence par Lumni</b><p class="small">Lumni est l'offre éducative gratuite de l'audiovisuel public : des vidéos de cours faites par des professeurs, conformes aux programmes, sans publicité.</p>
-    <div class="row-btns">${(LUMNI[s.id] || LUMNI._).map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>
-  ${c.videos?.length ? `<div class="vids-prof"><b>${icon('star')} Les vidéos choisies par ton professeur</b><ul>${c.videos.map(([t, u, l, d]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>${l === 'en' ? ' <span class="pill small">en anglais</span>' : ''}${d ? `<br><span class="small muted">${esc(d)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
-  <p class="small muted">Pas trouvé sur Lumni ?</p>
-  <a class="btn ghost" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Chercher une vidéo sur ce chapitre ↗</a>
-  <h3>Des chaînes fiables pour aller plus loin</h3>
-  <div class="chaines">${(CHAINES_MAT[s.id] || CHAINES_MAT._).map((k) => { const [n, h, d, l] = CHAINES[k]; return `<div class="chaine"><b>${esc(n)}</b>${l === 'en' ? ' <span class="pill small">en anglais, sous-titres anglais</span>' : ''}<p class="small">${esc(d)}</p><div class="row-btns"><a class="btn small" href="https://www.youtube.com/${h}/search?query=${encodeURIComponent(strip(c.title))}" target="_blank" rel="noopener">Chercher ce chapitre ↗</a><a class="btn ghost small" href="https://www.youtube.com/${h}" target="_blank" rel="noopener">La chaîne ↗</a></div></div>`; }).join('')}</div>
-  ${(CHAINES_MAT[s.id] || CHAINES_MAT._).some((k) => CHAINES[k][3] === 'en') ? '<p class="small">Les vidéos en anglais avec sous-titres anglais : un excellent entraînement pour l\'épreuve d\'anglais, en plus de la matière !</p>' : ''}
-  <h3>Bien choisir une vidéo</h3><ul><li>Elle vient d'une source fiable (Lumni, un professeur, un organisme scientifique) et elle est récente : pour le Grand oral, depuis 2023.</li><li>Elle est faite pour ta classe et ta filière.</li><li>Elle utilise le même vocabulaire que ta fiche.</li><li>Elle dure moins de 15 minutes : regarde-la, puis fais le quiz pour vérifier.</li></ul>
-  ${(() => { const man = c.ressources.filter((r) => !r[1] && /^(Planète SVT|Barbazo)/.test(r[0])), web = c.ressources.filter((r) => r[1] && LIENS_UTILES.test(new URL(r[1]).hostname));
-    return `${man.length ? `<h3>Dans ton manuel</h3><ul>${man.map((r) => `<li>${esc(r[0])}</li>`).join('')}</ul>` : ''}
-    ${web.length ? `<h3>En ligne</h3><ul>${web.map((r) => `<li><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])} ↗</a></li>`).join('')}</ul>` : ''}`; })()}</div>`;
+  el.innerHTML = `<ul class="vids">${(c.videos || []).map(([t, u, l, d]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>${l === 'en' ? ' <span class="small muted">en anglais</span>' : ''}${d ? `<br><span class="small muted">${esc(d)}</span>` : ''}</li>`).join('')}</ul><p><a href="#methode--videos">D'autres chaînes et sites fiables</a></p>`;
+}
+// Méthode : où trouver de bonnes vidéos (Lumni d'abord), selon la classe
+function videosConseil() {
+  const L = SUBJECTS.filter((x) => deVoie(x, S.filiere)), lum = [...new Map([LUMNI._[1], ...L.flatMap((x) => LUMNI[x.id] || []), LUMNI_SPE].map((x) => [x[1], x])).values()], ch = [...new Set(L.flatMap((x) => CHAINES_MAT[x.id] || CHAINES_MAT._))];
+  const v = (u, sur, t, d = '') => `<a class="li-a" href="${u}" target="_blank" rel="noopener"><span><small>${sur}</small><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}</span><i aria-hidden="true">›</i></a>`;
+  return `<div class="li">${lum.map(([t, u]) => v(u, 'Lumni, gratuit et sans publicité', t)).join('')}${ch.map((k) => { const [n, h, d, l] = CHAINES[k]; return v(`https://www.youtube.com/${h}`, `Chaîne YouTube${l === 'en' ? ', en anglais' : ''}`, n, d); }).join('')}</div>
+  <p class="muted">Choisis une vidéo de moins de 15 minutes, faite pour ta classe. Regarde-la une fois sans rien noter, puis fais le quiz du chapitre pour vérifier.</p>`;
 }
 
 function rBac(c, el) {
@@ -1477,6 +1472,8 @@ function pageAutomatismes() {
   rGuide({ id: 'automatismes' }, $('#ph'));
 }
 // Fiches méthode : liste, puis une page imprimable par fiche
+// Fiches de connaissances rangées avec les méthodes : ce sont des repères, pas des méthodes
+const REPERE_FM = ['marges', 'valeur-volume', 'auteurs-gestion', 'auteurs-eco', 'unites', 'figures', 'registres', 'poesie', 'theatre', 'recit', 'mouvements', 'grammaire'];
 function pageFichesMethode(id) {
   if (GUIDES_FR[id]) { main().innerHTML = `<nav class="crumb"><a href="#fiches-methode">Les fiches méthode</a> › <a href="#fiches-methode--${id.slice(3)}">${esc((FM.find((x) => x.id === id.slice(3)) || {}).t || '')}</a> › Entraînement guidé</nav><div id="ph"></div>`; return rGuide({ id }, $('#ph')); }
   const f = FM.find((x) => x.id === id);
@@ -1485,17 +1482,21 @@ function pageFichesMethode(id) {
     return;
   }
   const i = FM.indexOf(f), nx = FM[(i + 1) % FM.length];
-  main().innerHTML = `<p class="small noprint"><a href="#fiches-methode">← Méthode</a></p><section class="page-head"><h1>${esc(f.t)}</h1><p class="lead">${esc(f.but)}</p>${f.voie ? `<span class="pill">${esc(f.voie)}</span>` : ''}</section>
-  <section class="card"><h2>${icon('target')} Les étapes</h2><ol class="go-steps">${f.etapes.map(([t, d], k) => `<li><b>${k + 1}. ${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></section>
-  ${f.table ? `<section class="card"><h2>${icon('book')} À garder sous les yeux</h2><div class="tbl"><table><thead><tr>${f.table.h.map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${f.table.l.map((r) => `<tr>${r.map((x, j) => (j ? `<td>${esc(x)}</td>` : `<td><b>${esc(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
-  <section class="card"><h2>${icon('pen')} Un exemple corrigé</h2><p>${esc(f.texte ? f.ex.replace('@TEXTE', f.texte) : f.ex)}</p>
-    <p class="small" style="margin:12px 0 4px"><b>Copie faible</b></p><p class="fm-ko">${esc(f.faible)}</p><p class="small" style="margin:12px 0 4px"><b>Copie solide</b></p><p class="gd-red">${esc(f.solide)}</p><p><b>Pourquoi ?</b> ${esc(f.pourquoi)}</p></section>
-  <section class="card"><h2>${icon('file')} Des débuts de phrase</h2><ul>${f.phrases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="es-rappel">${icon('warn')} <b>Le piège :</b> ${esc(f.piege)}</p></section>
-  <section class="card"><h2>${icon('check')} À toi</h2><p>${esc(f.essai.q)}</p><label class="field noprint"><span class="small muted">Écris d'abord ta réponse</span><textarea rows="3" id="fmT"></textarea></label><button class="btn noprint" id="fmB">Comparer avec une réponse possible</button><div id="fmR" aria-live="polite"></div></section>
-  ${GUIDES_FR['fr-' + f.id] ? `<a class="card cta lav noprint" href="#fiches-methode--fr-${f.id}">${icon('pen')}<div><b>S'entraîner pas à pas : ${esc(GUIDES_FR['fr-' + f.id].map((g) => g.source.split(',')[0]).join(', '))}</b><span>${GUIDES_FR['fr-' + f.id][0].duree} min, indices et rédaction modèle</span></div></a>` : ''}
-  <div class="row-btns noprint"><button class="btn ghost" id="fmP">${icon('file')} Imprimer</button><a class="btn ghost" href="#fiches-methode--${nx.id}">Fiche suivante : ${esc(nx.t)}</a></div>`;
+  const pre = f.g === 'francais', rep = REPERE_FM.includes(f.id), mat = { tout: 'methode', eco: 'economie', droit: 'droit', gestion: 'gestion', sciences: 'sciences', anglais: 'anglais', francais: 'francais' }[f.g];
+  const num = FM.filter((x) => x.g === f.g).indexOf(f) + 1;
+  main().innerHTML = `<nav class="crumb noprint"><a href="#fiches-methode">Méthode</a> › ${esc(f.t)}</nav>${boutonsFiche(GUIDES_FR['fr-' + f.id] ? `<a class="btn ghost" href="#fiches-methode--fr-${f.id}">M'entraîner pas à pas</a>` : '')}
+  ${feuille({ mat, code: `${pre ? '1RE' : 'LYCEE'}-${abrege(mat).normalize('NFD').replace(/[^A-Z]/g, '')}-${rep ? 'R' : 'M'}${String(num).padStart(2, '0')}`, ou: [pre ? '1re' : f.g === 'anglais' ? 'Tle' : '1re et Tle', abrege(mat), `${rep ? 'Repères' : 'Méthode'}${f.voie && !/^Les deux/.test(f.voie) ? ', ' + f.voie.split(' (')[0].toLowerCase() : ''}`], titre: f.t, corps:
+    `<section class="fi-b fi-r"><p>${esc(f.but)}</p></section>`
+    + bloc('Les étapes', etapes(f.etapes.map(([t, d]) => [esc(t), esc(d)])))
+    + (f.table ? bloc('À garder sous les yeux', tableau([f.table.h.map((x) => esc(x)), f.table.l.map((r) => r.map((x) => esc(x)))])) : '')
+    + bloc('Un exemple corrigé', `<p>${esc(f.texte ? f.ex.replace('@TEXTE', f.texte) : f.ex)}</p><div class="fi-x"><p class="ko"><b>Copie faible</b> ${esc(f.faible)}</p><p class="ok"><b>Copie solide</b> ${esc(f.solide)}</p></div><p><b>Pourquoi ?</b> ${esc(f.pourquoi)}</p>`)
+    + bloc('Des débuts de phrase', liste(f.phrases.map((x) => esc(x))))
+    + bloc('Le piège', `<p>${esc(f.piege)}</p>`, 'fi-p')
+    + bloc('À toi', `<p>${esc(f.essai.q)}</p><div class="fi-lignes"></div>`, 'fi-papier') })}
+  <section class="noprint" style="margin-top:34px"><h2>À toi</h2><p>${esc(f.essai.q)}</p><label class="field"><span class="small muted">Écris d'abord ta réponse</span><textarea rows="3" id="fmT"></textarea></label><button class="btn" id="fmB">Comparer avec une réponse possible</button><div id="fmR" aria-live="polite"></div></section>
+  <p class="noprint" style="margin-top:26px"><a href="#fiches-methode--${nx.id}">Fiche suivante : ${esc(nx.t)}</a></p>`;
   $('#fmB').onclick = () => { $('#fmR').innerHTML = `<p class="gd-red" style="margin-top:12px">${esc(f.essai.r)}</p>`; };
-  $('#fmP').onclick = () => { try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } };
+  $('#pr').onclick = imprimer;
 }
 // Ouvrir les yeux : une curiosité par semaine, un carnet d'actualité, des sources gratuites
 const curioIdx = () => { const d = new Date(), n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 11, 21)) / 6048e5), L = CURIOSITES.length; return ((n % L) + L) % L; };
@@ -1527,14 +1528,15 @@ function pageMethode(versFiches) {
   <section class="sec"><h2>1. Réviser en 3 étapes</h2>
   <div class="me-3">${[['Comprendre', 'Lis le cours une fois, calmement. Si un passage bloque, ouvre «\u00a0Autrement dit\u00a0» ou regarde le schéma.'], ['Mémoriser', 'Fais ta fiche avec tes mots, puis entraîne-toi avec les flashcards.'], ['Vérifier', 'Fais le quiz sans le cours. Ce que tu rates devient ta liste de notions à revoir.']].map(([t, d], i) => `<div class="card"><span class="num big">${i + 1}</span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>
   <p class="muted">Pour rester concentré, lance le minuteur ${icon('clock')} en haut de l'écran : il te suit sur toutes les pages.</p></section>
-  <section class="sec" id="meF"><h2>2. Répondre à l'examen</h2><p class="muted">Dans chaque fiche : une copie faible, une copie solide, et pourquoi.</p><div id="meL"></div></section>
-  <section class="sec"><h2>3. Pour aller plus loin</h2><div class="li">${ligne('#sans-panique', 'Le bac sans panique', 'Les idées reçues sur le bac, puis ton objectif.')}${ligne('#apres-bac', 'Après le bac', 'Parcoursup 2027 et les démarches depuis Madagascar.')}${ligne('#ia', 'Réviser avec l\'IA sans se faire avoir', 'Ce qui aide et ce qui piège.')}${ligne('#culture', 'Ouvrir les yeux', 'Une curiosité par semaine et ton carnet d\'actualité.')}</div></section>`;
+  <section class="sec" id="meV"><h2>2. Comprendre avec une vidéo</h2><p class="muted">Quand le cours ne passe pas, change d'explication.</p>${videosConseil()}</section>
+  <section class="sec" id="meF"><h2>3. Répondre à l'examen</h2><p class="muted">Dans chaque fiche : une copie faible, une copie solide, et pourquoi.</p><div id="meL"></div></section>
+  <section class="sec"><h2>4. Pour aller plus loin</h2><div class="li">${ligne('#sans-panique', 'Le bac sans panique', 'Les idées reçues sur le bac, puis ton objectif.')}${ligne('#apres-bac', 'Après le bac', 'Parcoursup 2027 et les démarches depuis Madagascar.')}${ligne('#ia', 'Réviser avec l\'IA sans se faire avoir', 'Ce qui aide et ce qui piège.')}${ligne('#culture', 'Ouvrir les yeux', 'Une curiosité par semaine et ton carnet d\'actualité.')}</div></section>`;
   const liste = () => {
     $('#meL').innerHTML = `${pastilles(gs.map((k) => [k, k === 'gestion' && S.filiere.startsWith('generale') ? 'Chiffres et documents' : FM_COURT[k]]), g, 'g')}<div class="li">${FM.filter((x) => x.g === g).map((x) => ligne(`#fiches-methode--${x.id}`, esc(x.t), esc(x.but), x.voie ? esc(x.voie) : '')).join('')}</div>`;
     $$('[data-g]').forEach((b) => b.onclick = () => { g = b.dataset.g; lsSet('fm-groupe', g); liste(); $(`[data-g="${g}"]`).focus({ preventScroll: true }); });
   };
   liste();
-  if (versFiches === true) requestAnimationFrame(() => requestAnimationFrame(() => $('#meF')?.scrollIntoView()));
+  if (versFiches === true || versFiches === 'videos') requestAnimationFrame(() => requestAnimationFrame(() => $(versFiches === true ? '#meF' : '#meV')?.scrollIntoView()));
 }
 let TIMERS = [];
 // Minuteur de concentration : bouton en haut de toutes les pages, durées au choix (25/5 conseillé),
@@ -1641,31 +1643,41 @@ function pageFavoris() {
 const POSTIT = ['#fff3a8', '#ffd6e0', '#cdeffd', '#d9f7c8', '#ffe1c2', '#e6dcff'];
 // Fiches : la classe de l'élève seulement, une matière à la fois
 const voiesFiches = () => filieresOuvertes();
+const FM_DE = [[/^(management|sgn|msgn|mercatique)/, 'gestion'], [/^economie/, 'eco'], [/^droit/, 'droit'], [/^(pc|svt|es|maths)/, 'sciences'], [/^francais/, 'francais'], [/^anglais/, 'anglais']];
 function pageFiches() {
   const V = voiesFiches(); let v = lsGet('fiches-voie', V[0]); if (!V.includes(v)) v = V[0];
-  main().innerHTML = `<section class="page-head"><h1>${icon('file')} Fiches</h1><p class="lead">Une fiche par chapitre, à lire ou à imprimer.</p></section><div id="fiL"></div>
-  <details class="card"><summary><b>Faire une bonne fiche soi-même</b></summary><ul>${[['Une page maximum', 'si ça ne tient pas sur une page, c\'est que tu recopies le cours.'], ['Avec tes mots', 'reformuler oblige à comprendre ; recopier, non.'], ['Des couleurs qui ont un sens', 'une pour les définitions, une pour les exemples, une pour les pièges.'], ['Trois questions au dos', 'pour te tester plus tard.']].map(([t, d]) => `<li><b>${t} :</b> ${d}</li>`).join('')}</ul></details>
-  <details class="card"><summary><b>Comprendre les symboles des fiches</b></summary>${legendeHtml()}</details>`;
-  const liste = () => {
-    const M = SUBJECTS.filter((s) => deVoie(s, v) && s.chapitres.some((c) => c.id && META[c.id])); let m = lsGet('fiches-matiere', ''); if (!M.some((s) => s.id === m)) m = M[0].id;
-    const s = M.find((x) => x.id === m);
-    $('#fiL').innerHTML = `${V.length > 1 ? `<div class="seg" style="margin-bottom:14px">${V.map((k) => `<button aria-selected="${k === v}" role="tab" data-v="${k}">${FILIERES[k].nom}</button>`).join('')}</div>` : ''}
-    ${pastilles(M.map((x) => [x.id, x.id === 'msgn' ? 'Gestion' : x.nom.replace(' (spécialité)', '')]), m, 'm')}
-    <div class="li">${s.chapitres.map((c, i) => (c.id && META[c.id] ? ligne(`#fiche-${c.id}`, `${esc(META[c.id].title)}${S.fav.has(c.id) ? ' <em>favori</em>' : ''}`, '', `Fiche ${i + 1}`) : '')).join('')}</div>`;
-    $$('[data-v]').forEach((b) => b.onclick = () => { v = b.dataset.v; lsSet('fiches-voie', v); liste(); });
-    $$('[data-m]', $('#fiL')).forEach((b) => b.onclick = () => { lsSet('fiches-matiere', b.dataset.m); liste(); });
+  main().innerHTML = `<section class="page-head mt-h"><div><h1>Fiches</h1><p class="lead">Le cours, les repères à connaître et les méthodes. Deux pages au plus, prêtes à imprimer.</p></div><div id="fiV"></div></section><div id="fiL"></div>
+  <details class="card"><summary><b>Faire une bonne fiche soi-même</b></summary><ul>${[['Une page maximum', 'si ça ne tient pas sur une page, c\'est que tu recopies le cours.'], ['Avec tes mots', 'reformuler oblige à comprendre ; recopier, non.'], ['Un titre précis', 'une fiche = une idée : un chapitre, un auteur, une formule, un processus.'], ['Trois questions au dos', 'pour te tester plus tard.']].map(([t, d]) => `<li><b>${t} :</b> ${d}</li>`).join('')}</ul></details>`;
+  const affiche = () => {
+    const M = [...SUBJECTS.filter((s) => deVoie(s, v) && s.chapitres.some((c) => c.id && META[c.id])), ...(v.endsWith('1') ? [{ id: 'francais', nom: 'Français', chapitres: [] }] : []), { id: 'anglais', nom: 'Anglais', chapitres: [] }, { id: 'methode', nom: 'Toutes matières', chapitres: [] }];
+    let m = lsGet('fiches-matiere', ''); if (!M.some((s) => s.id === m)) m = M[0].id;
+    const s = M.find((x) => x.id === m), g = m === 'methode' ? 'tout' : (FM_DE.find(([r]) => r.test(m)) || [])[1], F = FM.filter((x) => x.g === g), R = REP.filter((r) => r.s.includes(m));
+    const [b, d, l] = teinte(m), cours = s.chapitres.map((c, i, A) => (c.id && META[c.id] && A.findIndex((x) => x.id === c.id) === i ? `<div class="fl"><a class="li-a" href="#fiche-${c.id}"><span><small>Chapitre ${i + 1}</small><b>${esc(META[c.id].title)}</b></span><i aria-hidden="true">›</i></a><p><a href="#fiche-${c.id}--schema">Le schéma</a><a href="#fiche-${c.id}--mots">Les mots</a></p></div>` : '')).join('');
+    const rep = R.map((r) => ligne(`#repere-${r.id}--${m}`, esc(r.t), '', r.k)).join('') + F.filter((x) => REPERE_FM.includes(x.id)).map((x) => ligne(`#fiches-methode--${x.id}`, esc(x.t), '', 'À connaître')).join(''), met = F.filter((x) => !REPERE_FM.includes(x.id)).map((x) => ligne(`#fiches-methode--${x.id}`, esc(x.t), esc(x.but))).join('');
+    const partie = (t, d2, L) => (L ? `<section class="fi-s"><h2>${t}</h2><p class="muted">${d2}</p><div class="li">${L}</div></section>` : '');
+    $('#fiV').innerHTML = V.length > 1 ? `<div class="seg">${V.map((k) => `<button aria-selected="${k === v}" role="tab" data-v="${k}">${FILIERES[k].nom}</button>`).join('')}</div>` : '';
+    $('#fiL').innerHTML = `${pastilles(M.map((x) => [x.id, x.id === 'msgn' ? 'Gestion' : x.nom.replace(' (spécialité)', '')]), m, 'm')}<div style="--tb:${b};--td:${d};--tl:${l}">${partie('Repères', 'Formules, frises, comparaisons, processus : à connaître par cœur.', rep)}${partie('Fiches de cours', 'Une par chapitre, avec son schéma et ses mots.', cours)}${partie('Méthodes', 'Une copie faible, une copie solide, et pourquoi.', met)}</div>`;
+    $$('[data-v]').forEach((x) => x.onclick = () => { v = x.dataset.v; lsSet('fiches-voie', v); affiche(); });
+    $$('[data-m]', $('#fiL')).forEach((x) => x.onclick = () => { const k = x.dataset.m; lsSet('fiches-matiere', k); affiche(); $(`[data-m="${k}"]`)?.focus({ preventScroll: true }); });
   };
-  liste();
+  affiche();
 }
 
-function pageFicheIllustree(id) {
-  const c = CHAPTERS[id], s = c && subjectOf(id);
-  if (!c) return notFound();
-  const o = ficheOpts(c);
-  main().innerHTML = `<nav class="crumb noprint"><a href="#fiches">Fiches</a> › ${esc(s.nom)} › Fiche ${o.num}</nav>
-  <div class="row-btns noprint" style="margin-bottom:14px"><button class="btn" id="pr">${icon('file')} Imprimer (A4, 2 pages max.)</button><a class="btn ghost" href="#chapitre-${id}">Ouvrir le chapitre complet</a></div>
-  ${ficheHtml(c, o)}`;
-  $('#pr').onclick = () => window.print();
+function pageFicheIllustree(arg) {
+  const [id, quoi] = arg.split('--'), c = CHAPTERS[id], s = c && subjectOf(id); if (!c) return notFound();
+  if (!quoi && RICHE[id]) return go(`chapitre-${id}--fiche`);
+  const cl = classeDe(s), html = quoi === 'schema' ? ficheSchema(c, s, cl) : quoi === 'mots' ? ficheMots(c, s, cl) : ficheHtml(c, s, cl); if (!html) return notFound();
+  const lien = (q, t) => ((quoi || '') === q ? '' : `<a class="btn ghost" href="#fiche-${id}${q ? '--' + q : ''}">${t}</a>`);
+  main().innerHTML = `<nav class="crumb noprint"><a href="#fiches">Fiches</a> › ${esc(s.nom)}</nav>${boutonsFiche(`${lien('', 'La fiche de cours')}${filDe(c) ? lien('schema', 'Le schéma') : ''}${lien('mots', 'Tous les mots')}<a class="btn ghost" href="#chapitre-${id}">Le chapitre</a>`)}${html}`;
+  $('#pr').onclick = imprimer;
+}
+// Repères : formules, frises, comparaisons, processus (js/content/reperes.js)
+const repereCode = (r, s) => codeDe(s, 'R' + String(REP.filter((x) => x.s.includes(s.id)).indexOf(r) + 1).padStart(2, '0'));
+function pageRepere(arg) {
+  const [id, m] = arg.split('--'), r = REP.find((x) => x.id === id); if (!r) return notFound();
+  const ok = r.s.map((k) => SUBJECTS.find((x) => x.id === k)).filter((x) => !S.user || matiereOuverte(x)), s = ok.find((x) => x.id === m) || ok.find((x) => deVoie(x, S.filiere)) || ok[0]; if (!s) return pageVerrou();
+  main().innerHTML = `<nav class="crumb noprint"><a href="#fiches">Fiches</a> › ${esc(s.nom)}</nav>${boutonsFiche()}${feuille({ mat: s.id, code: repereCode(r, s), ou: [classeDe(s), abrege(s.id), r.th], titre: r.t, corps: corpsRepere(r) })}`;
+  $('#pr').onclick = imprimer;
 }
 
 // Générateur de fiches (retiré du menu, conservé pour les fiches déjà enregistrées)
@@ -1725,7 +1737,7 @@ function editor(fiche) {
     $$('.del', out).forEach((b) => b.onclick = () => { C[b.dataset.k].splice(+b.dataset.i, 1); draw(); });
     $$('.add', out).forEach((b) => b.onclick = () => { C[b.dataset.k].push(b.dataset.k === 'definitions' ? { terme: '', def: '' } : ''); draw(); const l = $$(`[data-k="${b.dataset.k}"]`, out); l[l.length - 1]?.focus(); });
     $('#ecopy', out).onclick = async () => { try { await navigator.clipboard.writeText(ficheToText({ ...C, titre: fiche.titre })); toast('Fiche copiée.', 'success'); } catch (e) { toast('Copie impossible ici.', 'error'); } };
-    $('#eprint', out).onclick = () => { try { window.print(); } catch (e) { toast('Impression indisponible ici.', 'error'); } };
+    $('#eprint', out).onclick = () => { try { imprimer(); } catch (e) { toast('Impression indisponible ici.', 'error'); } };
     $('#esave', out).onclick = async () => {
       if (!S.user) { $('#eerr', out).innerHTML = 'Pour enregistrer ta fiche, <a href="#connexion">connecte-toi</a> ou <a href="#inscription">crée un compte</a>. En attendant, tu peux la copier.'; return; }
       if (!fiche.titre.trim()) { $('#eerr', out).textContent = 'Donne un titre à ta fiche.'; return; }
@@ -1936,9 +1948,11 @@ function route() {
   if (h.startsWith('chapitre-')) { const [id, tab] = h.slice(9).split('--'); page = 'chapitre'; arg = [id, tab]; }
   else if (h.startsWith('matiere-')) { page = 'matiere'; arg = h.slice(8); }
   else if (h.startsWith('fiche-')) { page = 'fiche'; arg = h.slice(6); }
+  else if (h.startsWith('repere-')) { page = 'repere'; arg = h.slice(7); }
   else if (h.startsWith('suivi--')) { page = 'suivi-eleve'; arg = h.slice(7); }
   else if (h.startsWith('fiches-methode--')) { page = 'fiches-methode'; arg = h.slice(16); }
   else if (h === 'jour-j' || h.startsWith('jour-j--')) { page = 'jour-j'; arg = h.slice(8); }
+  else if (h === 'methode--videos') { page = 'methode'; arg = 'videos'; }
   else if (h === 'jeux' || h.startsWith('jeux--')) { page = 'jeux'; arg = h.slice(6); }
   else if (h === 'philo' || h.startsWith('philo--')) { page = 'philo'; arg = h.slice(7); }
   else if (h.startsWith('espagnol--')) { page = 'espagnol'; arg = h.slice(10); }
@@ -1949,14 +1963,14 @@ function route() {
   else if (h.startsWith('epreuve-')) { page = 'epreuve'; arg = h.slice(8); }
   else if (h === 'dossiers' || h.startsWith('dossiers-')) { page = 'dossiers'; arg = h.slice(9); }
   if (page !== 'chapitre' || (S.guided && arg[0] !== S.guided.id)) { if (page !== 'chapitre') S.guided = null; }
-  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' || page === 'espagnol' ? 'matieres' : page === 'sans-panique' || page === 'apres-bac' || page === 'culture' || page === 'fiches-methode' || page === 'ia' ? 'methode' : page === 'fiche' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
+  $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' || page === 'espagnol' ? 'matieres' : page === 'sans-panique' || page === 'apres-bac' || page === 'culture' || page === 'fiches-methode' || page === 'ia' ? 'methode' : page === 'fiche' || page === 'repere' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
   const OPEN = ['accueil', 'connexion', 'inscription', 'mdp-oublie', 'nouveau-mdp', 'qualite', 'sources'];
   if (RESERVE_ELEVES && !S.user && !OPEN.includes(page) && !ouvertATous(page, arg)) { pageReserve(); main().focus({ preventScroll: true }); return; }
   if (brevet() && !PAGES_BREVET.includes(page)) { pageBrevet(); main().focus({ preventScroll: true }); return; }
-  const tid = page === 'chapitre' || page === 'fiche' ? subjectOf(page === 'fiche' ? arg : arg[0])?.id : ['matiere', 'examen', 'epreuve', 'carte'].includes(page) ? arg : page === 'programme' ? arg.replace(/-\d+$/, '') : ['philo', 'espagnol', 'etlv'].includes(page) ? page : null;
+  const tid = page === 'chapitre' || page === 'fiche' ? subjectOf(page === 'fiche' ? arg.split('--')[0] : arg[0])?.id : ['matiere', 'examen', 'epreuve', 'carte'].includes(page) ? arg : page === 'programme' ? arg.replace(/-\d+$/, '') : ['philo', 'espagnol', 'etlv'].includes(page) ? page : page === 'repere' ? arg.split('--')[1] || REP.find((x) => x.id === arg)?.s[0] || null : null;
   const T = tid ? teinte(tid) : null, D = document.documentElement; D.toggleAttribute('data-teinte', !!T); if (T) { D.style.setProperty('--tb', T[0]); D.style.setProperty('--td', T[1]); D.style.setProperty('--tl', T[2]); }
   D.dataset.page = page;
-  const need = page === 'chapitre' ? [arg[0]] : page === 'fiche' ? [arg] : page === 'recherche' ? Object.keys(META)
+  const need = page === 'chapitre' ? [arg[0]] : page === 'fiche' ? [arg.split('--')[0]] : page === 'recherche' ? Object.keys(META)
     : page === 'examen' ? (SUBJECTS.find((x) => x.id === arg)?.chapitres || []).map((c) => c.id).filter(Boolean) : [];
   const missing = need.filter((id) => META[id] && !CHAPTERS[id]);
   if (missing.length) {
@@ -1966,13 +1980,14 @@ function route() {
       .catch(() => { if (location.hash !== at) return; main().innerHTML = `<div class="empty">${mascot(80, 'calme')}<p>Le chapitre n'a pas pu être chargé. Vérifie ta connexion.</p><button class="btn" id="retry">Réessayer</button></div>`; $('#retry').onclick = route; });
     return;
   }
-  const sujet = page === 'chapitre' ? subjectOf(arg[0]) : ['matiere', 'examen', 'epreuve', 'programme', 'carte'].includes(page) ? SUBJECTS.find((x) => x.id === arg) : null;
+  const sujet = page === 'chapitre' ? subjectOf(arg[0]) : page === 'fiche' ? subjectOf(arg.split('--')[0]) : ['matiere', 'examen', 'epreuve', 'programme', 'carte'].includes(page) ? SUBJECTS.find((x) => x.id === arg) : null;
   const ouv = filieresOuvertes(), tle = ouv.some((f) => !f.endsWith('1')), pre = ouv.some((f) => f.endsWith('1'));
   if (S.user && ((sujet && !matiereOuverte(sujet)) || (page === 'jour-j' && arg && FILIERES[arg] && !ouv.includes(arg)) || (page === 'philo' && !tle) || (page === 'automatismes' && !pre))) { pageVerrou(); main().focus({ preventScroll: true }); return; }
   if (['jour-j', 'consignes'].includes(page) && !jourJOuvert()) return go('accueil');
   if (page === 'chapitre') pageChapter(arg[0], arg[1]);
   else if (page === 'matiere') pageMatiere(arg);
   else if (page === 'fiche') pageFicheIllustree(arg);
+  else if (page === 'repere') pageRepere(arg);
   else if (page === 'programme') pageProgramme(arg);
   else if (page === 'carte') pageCarte(arg);
   else if (page === 'examen') pageExamen(arg);
@@ -1986,9 +2001,10 @@ function route() {
   else if (page === 'automatismes') pageAutomatismes();
   else if (page === 'etlv') pageEtlv(arg);
   else if (page === 'espagnol') pageEspagnol(arg);
-  else (ROUTES[page] || notFound)(page === 'fiches-methode' ? arg : undefined);
+  else (ROUTES[page] || notFound)(page === 'fiches-methode' || page === 'methode' ? arg || undefined : undefined);
   if (!h.includes('--') || !h.startsWith('chapitre-')) window.scrollTo(0, 0);
   else { const p = $('.tabs'); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView(); }
+  setTimeout(() => { const t = $('#main h1')?.textContent.trim(); document.title = `${t ? t + ' · ' : ''}Déclic`; }, 60);
   main().focus({ preventScroll: true });
 }
 

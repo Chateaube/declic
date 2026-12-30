@@ -1,5 +1,6 @@
 // Frise à parcourir : vraie échelle de temps, plusieurs lignes en parallèle, bulle au survol, au toucher ou au clavier.
 import { esc } from './util.js';
+import { bloc, liste } from './feuille.js';
 const K = { cause: 'Causes', crise: 'La crise', politique: 'Politique', reponse: 'Réponses' };
 export function friseHtml(F) {
   const PX = 61, W = (F.a - F.de) * PX + 40, X = (t) => 20 + (t - F.de) * PX, H = 196;
@@ -45,18 +46,18 @@ export const lexiqueHtml = (L, E) => `<section class="card lx"><h2>Les mots du c
   ${E ? `<section class="card lx"><h2>Des expressions utiles</h2><h3>Pour ta copie</h3>${exp(E.copie)}<h3>Pour l'oral, plus imagées</h3>${exp(E.oral)}</section>` : ''}`;
 const exp = (L) => `<ul class="lx-e">${L.map(([e, s, x]) => `<li><b>${esc(e)}</b> : ${esc(s)}.<br><i>${esc(x)}</i></li>`).join('')}</ul>`;
 // Leçon imprimée, avec une marge pour écrire
-export const leconPrint = (c, R, cote) => `<div class="lp lp-${cote}"><header class="lp-s"><h1>${esc(c.title)}</h1><p>Nom : ……………………………… &nbsp; Classe : ……………</p></header>
-  ${c.sections.map((s, i) => `<section class="lp-s"><h2>${i + 1}. ${esc(s.t)}</h2>${s.html}<p><i>Autrement dit : ${esc(s.autrement)}</i></p><p class="lp-x">Mon exemple : ………………………………………………………………………</p></section>`).join('')}
-  <section class="lp-s">${frisePrint(R.frise)}</section>
-  <section class="lp-s"><h2>Les mots</h2>${R.lexique.map((w) => `<p><b>${esc(w.m)}</b> : ${w.d}${w.o ? ` <i>${w.o}</i>` : ''}${w.c ? ` <br>À ne pas confondre : ${w.c}` : ''}</p>`).join('')}</section>
-  <section class="lp-s"><h2>Des expressions</h2>${[...R.expressions.copie, ...R.expressions.oral].map(([e, s]) => `<p><b>${esc(e)}</b> : ${esc(s)}.</p>`).join('')}<p class="lp-x">Une expression à moi : …………………………………………………………</p></section></div>`;
+export const leconPrint = (c, R, cote) => `
+  ${c.sections.map((s, i) => `<section class="fi-b"><h2>${i + 1}. ${esc(s.t)}</h2>${s.html}<p><i>Autrement dit : ${esc(s.autrement)}</i></p><p class="lp-x">Mon exemple : ………………………………………………………………………</p></section>`).join('')}
+  <section class="fi-b" data-opt="2">${frisePrint(R.frise)}</section>
+  <section class="fi-b" data-opt="1"><h2>Les mots</h2>${R.lexique.map((w) => `<p><b>${esc(w.m)}</b> : ${w.d}${w.o ? ` <i>${w.o}</i>` : ''}${w.c ? ` <br>À ne pas confondre : ${w.c}` : ''}</p>`).join('')}</section>
+  <section class="fi-b" data-opt="1"><h2>Des expressions</h2>${[...R.expressions.copie, ...R.expressions.oral].map(([e, s]) => `<p><b>${esc(e)}</b> : ${esc(s)}.</p>`).join('')}<p class="lp-x">Une expression à moi : …………………………………………………………</p></section>`;
 // Fiche d'une page, à trous
 const trou = (t) => esc(t).replace(/\[\[(.+?)\]\]/g, '<button class="tr" type="button" aria-label="Réponse cachée, touche pour voir"><span>$1</span></button>');
-export const ficheR = (c, F) => `<article class="fr2"><header><small>Fiche de révision</small><h2>${esc(c.title)}</h2><p>${trou(F.phrase)}</p></header>
-  <div class="fr2-g">${F.blocs.map(([t, L]) => `<section><h3>${esc(t)}</h3><ul>${L.map((x) => `<li>${trou(x)}</li>`).join('')}</ul></section>`).join('')}
-  <section><h3>Les dates</h3><table>${F.dates.map(([d, t]) => `<tr><th>${trou(d)}</th><td>${esc(t)}</td></tr>`).join('')}</table></section></div>
-  <div class="fr2-b"><p class="fr2-n"><b>${trou(F.chiffre[0])}</b><span>${esc(F.chiffre[1])}</span></p><p class="fr2-p"><b>Le piège.</b> ${esc(F.piege)}</p></div>
-  <section class="fr2-q"><h3>La question type bac</h3><p><b>${esc(F.question[0])}</b></p><p>${trou(F.question[1])}</p></section></article>`;
+export const ficheR = (F) => `<section class="fi-b fi-r"><p>${trou(F.phrase)}</p></section>
+  ${F.blocs.map(([t, L]) => bloc(esc(t), liste(L.map(trou)))).join('')}
+  ${bloc('Les dates', `<table><tbody>${F.dates.map(([d, t]) => `<tr><th scope="row">${trou(d)}</th><td>${esc(t)}</td></tr>`).join('')}</tbody></table>`)}
+  ${bloc('Le chiffre', `<p>${trou(F.chiffre[0])} ${esc(F.chiffre[1])}</p>`)}${bloc('Le piège', `<p>${esc(F.piege)}</p>`, 'fi-p')}
+  ${bloc('La question type bac', `<p><b>${esc(F.question[0])}</b></p><p>${trou(F.question[1])}</p>`, 'fr2-q')}`;
 export function ficheRInit(el) {
   const a = el.querySelector('.fr2'), T = [...a.querySelectorAll('.tr')], n = el.querySelector('#frN');
   const maj = () => { const v = T.filter((x) => x.classList.contains('vu')).length; T.forEach((x) => x.setAttribute('aria-label', !a.classList.contains('cache') || x.classList.contains('vu') ? x.textContent : 'Réponse cachée, touche pour voir')); if (n) n.textContent = a.classList.contains('cache') ? `${v} réponse${v > 1 ? 's' : ''} vue${v > 1 ? 's' : ''} sur ${T.length}` : ''; };

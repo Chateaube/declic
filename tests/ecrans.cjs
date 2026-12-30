@@ -77,6 +77,14 @@ let BASE = '';
     profil(b, 'Direction', { role: 'direction' }, false, async ({ p, va, ok, avis, photo }) => {
       for (const [h, t] of [['suivi', 'Suivi des élèves'], ['maitrise', 'aîtrise'], ['temps', 'Temps'], ['avis', 'Ce qui plaît'], ['matieres', 'Tes cahiers']]) ok(`#${h}`, (await va(h)).includes(t));
       await va('chapitre-ec1-intro--cours'); ok('question posée à la Direction', !await avis());
+      // Fiches : contraste des boutons choisis, impression en 2 pages au plus, nom de fichier propre à la fiche
+      ok('fiches', /Repères.*Fiches de cours.*Méthodes/.test(await va('fiches')));
+      ok('bouton choisi illisible', await p.locator('.jh-p [aria-pressed=true]').first().evaluate((x) => { const c = getComputedStyle(x); return c.backgroundColor !== c.color && !/^rgba\(255, 255, 255/.test(c.backgroundColor); }));
+      await p.evaluate(() => { window.print = () => { window.NOM = document.title; dispatchEvent(new Event('beforeprint')); }; });
+      for (const [h, n] of [['fiche-dr1-personne', 'DECLIC_1STMG-DROIT-C06_'], ['fiche-dr1-personne--schema', 'DECLIC_1STMG-DROIT-C06-S_'], ['repere-suites--maths1', 'DECLIC_1STMG-MATHS-R'], ['fiches-methode--grammaire', 'DECLIC_1RE-FRANCAIS-R']]) {
+        await va(h); await p.locator('#pr').click(); const [nom, k] = await p.evaluate(() => [window.NOM, document.querySelectorAll('#tirage .a4').length]); ok(`${h} : ${nom}, ${k} pages`, nom.startsWith(n) && k > 0 && k < 3); await p.evaluate(() => dispatchEvent(new Event('afterprint'))); await p.waitForTimeout(900);
+      }
+      await va('chapitre-dr1-personne--cours'); ok('onglet Vidéos vide', !await p.locator('.tabs a[href$=videos]').count()); ok('vidéos conseillées', /Lumni/.test(await va('methode--videos'))); await va('chapitre-ec1-intro--cours');
       // Vue élève : on voit la classe choisie, et rien ne part vers la base
       await p.evaluate(() => { window.APPELS.length = 0; }); await p.locator('#vueBtn').click(); await p.locator('#vue').waitFor(); await p.waitForTimeout(400);
       ok('vue élève : page gardée', (await p.locator('main').innerText()).length > 500 && await p.locator('.nav-suivi').isHidden());

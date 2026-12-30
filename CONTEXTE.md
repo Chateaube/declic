@@ -211,3 +211,10 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 ## Voir comme un élève (30/12/2026)
 - `js/vue-eleve.js` : bouton « Vue élève » en haut (Direction seulement) et dans les onglets du suivi (`#apercu`). Choix de la classe dans la barre du haut, « Quitter » pour revenir. Le vrai compte est mis de côté, un élève inventé (`id: 'apercu'`) et un stockage en mémoire le remplacent : rien n'est envoyé à la base. Toute nouvelle fonction ajoutée à `store.js` doit avoir son double sans envoi dans `fauxStore`.
 - Sans connexion, tout est centré (`.vis`, `.auth`). Avant d'inventer un nom de classe CSS, vérifier qu'il n'existe pas déjà dans `styles.css` (`.lg` et `.sw` ont déjà causé des chevauchements). `tests/ecrans.cjs` repère maintenant le texte écrasé.
+
+## Fiches et impression (30/12/2026, demandé par Sheena)
+- Un seul modèle : `feuille()` dans `js/feuille.js`. En haut à droite classe, matière en abrégé, thème et chapitre ; dessous le titre DE LA FICHE (pas forcément celui du chapitre) ; en bas « Déclic 2026 », le code, la page. Pas de légende, pas d'écriture manuscrite.
+- Genres : cours (`fiche-<id>`), schéma ou processus (`fiche-<id>--schema`), mots (`--mots`), repères (`repere-<id>--<matière>`, contenus dans `js/content/reperes.js`), méthodes (`fiches-methode--<id>`).
+- Impression : `imprimer()` met la fiche en vraies pages A4 (2 au plus ; `data-opt` = ce qui saute d'abord). Le PDF porte un nom unique : `DECLIC_1STMG-DROIT-C06_la-personne-juridique`. Vérifier avec `node tools/verif-fiches.mjs`. La leçon avec marge laisse de côté les mots et les expressions pour tenir en deux pages.
+- L'onglet Vidéos n'existe que si le chapitre a ses propres vidéos (`c.videos`). Lumni et les chaînes sont dans Méthode (`#methode--videos`).
+- Pas d'icône devant les titres h1 et h2.

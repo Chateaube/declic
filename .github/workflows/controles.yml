@@ -23,7 +23,7 @@ jobs:
         run: for f in $(git ls-files 'js/*.js' 'tools/*.mjs'); do node --check "$f" || exit 1; done
       - name: Calculs des cours refaits
         run: |
-          for f in tools/verif*.mjs; do node "$f" | tee /tmp/v; if grep -q '^FAUX' /tmp/v; then exit 1; fi; done
+          for f in $(ls tools/verif*.mjs | grep -v verif-fiches); do node "$f" | tee /tmp/v; if grep -q '^FAUX' /tmp/v; then exit 1; fi; done
       - name: Catalogue à jour (sinon lancer « node tools/catalogue.mjs »)
         run: node tools/catalogue.mjs && git diff --exit-code -- js/content/catalogue.js
   ecrans:
@@ -36,3 +36,5 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
       - run: node tests/ecrans.cjs
+      - name: Fiches, deux pages au plus et un nom chacune
+        run: node tools/verif-fiches.mjs

@@ -19,9 +19,10 @@ const C = {
   fr: ['#D8A6B8', '#6F2F49', '#F5DFE7', 'livre'],
   ang: ['#9DA6D0', '#333C72', '#E1E4F3', 'bus'],
 };
-const CLE = (id) => (/^(hg|hist)/.test(id) ? 'hist' : /^maths/.test(id) ? 'maths' : /^svt/.test(id) ? 'svt' : /^pc/.test(id) ? 'pc' : /^es\d?$/.test(id) ? 'es' : /^emc/.test(id) ? 'emc' : /^droit/.test(id) ? 'droit' : /^eco/.test(id) ? 'eco' : /^merca/.test(id) ? 'merca' : /^management|^msgn/.test(id) ? 'mgt' : /^sgn/.test(id) ? 'sgn' : /^esp/.test(id) ? 'esp' : /^philo/.test(id) ? 'philo' : /^fran/.test(id) ? 'fr' : 'ang');
+const CLE = (id) => (/^(hg|hist)/.test(id) ? 'hist' : /^maths/.test(id) ? 'maths' : /^svt/.test(id) ? 'svt' : /^pc/.test(id) ? 'pc' : /^es\d?$/.test(id) ? 'es' : /^emc/.test(id) ? 'emc' : /^droit/.test(id) ? 'droit' : /^eco/.test(id) ? 'eco' : /^merca/.test(id) ? 'merca' : /^management|^msgn/.test(id) ? 'mgt' : /^sgn/.test(id) ? 'sgn' : /^esp/.test(id) ? 'esp' : /^philo/.test(id) ? 'philo' : /^fran/.test(id) ? 'fr' : /^methode/.test(id) ? 'philo' : /^gestion/.test(id) ? 'sgn' : /^sciences/.test(id) ? 'pc' : 'ang');
 const de = (x) => C[x.t] || C[CLE(x.id)];
 export const teinte = (id) => (C[id] || C[CLE(id)]).slice(0, 3);
+export const image = (id) => (C[id] || C[CLE(id)])[3];
 const COURT = { 'Management, sciences de gestion et numérique': 'MSGN', 'Sciences de gestion et numérique': 'Sciences de gestion', 'Mathématiques (spécialité)': 'Maths, spécialité', Mathématiques: 'Maths', 'Histoire-géographie': 'Histoire-géo' };
 export const nomCourt = (t) => COURT[t] || t;
 // Une couverture. x = { id, nom, href, note } ; pour un jeu, t = la teinte et img = l'image

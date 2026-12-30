@@ -1,4 +1,5 @@
 // Espace professeur et direction : suivi des classes, page d'un élève, comptes.
+import { imprimer } from './feuille.js';
 import { esc } from './util.js';
 import { analyser, niveau, NIVEAUX } from './analyse-suivi.js';
 import { PHILO_TITRES } from './content/philo.js';
@@ -53,7 +54,7 @@ export async function pageSuivi(ctx) {
   $('#fm').onchange = (e) => { F.matiere = e.target.value; pageSuivi(C); };
   $('#fj').onchange = (e) => { F.jours = +e.target.value; pageSuivi(C); };
   $('#maj').onclick = async () => { if (await charger(C, true)) pageSuivi(C); };
-  $('#imp').onclick = () => window.print();
+  $('#imp').onclick = () => imprimer();
   if ($('#plus')) $('#plus').onclick = (e) => { $$('.sv-bl .plus').forEach((l) => l.classList.remove('plus')); e.target.remove(); };
 }
 
@@ -82,7 +83,7 @@ export async function pageEleve(ctx, id) {
   <details class="card"><summary><b>Ce qu'il a regardé (temps passé, 30 derniers jours)</b></summary>${blocTemps(tempsFiltre('', 30, id), false)}</details>
   <section class="card"><h2>Chapitre par chapitre</h2><div class="tbl"><table><thead><tr><th>Chapitre</th><th>Dernier résultat</th><th>Rubriques vues</th></tr></thead><tbody>${chaps.map((c) => `<tr><td>${esc(titre(c))}</td><td>${moyC(c) === null ? '—' : `<b>${moyC(c)} %</b>`}</td><td>${new Set(e.prog.filter((r) => r.chapter_id === c).map((r) => r.rubrique)).size}</td></tr>`).join('') || '<tr><td colspan="3">Rien encore.</td></tr>'}</tbody></table></div></section>
   <div class="row-btns noprint"><button class="btn ghost" id="imp">Imprimer pour un rendez-vous</button></div>`;
-  $('#imp').onclick = () => window.print();
+  $('#imp').onclick = () => imprimer();
   if ($('#plus')) $('#plus').onclick = (ev) => { $$('.sv-bl .plus').forEach((l) => l.classList.remove('plus')); ev.target.remove(); };
 }
 
@@ -104,7 +105,7 @@ export async function pageComptes(ctx) {
   $$('[name=r]').forEach((x) => x.onchange = () => { const p = role() === 'prof'; $('#cl').textContent = p ? 'Classes suivies, séparées par des virgules' : 'Classe'; $('#ff').hidden = p; });
   const montrer = (comptes) => {
     $('#res').innerHTML = `<section class="card"><h2>Identifiants à distribuer</h2><p class="warn small noprint">Imprime ou note-les maintenant : les mots de passe ne seront plus affichés ensuite.</p><div class="sv-t">${comptes.map((c) => (c.erreur ? `<div class="ko"><b>${esc(c.nom)}</b><br>Non créé : ${esc(c.erreur)}</div>` : `<div><b>${esc(c.nom)}</b><br>Site : ${esc(location.host + location.pathname)}<br>Identifiant : <code>${esc(c.identifiant)}</code><br>Mot de passe : <code>${esc(c.mdp)}</code></div>`)).join('')}</div><button class="btn noprint" id="imp">Imprimer les étiquettes</button></section>`;
-    $('#imp').onclick = () => window.print(); $('#res').scrollIntoView({ behavior: 'smooth' });
+    $('#imp').onclick = () => imprimer(); $('#res').scrollIntoView({ behavior: 'smooth' });
   };
   $('#cf').onsubmit = async (e) => {
     e.preventDefault(); const noms = $('#no').value.split('\n').map((x) => x.trim()).filter(Boolean), cl = $('#cla').value.trim(), err = $('#cerr');
@@ -170,7 +171,7 @@ export async function pageTemps(ctx) {
   $('#tc').onchange = (e) => { T.classe = e.target.value; pageTemps(C); };
   $('#tj').onchange = (e) => { T.jours = +e.target.value; pageTemps(C); };
   $('#maj').onclick = async () => { if (await charger(C, true)) pageTemps(C); };
-  $('#imp').onclick = () => window.print();
+  $('#imp').onclick = () => imprimer();
 }
 
 // ---------------------------------------------------------------------
@@ -198,7 +199,7 @@ export async function pageAvis(ctx) {
   <section class="card"><h2>${C.icon('file')} Erreurs signalées</h2>${r.signalements.length ? `<ol class="sv-bl">${r.signalements.slice(0, 50).map((s) => `<li><div class="sv-bt"><b><a href="#chapitre-${esc(s.chapter_id)}">${esc(titre(s.chapter_id))}</a></b><span>${new Date(s.created_at).toLocaleDateString('fr-FR')}</span></div><p>${esc(s.message)}</p></li>`).join('')}</ol>` : '<p class="muted">Aucune erreur signalée.</p>'}</section>
   <div class="row-btns noprint"><button class="btn ghost" id="maj">Actualiser</button><button class="btn ghost" id="imp">Imprimer</button></div>`;
   $('#maj').onclick = async () => { if (await charger(C, true)) pageAvis(C); };
-  $('#imp').onclick = () => window.print();
+  $('#imp').onclick = () => imprimer();
 }
 
 // ---------------------------------------------------------------------
@@ -231,7 +232,7 @@ export async function pageMaitrise(ctx) {
   $('#mm').onchange = (e) => { F.matiere = e.target.value; pageMaitrise(C); };
   $('#mj').onchange = (e) => { F.jours = +e.target.value; pageMaitrise(C); };
   $('#maj').onclick = async () => { if (await charger(C, true)) pageMaitrise(C); };
-  $('#imp').onclick = () => window.print();
+  $('#imp').onclick = () => imprimer();
   if ($('#plus')) $('#plus').onclick = (e) => { $$('.sv-bl .plus').forEach((l) => l.classList.remove('plus')); e.target.remove(); };
 }
 

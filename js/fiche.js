@@ -1,25 +1,10 @@
 // =====================================================================
-// Fiche de révision : une seule fiche par chapitre, identique à l'écran et
-// à l'impression (A4, 2 pages maximum). Écriture manuscrite et surligneurs,
-// avec des dessins qui résument le chapitre :
-//   - la carte mentale dessinée (c.mind),
-//   - le schéma à savoir refaire (premier interactif « legende », corrigé),
-//   - le fil du chapitre en flèches (c.schema de type flow).
-// Exemples et images pour retenir : « En clair » des parties (autrement) et « Et chez nous ? ».
-// Code couleur identique pour toutes les matières, légende en bas de fiche :
-//   bleu = mots à savoir · vert = idées clés, règles · orange = exemples, chiffres
-//   rouge = pièges · violet = à retenir
+// Fiche de cours d'un chapitre : la même à l'écran et sur papier (gabarit : feuille.js).
+// Dessins : la carte mentale (c.mind), le schéma à refaire (interactif « legende »), le fil (c.schema).
+// data-opt : ce qui saute en premier si la fiche dépasse deux pages (1, puis 2, puis 3).
 // =====================================================================
 import { esc, strip } from './util.js';
-
-export const CODE = [
-  ['voc', 'Mots à savoir'],
-  ['idee', 'Idées clés, règles, schémas'],
-  ['ex', 'Exemples, chiffres, dates'],
-  ['piege', 'Pièges'],
-  ['ret', 'À retenir'],
-];
-export const legendeHtml = () => `<div class="fc-code" aria-label="Code couleur des fiches"><span class="fc-code-t">Code couleur (toutes les matières) :</span>${CODE.map(([k, t]) => `<span class="fc-k lg-${k}">${t}</span>`).join('')}</div>`;
+import { feuille, bloc, etapes, mots, liste, codeDe, themeDe, abrege } from './feuille.js';
 
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Surligne les mots à savoir (bleu) et, hors maths, les nombres avec leur unité (orange).
@@ -88,32 +73,44 @@ function schemaLegende(o) {
     ${E.map(edge).join('')}${N.map(node).join('')}</svg>`;
 }
 
-export function ficheHtml(c, { matiere, niveau, num, source, maths }) {
-  const F = c.fiche || {}, X = c.revExtra || {}, ess = F.essentiel || [];
+const couper = (t) => t.length > 1 ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+const infos = (c, s, classe) => { const n = s.chapitres.findIndex((x) => x.id === c.id) + 1, th = themeDe(c, s); return { mat: s.id, n, ou: [classe, abrege(s.id), `${th ? th + ', ' : ''}chap. ${n}`] }; };
+export const filDe = (c) => (c.schema?.kind === 'flow' && c.schema.steps?.length ? c.schema.steps : null);
+const legende = (c) => (c.interactifs || []).find((i) => i.kind === 'legende' && i.nodes);
+
+export function ficheHtml(c, s, classe) {
+  const F = c.fiche || {}, X = c.revExtra || {}, ess = F.essentiel || [], maths = /^maths/.test(s.id), I = infos(c, s, classe);
   const essTxt = strip(ess.join(' ')).toLowerCase();
   const terms = c.defs.map((d) => d[0].split(/\s*[/(]/)[0].trim()).filter(Boolean).sort((a, b) => b.length - a.length);
-  // Mots à savoir : ceux qui reviennent dans l'essentiel d'abord, 8 au plus
-  const mots = [...c.defs].sort((a, b) => (essTxt.includes(b[0].split(/\s*[/(]/)[0].toLowerCase()) ? 1 : 0) - (essTxt.includes(a[0].split(/\s*[/(]/)[0].toLowerCase()) ? 1 : 0)).slice(0, 8);
-  const flow = c.schema?.kind === 'flow' && c.schema.steps?.length ? c.schema.steps : null;
-  const leg = (c.interactifs || []).find((i) => i.kind === 'legende' && i.nodes);
-  // Images pour retenir : les « En clair » de quelques parties, réparties dans le chapitre
-  const au = c.sections.map((s) => [s.t, s.autrement]).filter((x) => x[1]);
-  const pick = au.length <= 4 ? au : [0, 1, 2, 3].map((k) => au[Math.round(k * (au.length - 1) / 3)]);
-  const ex = c.chezNous ? firstSentences(c.chezNous, 340) : '';
-  const mnemo = Object.values(X.sections || {}).map((e) => e.mnemo).filter(Boolean).slice(0, 5);
-  const kh = (c.kholle || []).slice(0, 2);
-  return `<article class="fc${ess.length + c.defs.length / 3 + (leg ? 4 : 0) > 14 ? ' fc-long' : ''}">
-  <header class="fc-head"><p class="fc-mat"><span>${esc(matiere)}</span></p><h1>${esc(c.title)}</h1><p class="fc-niv">${esc(niveau)} · fiche ${num}</p></header>
-  <section class="fc-b fc-dessin"><h2><span>Le chapitre en un dessin</span></h2>${carteMentale(c)}</section>
-  ${F.retenir ? `<section class="fc-ret"><p class="fc-ret-t">À retenir !</p><p>${esc(F.retenir)}</p></section>` : ''}
-  ${leg ? `<section class="fc-b fc-dessin"><h2><span>Le schéma à savoir refaire${leg.titreSchema ? ` : ${esc(leg.titreSchema)}` : ''}</span></h2>${schemaLegende(leg)}</section>` : ''}
-  ${flow ? `<section class="fc-b"><h2><span>Le fil du chapitre</span></h2><div class="fc-flow">${flow.map((st, k) => `${k ? '<span class="fc-fl" aria-hidden="true">➜</span>' : ''}<div class="fc-step" style="--t:${[-1.5, 1, -0.5, 1.5, -1, 0.8, -1.2][k % 7]}deg"><b>${esc(st.t)}</b>${st.sub ? `<small>${esc(st.sub)}</small>` : ''}</div>`).join('')}</div></section>` : ''}
-  <section class="fc-b fc-idee"><h2><span>L'essentiel</span></h2><ul>${ess.map((e) => `<li>${code(e, terms, !maths)}</li>`).join('')}</ul></section>
-  ${pick.length || ex ? `<section class="fc-b fc-ex"><h2><span>Pour que ça rentre dans la tête</span></h2><div class="fc-bulles">${pick.map(([t, a]) => `<div class="fc-bulle"><b>${esc(t)}</b><p>${esc(a)}</p></div>`).join('')}${ex ? `<div class="fc-bulle chez"><b>Exemple à citer : et chez nous ?</b><p>${code(esc(ex), [], !maths)}</p></div>` : ''}</div></section>` : ''}
-  <section class="fc-b fc-voc"><h2><span>Les mots à savoir</span></h2><ul>${mots.map(([t, d]) => `<li><mark class="fc-mv">${esc(t)}</mark> : ${esc(strip(d))}</li>`).join('')}</ul>${c.defs.length > mots.length ? `<p class="fc-plus">+ ${c.defs.length - mots.length} ${c.defs.length - mots.length > 1 ? 'autres mots' : 'autre mot'} dans les flashcards et le cours.</p>` : ''}</section>
-  ${F.pieges?.length ? `<section class="fc-b fc-piege"><h2><span>Attention !</span></h2><ul>${F.pieges.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
-  ${mnemo.length ? `<section class="fc-b fc-mn"><h2><span>Pour s'en souvenir</span></h2><ul>${mnemo.map((m) => `<li>${m}</li>`).join('')}</ul></section>` : ''}
-  ${kh.length ? `<section class="fc-b fc-test"><h2><span>Je sais l'expliquer ?</span></h2><ul>${kh.map((q) => `<li>${esc(q)}</li>`).join('')}</ul></section>` : ''}
-  <footer class="fc-foot">${legendeHtml()}${source ? `<p class="fc-src">${esc(source)}</p>` : ''}</footer>
-</article>`;
+  // Mots à savoir : ceux qui reviennent dans l'essentiel d'abord, 8 au plus (tous les mots ont leur propre fiche)
+  const cle = (d) => (essTxt.includes(d[0].split(/\s*[/(]/)[0].toLowerCase()) ? 1 : 0);
+  const M = [...c.defs].sort((a, b) => cle(b) - cle(a)).slice(0, 8), flow = filDe(c), leg = legende(c);
+  const au = c.sections.map((x) => [x.t, x.autrement]).filter((x) => x[1]), pick = au.length <= 4 ? au : [0, 1, 2, 3].map((k) => au[Math.round(k * (au.length - 1) / 3)]);
+  const ex = c.chezNous ? firstSentences(c.chezNous, 340) : '', mnemo = Object.values(X.sections || {}).map((e) => e.mnemo).filter(Boolean).slice(0, 5), kh = (c.kholle || []).slice(0, 2);
+  return feuille({ mat: I.mat, ou: I.ou, code: codeDe(s, 'C' + String(I.n).padStart(2, '0')), titre: c.title, corps:
+    (F.retenir ? `<section class="fi-b fi-r"><p>${esc(F.retenir)}</p></section>` : '')
+    + bloc('L\'essentiel', liste(ess.map((e) => code(e, terms, !maths))))
+    + bloc('En un dessin', carteMentale(c), 'fi-d', 2)
+    + (leg ? bloc(`À savoir refaire${leg.titreSchema ? ` : ${esc(leg.titreSchema)}` : ''}`, schemaLegende(leg), 'fi-d') : '')
+    + (flow ? bloc('Le fil', `<ol class="fi-fil">${flow.map((x) => `<li><b>${esc(x.t)}</b>${x.sub ? `<span>${esc(x.sub)}</span>` : ''}</li>`).join('')}</ol>`, '', 3) : '')
+    + bloc('Les mots à savoir', mots(M.map(([t, d]) => [esc(t), esc(strip(d))])))
+    + (F.pieges?.length ? bloc('Les pièges', liste(F.pieges.map((x) => esc(x))), 'fi-p') : '')
+    + (pick.length ? bloc('Autrement dit', `<div class="fi-g">${pick.map(([t, a]) => `<div><b>${esc(t)}</b><p>${esc(a)}</p></div>`).join('')}</div>`, '', 1) : '')
+    + (ex ? bloc('Un exemple à citer', `<p>${code(esc(ex), [], !maths)}</p>`, '', 2) : '')
+    + (mnemo.length ? bloc('Pour s\'en souvenir', liste(mnemo)) : '')
+    + (kh.length ? bloc('Je sais l\'expliquer ?', liste(kh.map((q) => esc(q))), '', 1) : '') });
 }
+// Fiche « schéma » : le mécanisme ou le processus du chapitre, avec son propre titre
+export function ficheSchema(c, s, classe) {
+  const flow = filDe(c), leg = legende(c), I = infos(c, s, classe); if (!flow && !leg) return '';
+  return feuille({ mat: I.mat, ou: I.ou, code: codeDe(s, `C${String(I.n).padStart(2, '0')}-S`), titre: flow ? c.schema.titre || c.title : leg.titreSchema || c.title, corps:
+    (flow ? bloc('Étape par étape', etapes(flow.map((x) => [`${esc(x.t)}${x.sub ? ` <small>${esc(x.sub)}</small>` : ''}`, esc(strip(x.d || ''))]))) : '')
+    + (leg ? bloc(esc(leg.titreSchema || 'Le schéma à savoir refaire'), schemaLegende(leg), 'fi-d') : '')
+    + (flow ? bloc('À toi : refais-le de mémoire', `<ol class="fi-vide">${flow.map(() => '<li></li>').join('')}</ol>`, 'fi-seul', 1) : '') });
+}
+// Fiche « mots » : tout le vocabulaire du chapitre
+export function ficheMots(c, s, classe) {
+  const I = infos(c, s, classe);
+  return feuille({ mat: I.mat, ou: I.ou, code: codeDe(s, `C${String(I.n).padStart(2, '0')}-V`), titre: `Les mots de « ${couper(c.title)} »`, corps: bloc('', tableau2(c.defs)) + bloc('Pour les apprendre', liste(['Cache la colonne de droite et réponds à voix haute.', 'Écris une phrase à toi avec les trois mots les plus durs.', 'Recommence demain, puis dans une semaine.']), '', 1) });
+}
+const tableau2 = (D) => `<table><tbody>${[...D].sort((a, b) => a[0].localeCompare(b[0], 'fr')).map(([t, d]) => `<tr><th scope="row">${esc(t)}</th><td>${esc(strip(d))}</td></tr>`).join('')}</tbody></table>`;
