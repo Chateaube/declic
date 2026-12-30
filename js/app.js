@@ -120,16 +120,8 @@ let nudged = false;
 function nudge() { if (nudged) return; nudged = true; toast('Connecte-toi pour garder ta progression.', 'info'); }
 
 function applyLook() {
-  const mode = S.profile?.mode || lsGet('mode', 'colore');
-  document.documentElement.dataset.mode = mode;
   document.documentElement.dataset.accent = S.profile?.couleur || lsGet('couleur', 'lavande');
-  $('#modeBtn').setAttribute('aria-pressed', mode === 'sobre');
   $('#modeBtn .lbl').textContent = 'Apparence';
-}
-async function setMode(mode) {
-  lsSet('mode', mode);
-  if (S.user && S.profile) { S.profile.mode = mode; try { await S.store.updateProfile({ mode }); } catch (e) { toast(e.message, 'error'); } }
-  applyLook();
 }
 
 function xpOf() {
@@ -1797,13 +1789,12 @@ function pageEspace() {
     ${S.fiches.length ? `<section class="card"><h2>${icon('file')} Mes fiches</h2>${S.fiches.length ? `<ul class="flist">${S.fiches.map((f) => `<li><span><b>${esc(f.titre)}</b><span class="muted small">${esc(SUBJECTS.find((s) => s.id === f.matiere)?.nom || f.matiere || 'Sans matière')} · ${dateFr(f.updated_at)}</span></span><span class="row-btns"><button class="btn ghost sm" data-open="${esc(f.id)}">Ouvrir</button><button class="btn ghost sm danger" data-del="${esc(f.id)}">Supprimer</button></span></li>`).join('')}</ul>` : ''}</section>` : ''}
     <section class="card"><h2>${icon('trophy')} Niveau ${lv.n} · ${lv.name}</h2><div class="badges">${badges().map((b) => `<span class="badge ${b[2] ? 'on' : ''}" title="${esc(b[1])}">${icon(b[3])}<small>${b[0]}</small></span>`).join('')}</div></section>
   </div>
-  <details class="card es-reg"><summary><b>Réglages</b><span class="muted small">Voix, couleur, affichage</span></summary>
+  <details class="card es-reg"><summary><b>Réglages</b><span class="muted small">Voix, classe, couleur</span></summary>
     ${voicePanel()}
-    <section class="card"><h2>${icon('palette')} Couleur et affichage</h2>
+    <section class="card"><h2>${icon('palette')} Classe et couleur</h2>
       <form id="pf" novalidate>
         ${brevet() || filieresOuvertes().length < 2 ? '' : `<fieldset class="field"><legend>Classe affichée</legend><div class="radios">${Object.entries(FILIERES).filter(([k]) => filieresOuvertes().includes(k)).map(([k, f]) => `<label><input type="radio" name="pfil" value="${k}" ${(P.filiere || S.filiere) === k ? 'checked' : ''}> ${f.nom}</label>`).join('')}</div></fieldset>`}
         <fieldset class="field"><legend>Couleur préférée</legend><div class="swatches">${['lavande', 'corail', 'menthe', 'bleu', 'peche'].map((c) => `<label class="sw" style="--c:var(--${c})"><input type="radio" name="pcol" value="${c}" ${(P.couleur || 'lavande') === c ? 'checked' : ''}><span>${c === 'peche' ? 'Pêche' : c.charAt(0).toUpperCase() + c.slice(1)}</span></label>`).join('')}</div></fieldset>
-        <fieldset class="field"><legend>Affichage</legend><div class="radios"><label><input type="radio" name="pmode" value="colore" ${(P.mode || 'colore') === 'colore' ? 'checked' : ''}> Coloré</label><label><input type="radio" name="pmode" value="sobre" ${P.mode === 'sobre' ? 'checked' : ''}> Sobre</label></div></fieldset>
         <p class="err" id="perr" role="alert"></p><button class="btn">Enregistrer</button></form></section>
   </details>
     <section class="card"><h2>${icon('lock')} Mon compte</h2>
@@ -1814,8 +1805,8 @@ function pageEspace() {
   poserMaitrise();
   $('#pf').onsubmit = async (e) => {
     e.preventDefault();
-    const patch = { filiere: $('[name=pfil]:checked')?.value || S.filiere, couleur: $('[name=pcol]:checked').value, mode: $('[name=pmode]:checked').value };
-    try { S.profile = await S.store.updateProfile(patch); S.filiere = patch.filiere; lsSet('mode', patch.mode); lsSet('couleur', patch.couleur); applyLook(); renderAccount(); toast('Profil enregistré.', 'success'); pageEspace(); }
+    const patch = { filiere: $('[name=pfil]:checked')?.value || S.filiere, couleur: $('[name=pcol]:checked').value };
+    try { S.profile = await S.store.updateProfile(patch); S.filiere = patch.filiere; lsSet('couleur', patch.couleur); applyLook(); renderAccount(); toast('Profil enregistré.', 'success'); pageEspace(); }
     catch (er) { $('#perr').textContent = er.message; }
   };
   const pwf = $('#pwf'); if (pwf) pwf.onsubmit = async (e) => {
@@ -2030,13 +2021,12 @@ async function boot() {
   $('#vueBtn').onclick = () => voirEleve(classeIci(), /^#?$|^#(accueil|suivi|maitrise|temps|avis|acces|comptes)/.test(location.hash) ? 'accueil' : '');
   $('#modeBtn').onclick = (e) => {
     e.stopPropagation(); const old = $('.look-pop'); if (old) { old.remove(); return; }
-    const T = [['auto', 'tel', 'Comme le téléphone'], ['light', 'soleil', 'Clair'], ['dark', 'lune', 'Sombre'], ['crepuscule', 'aube', 'Crépuscule']], M = [['colore', 'palette', 'Coloré'], ['sobre', 'carre', 'Sobre']];
-    const t = lsGet('theme', 'auto'), m = document.documentElement.dataset.mode || 'colore';
-    document.body.insertAdjacentHTML('beforeend', `<div class="look-pop" role="dialog" aria-label="Apparence"><h3>Apparence</h3><div class="look-grid">${T.map(([k, i, l]) => `<button data-t="${k}" class="${k === t ? 'on' : ''}">${icon(i)} ${l}</button>`).join('')}</div><h3>Style</h3><div class="look-grid">${M.map(([k, i, l]) => `<button data-m="${k}" class="${k === m ? 'on' : ''}">${icon(i)} ${l}</button>`).join('')}</div><p class="small muted" style="margin:0">Le mode Crépuscule, aux couleurs chaudes et douces, repose les yeux le soir.</p></div>`);
+    const T = [['auto', 'tel', 'Comme le téléphone'], ['light', 'soleil', 'Clair'], ['dark', 'lune', 'Sombre'], ['crepuscule', 'aube', 'Crépuscule']];
+    const t = lsGet('theme', 'auto');
+    document.body.insertAdjacentHTML('beforeend', `<div class="look-pop" role="dialog" aria-label="Apparence"><h3>Apparence</h3><div class="look-grid">${T.map(([k, i, l]) => `<button data-t="${k}" class="${k === t ? 'on' : ''}">${icon(i)} ${l}</button>`).join('')}</div><p class="small muted" style="margin:0">Le mode Crépuscule, aux couleurs chaudes et douces, repose les yeux le soir.</p></div>`);
     const pop = $('.look-pop');
     pop.onclick = (ev) => ev.stopPropagation();
     $$('[data-t]', pop).forEach((b) => b.onclick = () => { lsSet('theme', b.dataset.t); applyTheme(); $$('[data-t]', pop).forEach((x) => x.classList.toggle('on', x === b)); });
-    $$('[data-m]', pop).forEach((b) => b.onclick = () => { setMode(b.dataset.m); $$('[data-m]', pop).forEach((x) => x.classList.toggle('on', x === b)); });
     setTimeout(() => document.addEventListener('click', function close() { pop.remove(); document.removeEventListener('click', close); }), 0);
   };
   $('#topSearch').onsubmit = (e) => { e.preventDefault(); S.query = $('#topQ').value.trim(); go('recherche'); };
@@ -2045,6 +2035,6 @@ async function boot() {
   route();
   $('#boot')?.remove();
 }
-function applyLookEarly() { document.documentElement.dataset.mode = lsGet('mode', 'colore'); document.documentElement.dataset.accent = lsGet('couleur', 'lavande'); applyTheme(); }
+function applyLookEarly() { document.documentElement.dataset.accent = lsGet('couleur', 'lavande'); applyTheme(); }
 function applyTheme() { const t = lsGet('theme', 'auto'), r = document.documentElement; if (t === 'auto') delete r.dataset.theme; else r.dataset.theme = t; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'crepuscule' ? '#1d1611' : t === 'dark' ? '#16121f' : t === 'light' ? '#faf8fc' : ''; }
 boot().catch((e) => { console.error(e); const m = $('#main'); if (m) m.innerHTML = '<div class="empty"><h2>DÉCLIC n\'a pas pu démarrer</h2><p>Recharge la page. Si le problème continue, préviens ton enseignant.</p></div>'; });

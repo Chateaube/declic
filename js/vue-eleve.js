@@ -29,7 +29,7 @@ export function entrer(S, classe, sortir) {
   if (!CLASSES.some(([c]) => c === classe)) classe = CLASSES[0][0];
   if (!vrai) vrai = { store: S.store, user: S.user, filiere: S.filiere };
   oublier();
-  S.store = fauxStore({ pseudo: 'Élève', nom: 'Élève', classe, role: 'eleve', specialites: [], filiere: CLASSES.find(([c]) => c === classe)[1] || S.filiere, mode: S.profile?.mode, couleur: S.profile?.couleur, created_at: new Date().toISOString() }, sortir);
+  S.store = fauxStore({ pseudo: 'Élève', nom: 'Élève', classe, role: 'eleve', specialites: [], filiere: CLASSES.find(([c]) => c === classe)[1] || S.filiere, couleur: S.profile?.couleur, created_at: new Date().toISOString() }, sortir);
   garder(classe);
 }
 export function quitter(S) {

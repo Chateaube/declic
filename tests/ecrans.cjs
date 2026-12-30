@@ -77,6 +77,7 @@ let BASE = '';
     profil(b, 'Direction', { role: 'direction' }, false, async ({ p, va, ok, avis, photo }) => {
       for (const [h, t] of [['suivi', 'Suivi des élèves'], ['maitrise', 'aîtrise'], ['temps', 'Temps'], ['avis', 'Ce qui plaît'], ['matieres', 'Tes cahiers']]) ok(`#${h}`, (await va(h)).includes(t));
       await va('chapitre-ec1-intro--cours'); ok('question posée à la Direction', !await avis());
+      await va('matieres'); await p.locator('#modeBtn').click(); ok('choix du thème', await p.locator('.look-pop [data-t]').count() === 4 && !/Sobre/i.test(await p.locator('.look-pop').innerText())); await p.locator('.look-pop [data-t=dark]').click(); ok('thème sombre', await p.evaluate(() => document.documentElement.dataset.theme === 'dark')); await p.locator('.look-pop [data-t=auto]').click(); await p.locator('h1').first().click();
       // Fiches : contraste des boutons choisis, impression en 2 pages au plus, nom de fichier propre à la fiche
       ok('fiches', /Repères.*Fiches de cours.*Méthodes/.test(await va('fiches')));
       ok('bouton choisi illisible', await p.locator('.jh-p [aria-pressed=true]').first().evaluate((x) => { const c = getComputedStyle(x); return c.backgroundColor !== c.color && !/^rgba\(255, 255, 255/.test(c.backgroundColor); }));
