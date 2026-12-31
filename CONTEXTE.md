@@ -245,7 +245,7 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - 12 œuvres du programme national par voie (BO n° 30 du 24 juillet 2025), données `js/content/oeuvres-1re.js` : `v` = voies, `p` = parcours. Seul Zola change : Pot-Bouille en générale, Thérèse Raquin en techno. Ne montrer à l'élève que sa voie, sans comparer. Le programme change d'œuvres par quart chaque année : à revoir chaque été.
 - Pas de citation de Ponge, Dorion, Schwarz-Bart et Sarraute (œuvres protégées). Autres auteurs : extraits possibles, texte exact.
 
-- Dossier complet : `js/content/dossiers-oeuvres.js`, cinq onglets (Découvrir, Comprendre, Expliquer un texte, Disserter, S'entraîner). Fait : Rimbaud, modèle à valider avant les autres. Rédaction originale : ne pas recopier les manuels montrés par la directrice adjointe, ni leurs questions. Pas de texte ni de tableau protégé.
+- Dossier complet : `js/content/dossiers-oeuvres.js`, cinq onglets (Découvrir, Comprendre, Expliquer un texte, L'écrit, S'entraîner ; la dissertation n'est montrée qu'à la voie générale, le commentaire à tous). Fait : Rimbaud (trois poèmes expliqués), modèle à valider avant les autres. Rédaction originale : ne pas recopier les manuels montrés par la directrice adjointe, ni leurs questions. Pas de texte ni de tableau protégé.
 
 ## Photos
 - `js/content/photos.js` (légende, auteur, licence, fichier Commons) + `img/photos/<id>.webp`, affichées par `js/photo.js`. Fichiers copiés sur le site pour s'afficher tout de suite. Crédit et licence obligatoires ; portraits : tableaux anciens seulement, pas de photo de personne connue ni de logo d'entreprise.

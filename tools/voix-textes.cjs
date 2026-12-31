@@ -6,6 +6,8 @@ const { srv, faux, chromium } = new Function('require', '__dirname', src.slice(0
   await new Promise((f) => { srv.listen(0, f); }); const B = `http://localhost:${srv.address().port}`, b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1200, height: 900 } })).newPage();
   await p.route(/^https?:\/\/(?!localhost)/, (r) => (r.request().url().includes('supabase-js') ? r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'text/javascript', body: faux({ role: 'direction' }) }) : r.abort()));
   let [out, ...pages] = process.argv.slice(2); if (pages[0] === 'tout') pages = Object.keys((await import(path.join(R, 'js/content/catalogue.js'))).META).map((id) => `chapitre-${id}--cours`);
+  // FILIERE=generale1 : relever une page telle que la voit une autre voie (parties propres à une voie)
+  if (process.env.FILIERE) await p.addInitScript((f) => localStorage.setItem('declic:filiere', JSON.stringify(f)), process.env.FILIERE);
   const M = new Map(); await p.goto(`${B}/#accueil`); await p.waitForTimeout(800);
   for (const h of pages) {
     await p.evaluate((x) => { document.querySelector('#main').innerHTML = ''; location.hash = x; }, h); await p.waitForSelector('#main [data-lire]', { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(250);
