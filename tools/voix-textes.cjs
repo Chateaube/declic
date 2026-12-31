@@ -9,7 +9,10 @@ const { srv, faux, chromium } = new Function('require', '__dirname', src.slice(0
   const M = new Map(); await p.goto(`${B}/#accueil`); await p.waitForTimeout(800);
   for (const h of pages) {
     await p.evaluate((x) => { document.querySelector('#main').innerHTML = ''; location.hash = x; }, h); await p.waitForSelector('#main [data-lire]', { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(250);
-    const L = await p.evaluate(async () => { const { texteDe, cleDe, phrasesDe, cibleDe } = await import('./js/lecture.js'); document.querySelectorAll('#main details').forEach((d) => { d.open = true; }); const S = []; const met = (z, lang) => { if (!z) return; const { t } = texteDe(z); if (t.length > 1) S.push({ lang, k: cleDe(lang, t), t, p: phrasesDe(t) }); };
+    const L = await p.evaluate(async () => { const { texteDe, cleDe, phrasesDe, cibleDe } = await import('./js/lecture.js'); document.querySelectorAll('#main details').forEach((d) => { d.open = true; }); const S = []; const met = (z, lang) => { if (!z) return; const { t, pos } = texteDe(z); if (t.length < 2) return;
+      // e : exposants et indices de la page [début, fin, 1 ou -1], pour ne pas lire « 10³ » comme « 103 »
+      const e = []; pos.forEach((q, i) => { const n = q && q[0].parentElement?.closest('sup,sub'); if (!n) return; const v = n.tagName === 'SUP' ? 1 : -1, d = e.at(-1); if (d && d[1] === i && d[2] === v && d.n === n) d[1] = i + 1; else { const x = [i, i + 1, v]; x.n = n; e.push(x); } });
+      S.push({ lang, k: cleDe(lang, t), t, p: phrasesDe(t), ...(e.length ? { e: e.map((x) => [x[0], x[1], x[2]]) } : {}) }); };
       document.querySelectorAll('#main [data-lire]').forEach((b) => { met(cibleDe(b), b.dataset.lire); const d = b.closest('.lesson')?.querySelector('.det > div'); if (d) met(d, 'fr'); }); return S; });
     L.forEach((x) => M.set(x.k, { ...x, page: h })); if (!L.length) console.log('rien sur', h);
   }

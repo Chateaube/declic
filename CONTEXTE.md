@@ -256,6 +256,6 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - La clé d'un son dépend du texte exact : **texte modifié = son à refaire**. `node tools/voix-textes.cjs textes.json <pages>` puis `python3 tools/voix.py textes.json <Supertonic 3> <Kokoro>` ; ce qui existe est gardé.
 - Deux voix françaises, validées par la directrice adjointe le 31/12/2026 : une femme et un homme, une seule voix par page (`qui()` dans `tools/voix.py`).
 - Toutes les leçons : onglet Actions, « Voix », « Run workflow » (`.github/workflows/voix.yml`). Le résultat arrive dans les branches `sons-0` à `sons-15`, à relire puis à fusionner dans `audio/` et `audio/index.json`.
-- Faits : œuvres, extraits de français, ETLV, espagnol. Les leçons des autres matières (environ 14 h de son) utilisent encore la voix de l'appareil.
+- Faits : œuvres, extraits de français, ETLV, espagnol et les leçons sans formule. Les leçons avec exposants, indices, signes ou unités (381 textes) se refont en relançant « Voix » : seuls les sons absents de `audio/index.json` sont fabriqués. En attendant, voix de l'appareil.
 - Photos libres : Wikimedia Commons, affichées depuis Commons, crédit et licence obligatoires sous l'image (`PHOTOS`). Pas de logo d'entreprise.
 - MODÈLE À VALIDER : Sheena veut voir ce livre avant d'appliquer le même système (sommaire, pages à tourner, téléchargement fiche par fiche, images) aux fiches méthode. Ne pas l'étendre sans son accord.

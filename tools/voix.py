@@ -20,12 +20,19 @@ EXP = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺', '0123456789-+'); IND = 
 def puiss(m):
     x = m.group(0).translate(EXP)
     return {'2': ' au carré', '3': ' au cube', '+': ' plus', '-': ' moins'}.get(x) or (' ' + x[:-1] + (' plus' if x[-1] == '+' else ' moins') if x[-1] in '+-' else ' puissance ' + x.replace('-', 'moins '))
-SIG = [('≤', 'inférieur ou égal à'), ('≥', 'supérieur ou égal à'), ('<', 'inférieur à'), ('>', 'supérieur à'), ('√', 'racine de'), ('∞', 'l\'infini'), ('′', 'prime'), ('∩', 'inter'), ('∪', 'union'), ('∈', 'appartient à'), ('∉', 'n\'appartient pas à'), ('∫', 'intégrale'), ('⇔', 'équivaut à'), ('⇌', 'en équilibre avec'), ('⊂', 'est inclus dans'), ('∅', 'ensemble vide'), ('↦', 'donne'), ('∘', 'rond'), ('±', 'plus ou moins'), ('‰', 'pour mille'), ('÷', 'divisé par'), ('−', 'moins'), ('↑', 'hausse'), ('↓', 'baisse'), ('↗', 'croissante'), ('↘', 'décroissante'), ('·', ' '), ('|', ' '), ('‖', ' '), ('{', ' '), ('}', ' '), ('*', ' '), ('#', ' '), ('✓', ' ')]
+SIG = [('≤', 'inférieur ou égal à'), ('≥', 'supérieur ou égal à'), ('<', 'inférieur à'), ('>', 'supérieur à'), ('√', 'racine de'), ('∞', 'l\'infini'), ('′', 'prime'), ('∩', 'inter'), ('∪', 'union'), ('∈', 'appartient à'), ('∉', 'n\'appartient pas à'), ('∫', 'intégrale'), ('⇔', 'équivaut à'), ('⇌', 'en équilibre avec'), ('⊂', 'est inclus dans'), ('∅', 'ensemble vide'), ('↦', 'donne'), ('∘', 'rond'), ('±', 'plus ou moins'), ('‰', 'pour mille'), ('÷', 'divisé par'), ('−', 'moins'), ('↑', 'hausse'), ('↓', 'baisse'), ('↗', 'croissante'), ('↘', 'décroissante'), ('⊙', 'scalaire'), ('·', ' '), ('≃', 'environ'), ('°C', 'degrés Celsius'), ('⁄', 'sur'), ('|', ' '), ('‖', ' '), ('{', ' '), ('}', ' '), ('*', ' '), ('#', ' '), ('✓', ' ')]
+GREC = dict(zip('αβγδεηθλμπρστφωΔΣΩΦΨ', 'alpha,bêta,gamma,delta,epsilone,êta,thêta,lambda,mu,pi,rho,sigma,tau,phi,oméga,delta,somme,oméga,phi,psi'.split(',')))
+UNI = [('km/h', 'kilomètres par heure'), ('m/s', 'mètres par seconde'), ('km', 'kilomètres'), ('kg', 'kilogrammes'), ('cm', 'centimètres'), ('mm', 'millimètres'), ('[µμ]m', 'micromètres'), ('nm', 'nanomètres'), ('mL', 'millilitres'), ('mg', 'milligrammes'), ('kWh', 'kilowattheures'), ('hPa', 'hectopascals'), ('Hz', 'hertz')]
 def signes(t):
+    for u, m in UNI: t = re.sub(r'(?<=\d)\s*' + u + r'(?![\w⁻²³·/])', ' ' + m, t)
+    t = re.sub('[αβγδεηθλμπρστφωΔΣΩΦΨ]', lambda m: f' {GREC[m.group(0)]} ', t)
     t = re.sub('[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+', puiss, t); t = re.sub('[₀₁₂₃₄₅₆₇₈₉₋₊]+', lambda m: ' ' + m.group(0).translate(IND), t)
     for x, y in SIG: t = t.replace(x, f' {y} ')
     return re.sub(r'(?<=[\w)]) \+ (?=[\w(])', ' plus ', t)
 def dit(t, lang):
+    if lang == 'fr':  # moins, sur, puissance : seulement entre des morceaux courts, pour ne pas toucher aux phrases
+        t = re.sub(r'(?<![^\s(=])([^\s(]{1,4}\)?) [–-] (?=\(?[^\s]{1,5}(?:[\s,.;)]|$))', r'\1 moins ', t); t = re.sub(r'(?<=[(=] )[–-] ?(?=[\wλ])|(?<=\()[–-] ?(?=[\wλ])', 'moins ', t)
+        t = re.sub(r'(?<!\w)(?!et/)(\w{1,3})/(?!h\b|s\b)(\w{1,3})(?!\w)', r'\1 sur \2', t).replace('^', ' puissance ').replace('ℝ', 'R').replace('ℕ', 'N').replace('ℤ', 'Z')
     t = re.sub(r'(?<![,;:.!?…])\v', ', ', t).replace('\v', ' ').replace('\n', ' ')
     t = re.sub(r'[«»“”"\[\]]', '', t); t = re.sub(r'\s[–—]\s|^[–—]\s*', ', ', t)
     if lang == 'fr':
@@ -33,6 +40,21 @@ def dit(t, lang):
         for a, b in FRR: t = re.sub(a, b, t)
     else: t = t.replace(' / ', ', ')
     return re.sub(r'\s+', ' ', re.sub(r'^[\s,]+', '', t)).strip()
+ORD = re.compile(r'^(e|er|re|ère|ème|nd|nde|r|s|d|ᵉ|o|os)$')
+def expos(e):  # remet les exposants et les indices de la page dans le texte à dire, phrase par phrase
+    t = re.sub('(?<=[a-zA-Z\u20d7])·(?=[a-zA-Z])', '⊙', e['t']) if 'scalaire' in e.get('page', '') else e['t']; H = {a: (b, v) for a, b, v in e.get('e', [])}
+    def tranche(a, b):
+        o, i, b = '', a, min(b, len(t))
+        while i < b:
+            if i in H and H[i][0] <= b:
+                f, v = H[i]; x = t[i:f].strip()
+                if ORD.match(x) and v == 1: o += x
+                elif v == 1: y = x.replace('−', '-'); o += ''.join('⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺'['0123456789-+'.index(c)] for c in y) if y and all(c in '0123456789-+' for c in y) else f' puissance {x} '
+                else: o += f' {x}' + ('' if t[f:f+1] in ' ,;.)' else ' ')
+                i = f
+            else: o += t[i]; i += 1
+        return o
+    return tranche
 def morceaux(t, n=240):
     if len(t) <= n: return [t]
     c = [m.end() for m in re.finditer(r'[;:,]\s', t) if 60 < m.end() < len(t) - 40]
@@ -58,7 +80,7 @@ for n, e in enumerate(L):
     if e['k'] in I and os.path.exists(f): continue
     X, D, sr, d = [], [], 44100, 0.0
     for a, b in e['p']:
-        p = dit(e['t'][a:b], e['lang'])
+        p = dit(expos(e)(a, b), e['lang'])
         if not re.search(r'\w', p): continue
         D += [a, b, round(d, 2)]
         for m in morceaux(p):
