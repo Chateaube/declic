@@ -20,8 +20,10 @@ import { SCENES as CONSIGNES, svg as csSvg } from './content/consignes.js';
 import { JOURJ, JJ_DATES, JJ_CONSEILS, JJ_ABSENCE, JJ_CALCUL } from './content/jour-j.js';
 import { ETLV } from './content/etlv-stmg.js';
 import { ESP } from './content/espagnol.js';
+import { OEUVRES, OBJETS } from './content/oeuvres-1re.js';
 import { LECONS_BASES } from './content/espagnol-bases.js';
 import { pageBases } from './bases-es.js';
+import { brancher as brancherLecture, arreter as arreterLecture, lire, suivi } from './lecture.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
@@ -59,7 +61,7 @@ import { changerPage, animer, eventail } from './mouvement.js';
 import { CARTES } from './content/cartes-accueil.js';
 import { EXPERIENCES } from './content/experiences.js';
 import { generateFiche, ficheToText, EXEMPLE_COURS } from './generator.js';
-import { icon, mascot } from './icons.js';
+import { icon, mascot, relief } from './icons.js';
 import { esc, strip, norm, lsGet, lsSet, dateFr } from './util.js';
 import { RESERVE_ELEVES, ETABLISSEMENT, AUTEUR, JOUR_J_ELEVES } from './config.js';
 import { niveau, NIVEAUX } from './analyse-suivi.js';
@@ -230,7 +232,7 @@ const jourJOuvert = () => JOUR_J_ELEVES || equipe();
 function cahiersDe(fil) {
   const pre = fil.endsWith('1'), st = fil.startsWith('stmg');
   return [...SUBJECTS.filter((x) => deVoie(x, fil)).map((x) => { const k = x.chapitres.filter((c) => c.id).length; return { id: x.id, nom: x.nom, href: `#matiere-${x.id}`, note: `${k} chapitre${k > 1 ? 's' : ''}` }; }),
-    ...(pre ? [{ id: 'francais', nom: 'Français', href: '#fiches-methode', note: 'écrit, oral, grammaire' }] : [{ id: 'philo', nom: 'Philosophie', href: '#philo', note: `${st ? 7 : 17} notions` }]),
+    ...(pre ? [{ id: 'francais', nom: 'Français', href: '#oeuvres', note: 'œuvres, méthode, oral' }] : [{ id: 'philo', nom: 'Philosophie', href: '#philo', note: `${st ? 7 : 17} notions` }]),
     ...(st ? [{ id: 'etlv', nom: 'ETLV, anglais', href: '#etlv', note: 'axes et oral' }] : [{ id: 'anglais', nom: 'Anglais', href: '#fiches-methode--anglais-oral', note: "l'oral et ton niveau" }]),
     { id: 'espagnol', nom: 'Espagnol', href: '#espagnol', note: `${ESP.annees[pre ? '1re' : 'Tle'].length} leçons et les bases` }];
 }
@@ -541,7 +543,7 @@ function pageEtlv(open) {
   const kb = 'etlv-pres-' + (S.user?.id || 'anon'), pr = lsGet(kb, {}) || {};
   let an = lsGet('etlv-annee', S.filiere === 'stmg' ? 'Tle' : '1re'); const om = /^(1re|Tle)-(\d)$/.exec(open || ''); if (om) { an = om[1]; lsSet('etlv-annee', an); } if (!ETLV.annees[an]) an = '1re';
   const lien = ([t, id]) => id && META[id] ? `<a class="pill small" href="#chapitre-${id}">${esc(t)}</a>` : `<span class="pill small">${esc(t)}</span>`;
-  const sp = canSpeak() ? (txt) => `<button class="listen" data-en="${esc(txt)}" aria-label="Écouter en anglais" title="Écouter en anglais">${icon('son')}</button>` : () => '';
+  const sp = () => `<button class="listen" data-lire="en" aria-label="Écouter en anglais" title="Écouter en anglais">${icon('son')}</button>`;
   const lecon = (L) => !L ? '' : `<div class="etlv-lecon"><p class="pill">${icon('book')} Lesson</p><h3 lang="en">${esc(L.titre)} ${sp(L.texte.join(' '))}</h3>
     <div lang="en" class="etlv-txt">${L.texte.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
     <div class="etlv-focus"><h4 lang="en">${esc(L.focus.t)}</h4><div lang="en">${L.focus.html}</div>${META[L.focus.chap] ? `<p class="small"><a href="#chapitre-${L.focus.chap}">→ Revoir le chapitre en français : ${esc(META[L.focus.chap].title)}</a></p>` : ''}</div>
@@ -552,7 +554,7 @@ function pageEtlv(open) {
     <p class="small"><b>Chapitres liés :</b> ${a.liens.map(lien).join(' ')}</p>
     ${an === '1re' ? lecon(LECONS_1RE[a.n]) : ''}
     <h3>Vocabulary</h3><div class="tbl"><table class="etlv-voc"><tbody>${a.vocab.map(([e, f]) => `<tr><td lang="en"><b>${esc(e)}</b></td><td>${esc(f)}</td></tr>`).join('')}</tbody></table></div>
-    ${an === '1re' && LECONS_1RE[a.n] ? '' : `<h3 lang="en">Case study: ${esc(a.cas.t)}</h3>${a.cas.html}`}
+    ${an === '1re' && LECONS_1RE[a.n] ? '' : `<h3 lang="en">Case study: ${esc(a.cas.t)} ${sp().replace('data-lire="en"', 'data-lire="fr"').replaceAll('Écouter en anglais', 'Écouter')}</h3><div>${a.cas.html}</div>`}
     <h3>Questions d'oral</h3><ul lang="en">${a.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
     <p class="etlv-mise"><b>${icon('user')} Mise en situation :</b> ${esc(a.mise)} <span class="muted small">(à faire en anglais)</span></p>
     <p class="small"><b>Autres pistes :</b> ${a.pistes.map(esc).join(' · ')}</p></details>`;
@@ -568,7 +570,6 @@ function pageEtlv(open) {
   <section class="card" style="margin-top:12px"><h2>Phrases utiles</h2><div class="etlv-ph">${ETLV.phrases.map((g) => `<div><h3>${esc(g.t)}</h3><ul lang="en">${g.l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>
   <section class="card" style="margin-top:12px"><h2>Méthode : comprendre et écrire en anglais</h2><div class="etlv-ph">${ETLV.methode.map((g) => `<div><h3>${esc(g.t)}</h3><ol>${g.l.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div></section>`;
   $$('[data-an]').forEach((b) => b.onclick = () => { lsSet('etlv-annee', b.dataset.an); pageEtlv(); });
-  $$('[data-en]').forEach((b) => b.onclick = (e) => { e.preventDefault(); speakEn(b.dataset.en); });
   if (om) setTimeout(() => $('#ax-' + om[1] + '-' + om[2])?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   $$('[data-ep]').forEach((t) => t.oninput = () => { pr[t.dataset.ep] = t.value; lsSet(kb, pr); });
 }
@@ -582,7 +583,7 @@ function pageEspagnol(open) {
     pageBases($('#esB'), { cible: (open || '').split('--')[1] || '', dire: canSpeak() ? (t) => speakEn(t, 'es', 'es-ES') : null, qui: S.user?.id || 'anon' }); brancher(); return;
   }
   const om = /^(1re|Tle)-(\d)$/.exec(open || ''), an = om ? om[1] : lsGet('esp-annee', prem() ? '1re' : 'Tle') === '1re' ? '1re' : 'Tle', E = ESP.epreuve[an];
-  const sp = canSpeak() ? (t) => `<button class="listen" data-es="${esc(t)}" aria-label="Écouter en espagnol" title="Écouter en espagnol">${icon('son')}</button>` : () => '';
+  const sp = () => `<button class="listen" data-lire="es" aria-label="Écouter en espagnol" title="Écouter en espagnol">${icon('son')}</button>`;
   const axe = (a) => `<details class="card etlv-axe" id="es-${an}-${a.n}" ${om && +om[2] === a.n ? 'open' : ''}><summary><span class="etlv-n">${a.n}</span><span><b>${esc(a.fr)}</b><br><i lang="es" class="small">${esc(a.es)}</i><br><span class="pill small">${esc(a.tag)}</span></span></summary>
     <p lang="es"><b>${esc(a.q)}</b></p>
     <div class="etlv-lecon"><p class="pill">${icon('book')} Lección</p><h3 lang="es">${esc(a.titre)}</h3><div lang="es" class="etlv-txt">${a.texte.map((p) => `<p>${esc(p)} ${sp(p)}</p>`).join('')}</div>
@@ -600,7 +601,6 @@ function pageEspagnol(open) {
   <section class="card" style="margin-top:12px"><h2>Phrases utiles</h2><div class="etlv-ph">${ESP.phrases.map(([t, l]) => `<div><h3>${esc(t)}</h3><ul lang="es">${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>
   <section class="card" style="margin-top:12px"><h2>${icon('warn')} Les pièges classiques</h2><ul>${ESP.pieges.map(([a, b]) => `<li><b>${esc(a)}</b> : ${esc(b)}</li>`).join('')}</ul></section>`;
   brancher();
-  $$('[data-es]').forEach((b) => b.onclick = (e) => { e.preventDefault(); speakEn(b.dataset.es, 'es', 'es-ES'); });
   const k = 'esp-textes-' + (S.user?.id || 'anon'), D = lsGet(k, {}) || {};
   $$('[data-ese]').forEach((t) => { t.value = D[t.dataset.ese] || ''; t.oninput = () => { D[t.dataset.ese] = t.value; lsSet(k, D); }; });
   if (om) setTimeout(() => $('#es-' + om[1] + '-' + om[2])?.scrollIntoView({ block: 'start' }), 80);
@@ -848,6 +848,7 @@ function rGuide(c, el, k = 0) {
   const st = G.questions.map(() => ({ ind: 0, err: 0, ok: false, vu: false, fx: [] })), note = suivre(c, 'guide', k);
   const meil = S.user ? meilleurGuide(c.id, k) : parseFloat(String(lsGet(key, '-1')).replace(',', '.'));
   let t0 = null, timer = null;
+  setTimeout(() => $$('blockquote', el).forEach((q, i) => { q.id = `txt-${c.id}-${k}-${i}`; q.insertAdjacentHTML('beforebegin', `<p class="noprint"><button class="listen lu-t" data-lire="fr" data-cible="${q.id}" aria-label="Écouter le texte">${icon('son')}</button> <span class="small muted">Écouter le texte</span></p>`); }));
   const pts = (q, s) => s.ok && !s.vu ? q.points * [1, 0.75, 0.5][s.ind] * (q.verif.o ? Math.max(0, 1 - s.err / (q.verif.o.length - 1)) : 1) : 0;
   const total = () => G.questions.reduce((a, q, i) => a + pts(q, st[i]), 0);
   el.innerHTML = `<div class="gd">
@@ -896,7 +897,7 @@ function rCours(c, el) {
   el.innerHTML = `${c.detail ? `<div class="lon noprint" role="group" aria-label="Longueur de la leçon"><button data-lon="e" aria-pressed="${!complet}">Essentiel</button><button data-lon="c" aria-pressed="${complet}">Complet</button></div>` : ''}${R ? `<div class="lp-bar noprint"><span>Imprimer la leçon, marge pour écrire :</span>${[['g', 'à gauche'], ['d', 'à droite'], ['0', 'sans marge']].map(([k, t]) => `<button class="btn ghost small" data-lp="${k}">${t}</button>`).join('')}</div>` : ''}<div class="why">${c.intro}</div>
   ${R ? friseHtml(R.frise) : ''}${CAS[c.id] ? casHtml(CAS[c.id]) : ''}
   <div class="toc">${c.sections.map((s, i) => `<a href="#s${i}" data-s="${i}">${i + 1}. ${esc(s.t)}</a>`).join('')}</div>
-  ${c.sections.map((s, i) => `<article class="lesson" id="s${i}"><h2><span class="num">${i + 1}</span>${esc(s.t)}${canSpeak() ? `<button class="listen" data-l="${i}" aria-label="Écouter cette partie" title="Écouter">${icon('son')}</button>` : ''}</h2>${s.html}${c.detail?.[i] ? `<details class="det"${complet ? ' open' : ''}><summary>En détail</summary><div>${c.detail[i]}</div></details>` : ''}
+  ${c.sections.map((s, i) => `<article class="lesson" id="s${i}"><h2><span class="num">${i + 1}</span>${esc(s.t)}<button class="listen" data-lire="fr" aria-label="Écouter cette partie" title="Écouter">${icon('son')}</button></h2>${s.html}${c.detail?.[i] ? `<details class="det"${complet ? ' open' : ''}><summary>En détail</summary><div>${c.detail[i]}</div></details>` : ''}
     <details class="alt"><summary>${icon('sparkle')} Autrement dit</summary><p>${esc(s.autrement)}</p></details></article>`).join('')}
   ${(EXPERIENCES[c.id] || []).map((x) => `<aside class="xp card"><h2>${icon('flask')} À tester toi-même : ${esc(x.titre)}</h2><p><span class="pill">${x.ou === 'maison' ? 'À la maison, avec un adulte' : 'En classe, avec ton professeur'}</span></p>
     <p><b>Matériel :</b> ${esc(x.materiel)}</p><ol>${x.etapes.map((e) => `<li>${esc(e)}</li>`).join('')}</ol>
@@ -915,7 +916,6 @@ function rCours(c, el) {
   if (CAS[c.id]) swipeInit($('.gls', el), CAS[c.id].swipe);
   if (R) { friseInit(el); $$('[data-lp]', el).forEach((b) => b.onclick = () => { $('.lp', el)?.remove(); const s = subjectOf(c.id), n = s.chapitres.findIndex((x) => x.id === c.id) + 1; el.insertAdjacentHTML('beforeend', feuille({ mat: s.id, code: codeDe(s, `C${String(n).padStart(2, '0')}-L${b.dataset.lp === '0' ? '' : b.dataset.lp}`), ou: [classeDe(s), abrege(s.id), `${themeDe(c, s)}, chap. ${n}`], titre: c.title, extra: `lp lp-${b.dataset.lp}`, corps: leconPrint(c, R, b.dataset.lp) })); imprimer(); }); }
   $$('.toc a').forEach((a) => a.onclick = (e) => { e.preventDefault(); $('#s' + a.dataset.s).scrollIntoView({ behavior: 'smooth' }); });
-  $$('.listen', el).forEach((b) => b.onclick = () => { const on = b.classList.toggle('on'); $$('.listen', el).forEach((x) => { if (x !== b) { x.classList.remove('on'); x.innerHTML = icon('son'); } }); if (!on) { hush(); b.innerHTML = icon('son'); return; } const sec = c.sections[+b.dataset.l]; speak(sec.t + '. ' + strip(sec.html + (el.querySelectorAll('.lesson')[+b.dataset.l].querySelector('.det')?.open ? ' ' + c.detail[+b.dataset.l] : ''))); if (!lsGet('voix-tip', 0)) { lsSet('voix-tip', 1); toast('Voix trop robotique ? Choisis-en une plus naturelle dans « Mon espace ».', 'info'); } b.innerHTML = icon('stop'); });
   if (S.scrollTo != null) { const k = S.scrollTo; S.scrollTo = null; setTimeout(() => { const t = $('#s' + k); if (t) { t.scrollIntoView({ block: 'start' }); t.classList.add('flash-sec'); } }, 60); }
   $('#understood').onclick = () => { markDone(c.id, 'cours'); $('#understood').classList.add('ghost'); $('#understood').innerHTML = icon('check') + ' Cours terminé'; toast('Cours validé : +10 XP', 'success'); };
 }
@@ -1010,6 +1010,8 @@ function bestVoice() {
 }
 try { if (canSpeak()) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } } catch (e) { /* rien */ }
 // Lecture en anglais (ETLV)
+const voixDe = (lang) => { if (lang === 'fr') return bestVoice(); try { const loc = lang === 'en' ? 'en-GB' : 'es-ES', V = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang)); return V.find((x) => x.lang.replace('_', '-') === loc && /natural|premium|enhanced|google/i.test(x.name)) || V.find((x) => x.lang.replace('_', '-') === loc) || V[0] || null; } catch (e) { return null; } };
+brancherLecture(voixDe);
 function speakEn(txt, lg = 'en', loc = 'en-GB') {
   if (!canSpeak()) return;
   try {
@@ -1028,22 +1030,22 @@ function speak(txt) {
   } catch (e) { /* lecture indisponible */ }
 }
 function voicePanel() {
-  if (!canSpeak()) return '';
-  return `<section class="card"><h2>${icon('son')} Voix de lecture</h2>
-    <label class="field"><span>Voix</span><select id="vxN"><option value="">Choix automatique</option>${frVoices().map((v) => `<option ${lsGet('voix-nom', '') === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>
-    <label class="field"><span>Vitesse</span><input type="range" id="vxR" min="0.7" max="1.3" step="0.05" value="${lsGet('voix-vitesse', 0.95)}"></label>
-    <button class="btn ghost small" id="vxT">${icon('play')} Tester</button>
-    <details class="small" style="margin-top:10px"><summary><b>La voix est robotique ?</b> Installe une voix plus naturelle (gratuit)</summary>
-      <p><b>iPhone / iPad :</b> Réglages → Accessibilité → Contenu énoncé → Voix → Français → choisis une voix marquée « Améliorée » ou « Premium » (par exemple Amélie ou Thomas) et télécharge-la. Reviens ici et choisis-la dans la liste.</p>
-      <p><b>Android :</b> Paramètres → Accessibilité → Synthèse vocale → moteur Google → Installer les données vocales → Français, puis choisis une voix.</p>
-      <p><b>Ordinateur :</b> avec Chrome ou Edge, les voix « Google français » ou « Microsoft … Online (Natural) » sont les plus naturelles.</p></details></section>`;
+  const V = canSpeak() ? frVoices() : [];
+  return `<section class="card"><h2>Voix de lecture</h2>
+    <label class="field"><span>Pendant la lecture, colorer</span><select id="vxS">${[['phrase', 'la phrase (le plus reposant)'], ['mot', 'la phrase et le mot lu'], ['rien', 'rien']].map(([k, t]) => `<option value="${k}" ${suivi() === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <p id="vxP">La lecture à voix haute aide à comprendre et à retenir. Choisis ce qui te repose le plus : suivre la phrase, suivre chaque mot, ou seulement écouter.</p>
+    <button class="btn ghost small listen" data-lire="fr" data-cible="vxP" aria-label="Tester">${icon('son')}</button>
+    ${V.length ? `<details class="small" style="margin-top:12px"><summary><b>Voix de secours</b> pour les textes pas encore enregistrés</summary>
+      <label class="field"><span>Voix de ton appareil</span><select id="vxN"><option value="">Choix automatique</option>${V.map((v) => `<option ${lsGet('voix-nom', '') === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>
+      <label class="field"><span>Vitesse</span><input type="range" id="vxR" min="0.7" max="1.3" step="0.05" value="${lsGet('voix-vitesse', 0.95)}"></label>
+      <p>Elle est robotique ? Tu peux installer gratuitement une voix plus naturelle dans les réglages de ton appareil, rubrique Accessibilité, puis la choisir ici.</p></details>` : ''}</section>`;
 }
 function bindVoicePanel() {
+  if ($('#vxS')) $('#vxS').onchange = (e) => lsSet('voix-suivi', e.target.value);
   const n = $('#vxN'); if (!n) return;
   n.onchange = () => lsSet('voix-nom', n.value); $('#vxR').oninput = (e) => lsSet('voix-vitesse', +e.target.value);
-  $('#vxT').onclick = () => speak("Bonjour ! Le stress aigu se déroule en trois phases : l'alarme, la résistance, puis la résilience. Tu es prêt ?");
 }
-const hush = () => { try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) { /* rien */ } };
+const hush = () => { arreterLecture(); try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) { /* rien */ } };
 const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const ROUND = 10, EXAM = 30;
 const DUREES = [['recre', 'tasse', 'Récré', 5, '≈ 3 min'], ['dej', 'repas', 'Pause déj', 10, '≈ 7 min'], ['maison', 'home', 'À la maison', 20, '≈ 15 min']];
@@ -1466,6 +1468,29 @@ function pageAutomatismes() {
   <p class="card small"><b>Pour les deux voies, générale et STMG.</b> Depuis cette année, ce n'est plus un QCM : personne ne te propose de réponse. Fais une série par semaine, puis la série mélangée.</p><div id="ph"></div>`;
   rGuide({ id: 'automatismes' }, $('#ph'));
 }
+// Français 1re : les œuvres du programme national, selon la voie
+const gras = (t) => esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>'), ecoute = `<button class="listen" data-lire="fr" aria-label="Écouter cette partie" title="Écouter">${icon('son')}</button>`;
+function pageOeuvres(id) {
+  const v = S.filiere.startsWith('stmg') ? 't' : 'g', L = OEUVRES.filter((x) => x.v.includes(v)), x = OEUVRES.find((y) => y.id === id), par = (o) => (typeof o.p === 'string' ? o.p : o.p[v] || Object.values(o.p)[0]);
+  if (!x) {
+    main().innerHTML = `<section class="page-head"><h1>Français</h1><p class="lead">Douze œuvres, quatre genres. Dans chaque genre, ton professeur en choisit une : ouvre celles de ta classe.</p></section>
+    ${Object.entries(OBJETS).map(([o, t]) => `<section class="sec"><h2>${esc(t)}</h2><div class="oe-l">${L.filter((y) => y.o === o).map((y) => `<a class="oe ${y.c}" href="#oeuvres--${y.id}">${relief(y.img)}<span><b>${esc(y.t)}</b><span>${esc(y.a)}, ${esc(y.d)}</span><i>${esc(par(y))}</i></span></a>`).join('')}</div></section>`).join('')}
+    <section class="sec"><h2>Méthode et langue</h2><p>L'écrit, l'oral, la grammaire, les figures de style et les mouvements littéraires sont dans les fiches.</p><p><a class="btn" href="#fiches-methode">Ouvrir les fiches</a> <a class="btn ghost" href="#fiches-methode--mouvements">Les mouvements littéraires</a></p></section>`; return;
+  }
+  const i = L.indexOf(x), nx = L[(i + 1) % L.length], part = (t, h) => `<article class="lesson"><h2>${esc(t)} ${ecoute}</h2>${h}</article>`;
+  main().innerHTML = `<nav class="crumb noprint"><a href="#oeuvres">Français</a> › ${esc(OBJETS[x.o].split(',')[0])}</nav>
+  <section class="page-head oe-h ${x.c}"><div><h1>${esc(x.t)}</h1><p class="lead">${esc(x.a)}, ${esc(x.d)}</p><p><b>Ton parcours :</b> ${esc(par(x))}</p>${x.note?.[v] ? `<p>${esc(x.note[v])}</p>` : ''}</div>${relief(x.img)}</section>
+  ${part('En bref', `<p><b>${gras(x.bref)}</b></p><p>${gras(x.auteur)}</p>`)}
+  ${part(x.o === 'poesie' || x.o === 'idees' ? 'Le livre' : 'L\'histoire', x.recit.map((p) => `<p>${gras(p)}</p>`).join(''))}
+  ${part('À repérer', `<div class="tbl"><table><thead><tr>${x.qui[0].map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.qui[1].map((l) => `<tr>${l.map((c, j) => (j ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`)}
+  ${part('Le lien avec le parcours', x.idees.map(([t, d]) => `<p><b>${esc(t)}.</b> ${esc(d)}</p>`).join(''))}
+  ${part('Trois passages à connaître', x.passages.map(([t, d]) => `<p><b>${esc(t)}.</b> ${esc(d)}</p>`).join(''))}
+  ${x.extrait ? part(x.extrait.titre, `<blockquote>${esc(x.extrait.txt)}</blockquote>`) : ''}
+  ${part('Pour réfléchir', `<p><b>${esc(x.sujet)}</b></p><details class="oe-p" data-muet><summary>Voir une piste</summary><p>${esc(x.piste)}</p></details>`)}
+  ${part('Si tu la présentes à l\'oral', `<p>${esc(x.oral)}</p>`)}
+  ${part('Et ailleurs ?', `<p>${esc(x.echo)}</p>`)}
+  <p class="noprint" style="margin-top:26px"><a href="#oeuvres--${nx.id}">Œuvre suivante : ${esc(nx.t)}</a></p>`;
+}
 // Fiches méthode : liste, puis une page imprimable par fiche
 // Fiches de connaissances rangées avec les méthodes : ce sont des repères, pas des méthodes
 const REPERE_FM = ['marges', 'valeur-volume', 'auteurs-gestion', 'auteurs-eco', 'unites', 'figures', 'registres', 'poesie', 'theatre', 'recit', 'mouvements', 'grammaire', 'classes-fonctions', 'relative-completive', 'phrase-complexe', 'negation', 'valeurs-temps', 'mots-analyse'];
@@ -1593,6 +1618,7 @@ function buildIndex() {
     c.sections.forEach((x, i) => INDEX.push({ href: `#chapitre-${c.id}--cours`, title: `${c.title} · ${x.t}`, sub: s.nom, text: strip(x.html + ' ' + (c.detail?.[i] || '')) + ' ' + x.autrement, w: 2 }));
     c.defs.forEach((d) => INDEX.push({ href: `#chapitre-${c.id}--cours`, title: d[0], sub: `Définition · ${s.nom}`, text: strip(d[1]), w: 4 }));
   });
+  OEUVRES.filter((x) => x.v.includes(S.filiere.startsWith('stmg') ? 't' : 'g')).forEach((x) => INDEX.push({ href: `#oeuvres--${x.id}`, title: `${x.t}, ${x.a}`, sub: 'Français, œuvre', text: [x.bref, x.auteur, ...x.recit, ...x.idees.flat()].join(' '), w: 4 }));
   LECONS_BASES.forEach((x) => INDEX.push({ href: `#espagnol--bases--${x.id}`, title: x.t, sub: 'Espagnol, les bases', text: [...x.r, x.ojo, ...x.tb.l.flat()].join(' ').replace(/\*/g, ''), w: 3 }));
   FM.forEach((f) => INDEX.push({ href: `#fiches-methode--${f.id}`, title: f.t, sub: 'Fiche méthode', text: f.but + ' ' + f.etapes.flat().join(' '), w: 3 }));
   CURIOSITES.forEach((c) => INDEX.push({ href: '#culture', title: c[0], sub: 'Curiosité', text: c[1], w: 2 }));
@@ -1952,6 +1978,7 @@ function route() {
   else if (h === 'jeux' || h.startsWith('jeux--')) { page = 'jeux'; arg = h.slice(6); }
   else if (h === 'philo' || h.startsWith('philo--')) { page = 'philo'; arg = h.slice(7); }
   else if (h.startsWith('espagnol--')) { page = 'espagnol'; arg = h.slice(10); }
+  else if (h === 'oeuvres' || h.startsWith('oeuvres--')) { page = 'oeuvres'; arg = h.slice(9); }
   else if (h.startsWith('etlv--')) { page = 'etlv'; arg = h.slice(6); }
   else if (h.startsWith('programme-')) { page = 'programme'; arg = h.slice(10); }
   else if (h.startsWith('carte-')) { page = 'carte'; arg = h.slice(6); }
@@ -1996,6 +2023,7 @@ function route() {
   else if (page === 'jour-j') pageJourJ(arg);
   else if (page === 'automatismes') pageAutomatismes();
   else if (page === 'etlv') pageEtlv(arg);
+  else if (page === 'oeuvres') pageOeuvres(arg);
   else if (page === 'espagnol') pageEspagnol(arg);
   else (ROUTES[page] || notFound)(page === 'fiches-methode' || page === 'methode' ? arg || undefined : undefined);
   if (!h.includes('--') || !h.startsWith('chapitre-')) window.scrollTo(0, 0);

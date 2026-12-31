@@ -8,7 +8,7 @@ export function changerPage(route) {
   const ici = avant; avant = location.hash;
   if (!document.startViewTransition || calme() || document.hidden) { route(); return; }
   const t = document.startViewTransition(() => {
-    pris?.classList.remove('vt'); route();
+    pris?.classList.remove('vt'); try { route(); } catch (e) { window.reportError?.(e); } // sinon l'erreur passe sous silence
     const m = /^#matiere-(.+)$/.exec(ici); if (m) { const c = $$('.cah').find((a) => a.getAttribute('href') === ici); if (c && !document.querySelector('.mat-t .cah')) { c.classList.add('vt'); pris = c; } }
   });
   [t.ready, t.updateCallbackDone, t.finished].forEach((p) => p.catch(() => {}));

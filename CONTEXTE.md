@@ -240,5 +240,14 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - `#espagnol--bases` (onglet « Les bases ») : 30 leçons, 6 étapes, pour les débutants de 2de et en rappel pour 1re et Tle. Données `js/content/espagnol-bases.js`, page `js/bases-es.js`, livre `js/livre.js` (réutilisable, sans bibliothèque), affichage Livre ou Liste. Les élèves de 2de autorisés n'ont que cette page. Le dossier de la professeure vient d'un manuel scanné : rien n'est repris, tout est réécrit.
 - Une fiche PDF par leçon : `fiches/espagnol/`, refaite par `node tools/fiches-espagnol.mjs <lexend.woff2>`. À relancer si une leçon change.
 - Sons : `audio/es/`, voix libre Supertonic 3, `python3 tools/voix-espagnol.py <dossier du modèle>` ; la voix du téléphone ne sert que de secours. Si une phrase change, refaire son fichier.
+
+## Français de 1re : les œuvres (`#oeuvres`)
+- 12 œuvres du programme national par voie (BO n° 30 du 24 juillet 2025), données `js/content/oeuvres-1re.js` : `v` = voies, `p` = parcours. Seul Zola change : Pot-Bouille en générale, Thérèse Raquin en techno. Ne montrer à l'élève que sa voie, sans comparer. Le programme change d'œuvres par quart chaque année : à revoir chaque été.
+- Pas de citation de Ponge, Dorion, Schwarz-Bart et Sarraute (œuvres protégées). Autres auteurs : extraits possibles, texte exact.
+
+## Écouter une page
+- `js/lecture.js` : bouton `data-lire="fr|en|es"`, son de `audio/index.json` s'il existe, sinon voix de l'appareil. La phrase lue se colore (réglages : phrase, mot, sans).
+- La clé d'un son dépend du texte exact : **texte modifié = son à refaire**. `node tools/voix-textes.cjs textes.json <pages>` puis `python3 tools/voix.py textes.json <Supertonic 3> <Kokoro>` ; ce qui existe est gardé.
+- Faits : œuvres, extraits de français, ETLV, espagnol. Les leçons des autres matières (environ 14 h de son) utilisent encore la voix de l'appareil.
 - Photos libres : Wikimedia Commons, affichées depuis Commons, crédit et licence obligatoires sous l'image (`PHOTOS`). Pas de logo d'entreprise.
 - MODÈLE À VALIDER : Sheena veut voir ce livre avant d'appliquer le même système (sommaire, pages à tourner, téléchargement fiche par fiche, images) aux fiches méthode. Ne pas l'étendre sans son accord.
