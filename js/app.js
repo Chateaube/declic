@@ -21,6 +21,7 @@ import { JOURJ, JJ_DATES, JJ_CONSEILS, JJ_ABSENCE, JJ_CALCUL } from './content/j
 import { ETLV } from './content/etlv-stmg.js';
 import { ESP } from './content/espagnol.js';
 import { photo } from './photo.js'; import { livreMethode } from './livre-methode.js';
+import { DOSSIERS } from './content/dossiers-oeuvres.js';
 import { OEUVRES, OBJETS } from './content/oeuvres-1re.js';
 import { LECONS_BASES } from './content/espagnol-bases.js';
 import { pageBases } from './bases-es.js';
@@ -1471,6 +1472,22 @@ function pageAutomatismes() {
 }
 // Français 1re : les œuvres du programme national, selon la voie
 const gras = (t) => esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>'), ecoute = `<button class="listen" data-lire="fr" aria-label="Écouter cette partie" title="Écouter">${icon('son')}</button>`;
+// Dossier complet : cinq onglets, un seul affiché à la fois
+const ONG_OE = [['a', 'Découvrir'], ['b', 'Comprendre'], ['c', 'Expliquer un texte'], ['d', 'Disserter'], ['e', 'S\'entraîner']];
+function dossierOeuvre(D, part, P) {
+  const dates = (L) => `<ol class="oe-fr">${L.map(([d, t]) => `<li><b>${esc(d)}</b> <span>${esc(t)}</span></li>`).join('')}</ol>`, tab = ([H, L]) => `<div class="tbl"><table><thead><tr>${H.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${L.map((l) => `<tr>${l.map((c, j) => (j ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`, S = D.diss, qcm = (L, a) => L.map(([q, b, A, w], i) => `<div class="lv-q" data-oq="${a}${i}"><p><b>${i + 1}.</b> ${esc(q)}</p><div class="lv-r">${[b, ...A].map((o, j) => [o, j]).sort(() => Math.random() - .5).map(([o, j]) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="lv-w" role="status" hidden>${esc(w || '')}</p></div>`).join('');
+  const V = { a: P.a + part('Sa vie en dates', dates(D.vie)) + part('Ce qui se passe autour de lui', dates(D.monde)) + part('Les gens qui comptent', tab([['Qui ?', 'Son rôle'], D.autour])),
+    b: part('Entrer dans le livre', `<p>${esc(D.lire)}</p>${tab(D.livre)}`) + part('Sa façon d\'écrire', D.langue.map(([t, d]) => `<p><b>${esc(t)}.</b> ${gras(d)}</p>`).join('')) + part('Comprendre le parcours', D.parcours.map((p) => `<p>${esc(p)}</p>`).join('')) + P.b + part('Des textes voisins, pour le parcours', D.voisins.map(([t, d]) => `<p><b>${esc(t)}.</b> ${esc(d)}</p>`).join('')),
+    c: `<p class="muted">C'est l'exercice de l'oral. Choisis un texte, lis-le à voix haute, puis suis les mouvements.</p><div class="jh-p" role="group" aria-label="Choisir un texte">${D.textes.map((T, i) => `<button type="button" data-poeme="${i}" aria-pressed="${!i}">${esc(T.titre)}</button>`).join('')}</div>` + D.textes.map((T, i) => `<div data-vue-po="${i}" ${i ? 'hidden' : ''}>${part(T.titre, `<blockquote class="oe-v">${T.strophes.map((s) => `<p>${s.split('|').map(esc).join('<br>')}</p>`).join('')}</blockquote>`) + part('Avant de commencer', `<p>${esc(T.intro)}</p><p><b>La question à poser :</b> ${esc(T.projet)}</p>`) + T.mouv.map(([v, t, L]) => part(`${v} : ${t}`, tab([['Le texte dit', 'Le procédé', 'L\'effet'], L]))).join('') + part('Pour bien le lire', `<p>${esc(T.lecture)}</p>`) + part('Pour conclure', `<p>${esc(T.bilan)}</p><p>${esc(T.lien)}</p>`) + part('La question de grammaire', `<p><b>${esc(T.gram.q)}</b></p><details class="oe-p" data-muet><summary>Voir la réponse</summary><p>${esc(T.gram.r)}</p></details>`)}</div>`).join('') + P.c,
+    d: part('Le sujet', `<p><b>${esc(S.sujet)}</b></p><p>${esc(S.analyse)}</p>`) + part('Un plan possible', `<ol class="oe-pl">${S.plan.map(([t, L]) => `<li><b>${esc(t)}</b><ul>${L.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol><p>${esc(S.ouvre)}</p>`) + part('L\'introduction, rédigée', D.redige.map(([t, d]) => `<p><b>${esc(t)}.</b> ${esc(d)}</p>`).join('')) + part('À toi : deux autres sujets', `<ul>${S.autres.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>Choisis-en un. Écris seulement trois grandes idées et un poème pour chacune : dix minutes suffisent.</p>`),
+    e: part('Sept vers à savoir par cœur', D.retenir.map(([t, v, p]) => `<p><b>${esc(t)}.</b> « ${esc(v)} » (${esc(p)})</p>`).join('')) + `<article class="lesson"><h2>Cinq questions rapides</h2>${qcm(D.quiz, '')}</article><article class="lesson"><h2>À quel poème appartient ce vers ?</h2>${qcm(D.vers, 'v')}</article>` + part('Pour aller plus loin', D.prolonger.map(([t, d]) => `<p><b>${esc(t)}.</b> ${esc(d)}</p>`).join('')) + P.d };
+  return `<div class="seg oe-ong" role="tablist" aria-label="Parties du dossier">${ONG_OE.map(([k, t], i) => `<button role="tab" data-ong="${k}" aria-selected="${!i}">${t}</button>`).join('')}</div>${ONG_OE.map(([k], i) => `<div data-vue-oe="${k}" class="oe-do" ${i ? 'hidden' : ''}>${V[k]}</div>`).join('')}`;
+}
+function brancherDossier() {
+  $$('[data-ong]').forEach((b) => b.onclick = () => { hush(); $$('[data-ong]').forEach((x) => x.setAttribute('aria-selected', x === b)); $$('[data-vue-oe]').forEach((v) => { v.hidden = v.dataset.vueOe !== b.dataset.ong; }); const t = $('.oe-ong'); if (t.getBoundingClientRect().top < 0) t.scrollIntoView(); });
+  $$('[data-poeme]').forEach((b) => b.onclick = () => { hush(); $$('[data-poeme]').forEach((x) => x.setAttribute('aria-pressed', x === b)); $$('[data-vue-po]').forEach((v) => { v.hidden = v.dataset.vuePo !== b.dataset.poeme; }); });
+  $$('[data-oq] .lv-r button').forEach((o) => o.onclick = () => { const q = o.closest('.lv-q'), w = $('.lv-w', q), bon = o.dataset.j === '0'; o.classList.add(bon ? 'ok' : 'ko'); o.disabled = true; w.dataset.garde ||= w.textContent; w.textContent = bon ? `Oui. ${w.dataset.garde}` : 'Pas encore. Essaie une autre réponse.'; w.hidden = false; if (bon) $$('.lv-r button', q).forEach((x) => { x.disabled = true; }); });
+}
 const PHOTO_OE = new Set(['rimbaud', 'ponge', 'dorion', 'la-boetie', 'fontenelle', 'graffigny', 'chretien', 'pot-bouille', 'schwarz-bart', 'corneille', 'musset']);
 function pageOeuvres(id) {
   const v = S.filiere.startsWith('stmg') ? 't' : 'g', L = OEUVRES.filter((x) => x.v.includes(v)), x = OEUVRES.find((y) => y.id === id), par = (o) => (typeof o.p === 'string' ? o.p : o.p[v] || Object.values(o.p)[0]);
@@ -1479,10 +1496,17 @@ function pageOeuvres(id) {
     ${Object.entries(OBJETS).map(([o, t]) => `<section class="sec"><h2>${esc(t)}</h2><div class="oe-l">${L.filter((y) => y.o === o).map((y) => `<a class="oe ${y.c}" href="#oeuvres--${y.id}">${relief(y.img)}<span><b>${esc(y.t)}</b><span>${esc(y.a)}, ${esc(y.d)}</span><i>${esc(par(y))}</i></span></a>`).join('')}</div></section>`).join('')}
     <section class="sec"><h2>Méthode et langue</h2><p>L'écrit, l'oral, la grammaire, les figures de style et les mouvements littéraires sont dans les fiches.</p><p><a class="btn" href="#fiches-methode">Ouvrir les fiches</a> <a class="btn ghost" href="#fiches-methode--mouvements">Les mouvements littéraires</a></p></section>`; return;
   }
-  const i = L.indexOf(x), nx = L[(i + 1) % L.length], part = (t, h) => `<article class="lesson"><h2>${esc(t)} ${ecoute}</h2>${h}</article>`;
+  const i = L.indexOf(x), nx = L[(i + 1) % L.length], dossier = DOSSIERS[x.id], part = (t, h) => `<article class="lesson"><h2>${esc(t)} ${ecoute}</h2>${h}</article>`;
   main().innerHTML = `<nav class="crumb noprint"><a href="#oeuvres">Français</a> › ${esc(OBJETS[x.o].split(',')[0])}</nav>
   <section class="page-head oe-h ${x.c}"><div><h1>${esc(x.t)}</h1><p class="lead">${esc(x.a)}, ${esc(x.d)}</p><p><b>Ton parcours :</b> ${esc(par(x))}</p>${x.note?.[v] ? `<p>${esc(x.note[v])}</p>` : ''}</div>${PHOTO_OE.has(x.id) ? photo(x.id, 'fr', 'oe-ph') : relief(x.img)}</section>
-  ${part('En bref', `<p><b>${gras(x.bref)}</b></p><p>${gras(x.auteur)}</p>`)}
+  ${dossier ? dossierOeuvre(dossier, part, { a: `  ${part('En bref', `<p><b>${gras(x.bref)}</b></p><p>${gras(x.auteur)}</p>`)}
+  ${part(x.o === 'poesie' || x.o === 'idees' ? 'Le livre' : 'L\'histoire', x.recit.map((p) => `<p>${gras(p)}</p>`).join(''))}
+`, b: `  ${part('À repérer', `<div class="tbl"><table><thead><tr>${x.qui[0].map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.qui[1].map((l) => `<tr>${l.map((c, j) => (j ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`)}
+  ${part('Le lien avec le parcours', x.idees.map(([t, d]) => `<p><b>${esc(t)}.</b> ${esc(d)}</p>`).join(''))}
+  ${part('Trois passages à connaître', x.passages.map(([t, d]) => `<p><b>${esc(t)}.</b> ${esc(d)}</p>`).join(''))}
+`, c: `  ${part('Si tu la présentes à l\'oral', `<p>${esc(x.oral)}</p>`)}
+`, d: `  ${part('Et ailleurs ?', `<p>${esc(x.echo)}</p>`)}
+` }) : `  ${part('En bref', `<p><b>${gras(x.bref)}</b></p><p>${gras(x.auteur)}</p>`)}
   ${part(x.o === 'poesie' || x.o === 'idees' ? 'Le livre' : 'L\'histoire', x.recit.map((p) => `<p>${gras(p)}</p>`).join(''))}
   ${part('À repérer', `<div class="tbl"><table><thead><tr>${x.qui[0].map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.qui[1].map((l) => `<tr>${l.map((c, j) => (j ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`)}
   ${part('Le lien avec le parcours', x.idees.map(([t, d]) => `<p><b>${esc(t)}.</b> ${esc(d)}</p>`).join(''))}
@@ -1491,7 +1515,9 @@ function pageOeuvres(id) {
   ${part('Pour réfléchir', `<p><b>${esc(x.sujet)}</b></p><details class="oe-p" data-muet><summary>Voir une piste</summary><p>${esc(x.piste)}</p></details>`)}
   ${part('Si tu la présentes à l\'oral', `<p>${esc(x.oral)}</p>`)}
   ${part('Et ailleurs ?', `<p>${esc(x.echo)}</p>`)}
+`}
   <p class="noprint" style="margin-top:26px"><a href="#oeuvres--${nx.id}">Œuvre suivante : ${esc(nx.t)}</a></p>`;
+  if (dossier) brancherDossier(dossier);
 }
 // Fiches méthode : liste, puis une page imprimable par fiche
 // Fiches de connaissances rangées avec les méthodes : ce sont des repères, pas des méthodes
