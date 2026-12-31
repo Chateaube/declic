@@ -167,14 +167,6 @@ export const BASES = [
 ];
 export const LECONS_BASES = BASES.flatMap((e, i) => e.l.map((x) => ({ ...x, etape: e.t, n: i + 1, c: e.c })));
 
-// Photos libres (Wikimedia Commons), licence vérifiée le 31/12/2026 : [fichier, légende, auteur, licence]
-export const PHOTOS = {
-  hay: ['Souvenirs_at_the_Mercado_Artesanal_de_Pisac_in_Cusco,_Peru.jpg', 'Un puesto del mercado de Písac, en Perú', 'H.dav.are', 'CC BY-SA 4.0'],
-  imagen: ['People_in_Plaza_Mayor_at_dusk,_Madrid_julesvernex2.jpg', 'La Plaza Mayor de Madrid, al anochecer', 'Jules Verne Times Two', 'CC BY-SA 4.0'],
-  mundo: ['Street_in_Cartagena,_Colombia_in_August_2016.jpg', 'Una calle de Cartagena, en Colombia', 'Jami430', 'CC BY-SA 4.0'],
-  muertos: ['Calavera_en_ofrenda_with_Cempasuchil_flowers.JPG', 'Una calavera de azúcar entre flores de cempasúchil', 'Luisroj96', 'CC BY-SA 3.0'],
-  fallas: ['Visentico_-_Sento_(2352213375).jpg', 'La cremà: el fuego se lo lleva todo', 'Visentico / Sento', 'CC BY-SA 2.0'],
-};
 // Les phrases qui ont un son dans audio/es/ : [fichier, texte] (voix fabriquées par tools/voix-espagnol.py)
 export const SONS = LECONS_BASES.flatMap((x) => [...x.ex.map(([e], i) => [`${x.id}-${i}`, e]), ...(/^(muertos|fallas)$/.test(x.id) ? x.r.map((p, i) => [`${x.id}-r${i}`, p.replace(/\*/g, '')]) : [])]);
 export const fichePdf = (x) => { const n = LECONS_BASES.findIndex((y) => y.id === x.id) + 1; return `fiches/espagnol/declic-espagnol-${String(n).padStart(2, '0')}-${x.id}.pdf`; };

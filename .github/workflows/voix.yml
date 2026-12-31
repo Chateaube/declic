@@ -1,0 +1,28 @@
+# Fabrique les sons des boutons « Écouter » avec des voix libres et gratuites. Se lance à la main (onglet Actions, « Voix », « Run workflow »).
+# Ne touche pas au site : chaque lot est rangé dans une branche à part (sons-0 à sons-15), relue puis ajoutée ensuite.
+name: Voix
+on:
+  workflow_dispatch:
+    inputs:
+      pages: { description: 'Pages à lire (« tout » = toutes les leçons)', required: true, default: 'tout' }
+permissions: { contents: write }
+jobs:
+  sons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, matrix: { lot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
+    env: { PAGES: '${{ inputs.pages }}', LOT: '${{ matrix.lot }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i -g playwright && npx playwright install --with-deps chromium
+      - run: NODE_PATH=$(npm root -g) node tools/voix-textes.cjs /tmp/textes.json $PAGES
+      - run: |
+          command -v ffmpeg || sudo apt-get install -y -qq ffmpeg; pip install -q sherpa-onnx soundfile numpy; cd /tmp
+          for m in sherpa-onnx-supertonic-3-tts-int8-2026-05-11 kokoro-multi-lang-v1_0; do curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$m.tar.bz2 | tar xj; done
+      - run: |
+          touch /tmp/depart
+          NT=4 PAS=10 PART=$LOT/16 INDEX=/tmp/index.json python3 tools/voix.py /tmp/textes.json /tmp/sherpa-onnx-supertonic-3-tts-int8-2026-05-11 /tmp/kokoro-multi-lang-v1_0 2>&1 | tail -3
+      - run: |
+          mkdir -p /tmp/sortie && cp /tmp/index.json /tmp/sortie/ && find audio -name '*.mp3' -newer /tmp/depart -exec cp --parents {} /tmp/sortie/ \;
+          git switch --orphan sons-$LOT && cp -r /tmp/sortie/. . && git add index.json audio
+          git -c user.name=voix -c user.email=noreply@github.com commit -qm "Sons, lot $LOT" && git push -qf origin sons-$LOT

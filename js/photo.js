@@ -1,0 +1,3 @@
+// Une photo libre et son crédit (js/content/photos.js). Le fichier est sur le site : pas d'attente.
+import { esc } from './util.js'; import { PHOTOS } from './content/photos.js';
+export const photo = (id, lang = 'fr', cls = '') => { const p = PHOTOS[id]; return p ? `<figure class="lv-ph ${cls}"><img src="img/photos/${id}.webp" alt="${esc(p[0])}" decoding="async"><figcaption><span lang="${lang}">${esc(p[0])}</span> <a data-garde href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[3])}" target="_blank" rel="noopener">${/^(domaine)/.test(p[2]) ? '' : 'Photo : '}${esc(p[1])}, ${esc(p[2])}${p[4] ? ', recadrée' : ''}</a></figcaption></figure>` : ''; };

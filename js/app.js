@@ -20,6 +20,7 @@ import { SCENES as CONSIGNES, svg as csSvg } from './content/consignes.js';
 import { JOURJ, JJ_DATES, JJ_CONSEILS, JJ_ABSENCE, JJ_CALCUL } from './content/jour-j.js';
 import { ETLV } from './content/etlv-stmg.js';
 import { ESP } from './content/espagnol.js';
+import { photo } from './photo.js'; import { livreMethode } from './livre-methode.js';
 import { OEUVRES, OBJETS } from './content/oeuvres-1re.js';
 import { LECONS_BASES } from './content/espagnol-bases.js';
 import { pageBases } from './bases-es.js';
@@ -1470,6 +1471,7 @@ function pageAutomatismes() {
 }
 // Français 1re : les œuvres du programme national, selon la voie
 const gras = (t) => esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>'), ecoute = `<button class="listen" data-lire="fr" aria-label="Écouter cette partie" title="Écouter">${icon('son')}</button>`;
+const PHOTO_OE = new Set(['rimbaud', 'ponge', 'dorion', 'la-boetie', 'fontenelle', 'graffigny', 'chretien', 'pot-bouille', 'schwarz-bart', 'corneille', 'musset']);
 function pageOeuvres(id) {
   const v = S.filiere.startsWith('stmg') ? 't' : 'g', L = OEUVRES.filter((x) => x.v.includes(v)), x = OEUVRES.find((y) => y.id === id), par = (o) => (typeof o.p === 'string' ? o.p : o.p[v] || Object.values(o.p)[0]);
   if (!x) {
@@ -1479,7 +1481,7 @@ function pageOeuvres(id) {
   }
   const i = L.indexOf(x), nx = L[(i + 1) % L.length], part = (t, h) => `<article class="lesson"><h2>${esc(t)} ${ecoute}</h2>${h}</article>`;
   main().innerHTML = `<nav class="crumb noprint"><a href="#oeuvres">Français</a> › ${esc(OBJETS[x.o].split(',')[0])}</nav>
-  <section class="page-head oe-h ${x.c}"><div><h1>${esc(x.t)}</h1><p class="lead">${esc(x.a)}, ${esc(x.d)}</p><p><b>Ton parcours :</b> ${esc(par(x))}</p>${x.note?.[v] ? `<p>${esc(x.note[v])}</p>` : ''}</div>${relief(x.img)}</section>
+  <section class="page-head oe-h ${x.c}"><div><h1>${esc(x.t)}</h1><p class="lead">${esc(x.a)}, ${esc(x.d)}</p><p><b>Ton parcours :</b> ${esc(par(x))}</p>${x.note?.[v] ? `<p>${esc(x.note[v])}</p>` : ''}</div>${PHOTO_OE.has(x.id) ? photo(x.id, 'fr', 'oe-ph') : relief(x.img)}</section>
   ${part('En bref', `<p><b>${gras(x.bref)}</b></p><p>${gras(x.auteur)}</p>`)}
   ${part(x.o === 'poesie' || x.o === 'idees' ? 'Le livre' : 'L\'histoire', x.recit.map((p) => `<p>${gras(p)}</p>`).join(''))}
   ${part('À repérer', `<div class="tbl"><table><thead><tr>${x.qui[0].map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.qui[1].map((l) => `<tr>${l.map((c, j) => (j ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`)}
@@ -1551,11 +1553,18 @@ function pageMethode(versFiches) {
   <section class="sec" id="meV"><h2>2. Comprendre avec une vidéo</h2><p class="muted">Quand le cours ne passe pas, change d'explication.</p>${videosConseil()}</section>
   <section class="sec" id="meF"><h2>3. Répondre à l'examen</h2><p class="muted">Dans chaque fiche : une copie faible, une copie solide, et pourquoi.</p><div id="meL"></div></section>
   <section class="sec"><h2>4. Pour aller plus loin</h2><div class="li">${ligne('#sans-panique', 'Le bac sans panique', 'Les idées reçues sur le bac, puis ton objectif.')}${ligne('#apres-bac', 'Après le bac', 'Parcoursup 2027 et les démarches depuis Madagascar.')}${ligne('#ia', 'Réviser avec l\'IA sans se faire avoir', 'Ce qui aide et ce qui piège.')}${ligne('#culture', 'Ouvrir les yeux', 'Une curiosité par semaine et ton carnet d\'actualité.')}</div></section>`;
+  const autre = S.filiere.startsWith('generale') ? /^Voie technologique/ : /^Voie générale/;
+  const vue = () => {
+    const m = lsGet('fm-vue', 'livre') === 'liste' ? 'liste' : 'livre';
+    $('#meL').innerHTML = `<div class="lv-h"><div class="seg" role="tablist" aria-label="Affichage">${[['livre', 'Livre'], ['liste', 'Liste']].map(([k, t]) => `<button role="tab" aria-selected="${k === m}" data-vue="${k}">${t}</button>`).join('')}</div></div><div id="meZ"></div>`;
+    $$('[data-vue]').forEach((b) => b.onclick = () => { lsSet('fm-vue', b.dataset.vue); vue(); $(`[data-vue="${b.dataset.vue}"]`).focus({ preventScroll: true }); });
+    if (m === 'liste') liste(); else livreMethode($('#meZ'), gs.map((k) => [k, k === 'gestion' && S.filiere.startsWith('generale') ? 'Chiffres et documents' : FM_COURT[k], FM.filter((x) => x.g === k && !autre.test(x.voie || ''))]), { qui: S.user?.id || 'anon', guides: new Set(Object.keys(GUIDES_FR).map((x) => x.slice(3))) });
+  };
   const liste = () => {
-    $('#meL').innerHTML = `${pastilles(gs.map((k) => [k, k === 'gestion' && S.filiere.startsWith('generale') ? 'Chiffres et documents' : FM_COURT[k]]), g, 'g')}<div class="li">${FM.filter((x) => x.g === g).map((x) => ligne(`#fiches-methode--${x.id}`, esc(x.t), esc(x.but), x.voie ? esc(x.voie) : '')).join('')}</div>`;
+    $('#meZ').innerHTML = `${pastilles(gs.map((k) => [k, k === 'gestion' && S.filiere.startsWith('generale') ? 'Chiffres et documents' : FM_COURT[k]]), g, 'g')}<div class="li">${FM.filter((x) => x.g === g).map((x) => ligne(`#fiches-methode--${x.id}`, esc(x.t), esc(x.but), x.voie ? esc(x.voie) : '')).join('')}</div>`;
     $$('[data-g]').forEach((b) => b.onclick = () => { g = b.dataset.g; lsSet('fm-groupe', g); liste(); $(`[data-g="${g}"]`).focus({ preventScroll: true }); });
   };
-  liste();
+  vue();
   if (versFiches === true || versFiches === 'videos') requestAnimationFrame(() => requestAnimationFrame(() => $(versFiches === true ? '#meF' : '#meV')?.scrollIntoView()));
 }
 let TIMERS = [];

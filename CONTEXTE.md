@@ -245,9 +245,17 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - 12 œuvres du programme national par voie (BO n° 30 du 24 juillet 2025), données `js/content/oeuvres-1re.js` : `v` = voies, `p` = parcours. Seul Zola change : Pot-Bouille en générale, Thérèse Raquin en techno. Ne montrer à l'élève que sa voie, sans comparer. Le programme change d'œuvres par quart chaque année : à revoir chaque été.
 - Pas de citation de Ponge, Dorion, Schwarz-Bart et Sarraute (œuvres protégées). Autres auteurs : extraits possibles, texte exact.
 
+## Photos
+- `js/content/photos.js` (légende, auteur, licence, fichier Commons) + `img/photos/<id>.webp`, affichées par `js/photo.js`. Fichiers copiés sur le site pour s'afficher tout de suite. Crédit et licence obligatoires ; portraits : tableaux anciens seulement, pas de photo de personne connue ni de logo d'entreprise.
+
+## Livre des fiches méthode (page Méthode, partie 3)
+- `js/livre-methode.js`, affichage Livre ou Liste. Chaque fiche se télécharge seule : `fiches/methode/*.pdf`, à refaire avec `tools/fiches-methode.cjs` si une fiche change.
+
 ## Écouter une page
 - `js/lecture.js` : bouton `data-lire="fr|en|es"`, son de `audio/index.json` s'il existe, sinon voix de l'appareil. La phrase lue se colore (réglages : phrase, mot, sans).
 - La clé d'un son dépend du texte exact : **texte modifié = son à refaire**. `node tools/voix-textes.cjs textes.json <pages>` puis `python3 tools/voix.py textes.json <Supertonic 3> <Kokoro>` ; ce qui existe est gardé.
+- Deux voix françaises, validées par la directrice adjointe le 31/12/2026 : une femme et un homme, une seule voix par page (`qui()` dans `tools/voix.py`).
+- Toutes les leçons : onglet Actions, « Voix », « Run workflow » (`.github/workflows/voix.yml`). Le résultat arrive dans les branches `sons-0` à `sons-15`, à relire puis à fusionner dans `audio/` et `audio/index.json`.
 - Faits : œuvres, extraits de français, ETLV, espagnol. Les leçons des autres matières (environ 14 h de son) utilisent encore la voix de l'appareil.
 - Photos libres : Wikimedia Commons, affichées depuis Commons, crédit et licence obligatoires sous l'image (`PHOTOS`). Pas de logo d'entreprise.
 - MODÈLE À VALIDER : Sheena veut voir ce livre avant d'appliquer le même système (sommaire, pages à tourner, téléchargement fiche par fiche, images) aux fiches méthode. Ne pas l'étendre sans son accord.

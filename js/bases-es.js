@@ -1,11 +1,10 @@
 // Espagnol, les bases : le même contenu en livre à feuilleter ou en liste. Données : js/content/espagnol-bases.js
 import { esc, lsGet, lsSet } from './util.js'; import { icon, relief } from './icons.js';
-import { BASES, LECONS_BASES, PHOTOS, SONS, fichePdf } from './content/espagnol-bases.js'; import { livre } from './livre.js';
+import { BASES, LECONS_BASES, SONS, fichePdf } from './content/espagnol-bases.js'; import { livre } from './livre.js'; import { photo as image } from './photo.js';
+const photo = (x) => image(x.id, 'es');
 const R = (t) => esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>');
 const FAIT = new Set(SONS.map(([f]) => f));
 let lecteur = null;
-// photo libre : le crédit est obligatoire ; sans réseau, elle disparaît sans laisser de trou
-const photo = (x) => { const p = PHOTOS[x.id]; return p ? `<figure class="lv-ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p[0])}?width=960" alt="${esc(p[1])}" loading="lazy" referrerpolicy="no-referrer"><figcaption><span lang="es">${esc(p[1])}</span> <a data-garde href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[0])}" target="_blank" rel="noopener">Photo : ${esc(p[2])}, ${esc(p[3])}</a></figcaption></figure>` : ''; };
 const insec = (h) => h.split(/(<[^>]+>)/).map((x) => (x.startsWith('<') ? x : x.replace(/« /g, '«\u00a0').replace(/ ([»;:!?])/g, '\u00a0$1'))).join('');
 const aDroite = (x) => x.r.length > 1; // textes longs : la photo passe sur la page de droite
 const PREMIERE = 3; // couverture, puis deux pages de sommaire
@@ -44,7 +43,5 @@ export function pageBases(boite, { cible = '', dire = null, qui = 'anon' } = {})
     w.textContent = `Oui. ${w.dataset.garde || w.textContent}`; w.hidden = false; q.querySelectorAll('.lv-r button').forEach((x) => { x.disabled = true; });
     (F[id] ||= [])[+i] = 1; lsSet(k, F); const x = LECONS_BASES.find((y) => y.id === id); if (fini(x)) N.forEach((n) => n.querySelector(`[data-fini="${id}"]`)?.removeAttribute('hidden'));
   };
-  boite.querySelectorAll('.lv-ph img').forEach((i) => { i.onerror = () => i.closest('figure').remove(); });
-  N.forEach((n) => n.querySelectorAll('.lv-ph img').forEach((i) => { i.onerror = () => i.closest('figure').remove(); }));
   if (mode === 'liste' && idx >= 0) setTimeout(() => boite.querySelector(`#esb-${cible}`)?.scrollIntoView({ block: 'start' }), 80);
 }
