@@ -48,6 +48,9 @@ let BASE = '';
       ok('connexion', /identifiant/i.test(await va('connexion'))); ok('avis sans compte', !await avis());
     }),
     profil(b, 'élève de 1re STMG', { role: 'eleve', classe: '1re STMG' }, true, async ({ p, va, ok, avis, photo }) => {
+      ok('livre d\'espagnol', /Las bases/.test(await va('espagnol--bases')) && await p.locator('.lv-p').count() === 1); await p.locator('[data-lv="1"]').click(); ok('sommaire du livre', /Trente leçons/.test(await p.locator('main').innerText()));
+      ok('fiches et sons du livre', await p.evaluate(async () => { const m = await import('./js/content/espagnol-bases.js'), u = [...m.LECONS_BASES.map(m.fichePdf), ...m.SONS.map(([f]) => `audio/es/${f}.mp3`)]; return (await Promise.all(u.map((x) => fetch(x).then((y) => y.ok)))).every(Boolean); }));
+      await va('espagnol--bases--gustar'); ok('leçon ouverte par son adresse', /me gusta/i.test(await p.locator('.lv-p h3').innerText())); await p.locator('[data-lv="1"]').click(); await p.locator('.lv-r [data-j="0"]').first().click(); ok('réponse juste', await p.locator('.lv-r .ok').count() === 1);
       ok('accueil', /Tu bloques où/.test(await va('accueil')) && await p.locator('.ev a.cah').count() > 5 && await p.locator('#jourC .gls-c').count() === 1);
       ok('matières', /Management/.test(await va('matieres')));
       ok('trois groupes de cahiers', await p.locator('.etag .etag-g').count() === 3);
@@ -70,6 +73,7 @@ let BASE = '';
     }),
     ...['3e', '2de'].map((classe) => profil(b, `élève de ${classe} (brevet)`, { role: 'eleve', classe }, true, async ({ va, ok, photo }) => {
       for (const h of ['accueil', 'matieres', 'chapitre-ec1-intro', 'philo', 'jeux']) ok(`#${h} montre des cours du bac`, /espace brevet/.test(await va(h)));
+      ok('bases d\'espagnol pour la 2de seulement', /Tourne les pages/.test(await va('espagnol--bases')) === (classe === '2de')); await va('accueil');
       await photo(`brevet-${classe}`); ok('mon espace', !/Classe affichée|espace brevet/.test(await va('espace')));
     })),
     profil(b, 'classe sans accès', { role: 'eleve', classe: '6e', acces: false }, true, async ({ p, va, ok }) => {

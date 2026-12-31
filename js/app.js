@@ -20,6 +20,8 @@ import { SCENES as CONSIGNES, svg as csSvg } from './content/consignes.js';
 import { JOURJ, JJ_DATES, JJ_CONSEILS, JJ_ABSENCE, JJ_CALCUL } from './content/jour-j.js';
 import { ETLV } from './content/etlv-stmg.js';
 import { ESP } from './content/espagnol.js';
+import { LECONS_BASES } from './content/espagnol-bases.js';
+import { pageBases } from './bases-es.js';
 import { ESSENTIEL } from './content/maths-essentiel.js';
 import { GUIDES, VRAIS_SUJETS } from './content/maths-guides.js';
 import { NOTIONS, REPERES, EPREUVE, RELECTURE, METHODE as PH_METHODE, GUIDES_PHILO } from './content/philo.js';
@@ -178,11 +180,12 @@ function filieresOuvertes() {
   if (!f) return Object.keys(FILIERES);
   return f === 'stmg' ? ['stmg', 'stmg1'] : f === 'generale' ? ['generale', 'generale1'] : [f];
 }
-// Élève de 3e, ou de 2de qui passe le brevet : les cours du bac ne sont pas pour lui
+// Élève de 3e, ou de 2de qui passe le brevet : les cours du bac ne sont pas pour lui. La 2de a quand même les bases d'espagnol.
+const seconde = () => brevet() && /^\s*2/.test(S.profile.classe);
 const brevet = () => Boolean(S.user && S.profile?.role === 'eleve' && /^\s*[2-6]/.test(S.profile.classe || ''));
 const PAGES_BREVET = ['espace', 'connexion', 'qualite', 'sources', 'ia', 'sans-panique', 'nouveau-mdp', 'mdp-oublie', 'inscription'];
 function pageBrevet() {
-  main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Ton espace brevet se prépare</h2><p class="muted">Les cours et exercices pour le brevet arrivent bientôt ici. Ton compte est déjà ouvert : tu n'auras rien à refaire.</p><a class="btn" href="#sans-panique">Apprendre à réviser sans stress</a></div>`;
+  main().innerHTML = `<div class="empty">${mascot(110, 'calme')}<h2>Ton espace brevet se prépare</h2><p class="muted">Les cours et exercices pour le brevet arrivent bientôt ici. Ton compte est déjà ouvert : tu n'auras rien à refaire.</p>${seconde() ? '<p>En attendant, tu peux déjà ouvrir le livre des bases d\'espagnol.</p><a class="btn" href="#espagnol--bases">Les bases de l\'espagnol</a> ' : ''}<a class="btn ${seconde() ? 'ghost' : ''}" href="#sans-panique">Apprendre à réviser sans stress</a></div>`;
 }
 const matiereOuverte = (s) => !s || s.id === 'philo' || filieresOuvertes().some((f) => deVoie(s, f));
 function pageVerrou() {
@@ -229,7 +232,7 @@ function cahiersDe(fil) {
   return [...SUBJECTS.filter((x) => deVoie(x, fil)).map((x) => { const k = x.chapitres.filter((c) => c.id).length; return { id: x.id, nom: x.nom, href: `#matiere-${x.id}`, note: `${k} chapitre${k > 1 ? 's' : ''}` }; }),
     ...(pre ? [{ id: 'francais', nom: 'Français', href: '#fiches-methode', note: 'écrit, oral, grammaire' }] : [{ id: 'philo', nom: 'Philosophie', href: '#philo', note: `${st ? 7 : 17} notions` }]),
     ...(st ? [{ id: 'etlv', nom: 'ETLV, anglais', href: '#etlv', note: 'axes et oral' }] : [{ id: 'anglais', nom: 'Anglais', href: '#fiches-methode--anglais-oral', note: "l'oral et ton niveau" }]),
-    { id: 'espagnol', nom: 'Espagnol', href: '#espagnol', note: `${ESP.annees[pre ? '1re' : 'Tle'].length} leçons` }];
+    { id: 'espagnol', nom: 'Espagnol', href: '#espagnol', note: `${ESP.annees[pre ? '1re' : 'Tle'].length} leçons et les bases` }];
 }
 const eventailHtml = (L) => `<div class="ev" style="--n:${L.length}">${L.map((x, i) => cahier(x).replace('style="', `style="--i:${i};--p:${pente(i)}deg;`)).join('')}</div>`;
 // Cinq cartes par jour : les mêmes toute la journée, d'autres demain
@@ -572,6 +575,12 @@ function pageEtlv(open) {
 
 // Espagnol (LVB) : une page, deux années, une leçon par axe évalué
 function pageEspagnol(open) {
+  const onglets = (k) => `<div class="seg" role="tablist">${[['bases', 'Les bases'], ['1re', 'Première'], ['Tle', 'Terminale']].map(([x, t]) => `<button role="tab" aria-selected="${x === k}" data-esa="${x}">${t}</button>`).join('')}</div>`;
+  const brancher = () => $$('[data-esa]').forEach((b) => b.onclick = () => { if (b.dataset.esa !== 'bases') lsSet('esp-annee', b.dataset.esa); go(b.dataset.esa === 'bases' ? 'espagnol--bases' : 'espagnol'); });
+  if (seconde() || /^bases/.test(open || '')) {
+    main().innerHTML = `<section class="page-head"><h1>Espagnol</h1><p class="lead">Les bases, pour débuter ou pour se rappeler. Tourne les pages comme dans un vrai livre.</p></section>${seconde() ? '' : onglets('bases')}<div id="esB"></div>`;
+    pageBases($('#esB'), { cible: (open || '').split('--')[1] || '', dire: canSpeak() ? (t) => speakEn(t, 'es', 'es-ES') : null, qui: S.user?.id || 'anon' }); brancher(); return;
+  }
   const om = /^(1re|Tle)-(\d)$/.exec(open || ''), an = om ? om[1] : lsGet('esp-annee', prem() ? '1re' : 'Tle') === '1re' ? '1re' : 'Tle', E = ESP.epreuve[an];
   const sp = canSpeak() ? (t) => `<button class="listen" data-es="${esc(t)}" aria-label="Écouter en espagnol" title="Écouter en espagnol">${icon('son')}</button>` : () => '';
   const axe = (a) => `<details class="card etlv-axe" id="es-${an}-${a.n}" ${om && +om[2] === a.n ? 'open' : ''}><summary><span class="etlv-n">${a.n}</span><span><b>${esc(a.fr)}</b><br><i lang="es" class="small">${esc(a.es)}</i><br><span class="pill small">${esc(a.tag)}</span></span></summary>
@@ -584,13 +593,13 @@ function pageEspagnol(open) {
     <details class="etlv-mod"><summary><b>${icon('pen')} Voir un modèle</b></summary><p lang="es">${esc(a.modele)} ${sp(a.modele)}</p></details>
     <p class="small"><b>D'autres exemples à connaître :</b> <span lang="es">${a.autres.map(esc).join(' · ')}</span></p></details>`;
   main().innerHTML = `<section class="page-head"><h1>${icon('compass')} Espagnol</h1><p class="lead">Un texte court par axe, du vocabulaire, un modèle d'oral et un modèle d'écrit. Choisis un axe et prends vingt minutes.</p></section>
-  <div class="seg" role="tablist">${[['1re', 'Première'], ['Tle', 'Terminale']].map(([k, t]) => `<button role="tab" aria-selected="${k === an}" data-esa="${k}">${t}</button>`).join('')}</div>
+  ${onglets(an)}
   <section class="card" style="margin-top:12px"><h2>${icon('target')} ${esc(E.t)} : ton épreuve</h2><ol class="go-steps">${E.l.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol><p class="small muted">${esc(E.note)}</p></section>
   <section class="card" style="margin-top:12px"><h2>${icon('book')} Les leçons, axe par axe</h2><div class="etlv-axes">${ESP.annees[an].map(axe).join('')}</div></section>
   <section class="card" style="margin-top:12px"><h2>${icon('pen')} La grammaire qui rapporte</h2>${ESP.gram.map(([t, r, x, q, c]) => `<details class="etlv-mod"><summary><b>${esc(t)}</b></summary><p>${esc(r)}</p><p lang="es"><i>${esc(x)}</i> ${sp(x)}</p><p><b>À toi :</b> ${esc(q)}</p><details><summary class="small">Voir la réponse</summary><p>${esc(c)}</p></details></details>`).join('')}</section>
   <section class="card" style="margin-top:12px"><h2>Phrases utiles</h2><div class="etlv-ph">${ESP.phrases.map(([t, l]) => `<div><h3>${esc(t)}</h3><ul lang="es">${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>
   <section class="card" style="margin-top:12px"><h2>${icon('warn')} Les pièges classiques</h2><ul>${ESP.pieges.map(([a, b]) => `<li><b>${esc(a)}</b> : ${esc(b)}</li>`).join('')}</ul></section>`;
-  $$('[data-esa]').forEach((b) => b.onclick = () => { lsSet('esp-annee', b.dataset.esa); pageEspagnol(); });
+  brancher();
   $$('[data-es]').forEach((b) => b.onclick = (e) => { e.preventDefault(); speakEn(b.dataset.es, 'es', 'es-ES'); });
   const k = 'esp-textes-' + (S.user?.id || 'anon'), D = lsGet(k, {}) || {};
   $$('[data-ese]').forEach((t) => { t.value = D[t.dataset.ese] || ''; t.oninput = () => { D[t.dataset.ese] = t.value; lsSet(k, D); }; });
@@ -1584,6 +1593,7 @@ function buildIndex() {
     c.sections.forEach((x, i) => INDEX.push({ href: `#chapitre-${c.id}--cours`, title: `${c.title} · ${x.t}`, sub: s.nom, text: strip(x.html + ' ' + (c.detail?.[i] || '')) + ' ' + x.autrement, w: 2 }));
     c.defs.forEach((d) => INDEX.push({ href: `#chapitre-${c.id}--cours`, title: d[0], sub: `Définition · ${s.nom}`, text: strip(d[1]), w: 4 }));
   });
+  LECONS_BASES.forEach((x) => INDEX.push({ href: `#espagnol--bases--${x.id}`, title: x.t, sub: 'Espagnol, les bases', text: [...x.r, x.ojo, ...x.tb.l.flat()].join(' ').replace(/\*/g, ''), w: 3 }));
   FM.forEach((f) => INDEX.push({ href: `#fiches-methode--${f.id}`, title: f.t, sub: 'Fiche méthode', text: f.but + ' ' + f.etapes.flat().join(' '), w: 3 }));
   CURIOSITES.forEach((c) => INDEX.push({ href: '#culture', title: c[0], sub: 'Curiosité', text: c[1], w: 2 }));
   INDEX.push({ href: '#automatismes', title: 'Automatismes de maths (1re)', sub: 'Cinq séries sans QCM, sans calculatrice', text: 'épreuve anticipée mathématiques calcul mental pourcentages fractions fonctions probabilités première', w: 3 });
@@ -1952,7 +1962,7 @@ function route() {
   $$('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (page === 'chapitre' || page === 'matiere' || page === 'programme' || page === 'carte' || page === 'examen' || page === 'epreuve' || page === 'philo' || page === 'espagnol' ? 'matieres' : page === 'sans-panique' || page === 'apres-bac' || page === 'culture' || page === 'fiches-methode' || page === 'ia' ? 'methode' : page === 'fiche' || page === 'repere' ? 'fiches' : page === 'suivi-eleve' || page === 'comptes' ? 'suivi' : page)));
   const OPEN = ['accueil', 'connexion', 'inscription', 'mdp-oublie', 'nouveau-mdp', 'qualite', 'sources'];
   if (RESERVE_ELEVES && !S.user && !OPEN.includes(page) && !ouvertATous(page, arg)) { pageReserve(); main().focus({ preventScroll: true }); return; }
-  if (brevet() && !PAGES_BREVET.includes(page)) { pageBrevet(); main().focus({ preventScroll: true }); return; }
+  if (brevet() && !PAGES_BREVET.includes(page) && !(seconde() && page === 'espagnol')) { pageBrevet(); main().focus({ preventScroll: true }); return; }
   const tid = page === 'chapitre' || page === 'fiche' ? subjectOf(page === 'fiche' ? arg.split('--')[0] : arg[0])?.id : ['matiere', 'examen', 'epreuve', 'carte'].includes(page) ? arg : page === 'programme' ? arg.replace(/-\d+$/, '') : ['philo', 'espagnol', 'etlv'].includes(page) ? page : page === 'repere' ? arg.split('--')[1] || REP.find((x) => x.id === arg)?.s[0] || null : null;
   const T = tid ? teinte(tid) : null, D = document.documentElement; D.toggleAttribute('data-teinte', !!T); if (T) { D.style.setProperty('--tb', T[0]); D.style.setProperty('--td', T[1]); D.style.setProperty('--tl', T[2]); }
   D.dataset.page = page;
