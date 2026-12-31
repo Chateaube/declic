@@ -9,7 +9,7 @@ export function livre(box, pages, { debut = 0, sommaire = 1, change = () => {} }
   let i = Math.max(0, Math.min(debut, N.length - 1)), anim = null, seul = false;
   const met = (z, n) => z.replaceChildren(...(n ? [n] : []));
   // une page trop pleine : le texte rapetisse un peu, puis la page défile
-  const ajuste = (n) => { if (!n) return; n.style.fontSize = ''; if (seul) return; const x = n.querySelector('.lv-in'); for (let t = 1; t > .8 && x.scrollHeight > x.clientHeight + 1; t -= .03) n.style.fontSize = `${t}em`; };
+  const ajuste = (n) => { if (!n) return; n.style.fontSize = ''; if (seul) return; const x = n.querySelector('.lv-in'); for (let t = 1; t > .76 && x.scrollHeight > x.clientHeight + 1; t -= .03) n.style.fontSize = `${t}em`; };
   const gauche = (k) => (k % 2 ? k : k - 1), paire = (k) => [N[gauche(k)], N[gauche(k) + 1]];
   const pose = () => {
     F.hidden = true; if (seul) { met(G, null); met(D, N[i]); } else { const [g, d] = paire(i); met(G, g); met(D, d); ajuste(g); ajuste(d); }
