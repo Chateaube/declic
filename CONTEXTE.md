@@ -10,6 +10,7 @@ Site de révision du bac (Terminale) pour un lycée français à Tamatave (candi
 - Champs d'un chapitre : sections, defs, fiche, mind, interactifs, schema, quiz, game, bac, methode, ressources, revExtra, kholle, chezNous. Questions supplémentaires : `js/content/banque.js`. Expériences : `js/content/experiences.js`.
 
 ## Règles éditoriales
+- Ne jamais comparer les matières entre elles ni la voie générale et la voie technologique (coefficients, points, difficulté) : chaque élève voit seulement ce qui le concerne. Demandé par Sheena le 31/12/2026.
 - Spécialités de l'école seulement : générale = maths, physique-chimie, SVT (+ enseignement scientifique) ; STMG = droit-éco, MSGN mercatique.
 - Pas de PDF ni de capture de manuel : reformuler, redessiner les schémas, citer la source avec l'année (ex. « Hatier 2025 »). Les élèves n'ont que le manuel SVT.
 - Pas de nom d'auteur sur le site. Nom : DÉCLIC (logo à décider par la directrice).
